@@ -92,8 +92,36 @@ def test_every_listed_company_is_in_the_file_hiring_or_not():
     assert alpha["roles"] == 2 and alpha["metros"] == ["denver"] and alpha["st"] == ["co"] and alpha["remote"] is True
     assert alpha["fns"] == {"engineering": 1, "technician": 1} and alpha["pay"]["v"] == "few"
     assert alpha["hc"] == {"n": 40, "as_of": "2026-11-01", "src": "Company site"} and alpha["founded"] == 2019
-    assert idle["roles"] == 0 and "pay" not in idle and "metros" not in idle and idle["hq"] == "Austin, TX"
+    assert idle["roles"] == 0 and "pay" not in idle and idle["hq"] == "Austin, TX"
+    assert idle["metros"] == ["austin-tx"] and idle["st"] == ["tx"] and "rm" not in idle    # placed by its HQ alone
+    assert alpha["rm"] == ["denver"]
     assert by_id["botco"]["cats"] == ["autonomy-robotics"] and alpha["cats"] == ["clean-tech"]
+    schema = load_json(ROOT / "pipeline" / "publish" / "companies.schema.json")
+    assert schema_errors(data, schema, schema_registry()[0]) == []
+
+
+def test_a_company_is_placed_by_its_roles_hq_and_offices():
+    # Decision 28: the location filter's places are its open roles', its HQ's and each office's (geo.metro_for);
+    # rm and res keep the roles' own for "Open roles in"; sites lists the offices for display.
+    offices = [{"place": "Longmont, CO", "kind": "office", "source": "Company site"},
+               {"place": "Montrose, CO", "kind": "plant", "source": "Company site"},
+               {"place": "Munich, Germany", "kind": "lab", "source": "Company site"},
+               {"place": "Greater Boston", "kind": None, "source": "Company site"}]
+    reg = registry([company("grid", "core", "in", hq="Kansas City, KS", offices=offices),
+                    company("quiet", "core", "in", hq="Colorado")])
+    jobs = [job("g1", "grid", metros=["austin-tx"], locations=[{"text": "Austin, TX"}])]
+    data = build_all(jobs_file(jobs), reg, TAXONOMY)["companies"]
+    by_id = {c["id"]: c for c in data["companies"]}
+    grid, quiet = by_id["grid"], by_id["quiet"]
+    assert grid["metros"] == ["austin-tx", "denver", "kansas-city-mo"]
+    assert grid["st"] == ["co", "ks", "tx"]
+    assert grid["es"] == ["co"]                                  # Montrose is outside every metro area
+    assert grid["rm"] == ["austin-tx"] and "res" not in grid
+    assert grid["sites"] == [{"place": "Longmont, CO", "kind": "office"}, {"place": "Montrose, CO", "kind": "plant"},
+                             {"place": "Munich, Germany", "kind": "lab"}, {"place": "Greater Boston"}]
+    assert quiet["st"] == ["co"] and "metros" not in quiet and "es" not in quiet   # a state with no town
+    assert "denver" in {m["id"] for m in data["labels"]["metros"]}
+    assert {"co", "ks", "tx"} <= {s["id"] for s in data["labels"]["states"]}
     schema = load_json(ROOT / "pipeline" / "publish" / "companies.schema.json")
     assert schema_errors(data, schema, schema_registry()[0]) == []
 
@@ -196,6 +224,33 @@ def test_place_filters_for_roles_outside_every_metro_area(js):
     pick = lambda place: [c["id"] for c in (rural, abroad) if js.call("CompanyRules.matches", c, dict(base, place=place), {})]
     assert pick("e-co") == ["rural"] and pick("e-wa") == []
     assert pick("us") == ["rural"] and pick("abroad") == ["abroad"] and pick("unclear") == []
+
+
+def test_the_card_says_where_the_company_is(js):
+    # The page's own words for HQ and offices, and "Open roles in" from the roles' places alone (rm, res).
+    grid = {"hq": "Kansas City, KS", "sites": [{"place": "Longmont, CO", "kind": "office"}, {"place": "Montrose, CO", "kind": "plant"}],
+            "metros": ["denver", "kansas-city-mo"], "rm": ["denver"], "res": ["co"], "st": ["co", "ks"]}
+    labels = {"metros": {"denver": "Denver-Aurora-Greeley", "kansas-city-mo": "Kansas City"}, "states": {"co": "Colorado"}}
+    text = card_texts(grid, labels)
+    assert text["sites"] == "HQ: Kansas City, KS · Offices: Longmont, CO; Montrose, CO (plant)"
+    assert text["where"] == "Open roles in Denver-Aurora-Greeley; elsewhere in Colorado"
+    assert card_texts({"hq": "Austin, TX", "metros": ["austin-tx"]}, labels) == {"sites": "HQ: Austin, TX", "where": ""}
+    assert card_texts({"sites": [{"place": "Longmont, CO"}]}, labels)["sites"] == "Office: Longmont, CO"
+
+
+def card_texts(company, labels):
+    """placeText and sitesText from the page, run in V8 with the labels they read."""
+    from py_mini_racer import MiniRacer
+    ctx = MiniRacer()
+    source = ""
+    for name in ("placeText", "sitesText"):
+        start = PAGE.index(f"  function {name}(company)")
+        source += PAGE[start:PAGE.index("\n  }\n", start) + 4]
+    ctx.eval(f"var labels = {json.dumps(labels)};" + source)
+    ctx.eval(f"var __c = {json.dumps(company)};")
+    out = json.loads(ctx.eval("JSON.stringify({sites: sitesText(__c), where: placeText(__c)})"))
+    ctx.close()
+    return out
 
 
 @pytest.mark.parametrize("by,order", [
