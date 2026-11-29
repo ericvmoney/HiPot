@@ -210,6 +210,18 @@ def categorize(company: dict, fix: dict) -> None:
         company["notes"] = f"{company.get('notes') or ''} {note}".strip()
 
 
+def set_offices(company: dict, fix: dict) -> None:
+    """A company's other sites (decision 28): `kind: offices` with the full list of
+    {place, kind, source}. An empty list clears them."""
+    if fix.get("kind") != "offices" or not isinstance(fix.get("offices"), list):
+        return
+    offices = [o for o in fix["offices"] if isinstance(o, dict) and o.get("place") and o.get("source")]
+    if offices:
+        company["offices"] = [{k: o[k] for k in ("place", "kind", "source") if o.get(k) is not None} for o in offices]
+    else:
+        company.pop("offices", None)
+
+
 def fill_missing(company: dict, fix: dict) -> None:
     """Fill hq, founded, stage and headcount where the registry has none."""
     for field in ("hq", "founded", "stage"):
@@ -450,6 +462,7 @@ def main() -> int:
             replace_board(companies[fix["id"]], fix)
             new_website(companies[fix["id"]], fix)
             categorize(companies[fix["id"]], fix)
+            set_offices(companies[fix["id"]], fix)
 
     probes = [e for path in sorted(SCREENING.glob(PROBE_FILES)) for e in load_yaml(path).get("companies", [])]
     checked = board_fixed(fixes)

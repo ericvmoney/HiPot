@@ -12,6 +12,20 @@
     "website": {"oneOf": [{"type": "string", "format": "uri", "pattern": "^https://"}, {"type": "null"}]},
     "careers_url": {"oneOf": [{"type": "string", "format": "uri", "pattern": "^https://"}, {"type": "null"}]},
     "hq": {"type": ["string", "null"]},
+    "offices": {
+      "type": "array",
+      "description": "Other sites where the company works or hires, besides its HQ (decision 28): offices, plants, labs. Each is 'City, ST' for the US, with the source that names it. A company is found under every place here as well as its HQ and its open roles' places.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["place", "source"],
+        "properties": {
+          "place": {"type": "string", "minLength": 3},
+          "kind": {"enum": ["office", "plant", "lab", "site", null]},
+          "source": {"type": "string", "minLength": 3, "description": "A link, or 'owner, <date>' when Eric named it."}
+        }
+      }
+    },
     "ats": {
       "type": "object",
       "additionalProperties": false,

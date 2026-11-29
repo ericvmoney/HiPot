@@ -137,6 +137,25 @@ def test_categories_are_set_by_a_fix_with_a_reason_and_make_a_company_listed():
     assert "categories" not in company and not is_listed(company)
 
 
+from pipeline.io import ROOT, load_yaml  # noqa: E402
+
+COMPANIES_FOR_OFFICES = next(c for c in load_yaml(ROOT / "companies.yml")["companies"] if c["id"] == "optigrid")
+
+
+def test_offices_are_set_by_a_fix_and_validate():
+    from tools.apply_screening import set_offices
+    from tools.validate import schema_errors, schema_registry
+    registry, schemas = schema_registry()
+    company = copy.deepcopy(COMPANIES_FOR_OFFICES)
+    set_offices(company, {"id": company["id"], "kind": "offices", "offices": [
+        {"place": "Longmont, CO", "kind": "office", "source": "owner, 2026-11-29"},
+        {"place": "Nowhere", "source": None}]})                      # no source: dropped
+    assert company["offices"] == [{"place": "Longmont, CO", "kind": "office", "source": "owner, 2026-11-29"}]
+    assert schema_errors(company, schemas["company.schema.json"], registry) == []
+    set_offices(company, {"id": company["id"], "kind": "offices", "offices": []})
+    assert "offices" not in company
+
+
 def test_probe_skips_a_board_a_registry_fix_found_retired():
     found = {"company_id": "kiverdi", "careers_url": None, "outcome": "ats-found",
              "ats": [{"type": "bamboohr", "board": "kiverdi", "readable": True}]}
