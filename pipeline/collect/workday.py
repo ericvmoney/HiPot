@@ -134,7 +134,10 @@ def _draft(listed: dict, info: dict, public_prefix: str) -> dict:
 def read(board: str, fetcher: Fetcher) -> list[dict]:
     search, api_prefix, public_prefix = addresses(board)
     listed, total, offset = [], None, 0
-    while offset < MAX_POSTINGS:
+    # One time budget for the list and the details: a host that answers each page
+    # just inside the deadline must not hold the run either.
+    details = normalize.Details()
+    while offset < MAX_POSTINGS and not details.out_of_time():
         answer = fetcher.post_json(search, {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""})
         page = [item for item in answer.get("jobPostings") or [] if isinstance(item, dict) and item.get("externalPath")]
         if total is None:
@@ -144,7 +147,6 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
         if not page or offset >= total:
             break
     drafts, seen = [], set()
-    details = normalize.Details()
     for item in listed:
         if item["externalPath"] in seen:
             continue
