@@ -153,7 +153,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
           <label class="opt" for="f-hiring"><input type="checkbox" id="f-hiring"><span>Hiring now</span></label>
           <label class="opt" for="f-fav"><input type="checkbox" id="f-fav"><span>Favorites only</span></label>
         </div>
-        <div class="group"><label class="mono" for="f-place">Location of open roles</label><select class="select" id="f-place"><option value="">Anywhere</option></select></div>
+        <div class="group"><label class="mono" for="f-place">Location: roles, HQ or offices</label><select class="select" id="f-place"><option value="">Anywhere</option></select></div>
         <div class="group"><label class="mono" for="f-sector">Sector</label><select class="select" id="f-sector"><option value="">Any sector</option></select></div>
         <div class="group"><label class="mono" for="f-type">Startup or established</label>
           <select class="select" id="f-type"><option value="">Either</option><option value="startup">Startup</option><option value="established">Established</option></select></div>
@@ -189,7 +189,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">How this page is built</h2>
-    <p><strong>Every listed company is here</strong>, clean tech and the categories next to it, including companies with no open roles. Open roles, new roles and locations come from the board: a company's locations are where its open roles are, and with none, its headquarters.</p>
+    <p><strong>Every listed company is here</strong>, clean tech and the categories next to it, including companies with no open roles. Open roles and new roles come from the board. A company's locations are where its open roles are, its headquarters and its other offices, plants and labs from our list of companies; a town outside every metro area counts as "Elsewhere in" its state.</p>
     <p><strong>The pay note</strong> sums up the pay its open roles publish, using the board's market comparison: each role's midpoint against comparable published ranges (same role group and level, in its metro area, or across the US). Above or below market means the median of its graded roles is more than 10 percent from the market; at market, within it. <strong>Too few to say</strong> means fewer than 3 roles could be compared; <strong>unlisted salaries</strong> means none of its open roles publishes pay. Nothing is estimated.</p>
     <p><strong>How we read its jobs:</strong> read daily from its job board; read weekly where the job board's robots.txt asks for less; or not read automatically, when we have no job board for it that we can read. Those companies may well be hiring: follow their careers link.</p>
     <p class="mono" id="run-note"></p>
@@ -661,15 +661,27 @@ var CompanyRules = (function () {
     return button;
   }
 
+  // Where its open roles are: rm and res are the roles' own places (metros, st and es also hold HQ and offices).
   function placeText(company) {
-    var names = (company.metros || []).map(function (m) { return labels.metros[m] || m; });
+    var names = (company.rm || []).map(function (m) { return labels.metros[m] || m; });
     if (company.remote) names.push('Remote');
-    (company.es || []).forEach(function (s) { names.push('elsewhere in ' + (labels.states[s] || s.toUpperCase())); });
+    (company.res || []).forEach(function (s) { names.push('elsewhere in ' + (labels.states[s] || s.toUpperCase())); });
     if ((company.out || []).indexOf('abroad') !== -1) names.push('outside the US');
-    if (!names.length && (company.st || []).length) names = company.st.map(function (s) { return labels.states[s] || s.toUpperCase(); });
-    if (!names.length) return company.hq ? 'Headquarters: ' + company.hq : '';
+    if (!names.length) return '';
     var shown = names.slice(0, 4);
     return 'Open roles in ' + shown.join('; ') + (names.length > 4 ? '; and ' + (names.length - 4) + ' more' : '');
+  }
+
+  // Where it is: "HQ: Kansas City, KS · Offices: Longmont, CO; Montrose, CO (plant)" (decision 28).
+  function sitesText(company) {
+    var parts = [];
+    if (company.hq) parts.push('HQ: ' + company.hq);
+    var sites = (company.sites || []).map(function (s) { return s.place + (s.kind && s.kind !== 'office' ? ' (' + s.kind + ')' : ''); });
+    if (sites.length) {
+      var shown = sites.slice(0, 4);
+      parts.push((sites.length === 1 ? 'Office: ' : 'Offices: ') + shown.join('; ') + (sites.length > 4 ? '; and ' + (sites.length - 4) + ' more' : ''));
+    }
+    return parts.join(' · ');
   }
 
   function companyNode(company) {
@@ -702,13 +714,14 @@ var CompanyRules = (function () {
     var payLine = company.pay ? el('p', { class: 'paynote' }, [el('span', { class: 'tag pay-' + pay.v, text: pay.label }), ' ', pay.basis]) : null;
     var readLine = el('p', { class: 'read' }, [CompanyRules.readText(company.read), company.careers ? ' · ' : '',
       company.careers ? outLink(company.careers, 'Careers page', ' at ' + company.name + ' (opens in a new tab)') : null]);
-    var where = placeText(company);
+    var where = placeText(company), sites = sitesText(company);
 
     return el('li', { class: 'co' }, [
       el('div', { class: 'co-top' }, [el('h3', null, [outLink(company.website, company.name, ' (website, opens in a new tab)')]), favButton(company)]),
       tags,
       company.reason ? el('p', { class: 'reason', text: company.reason }) : null,
       metaLine.textContent ? metaLine : null,
+      sites ? el('p', { class: 'where sites', text: sites }) : null,
       where ? el('p', { class: 'where', text: where }) : null,
       jobs, payLine, readLine
     ]);
