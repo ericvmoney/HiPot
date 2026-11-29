@@ -114,7 +114,7 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 
 **`site/companies.html`** lists every listed company, hiring or not, from **`data/companies.json`**. The publish step writes that file beside `board.json` with the same `generated_at` (`companies.py`, schema in `companies.schema.json`). Each company carries:
 - registry facts: categories, tier and reason, startup or established, sectors, stage, founded, headcount, parent, website, careers link;
-- where its open roles are (metro areas, states, remote), or its headquarters when it has none;
+- where it is (decision 28): `metros`, `st` and `es` ("Elsewhere in <state>") join its open roles' places, its headquarters and each office in the registry's `offices`, placed by `pipeline.geo.metro_for`, for the location filter; `rm` and `res` keep the open roles' own places for the card's "Open roles in", and `sites` lists the offices (place and kind) for "HQ: … · Offices: …";
 - open roles, new roles and roles by type;
 - **a pay note** from the board's market grades: above, at or below market (the median graded role more than 10% from its market), "too few to say" (fewer than 3 graded roles), or unlisted salaries (no role publishes pay). A company with no open roles has none;
 - **read status:** daily; weekly (UKG and ADP listings, and careers pages whose robots.txt disallows them, per the collector's careers state); or not read automatically.

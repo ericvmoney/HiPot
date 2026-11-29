@@ -23,7 +23,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from pipeline.publish import grades as paygrades
-from pipeline.publish.states import US_STATES, elsewhere_states, metro_states, place_class, states_for
+from pipeline.geo import metro_for
+from pipeline.publish.states import US_STATES, elsewhere_states, metro_states, place_class, state_from_text, states_for
 from tools.validate import company_categories, company_type, is_listed
 
 COMPANIES_VERSION = 0
@@ -66,6 +67,24 @@ def read_status(company: dict, careers_sites: dict | None = None) -> str:
     return "daily"
 
 
+def placed_city(text: str | None) -> str | None:
+    """The town in "Longmont, CO" (the part before the first comma), or None when the text names no town."""
+    if not text or "," not in text:
+        return None
+    return text.split(",", 1)[0].strip() or None
+
+
+def site_place(text: str | None) -> tuple[str, str | None] | None:
+    """An HQ or office place ("Longmont, CO", "Denver, Colorado") as (state, metro): the state as a lower-case
+    USPS code, the metro id from pipeline.geo.metro_for, or None outside every metro area. None for a place
+    outside the US or one that names no state ("Greater Boston")."""
+    state = state_from_text(text or "")
+    if not state:
+        return None
+    city = placed_city(text)
+    return state.lower(), metro_for(city, state) if city else None
+
+
 def _record(company: dict, roles: list[dict], new_ids: set[str], graded: dict[str, dict], careers_sites: dict | None,
             metro_codes: dict[str, list[str]] | None = None) -> dict:
     record: dict[str, Any] = {"id": company["id"], "name": company["name"], "cats": company_categories(company),
@@ -85,13 +104,36 @@ def _record(company: dict, roles: list[dict], new_ids: set[str], graded: dict[st
     for key, source in (("website", "website"), ("careers", "careers_url")):
         if company.get(source):
             record[key] = company[source]
-    # Where its open roles are; with none, its headquarters (above) stands in.
-    metros = sorted({metro for job in roles for metro in job["metros"]})
-    states = sorted({state for job in roles for state in states_for(job["locations"])})
+    # Where it is (decision 28): its open roles' places, its HQ and each office. `metros`, `st` and `es` cover all
+    # three, for the location filter; `rm` and `res` are the open roles' alone, for the card's "Open roles in".
+    role_metros = sorted({metro for job in roles for metro in job["metros"]})
+    role_states = {state for job in roles for state in states_for(job["locations"])}
+    role_elsewhere = sorted({state for job in roles for state in elsewhere_states(job, metro_codes or {})})
+    site_metros, site_states, site_elsewhere = set(), set(), set()
+    for text in [company.get("hq")] + [office.get("place") for office in company.get("offices") or []]:
+        placed = site_place(text)
+        if not placed:
+            continue
+        state, metro = placed
+        site_states.add(state)
+        if metro:
+            site_metros.add(metro)
+        elif placed_city(text):
+            site_elsewhere.add(state)   # a known town outside every metro area: "Elsewhere in <state>"
+    metros = sorted(set(role_metros) | site_metros)
+    states = sorted(role_states | site_states)
     if metros:
         record["metros"] = metros
     if states:
         record["st"] = states
+    if role_metros:
+        record["rm"] = role_metros
+    if role_elsewhere:
+        record["res"] = role_elsewhere
+    offices = [{"place": office["place"], **({"kind": office["kind"]} if office.get("kind") else {})}
+               for office in company.get("offices") or [] if office.get("place")]
+    if offices:
+        record["sites"] = offices
     # As on the board: remote means remote in the US; roles outside every metro area are abroad, in the US
     # (a rural plant, or a city not yet placed) or unclear; "elsewhere in" a state is outside its metro areas.
     classes = {job["id"]: place_class(job) for job in roles}
@@ -101,7 +143,7 @@ def _record(company: dict, roles: list[dict], new_ids: set[str], graded: dict[st
                if any(classes[job["id"]] == kind and (kind == "abroad" or job["workplace"] != "remote") for job in roles)]
     if outside:
         record["out"] = outside
-    elsewhere = sorted({state for job in roles for state in elsewhere_states(job, metro_codes or {})})
+    elsewhere = sorted(set(role_elsewhere) | site_elsewhere)
     if elsewhere:
         record["es"] = elsewhere
     record["roles"] = len(roles)
