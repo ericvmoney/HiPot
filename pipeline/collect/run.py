@@ -12,8 +12,10 @@ failing does not stop the run.
 from __future__ import annotations
 
 import argparse
+import faulthandler
 import re
 import sys
+import threading
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,6 +34,60 @@ from pipeline.io import ROOT, load_yaml
 from pipeline.seed.import_old_hub import job_id, parse_source
 
 DEFAULT_OUT = ROOT / "data" / "jobs.raw.json"
+# The last-resort guard on one company's read: well above GE Vernova's 75 minutes
+# and the readers' own two-hour budget (normalize.DETAIL_BUDGET).
+COMPANY_LIMIT = 3 * 3600.0
+
+
+class CompanyTimeout(Exception):
+    """A company's read passed COMPANY_LIMIT and was abandoned."""
+
+
+def _fault_file():
+    """Where a fault dump goes: the run's stderr (the refresh log), if it is a real file."""
+    for stream in (sys.stderr, sys.__stderr__):
+        try:
+            stream.fileno()
+            return stream
+        except (AttributeError, OSError, ValueError):
+            continue
+    return None
+
+
+def read_within(read: Callable, board: str, fetcher, name: str, limit: float = COMPANY_LIMIT):
+    """Run one company's read on its own thread and wait at most `limit` seconds.
+
+    Past the limit, faulthandler writes every thread's stack to the log (it runs
+    even if the main thread itself is stuck), the read is abandoned (the fetcher
+    refuses its further requests) and CompanyTimeout is raised, so the run
+    moves on to the next company."""
+    outcome: dict = {}
+
+    def work() -> None:
+        try:
+            outcome["value"] = read(board, fetcher)
+        except BaseException as error:  # handed to the caller below
+            outcome["error"] = error
+
+    worker = threading.Thread(target=work, daemon=True, name=f"read {name}")
+    dump = _fault_file()
+    if dump is not None:
+        faulthandler.dump_traceback_later(limit, repeat=False, file=dump)
+    try:
+        worker.start()
+        # A moment past the limit, so the dump has been written when the wait ends.
+        worker.join(limit + 1.0)
+    finally:
+        if dump is not None:
+            faulthandler.cancel_dump_traceback_later()
+    if worker.is_alive():
+        if hasattr(fetcher, "abandon"):
+            fetcher.abandon(worker)
+        raise CompanyTimeout(f"the read passed {limit / 3600:g} hours and was abandoned "
+                             "(a dump of every thread's stack is in the log)")
+    if "error" in outcome:
+        raise outcome["error"]
+    return outcome["value"]
 READERS: dict[str, Callable] = {
     "greenhouse": greenhouse.read,
     "lever": lever.read,
@@ -239,8 +295,10 @@ def collect(
     now: Callable[[], str] = utc_now,
     log: Callable[[str], None] = lambda line: None,
     disabled=(),
+    company_limit: float = COMPANY_LIMIT,
 ) -> dict:
-    """Run every reader and return the raw jobs file as a dict."""
+    """Run every reader and return the raw jobs file as a dict. Each company's
+    read gets at most `company_limit` seconds (read_within)."""
     readers = READERS if readers is None else readers
     started = now()
     entries, jobs, seen_ids = [], [], set()
@@ -260,7 +318,7 @@ def collect(
             log(f"blocked  {company['id']}: {host} is rate limiting")
             continue
         try:
-            result = readers[ats](board, fetcher)
+            result = read_within(readers[ats], board, fetcher, company["id"], company_limit)
             if isinstance(result, normalize.ReadResult):
                 drafts, status, note_from_reader = result.drafts, result.status, result.note
                 stamp = result.seen_at or now()

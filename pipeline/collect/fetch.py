@@ -66,6 +66,12 @@ class Blocked(FetchError):
     """The host refused the request (HTTP 403 or 429)."""
 
 
+class Abandoned(Blocked):
+    """The run gave up on this company's read (it passed its time limit); the
+    read's thread may ask for nothing more. A Blocked, so a reader's detail loop
+    ends at once instead of carrying on."""
+
+
 def default_client() -> httpx.Client:
     return httpx.Client(
         timeout=TIMEOUT,
@@ -105,10 +111,19 @@ class Fetcher:
         self._clock = clock
         self._sleep = sleep
         self._last: dict[str, float] = {}
+        self._abandoned: set[threading.Thread] = set()
         self.requests = 0
 
     def close(self) -> None:
         self._client.close()
+
+    def abandon(self, thread: threading.Thread) -> None:
+        """The run has given up on the read running on this thread: its next
+        request raises Abandoned, and its request in flight loses its client, so
+        it cannot overlap the next company's requests for long. (The thread
+        object, not its id: Windows reuses ids.)"""
+        self._abandoned.add(thread)
+        self._replace_client()
 
     def _interval_for(self, host: str) -> float:
         if host in self._host_intervals:
@@ -133,6 +148,8 @@ class Fetcher:
 
     def _get(self, url: str, params: dict | None, headers: dict | None = None, payload=None) -> httpx.Response:
         host = urlsplit(url).netloc.lower()
+        if threading.current_thread() in self._abandoned:
+            raise Abandoned("this company's read passed its time limit; no more requests")
         self._wait_for(host)
         try:
             if payload is not None:
