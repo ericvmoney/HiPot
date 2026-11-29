@@ -24088,6 +24088,57 @@ companies:
     with HTTP 403). Flags: flionenergy.com is a parked GoDaddy lander and flion.com is an unrelated site; no own
     website found. Stage ''seed'' is inferred from ~$1.1M total raised.. Evidence: I D T e c h Region sources: caltech-local-startups.
     Confidence: low. No current website found (registry-fixes); the company may have closed or renamed.'
+- id: flipturn
+  name: FlipTurn
+  website: https://www.getflipturn.com
+  careers_url: https://www.getflipturn.com/careers
+  hq: New York, NY
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: owner, 2026-11-29
+  - place: Austin, TX
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/flipturn ("Offices in NYC and Austin")
+  ats:
+    type: ashby
+    board: flipturn
+  read: auto
+  sectors:
+  - charging
+  stage: subsidiary
+  founded: 2022
+  headcount:
+    value: 31
+    as_of: '2026-11-29'
+    source: Dealroom "At a glance", undated, read 2026-11-29 (https://dealroom.co/companies/flipturn)
+  last_raise:
+    date: 2024-11
+    type: Series A, $11M (CRV and Accel)
+    source: https://dealroom.co/companies/flipturn
+  climate:
+    tier: core
+    reason: Fleet EV-charging management, now with its own hardware, the Flipturn (Onsite) Controller, which balances
+      load across OCPP chargers, integrates on-site solar and batteries, and keeps charging optimized when the network
+      is down. Mainly a software company; it makes no chargers or power electronics of its own.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 'Owner not yet checked; 31 people (Dealroom "At a glance", undated, read 2026-11-29 (https://dealroom.co/companies/flipturn),
+      2026-11-29); growth sign: founded 2022, Series A, $11M (CRV and Accel) in 2024.'
+  notes: 'Owner (2026-11-29): "Based on the east cost + Denver but not shown. Recently started on their own HW &
+    hiring for it." Hardware: the controller is "Designed & built with industrial-grade hardware" and "compatible
+    with 50+ EV charger models" (https://www.getflipturn.com/product/flipturn-controller); its embedded role describes
+    "a cutting-edge onsite control computer that integrates with EV chargers" (firmware, embedded Linux, board bring-up).
+    Roles on the Ashby board (2026-11-29): Senior Software Engineer, Embedded (Remote US, Austin or New York) and
+    Growth Associate (New York); no Denver role was posted and its own pages do not name Denver, so the Denver office
+    rests on the owner''s statement. Einride: definitive agreement announced 2026-07-21 (https://www.getflipturn.com/blog/flipturn-is-joining-forces-with-einride),
+    closed 2026-08-06 with FlipTurn a wholly owned subsidiary (https://www.sec.gov/Archives/edgar/data/0002095096/000149315226044559/form424b3.htm);
+    it still trades as Flipturn, Inc. HQ: "Headquartered in New York" (https://www.getflipturn.com/company). Its
+    old domains flipturn.com and flipturn.io no longer serve the company. Tier: core on the controller, the same
+    call as load-management devices for chargers in the registry; the supervisor may prefer enabling since the product
+    is mostly software.'
 - id: float
   name: Float
   website: https://floatcargo.com
@@ -35263,6 +35314,13 @@ companies:
     (round letter not stated). Flags: l-charge.com is a parked domain; the company site is l-charge.net; careers
     page uses an in-page form, no job-board system. Evidence: https://www.l-charge.net/about/ https://www.l-charge.net/careers/
     Region sources: owner-named-2026-11-24. Confidence: medium. Unresolved: Round letter of the 2026 raise; headcount.'
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: owner, 2026-11-29
+  - place: Corona, CA
+    kind: plant
+    source: https://l-charge.net/about/ ("Manufacturing Corona, CA"; "manufacturing facility in Corona, California")
 - id: l-h-battery-company
   name: L-H Battery Company
   website: https://lhbattery.com
@@ -46236,6 +46294,14 @@ companies:
     not disclosed. Owner request 2026-11-24. Evidence: https://www.optigridllc.com/about https://pulse2.com/optigrid-profile-tyler-phillipi-interview/
     https://www.trucknews.com/products/orange-ev-launches-optigrid-for-battery-integrated-charging https://www.truckinginfo.com/news/orange-ev-introduces-optigrid-fleet-charging-solution
     Confidence: medium.'
+  offices:
+  - place: Longmont, CO
+    kind: office
+    source: owner, 2026-11-29; https://www.optigridllc.com/post/optigrid-reservoir-showcase-in-newark ("our Longmont,
+      Colorado, office")
+  - place: Newark, CA
+    kind: site
+    source: https://www.optigridllc.com/post/optigrid-reservoir-showcase-in-newark ("our Newark, California, location")
 - id: orange-charger
   name: Orange Charger
   website: https://www.orangecharger.com
