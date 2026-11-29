@@ -1,0 +1,58 @@
+# Proposals 06 (owner-named, 2026-11-29): FlipTurn, re-screened on the owner's information that it now builds its own
+# hardware and hires for it in Denver (decision 28). Written by workstream A2. Same shape as companies.yml; climate.basis
+# 'agent', approved false. Its Colorado universe entry moves from 'excluded' to the list.
+
+registry_version: 0
+companies:
+- id: flipturn
+  name: FlipTurn
+  website: https://www.getflipturn.com
+  careers_url: https://www.getflipturn.com/careers
+  hq: New York, NY
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: owner, 2026-11-29
+  - place: Austin, TX
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/flipturn ("Offices in NYC and Austin")
+  ats:
+    type: ashby
+    board: flipturn
+  read: auto
+  sectors:
+  - charging
+  stage: subsidiary
+  founded: 2022
+  headcount:
+    value: 31
+    as_of: '2026-11-29'
+    source: Dealroom "At a glance", undated, read 2026-11-29 (https://dealroom.co/companies/flipturn)
+  last_raise:
+    date: '2024-11'
+    type: Series A, $11M (CRV and Accel)
+    source: https://dealroom.co/companies/flipturn
+  climate:
+    tier: core
+    reason: Fleet EV-charging management, now with its own hardware, the Flipturn (Onsite) Controller, which balances load
+      across OCPP chargers, integrates on-site solar and batteries, and keeps charging optimized when the network is down.
+      Mainly a software company; it makes no chargers or power electronics of its own.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 'Owned by Einride since 2026-08-06; Einride has about 350 full-time employees (SEC Form 424B3), far under the
+      cap, so it counts as independent. About 31 people (Dealroom); growth signs are founding in 2022 and a Series A in
+      November 2024.'
+  notes: 'Owner (2026-11-29): "Based on the east cost + Denver but not shown. Recently started on their own HW & hiring
+    for it." Hardware: the controller is "Designed & built with industrial-grade hardware" and "compatible with 50+ EV
+    charger models" (https://www.getflipturn.com/product/flipturn-controller); its embedded role describes "a cutting-edge
+    onsite control computer that integrates with EV chargers" (firmware, embedded Linux, board bring-up). Roles on the
+    Ashby board (2026-11-29): Senior Software Engineer, Embedded (Remote US, Austin or New York) and Growth Associate (New
+    York); no Denver role was posted and its own pages do not name Denver, so the Denver office rests on the owner''s
+    statement. Einride: definitive agreement announced 2026-07-21 (https://www.getflipturn.com/blog/flipturn-is-joining-forces-with-einride),
+    closed 2026-08-06 with FlipTurn a wholly owned subsidiary (https://www.sec.gov/Archives/edgar/data/0002095096/000149315226044559/form424b3.htm);
+    it still trades as Flipturn, Inc. HQ: "Headquartered in New York" (https://www.getflipturn.com/company). Its old
+    domains flipturn.com and flipturn.io no longer serve the company. Tier: core on the controller, the same call as
+    load-management devices for chargers in the registry; the supervisor may prefer enabling since the product is
+    mostly software.'

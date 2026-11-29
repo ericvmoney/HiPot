@@ -1,0 +1,34 @@
+# Registry fixes 27: offices besides the HQ (decision 28, 2026-11-29) for the companies the owner named as missing
+# from the Colorado page. Written by workstream A2 at the supervisor's request. Each entry is `kind: offices` with the
+# company's full list of other sites (tools/apply_screening.set_offices); the HQ stays in `hq` and is not repeated.
+# The owner's own statement is a source ("owner, 2026-11-29"); every other place cites the company's own page.
+# FlipTurn, which is not in the registry, is proposed in proposals-06-owner-named-2026-11-29.yml.
+
+fixes:
+- id: optigrid
+  name: OptiGrid
+  kind: offices
+  offices:
+  - place: Longmont, CO
+    kind: office
+    source: 'owner, 2026-11-29; https://www.optigridllc.com/post/optigrid-reservoir-showcase-in-newark ("our Longmont,
+      Colorado, office")'
+  - place: Newark, CA
+    kind: site
+    source: https://www.optigridllc.com/post/optigrid-reservoir-showcase-in-newark ("our Newark, California, location")
+  reason: 'Owner: "Doesn''t show up in the Colorado page but operates a Longmont, CO office." Its own blog names the
+    Longmont office, a Newark, CA location and the Kansas City headquarters; its units are built at Orange EV''s Kansas
+    City, KS plant, where the headquarters is co-located (https://www.optigridllc.com/about).'
+- id: l-charge
+  name: L-Charge
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: owner, 2026-11-29
+  - place: Corona, CA
+    kind: plant
+    source: https://l-charge.net/about/ ("Manufacturing Corona, CA"; "manufacturing facility in Corona, California")
+  reason: 'Owner: "Based in Denver + California but not shown." Its own pages give Redwood City, CA as headquarters (the
+    registry hq) and Corona, CA as manufacturing; they do not name a Colorado site, so Denver rests on the owner''s
+    statement. Its careers page also lists field roles in California and Texas (https://l-charge.net/careers/).'
