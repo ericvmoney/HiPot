@@ -1,0 +1,325 @@
+# Registry fixes 30: HQs that were only a country (supervisor, 2026-11-29), with `kind: hq` (tools/apply_screening.set_hq).
+# Written by workstream A2. A US subsidiary gets its own US headquarters, which then leaves its office list; a global
+# parent gets the parent's city and country, and its US sites are recorded as offices. GS Vortex moves to Austin, TX
+# on its own About page. Parents' cities come from their own legal or company pages (scratchpad hq_parents_out.yml).
+
+fixes:
+- id: astemo-indiana
+  name: Astemo Indiana
+  kind: hq
+  hq: Greenfield, IN
+  source: https://www.astemo.com/en/global-network/americas/
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: astemo-indiana
+  name: Astemo Indiana
+  kind: offices
+  offices:
+  - place: Muncie, IN
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Farmington Hills, MI
+    kind: office
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Wauwatosa, WI
+    kind: office
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Blanchester, OH
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Findlay, OH
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Sunbury, OH
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: East Liberty, OH
+    kind: office
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Harrodsburg, KY
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Berea, KY
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Anaheim, CA
+    kind: office
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Monroe, GA
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Tallapoosa, GA
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Rock Spring, GA
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  - place: Tarboro, NC
+    kind: plant
+    source: https://www.astemo.com/en/global-network/americas/
+  reason: Greenfield, IN is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: denso-international-america
+  name: DENSO International America
+  kind: hq
+  hq: Southfield, MI
+  source: https://bcunlimited.org/2023/09/12/63mdensoinvestment/
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: denso-international-america
+  name: DENSO International America
+  kind: offices
+  offices:
+  - place: Battle Creek, MI
+    kind: plant
+    source: https://bcunlimited.org/2023/09/12/63mdensoinvestment/
+  reason: Southfield, MI is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: flender-corporation
+  name: Flender Corporation
+  kind: hq
+  hq: Elgin, IL
+  source: https://www.flender.com/en/plants
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: flender-corporation
+  name: Flender Corporation
+  kind: offices
+  offices: []
+  reason: Elgin, IL is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: mahle-industries
+  name: MAHLE Industries
+  kind: hq
+  hq: Farmington Hills, MI
+  source: https://us.mahle.com/en/about-mahle/locations/
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: mahle-industries
+  name: MAHLE Industries
+  kind: offices
+  offices: []
+  reason: Farmington Hills, MI is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: nsg-group-pilkington-north-america
+  name: NSG Group (Pilkington North America)
+  kind: hq
+  hq: Toledo, OH
+  source: https://www.nsg.com/en/contact-us/global-addresses
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: nsg-group-pilkington-north-america
+  name: NSG Group (Pilkington North America)
+  kind: offices
+  offices: []
+  reason: Toledo, OH is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: robert-bosch-llc
+  name: Robert Bosch LLC
+  kind: hq
+  hq: Farmington Hills, MI
+  source: https://www.bosch.us/corporate-information/
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: robert-bosch-llc
+  name: Robert Bosch LLC
+  kind: offices
+  offices:
+  - place: Burnsville, MN
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Mount Prospect, IL
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: New Richmond, WI
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Owatonna, MN
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Watertown, MA
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Pittsburgh, PA
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Sunnyvale, CA
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Anderson, SC
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Charleston, SC
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Fairport, NY
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Florence, KY
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Fountain Inn, SC
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: Santa Barbara, CA
+    kind: lab
+    source: https://www.bosch.com/research/about-bosch-research/research-locations/
+  - place: North Charleston, SC
+    kind: plant
+    source: https://www.sccommerce.com/news/bosch-expanding-dorchester-county-operations-launch-electric-motor-production
+  reason: Farmington Hills, MI is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: tekscend-photomask-round-rock
+  name: Tekscend Photomask Round Rock
+  kind: hq
+  hq: Round Rock, TX
+  source: https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tekscend-photomask
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: tekscend-photomask-round-rock
+  name: Tekscend Photomask Round Rock
+  kind: offices
+  offices: []
+  reason: Round Rock, TX is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: yazaki-north-america
+  name: Yazaki North America
+  kind: hq
+  hq: Canton, MI
+  source: https://www.yazaki-na.com/contact/
+  reason: The registry had only a country; this is the US subsidiary's own headquarters.
+- id: yazaki-north-america
+  name: Yazaki North America
+  kind: offices
+  offices: []
+  reason: Canton, MI is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: gs-vortex-systems
+  name: GS Vortex Systems
+  kind: hq
+  hq: Austin, TX
+  source: https://gsvortex.com/about-us/
+  reason: Its own About page says it is based in Austin, TX; the registry had Houston.
+- id: gs-vortex-systems
+  name: GS Vortex Systems
+  kind: offices
+  offices: []
+  reason: Austin, TX is now the HQ, so it leaves the office list; the other offices are unchanged.
+- id: daher-kodiak-aircraft
+  name: Daher (Kodiak Aircraft)
+  kind: hq
+  hq: Orly, France
+  source: https://www.daher.com/en/legal-notice/
+  reason: The registry had only a country; the global parent's headquarters, from its own page (F-94390 – Orly).
+- id: fenecon
+  name: Fenecon
+  kind: hq
+  hq: Iggensbach, Germany
+  source: https://fenecon.de/impressum/
+  reason: The registry had only a country; the global parent's headquarters, from its own page (FENECON GmbH, Gewerbepark
+    6, 94547 Iggensbach).
+- id: forvia-hella
+  name: FORVIA HELLA
+  kind: hq
+  hq: Lippstadt, Germany
+  source: https://www.hella.com/en/Legal-Notice-294/
+  reason: The registry had only a country; the global parent's headquarters, from its own page (Rixbecker Straße 75 59552
+    Lippstadt).
+- id: magna-international
+  name: Magna International
+  kind: hq
+  hq: Aurora, ON, Canada
+  source: https://www.magna.com/regulatory-matters
+  reason: The registry had only a country; the global parent's headquarters, from its own page (Magna International Inc. 337
+    Magna Drive Aurora, Ontario, Canada L4G 7K1).
+- id: nissin-ion-equipment
+  name: Nissin Ion Equipment
+  kind: hq
+  hq: Kyoto, Japan
+  source: https://www.nissin-ion.co.jp/en/crp/base
+  reason: 'The registry had only a country; the global parent''s headquarters, from its own page (Toji Office (Head Office):
+    4F Grand Kyoto, 75 Nishikujo Higashihieijo-cho, Minam).'
+- id: siemens
+  name: Siemens
+  kind: hq
+  hq: Munich, Germany
+  source: https://www.siemens.com/global/en/general/legal.html
+  reason: The registry had only a country; the global parent's headquarters, from its own page (Werner-von-Siemens-Straße
+    1 80333 Munich).
+- id: siemens
+  name: Siemens
+  kind: offices
+  offices:
+  - place: Washington, DC
+    kind: office
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/
+  - place: Wendell, NC
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/north-carolina/
+  - place: Lexington, NC
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/north-carolina/
+  - place: Charlotte, NC
+    kind: lab
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/north-carolina/
+  - place: Sacramento, CA
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/northern-california/
+  - place: Pomona, CA
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/southern-california/
+  - place: Fort Worth, TX
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/dallas-fort-worth/
+  - place: Grand Prairie, TX
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/dallas-fort-worth/
+  - place: Carrollton, TX
+    kind: plant
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/dallas-fort-worth/
+  - place: Plano, TX
+    kind: office
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/dallas-fort-worth/
+  - place: Chicago, IL
+    kind: office
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/chicago/
+  - place: Peachtree Corners, GA
+    kind: office
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/atlanta/
+  - place: Atlanta, GA
+    kind: lab
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/atlanta/
+  - place: Milford, OH
+    kind: office
+    source: https://www.siemens.com/en-us/company/about/siemens-usa/ohio/
+  reason: Its US sites from its own US pages (decision 28); earlier offices kept.
+- id: toyota
+  name: Toyota
+  kind: hq
+  hq: Toyota City, Japan
+  source: https://global.toyota/en/company/profile/overview/
+  reason: The registry had only a country; the global parent's headquarters, from its own page (1 Toyota-Cho, Toyota City,
+    Aichi Prefecture 471-8571, Japan).
+- id: toyota
+  name: Toyota
+  kind: offices
+  offices:
+  - place: Princeton, IN
+    kind: plant
+    source: https://iedc.in.gov/events/news/details/2026/11/10/gov.-braun-grows-manufacturing-jobs-with-multi-million-dollar-toyota-investment
+  - place: Jackson, TN
+    kind: plant
+    source: https://global.toyota/en/company/profile/facilities/manufacturing-worldwide/north_america.html
+  - place: Plano, TX
+    kind: office
+    source: https://pressroom.toyota.com/operations/
+  - place: Georgetown, KY
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-kentucky/
+  - place: San Antonio, TX
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-texas/
+  - place: Blue Springs, MS
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-mississippi/
+  - place: Huntsville, AL
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-alabama/
+  - place: Buffalo, WV
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-west-virginia/
+  - place: Troy, MO
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-motor-manufacturing-missouri/
+  - place: Liberty, NC
+    kind: plant
+    source: https://pressroom.toyota.com/facility/toyota-battery-manufacturing-north-carolina/
+  - place: Long Beach, CA
+    kind: plant
+    source: https://pressroom.toyota.com/facility/tabc-inc/
+  reason: Its US sites from its own US pages (decision 28); earlier offices kept.
