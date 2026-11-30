@@ -11,21 +11,23 @@ file with the Southeast adjacent final.
 - The identity pass on 64 unchecked names stopped partway (one helper stalled when the network failed). HawkEye 360 is
   held out of it: WebFetch refused he360.com, so its data is not to be reached by any route.
 
-## Identity pass: done (19, outputs in the scratchpad, may be lost)
+## Identity pass: done (39, outputs in the scratchpad, may be lost)
 
-Alabama Marble, Alaco LLC, Cahaba Resources, Camellia Met Mining, Clas Coal Company, Eaton Resources, ATC Drivetrain,
-Branch Technology, Brumley South, Burgess Pigment Company, Highland Energy Company, Mining & Development Company,
-RJR Mining, Southland Resources, Nally & Hamilton Enterprises, Jigsaw Enterprises (identified active); Carbon
-Conversions (closed); Counter-Drone Research Corporation, Atheraxon (still unknown).
+- Batch 1 (`unchecked_seadj_out_a.yml`), all 33 names: 19 identified active, 1 closed (Carbon Conversions: PhlexTek
+  took over its plant), 1 renamed (Continental Structural Plastics, now CSP, HQ Auburn Hills, MI, plants in Lenoir and
+  Salisbury, NC), 12 still unknown (Atheraxon, Compressible MicroInterconnects, EMCOOL, Ergense, Deep Robotics,
+  Evapinator, Flying Wire, Draxxon, Ecoplastic, Guyoungtech USA, Counter-Drone Research, CIMTech.ai). Alabama
+  operators confirmed from the Alabama Department of Labor FY2025 mining report; B & W Resources and Bluegrass Natural
+  Resources from Kentucky's 2024 licensed-mines list; Alden Resources not on the 2024 list; Eagle Summit's mines are
+  all outside the region.
+- Batch 2 (`unchecked_seadj_out_b.yml`), 6 of 31 identified active: Highland Energy Company, Mining & Development
+  Company, RJR Mining, Southland Resources, Nally & Hamilton Enterprises, Jigsaw Enterprises.
 
 If the scratchpad outputs are gone, redo these too.
 
-## Identity pass: still unknown (45)
+## Identity pass: still to run (25, batch 2's remainder)
 
-AGS America; Alden Resources; B & W Resources; Bluegrass Natural Resources; Brose Sitech; CIMTech.ai; Compressible
-MicroInterconnects; Continental Structural Plastics; CPT America; Daesol Ausys Georgia; DAS Corp.; Deep Robotics
-(Georgia Tech venture); Draxxon; Eagle Summit Resources; Ecoplastic Corporation; EMCOOL; Ergense; Evapinator; Flying
-Wire; Guyoungtech USA; Hanwha (Alabama automotive operations); Hazard Coal Corporation; HD Hyundai Electric America;
+Hanwha (Alabama automotive operations); Hazard Coal Corporation; HD Hyundai Electric America;
 Ju-Young Manufacturing America; Judco Manufacturing; JW Holdings; Kobay Enstal; Macerata Wheels; Metallum3D;
 MobileShaping; New Riverside Ochre Company; NYX Linden; Peak+; R/S-Godwin Truck Body; Resonance Systems; RESRG
 Automotive; RMS Aerospace; Satellite Orbital Systems; Seagrave Carolina (Seagrave Fire Apparatus); Sinoora; Southern
