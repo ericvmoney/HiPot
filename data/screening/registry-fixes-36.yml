@@ -1,0 +1,77 @@
+# Registry fixes 36: dead or reassigned domains, and one duplicate (supervisor, 2026-11-29). Written by workstream A2
+# from the companies' own pages and job boards, read by a helper on 2026-11-29 (scratchpad domains_out.yml).
+#   kind: website       current website (tools/apply_screening.py new_website)
+#   ats + source        the job board the company's own site links to (replace_board)
+#   kind: reason-only   Auradine is now Velaura AI; same pattern as ford (registry-fixes-23)
+#   kind: categories    an empty list, so the duplicate is not listed
+
+fixes:
+- id: yard-stick
+  name: Yard Stick
+  kind: website
+  failure: active
+  website:
+    was: https://www.yardstick.live
+    now: https://www.useyardstick.com
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'https://jobs.lever.co/yardstick returns 404, and useyardstick.com links to no careers page or job board (2026-11-29).'
+  note: yardstick.live now serves an unrelated business in India. The Lever board "yardstick" is not live, so it is cleared.
+  evidence:
+  - 'https://www.useyardstick.com: footer "© 2025 Yard Stick PBC"; "in-situ soil carbon measurement technology"; a press release datelined "CAMBRIDGE, Mass."'
+  checked: '2026-11-29'
+- id: sunlight-batteries-usa
+  name: Sunlight Batteries USA
+  kind: website
+  failure: active
+  website:
+    was: https://www.sunlightgroup.com
+    now: https://www.sunlight-group.com/en/companies/sunlight-batteries-usa/
+  ats:
+    type: paycom
+    board: FA5FCCCC5E3CD47542BA45D889BBCE8A
+  read: manual
+  source: 'https://www.sunlight-group.com/en/working-at-sunlight/careers/ links "Careers in USA" to https://www.paycomonline.net/v4/ats/web.php/portal/FA5FCCCC5E3CD47542BA45D889BBCE8A/career-page'
+  note: sunlightgroup.com belongs to an unrelated Singapore firm. The US unit has no site of its own; its page is on the
+    Sunlight Group site. The Paycom portal showed no readable company name or jobs on 2026-11-29. The registry's
+    careers_url still points at the old domain; apply_screening keeps an existing careers_url, so it needs clearing.
+  evidence:
+  - 'https://www.sunlight-group.com/en/companies/sunlight-batteries-usa/: names Sunlight Batteries USA at 4775 McConnell Center Suite A, NC 27406'
+  - 'https://www.sunlight-group.com history page: "headquarters and assembly plant was established in Greensboro, North Carolina"'
+  checked: '2026-11-29'
+- id: diligent-robotics
+  name: Diligent Robotics
+  kind: website
+  failure: active
+  website:
+    was: https://www.diligentrobotics.com/
+    now: https://www.diligentrobots.com
+  note: diligentrobotics.com no longer resolves, or redirects to an unrelated Florida firm. The Greenhouse board
+    "diligentrobotics" is live (9 jobs), names Diligent Robotics and links to diligentrobots.com, so it is unchanged.
+  evidence:
+  - 'https://www.diligentrobots.com: "© 2024 Diligent Robotics Inc."; Moxi hospital logistics robot'
+  - 'https://www.diligentrobots.com/join-our-team: "Austin, TX"; links to job-boards.greenhouse.io/diligentrobotics'
+  checked: '2026-11-29'
+- id: auradine
+  name: Auradine
+  kind: reason-only
+  was:
+    tier: out
+    reason: 'Now Velaura AI: a physical-AI SoC for robots and drones and Titan Core low-power arithmetic silicon IP for AI
+      accelerators (formerly bitcoin-mining and AI networking chips). Adjacent (Semiconductors and electronics, Data-center
+      equipment), not clean tech under the rubric (decision 23).'
+  climate:
+    tier: out
+    reason: Duplicate of velaura-ai; never tag or list it.
+  evidence:
+  - 'https://auradine.com redirects permanently (301) to https://velaura.ai, which says "Auradine becomes Velaura AI, starting a new chapter in our company''s evolution"'
+  - 'Both registry entries point at the Lever board "velaura" (47 jobs), Velaura AI''s board.'
+  checked: '2026-11-29'
+- id: auradine
+  name: Auradine
+  kind: categories
+  categories: []
+  reason: Duplicate of velaura-ai (Auradine was renamed Velaura AI); its categories are cleared so it is never listed.
+  tier: out
