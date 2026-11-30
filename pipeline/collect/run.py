@@ -3,9 +3,10 @@
     uv run python -m pipeline.collect [--company <id>] [--out data/jobs.raw.json]
 
 Writes a raw jobs file (schema/raw-jobs-file.schema.json). A company is
-collected when its climate tier is core or enabling and its ATS has a reader
-and a board token, whatever its startup status: established companies are
-collected too (PLAN.md decision 14), and the board decides what it shows.
+collected when it is listed (tools.validate.is_listed: clean tech, or in an
+adjacent category, decision 23) and its ATS has a reader and a board token,
+whatever its startup status: established companies are collected too (PLAN.md
+decision 14), and the board decides what it shows.
 Every other company gets a `skipped` entry with the reason. One company
 failing does not stop the run.
 """
@@ -32,6 +33,7 @@ from pipeline.collect.state import DEFAULT_RUNS, DEFAULT_STATE, SeenState, recor
 from pipeline.collect.text import clip
 from pipeline.io import ROOT, load_yaml
 from pipeline.seed.import_old_hub import job_id, parse_source
+from tools.validate import is_listed
 
 DEFAULT_OUT = ROOT / "data" / "jobs.raw.json"
 # The last-resort guard on one company's read: well above GE Vernova's 75 minutes
@@ -138,7 +140,7 @@ HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co", "ash
 WEEKLY = ("ukg", "adp")          # decision 24
 # Readers whose board is a site's own address: a 429 there says nothing about other sites.
 OWN_SITE = {"other", "successfactors"}
-COLLECT_TIERS = ("core", "enabling")
+COLLECT_TIERS = ("core", "enabling")   # clean tech; kept for readers of this module. Listing decides collection.
 
 
 def utc_now() -> str:
@@ -177,9 +179,11 @@ def board_problem(company: dict) -> str | None:
 
 def skip_reason(company: dict, readers: dict = READERS, disabled=()) -> str | None:
     """Why a company is not collected, or None when it is."""
-    tier = company["climate"]["tier"]
-    if tier not in COLLECT_TIERS:
-        return f"not collected: climate tier is '{tier}'"
+    # The same rule as the board's listing (decision 23): clean tech, or any adjacent
+    # category. Before 2026-11-30 this checked the climate tier only, so companies
+    # listed for an adjacent category alone (Boeing, Skydio…) were never read.
+    if not is_listed(company):
+        return f"not collected: climate tier is '{company['climate']['tier']}' and no adjacent category"
     if company.get("read") == "none":
         return "not collected: the registry says read: none"
     # 'read: manual' does not stop a company being collected: the field says
@@ -404,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     companies = load_yaml(args.companies)["companies"]
     if args.check_boards:
         problems = [(company["id"], board_problem(company)) for company in companies
-                    if company["climate"]["tier"] in COLLECT_TIERS and company.get("read") != "none"]
+                    if is_listed(company) and company.get("read") != "none"]
         problems = [(cid, why) for cid, why in problems if why]
         for cid, why in problems:
             print(f"{cid}: {why}")

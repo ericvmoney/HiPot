@@ -43,8 +43,11 @@ def run(companies=COMPANIES, fetcher=None, state=None, **kwargs) -> dict:
 @pytest.mark.parametrize("entry,reason", [
     (company("a", "greenhouse", "a"), None),
     (company("a", "lever", "a", tier="enabling", status="review"), None),
-    (company("a", "greenhouse", "a", tier="out"), "not collected: climate tier is 'out'"),
-    (company("a", "greenhouse", "a", tier="unscreened", status="unscreened"), "not collected: climate tier is 'unscreened'"),
+    (company("a", "greenhouse", "a", tier="out"), "not collected: climate tier is 'out' and no adjacent category"),
+    (company("a", "greenhouse", "a", tier="unscreened", status="unscreened"),
+     "not collected: climate tier is 'unscreened' and no adjacent category"),
+    # Out of clean tech but in an adjacent category: listed, so collected (decision 23).
+    (dict(company("a", "greenhouse", "a", tier="out"), categories=["autonomy-robotics"]), None),
     # Established companies are collected too (PLAN.md decision 14).
     (company("a", "ashby", "a", status="out"), None),
     (company("a", "ashby", "a", status="unscreened"), None),
