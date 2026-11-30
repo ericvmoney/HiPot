@@ -12,6 +12,7 @@ sites:
 - {host: buildlist.xyz, what: permission-refusal, date: 2026-11-27, region: not recorded}
 - {host: dealroom.co/api/, what: permission-refusal, date: 2026-11-27, region: texas-adjacent, note: "ordinary profile pages at /companies/<slug> stay allowed; never look up an unknown slug another way"}
 - {host: sandiegobusiness.org, what: permission-refusal, date: 2026-11-27, region: southern-california-adjacent}
+- {host: herouxdevtek.com, what: permission-refusal, date: 2026-11-29, region: midwest-adjacent, note: "a curl fetch was refused after its pages came back empty to WebFetch"}
 # Bot checks.
 - {host: greentownlabs.com, what: bot-check, date: 2026-11-24, region: boston}
 - {host: greentown.org, what: bot-check, date: 2026-11-24, region: boston}
@@ -124,3 +125,28 @@ sites:
 - {host: microchip.com, what: 403, date: 2026-11-29, region: colorado-adjacent}
 - {host: oedit.colorado.gov, what: 403, date: 2026-11-29, region: colorado-adjacent}
 - {host: governorsoffice.colorado.gov, what: 403, date: 2026-11-29, region: colorado-adjacent}
+- {host: parker.com, what: 403, date: 2026-11-29, region: boston-adjacent, note: "chomerics.com redirects here"}
+- {host: quantum-machines.co, what: 403, date: 2026-11-29, region: boston-adjacent}
+- {host: solaredge.com, what: 403, date: 2026-11-29, region: bay-area}
+- {host: solectrac.com, what: 403, date: 2026-11-29, region: bay-area}
+- {host: lockheedmartin.com, what: 403, date: 2026-11-29, region: bay-area}
+- {host: ramon.space, what: 403, date: 2026-11-29, region: bay-area-adjacent}
+- {host: jobs.keysight.com, what: 403, date: 2026-11-29, region: bay-area}
+- {host: toyota.com, what: 403, date: 2026-11-29, region: midwest}
+- {host: media.stellantisnorthamerica.com, what: 403, date: 2026-11-29, region: midwest}
+- {host: desertmountainenergy.com, what: 403, date: 2026-11-29, region: mountain-west}
+- {host: echandia.com, what: 429, date: 2026-11-29, region: pacific-northwest}
+- {host: fluencecorp.com, what: 403, date: 2026-11-29, region: pacific-northwest, note: "rwlwater.com redirects here"}
+- {host: tethys-engineering.pnnl.gov, what: 403, date: 2026-11-29, region: pacific-northwest}
+- {host: azcommerce.com, what: 403, date: 2026-11-29, region: mountain-west}
+- {host: careers.garmin.com, what: 403, date: 2026-11-29, region: pacific-northwest-adjacent}
+- {host: melroseplc.net, what: 403, date: 2026-11-29, region: pacific-northwest-adjacent}
+- {host: aesc-group.com, what: 403, date: 2026-11-29, region: southeast}
+- {host: ultiumcell.com, what: 403, date: 2026-11-29, region: southeast}
+- {host: volvocars.com, what: 403, date: 2026-11-29, region: southeast}
+- {host: vedp.org, what: 403, date: 2026-11-29, region: southeast}
+- {host: sensata.com, what: 403, date: 2026-11-29, region: southern-california}
+- {host: gm.com, what: 403, date: 2026-11-29, region: southeast}
+- {host: tn.gov, what: 403, date: 2026-11-29, region: southeast}
+- {host: gmheritagecenter.com, what: 403, date: 2026-11-29, region: southeast}
+- {host: abaco.com, what: 429, date: 2026-11-29, region: texas-adjacent}
