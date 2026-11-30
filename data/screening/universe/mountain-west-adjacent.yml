@@ -241,20 +241,9 @@ companies:
   - mesa-semi
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Named only in Select Mesa's semiconductor company list, with
+    no description or link. Not identified.
   ats: null
-  open_roles: null
-- name: Advanced Circuits
-  website: https://www.4pcb.com
-  hq: Aurora, CO
-  sources:
-  - chandler-semi-brochure
-  registry_id: null
-  decision: null
-  reason: Unified with APCT under the AdvancedPCB name in 2024 (owner not named); which company to list is not settled.
-  ats:
-    type: paylocity
-    token: a783427f-e86b-43c3-8aae-b6ff52ae5a11
   open_roles: null
 - name: Aerospace Aluminum Processing
   website: null
@@ -263,7 +252,7 @@ companies:
   - 47g-members
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Not identified (search budget spent).
   ats: null
   open_roles: null
 - name: AeroVironment (AV)
@@ -413,7 +402,8 @@ companies:
   - prior-knowledge
   registry_id: null
   decision: null
-  reason: Deregistered from the SEC in October 2022; its site could not be read, so status is unknown.
+  reason: Identity check found nothing conclusive. amerityre.com failed with an expired TLS certificate (not retried);
+    the OTC Markets profile page rendered no data. Current operating status is not established.
   ats: null
   open_roles: null
 - name: Amkor Technology
@@ -521,8 +511,9 @@ companies:
   sources:
   - newspace-alliance
   registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  decision: duplicate
+  reason: Merged into BlueHalo in 2020, now part of AeroVironment (atacorp.com and bluehalo.com redirect to avinc.com);
+    AeroVironment is in this list.
   ats: null
   open_roles: null
 - name: Apre Instruments
@@ -605,7 +596,8 @@ companies:
   - azmining-members
   registry_id: null
   decision: null
-  reason: asarco.com answered 403; HQ and ownership are from the harvest only.
+  reason: Identity check found nothing conclusive. asarco.com is on the blocked list; grupomexico.com answered HTTP
+    403, so it was dropped. No readable page; status, HQ and ownership remain from the harvest only.
   ats: null
   open_roles: null
 - name: ASM America
@@ -719,7 +711,7 @@ companies:
   - gpec-aero
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not researched beyond the input (search budget spent); not identified.
   ats: null
   open_roles: null
 - name: Bandelier Technologies
@@ -896,7 +888,8 @@ companies:
   - ua-tla-portfolio
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. caltrode.com and caltrode.com/about came back empty (not readable);
+    Dealroom slug caltrode returned 404. No regional site found.
   ats: null
   open_roles: null
 - name: Capstone Copper
@@ -916,7 +909,8 @@ companies:
   - nv-goed-abatements
   registry_id: null
   decision: null
-  reason: Product only 'precision metal parts'; may be a contract machining shop.
+  reason: Identity check found nothing conclusive. Not identified (search budget spent). Whether it sells its own
+    products or does contract machining is not established.
   ats: null
   open_roles: null
 - name: Castelion
@@ -961,7 +955,9 @@ companies:
   - newspace-alliance
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: 'Identity check found nothing conclusive. Lead only: a search summary describes a 2026 PDF hosted on inkbit3d.com
+    (https://www.inkbit3d.com/_files/ugd/90f3d1_cf6f76354a40420e9e88e5f1c77eb863.pdf, metadata title Cheshir-document,
+    created 2026'
   ats: null
   open_roles: null
 - name: Cica-Huntek Chemical Technology
@@ -971,7 +967,8 @@ companies:
   - aztc-fab-suppliers
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. www.cica-huntek.com does not resolve. No page found and no regional
+    site found.
   ats: null
   open_roles: null
 - name: Cirque
@@ -1024,7 +1021,7 @@ companies:
   - ua-tla-portfolio
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. A search for Tucson optics names found nothing for this company.
   ats: null
   open_roles: null
 - name: Compass Minerals
@@ -1077,7 +1074,9 @@ companies:
   - ua-techparks-clients
   registry_id: null
   decision: null
-  reason: Its own site names no product; status unknown.
+  reason: Identity check found nothing conclusive. The site is up (footer 2024) but describes no product and shows
+    no dated activity, so current status is not established. The location conflict (Tucson vs London) is unresolved;
+    the white-paper URL tr
   ats: null
   open_roles: null
 - name: Critical Infrastructure Technologies
@@ -1098,7 +1097,8 @@ companies:
   - 47g-members
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. crusaderarmorydefense.com is on the blocked list (not fetched).
+    No other source found.
   ats: null
   open_roles: null
 - name: CThru Lasers
@@ -1106,9 +1106,9 @@ companies:
   hq: Tucson, AZ
   sources:
   - ua-tla-portfolio
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  registry_id: cthru-lasers
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
 - name: DeUVe Photonics
@@ -1128,7 +1128,8 @@ companies:
   - prior-knowledge
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. dicaperl.com answered HTTP 521 (origin server down) twice; not
+    readable. Nothing confirmed.
   ats: null
   open_roles: null
 - name: Discovery 2 Scale (D2S)
@@ -1139,7 +1140,8 @@ companies:
   - nm-edd-jtip
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identified from a 2026-11-13 article, but no website and no sign whether it sells products or materials-development
+    services.
   ats: null
   open_roles: null
 - name: DivInd Tech
@@ -1254,7 +1256,9 @@ companies:
   - prior-knowledge
   registry_id: null
   decision: null
-  reason: Its site answered 403; status of the vehicle programme not established.
+  reason: 'Identity check found nothing conclusive. eliomotors.com is on the blocked list (not fetched). No 2026
+    activity found; no filings since May 2022 suggests it is dormant, but no closure evidence was found. Planned
+    plant was a leased former GM '
   ats: null
   open_roles: null
 - name: EMD Electronics
@@ -1276,18 +1280,18 @@ companies:
   - nv-goed-abatements
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. www.emishainnovations.com does not resolve. Not identified.
   ats: null
   open_roles: null
 - name: Endurance Lift Systems
   website: https://www.endurancelift.com
-  hq: Farmington, Artesia and Hobbs, NM
+  hq: Fort Worth, TX
   sources:
   - datu-nm-methane-2024
   - datu-us-methane-2025
-  registry_id: null
-  decision: null
-  reason: HQ and plants not stated; may be mainly service centres.
+  registry_id: endurance-lift-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
   ats:
     type: paylocity
     token: 6a7c9aaf-d68f-4f4b-bd6c-9ec2d5c9d7fc
@@ -1402,8 +1406,9 @@ companies:
   - gpec-semi-2020
   registry_id: null
   decision: null
-  reason: Bought by Tianshui Huatian in 2015, flipchip.com answered 403, and no recent news was found; whether it
-    still operates is not established.
+  reason: Identity check found nothing conclusive. flipchip.com is on the blocked list (not fetched). A search found
+    only old releases (2006, 2014) and conflicting ownership listings; no EDGAR company match. Whether the Phoenix
+    site still operates is
   ats: null
   open_roles: null
 - name: Flogistix
@@ -1592,7 +1597,9 @@ companies:
   - mesa-semi
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: 'Identity check found nothing conclusive. Named only in Select Mesa''s semiconductor company list, no
+    description or link. A search summary suggested another Mesa page names Giorgio Technology Sales and Service,
+    which might be the full name, '
   ats: null
   open_roles: null
 - name: Gunnison Copper
@@ -1671,16 +1678,6 @@ companies:
   registry_id: honeywell-aerospace
   decision: registry
   reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
-  ats: null
-  open_roles: null
-- name: Hota Industrial Manufacturing
-  website: https://www.hota.com.tw
-  hq: Taiwan
-  sources:
-  - search-auto-plants
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
   ats: null
   open_roles: null
 - name: Hudbay Minerals
@@ -1919,7 +1916,7 @@ companies:
   - aztc-mfg
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not identified (search budget spent).
   ats: null
   open_roles: null
 - name: IRLabs
@@ -2083,7 +2080,8 @@ companies:
   - search-nm-mining
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. laramide.com is on the blocked list (not fetched); the Dealroom
+    slugs tried returned 404. Nothing confirmed from a page.
   ats: null
   open_roles: null
 - name: LaSen
@@ -2124,19 +2122,20 @@ companies:
   hq: Yerington, NV
   sources:
   - prior-knowledge
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  registry_id: lion-copper-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
 - name: Lisbon Valley Mining Company
   website: null
-  hq: Lisbon Valley, San Juan County, UT
+  hq: San Francisco, CA
   sources:
   - prior-knowledge
   registry_id: null
-  decision: null
-  reason: No website found; current owner and operating status not established.
+  decision: duplicate
+  reason: Bought by Mariana Minerals in Q4 2025; the mine is now Copper One (Salt Lake Tribune, 2026-04-29). Mariana
+    Minerals is in the registry (mariana-minerals).
   ats: null
   open_roles: null
 - name: Litespar
@@ -2146,7 +2145,8 @@ companies:
   - aztc-optics
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. litespar.com failed twice with socket closed (not readable).
+    A search found nothing else.
   ats: null
   open_roles: null
 - name: Lithium Americas
@@ -2185,12 +2185,13 @@ companies:
   open_roles: null
 - name: Lunasonde
   website: https://www.lunasonde.com
-  hq: Tucson, AZ
+  hq: not stated on its site
   sources:
   - biztucson-space-2024
   registry_id: null
   decision: null
-  reason: Its own site does not support the harvest's product; may sell surveys rather than hardware.
+  reason: Its site describes subsurface maps delivered from aerial radar; whether it sells hardware or a mapping
+    service is not stated.
   ats: null
   open_roles: null
 - name: Lunewave
@@ -2210,7 +2211,8 @@ companies:
   - mesa-semi
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Named only in Select Mesa's semiconductor company list, no description
+    or link. www.mspecialties.com does not resolve.
   ats: null
   open_roles: null
 - name: Magna International (Mesa)
@@ -2304,7 +2306,7 @@ companies:
   - mesa-semi
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Micro-Hybrid Electronics
@@ -2354,12 +2356,13 @@ companies:
   open_roles: null
 - name: Minerva Warfare
   website: https://www.minervawarfare.com
-  hq: Utah
+  hq: Not stated on its site
   sources:
   - 47g-members
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identified (legal name Minerva Corporation), but no page names its location; Utah is from a member list
+    only.
   ats: null
   open_roles: null
 - name: Mitsubishi Gas Chemical
@@ -2514,12 +2517,12 @@ companies:
   open_roles: null
 - name: New Mexico Copper Corporation (Copper Flat)
   website: https://www.themacresources.com
-  hq: Hillsboro, NM
+  hq: Sierra County, NM
   sources:
   - search-nm-mining
-  registry_id: null
-  decision: null
-  reason: Named by a source, but the company could not be identified.
+  registry_id: new-mexico-copper-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
   ats: null
   open_roles: null
 - name: New World Resources
@@ -2528,8 +2531,8 @@ companies:
   sources:
   - search-az-copper
   registry_id: null
-  decision: null
-  reason: A 2025 takeover statement is on its site; the outcome was not found.
+  decision: acquired
+  reason: Acquired 100% by Kinterra Capital in 2025 (Kinterra release, 2025-10-27); Antler is now a Kinterra project.
   ats: null
   open_roles: null
 - name: Nimble Precision
@@ -2539,7 +2542,7 @@ companies:
   - nv-goed-abatements
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Norcon Technologies
@@ -2598,7 +2601,7 @@ companies:
   - ua-tla-portfolio
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Known only from the University of Arizona startup portfolio; no website and no sign of staff or sales.
   ats: null
   open_roles: null
 - name: Omniscient
@@ -2632,7 +2635,7 @@ companies:
   - aztc-mfg
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not identified; do not confuse with Onyx Digital Media.
   ats: null
   open_roles: null
 - name: Open Loop Energy
@@ -2642,7 +2645,8 @@ companies:
   - azmining-members
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Dead domain suggests it may be defunct, but no closure evidence
+    was found.
   ats: null
   open_roles: null
 - name: Optical Perspectives Group
@@ -2693,7 +2697,8 @@ companies:
   - aztc-mfg
   registry_id: null
   decision: null
-  reason: Its site refused the connection; its facts came only from search snippets.
+  reason: Identity check found nothing conclusive. Whether it makes its own hardware or distributes and installs
+    others' was not confirmed; no regional site found.
   ats: null
   open_roles: null
 - name: PADT
@@ -2899,7 +2904,7 @@ companies:
   - chandler-advmfg
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Qnergy
@@ -2942,7 +2947,8 @@ companies:
   - 47g-members
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Suspended hosting account suggests the company may be inactive,
+    but no closure evidence was found.
   ats: null
   open_roles: null
 - name: Raytheon (RTX)
@@ -3101,13 +3107,13 @@ companies:
   ats: null
   open_roles: null
 - name: San Juan Compression
-  website: null
+  website: https://www.sanjuancompression.com
   hq: Farmington, NM
   sources:
   - search-nm-oilgas-equipment
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  registry_id: san-juan-compression
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
 - name: Saras Micro Devices
@@ -3173,7 +3179,7 @@ companies:
   - aztc-eng
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Scynce LED
@@ -3193,7 +3199,8 @@ companies:
   - search-methane-sensors
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. 'Quantum Gas Lidar' is the product name of QLM Technology (Bristol,
+    UK); the source may have conflated companies.
   ats: null
   open_roles: null
 - name: Serbin Machining
@@ -3328,16 +3335,6 @@ companies:
   reason: 'Out of scope: a services firm (aviation MRO, brokering and flight training), not a maker of its own products.'
   ats: null
   open_roles: null
-- name: Strike Photonics
-  website: https://www.strike-defense.com
-  hq: Allen, TX
-  sources:
-  - ua-techparks-clients
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
-  ats: null
-  open_roles: null
 - name: SUMCO Phoenix
   website: https://www.sumcosi.com
   hq: Tokyo, Japan
@@ -3353,9 +3350,9 @@ companies:
   hq: Phoenix, AZ
   sources:
   - gpec-semi-2020
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  registry_id: sumitomo-chemical-advanced-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
   ats: null
   open_roles: null
 - name: Surge Battery Metals
@@ -3375,7 +3372,8 @@ companies:
   - ua-tla-portfolio
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: 'Identity check found nothing conclusive. Conflicting signals: the university still labels it active,
+    yet its domain is for sale. Likely dormant; no closure evidence.'
   ats: null
   open_roles: null
 - name: Taurus Fabrication
@@ -3415,7 +3413,8 @@ companies:
   - prior-knowledge
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Cannot be confirmed from its own site under current rules; needs
+    another first-party source.
   ats: null
   open_roles: null
 - name: Tesec
@@ -3456,7 +3455,7 @@ companies:
   - aztc-optics
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Tokyo Electron
@@ -3515,16 +3514,6 @@ companies:
   reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
-- name: UACJ Automotive Whitehall Industries
-  website: https://www.uacj-automotive.com
-  hq: Ludington, MI
-  sources:
-  - search-auto-plants
-  registry_id: null
-  decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
-  ats: null
-  open_roles: null
 - name: UbiQD
   website: https://www.ubiqd.com/
   hq: Los Alamos, NM
@@ -3575,8 +3564,9 @@ companies:
   sources:
   - prior-knowledge
   registry_id: null
-  decision: null
-  reason: In Chapter 11 since September 2025 and no magnesium metal since late 2021; the case outcome was not found.
+  decision: closed
+  reason: 'Inferred from the identity pass; no shutdown notice unless stated. Liquidating, not reorganizing: drop
+    as an employer.'
   ats:
     type: adp
     token: 0c8e54c4-0e5f-41dd-8abe-cb99666b758c
@@ -3620,7 +3610,7 @@ companies:
   - mesa-semi
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Probably not the Mesa company named by the source; not identified.
   ats: null
   open_roles: null
 - name: Viasat
@@ -3675,7 +3665,7 @@ companies:
   - ua-tla-portfolio
   registry_id: null
   decision: null
-  reason: The facts step could not confirm the company's identity on its own site.
+  reason: Identity check found nothing conclusive. Not identified.
   ats: null
   open_roles: null
 - name: Waymo
@@ -3708,7 +3698,7 @@ companies:
   - mesa-advmfg
   registry_id: null
   decision: null
-  reason: Named by a source, but the company could not be identified.
+  reason: Identity check found nothing conclusive. Not identified; whether it sells hardware or services is unknown.
   ats: null
   open_roles: null
 - name: Wolverine Fuels
@@ -3791,6 +3781,10 @@ companies:
   ats: null
   open_roles: null
 excluded:
+- name: Advanced Circuits
+  sources:
+  - chandler-semi-brochure
+  reason: Now AdvancedPCB (4pcb.com redirects there), headquarters not stated; its site names no Arizona plant.
 - name: Advantest
   sources:
   - chandler-semi-brochure
@@ -3872,6 +3866,11 @@ excluded:
   sources:
   - azmining-members
   reason: Headquartered in Richmond, BC; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Hota Industrial Manufacturing
+  sources:
+  - search-auto-plants
+  reason: Headquartered in Taiwan; its Santa Teresa, NM plant was announced in 2023 and is not confirmed built or
+    running.
 - name: Hyve Solutions
   sources:
   - nv-goed-abatements
@@ -3937,6 +3936,10 @@ excluded:
   sources:
   - azmining-members
   reason: Headquartered in Perth, Australia; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Strike Photonics
+  sources:
+  - ua-techparks-clients
+  reason: The site is Strike Defense Systems of Allen, TX; no site in Arizona, Nevada, Utah or New Mexico.
 - name: TechCore PVA
   sources:
   - nv-goed-abatements
@@ -3949,6 +3952,11 @@ excluded:
   sources:
   - 47g-members
   reason: Headquartered in Radnor, PA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: UACJ Automotive Whitehall Industries
+  sources:
+  - search-auto-plants
+  reason: Headquartered in Ludington, MI; its Flagstaff, AZ plant was announced in 2021 and its operation is not
+    confirmed, and its sites do not resolve.
 - name: US Air Tech
   sources:
   - ua-techparks-clients
