@@ -103,6 +103,7 @@ RETIRED_BOARDS = {
     ("ashby", "Lime"), ("greenhouse", "navierboat"),                  # registry-fixes-11
     ("jazzhr", "calysta"), ("breezy", "mito-material-solutions"),     # registry-fixes-15
     ("lever", "sustaera"),
+    ("greenhouse", "magrathea"),                                      # registry-fixes-34
 }
 
 
@@ -136,8 +137,10 @@ _NONE_OPEN = re.compile(r"no (?:current |open )?(?:openings|open positions|posit
                         r"(?:do not|don.t) have any (?:current |open )?(?:openings|positions|roles|vacancies)|"
                         r"(?:job )?openings will be posted (?:on|here)|^no items found$|\bno items found\b|"
                         # Iontra: "Currently, our team is complete"; Ampt: "If no postings are listed, ..."
+                        # Magrathea: "Please contact us for interest in upcoming roles"
                         # (read only once the page has shown no postings).
-                        r"our team is (?:currently )?complete|if no (?:postings|positions|openings|jobs) are listed", re.I)
+                        r"our team is (?:currently )?complete|if no (?:postings|positions|openings|jobs) are listed|"
+                        r"interest in (?:upcoming|future) (?:roles|positions|openings|opportunities)", re.I)
 # An empty jobs list with no words to say so: a jobs heading followed, before
 # any other heading, by Elementor's empty loop grid (Prometheus Materials,
 # "Available positions" over <div class="e-loop-nothing-found-message">).
