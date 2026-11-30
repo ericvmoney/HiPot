@@ -435,6 +435,17 @@ companies:
     type: rippling
     token: branch
   open_roles: 26
+- name: Cabot Corporation
+  website: https://www.cabotcorp.com/
+  hq: Boston, MA
+  sources:
+  - e2-texas
+  registry_id: cabot-corporation
+  decision: registry
+  reason: Same company as 'cabot-corporation', proposed in proposals-06-midwest-offices.yml. Headquartered elsewhere
+    with a sourced regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: Canadian Solar
   website: https://www.canadiansolar.com/
   hq: Kitchener, ON, Canada
@@ -790,6 +801,18 @@ companies:
   reason: 'Proposed in proposals-02-texas.yml: core, startup in.'
   ats: null
   open_roles: null
+- name: GS Vortex Systems
+  website: https://gsvortex.com
+  hq: Houston, TX
+  sources:
+  - gtx-2024q2
+  - ati-energy
+  registry_id: gs-vortex-systems
+  decision: registry
+  reason: Registry entry 'gs-vortex-systems' is the same company under its current name. Headquartered elsewhere
+    with a sourced regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: Helical Solar
   website: https://helicalsolar.com
   hq: Austin, TX
@@ -856,6 +879,17 @@ companies:
   registry_id: hif-global
   decision: registry
   reason: 'Proposed in proposals-02-texas.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Hithium
+  website: https://hithium.com
+  hq: Xiamen, China
+  sources:
+  - web-tx-battery-mfg
+  registry_id: hithium
+  decision: registry
+  reason: 'Proposed in proposals-02-texas.yml: core, startup in. Headquartered elsewhere with a sourced regional
+    site (decision 28).'
   ats: null
   open_roles: null
 - name: Hunt Energy Enterprises
@@ -1288,6 +1322,17 @@ companies:
   reason: 'Proposed in proposals-02-texas.yml: core, startup in.'
   ats: null
   open_roles: null
+- name: Sanmina
+  website: https://www.sanmina.com
+  hq: San Jose, CA
+  sources:
+  - web-tx-transformers
+  registry_id: sanmina
+  decision: registry
+  reason: Registry entry 'sanmina' is the same company under its current name. Headquartered elsewhere with a sourced
+    regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: Scalvy
   website: https://scalvy.com
   hq: Austin, TX
@@ -1612,6 +1657,17 @@ companies:
   reason: 'Proposed in proposals-02-texas.yml: out, startup in.'
   ats: null
   open_roles: null
+- name: XCharge North America
+  website: https://xcharge.com
+  hq: XCharge group has dual HQ in Germany and the US
+  sources:
+  - e2-texas
+  registry_id: xcharge-north-america
+  decision: registry
+  reason: 'Proposed in proposals-02-texas.yml: core, startup out. Headquartered elsewhere with a sourced regional
+    site (decision 28).'
+  ats: null
+  open_roles: null
 - name: XGS Energy
   website: https://xgsenergy.com
   hq: Houston, TX
@@ -1670,10 +1726,6 @@ companies:
     token: zeta
   open_roles: 33
 excluded:
-- name: Cabot Corporation
-  sources:
-  - e2-texas
-  reason: Headquartered in Boston, MA, outside the region; no main site in the region found.
 - name: Celadyne Technologies
   sources:
   - ut-seed-fund-search
@@ -1682,19 +1734,10 @@ excluded:
   sources:
   - rice-cea-3
   reason: Its own site gives San Francisco, CA.
-- name: GS Vortex Systems
-  sources:
-  - gtx-2024q2
-  - ati-energy
-  reason: Headquartered in Portland; no Texas site found.
 - name: Hammond Power Solutions
   sources:
   - web-tx-transformers
   reason: Headquartered outside the US (Guelph, Ontario, Canada); no main site in the region found.
-- name: Hithium
-  sources:
-  - web-tx-battery-mfg
-  reason: Headquartered outside the US (Xiamen, China (footer names Xiamen Hithi); no main site in the region found.
 - name: Induction Food Systems
   sources:
   - ati-energy
@@ -1711,15 +1754,7 @@ excluded:
   sources:
   - rice-cea-1
   reason: Its own site gives Bakersfield, CA.
-- name: Sanmina
-  sources:
-  - web-tx-transformers
-  reason: Headquartered in San Jose, CA, outside the region; no main site in the region found.
 - name: Wildcat Discovery Technologies
   sources:
   - web-tx-battery-mfg
   reason: Its domain now redirects to HOLYVOLT in Stockholm; no Texas site confirmed.
-- name: XCharge North America
-  sources:
-  - e2-texas
-  reason: Headquartered outside the US (XCharge group has dual HQ in Germany and); no main site in the region found.

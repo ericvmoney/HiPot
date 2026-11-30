@@ -1,0 +1,323 @@
+# Proposals 06 (midwest, decision 28): companies headquartered elsewhere with a sourced site in the region,
+# recorded with their offices instead of excluded. Built by workstream A2 with the region's own judge on
+# 2026-11-29; the region's existing proposals file is unchanged. climate.basis 'agent', approved false.
+
+registry_version: 0
+companies:
+- id: cabot-corporation
+  name: Cabot Corporation
+  website: https://www.cabotcorp.com/
+  careers_url: null
+  hq: Boston, MA
+  ats:
+    type: workday
+    board: cabotcorp
+  read: manual
+  sectors:
+  - battery-materials
+  - energy-storage
+  stage: public
+  founded: null
+  headcount:
+    value: 4100
+    as_of: '2026-11-25'
+    source: Cabot Corporation (company site) (https://www.cabotcorp.com/company/about-cabot)
+  climate:
+    tier: core
+    reason: Specialty chemicals and performance materials, including battery materials (carbon conductive additives)
+      for lithium-ion batteries.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 4,100 people (Cabot Corporation (company site), 2026-11-25); founding year and funding not found, so
+      included as a missing figure (owner rule B3).
+  notes: 'Board workday:cabotcorp.wd12.myworkdayjobs.com/Careers seen 2026-11-25, linked from the company''s own
+    site: role count not read (no public feed). Headcount note: About 4,100 worldwide; undated company statement
+    Stage: NYSE: CBT (https://www.cabotcorp.com/company/about-cabot); listing year not found this session. Flags:
+    over 1,000 employees; HQ outside region; regional site recorded as an office (decision 28). Evidence: https://www.cabotcorp.com/company/about-cabot
+    Region sources: michiganpublic-doe-grants. Confidence: medium. Unresolved: Site says ''more than 140 years''
+    but gives no founding year. The Wayne County, MI battery-materials site and its status (built, planned, cancelled)
+    not confirmed; the company pages fetched do not mention it.'
+  offices:
+  - place: Tuscola, IL
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Midland, MI
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Billerica, MA
+    kind: lab
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Haverhill, MA
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Alpharetta, GA
+    kind: office
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Carrollton, KY
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Hopkinsville, KY
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Franklin, LA
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Ville Platte, LA
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+  - place: Pampa, TX
+    kind: plant
+    source: https://www.cabotcorp.com/company/worldwide-locations/north-america
+- id: first-solar
+  name: First Solar
+  website: https://www.firstsolar.com/
+  careers_url: null
+  hq: Phoenix, AZ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  stage: public
+  founded: 1999
+  headcount: null
+  climate:
+    tier: core
+    reason: Thin-film (CdTe) solar modules; Ohio factories Ohio I (Perrysburg) and Ohio II/III (Walbridge, Lake
+      Township area) and R&D labs in Ohio.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1999 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://investor.firstsolar.com. Stage: Nasdaq Global
+    Select: FSLR (https://investor.firstsolar.com); IPO year not found this session. Flags: over 1,000 employees
+    (not verified by figure); HQ outside region; regional site recorded as an office (decision 28). Evidence: https://www.firstsolar.com/en/About-Us/Locations
+    https://investor.firstsolar.com Region sources: e2-announcements. Confidence: high. Unresolved: Headcount and
+    IPO year not found (Wikipedia rate-limited).'
+  offices:
+  - place: Perrysburg, OH
+    kind: plant
+    source: https://www.firstsolar.com/en/About-Us/Locations
+  - place: Walbridge, OH
+    kind: plant
+    source: https://www.firstsolar.com/en/About-Us/Locations
+  - place: Trinity, AL
+    kind: plant
+    source: https://www.firstsolar.com/en/About-Us/Locations
+  - place: New Iberia, LA
+    kind: plant
+    source: https://www.firstsolar.com/en/About-Us/Locations
+- id: flender-corporation
+  name: Flender Corporation
+  website: https://www.flender.com/
+  careers_url: null
+  hq: Germany
+  ats:
+    type: workday
+    board: flender
+  read: manual
+  sectors:
+  - wind
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Mechanical drive systems incl. gearboxes for wind turbines and (Winergy) wind-turbine generators; US
+      arm per input in Elgin, IL.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Flender; not independent.
+  notes: 'Board workday:flender.wd3.myworkdayjobs.com/Flender_Global seen 2026-11-25, linked from the company''s
+    own site: role count not read (no public feed). Stage: US subsidiary of Flender (Germany); parent ownership
+    not stated on page. Flags: subsidiary of Flender (Germany); HQ outside region (parent); regional site recorded
+    as an office (decision 28). Evidence: https://www.flender.com/en/company Region sources: e2-announcements. Confidence:
+    low. Unresolved: Founded (site marks ''125 years of Flender''), headcount, ownership, Elgin site not confirmed.'
+  offices:
+  - place: Elgin, IL
+    kind: plant
+    source: https://www.flender.com/en/plants
+- id: flo
+  name: FLO
+  website: https://www.flo.com/
+  careers_url: null
+  hq: Quebec, Canada
+  ats:
+    type: workable
+    board: flo-addenergie
+  read: manual
+  sectors:
+  - charging
+  - ev
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: EV charging stations (Level 2 CoRe+ and FLO Ultra DC fast chargers) and charging network.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'Board workable:flo-addenergie seen 2026-11-25, linked from the company''s own site: 23 open roles. Headcount
+    note: Auburn Hills plant expected to create 133 jobs in 2023 and support 730 jobs by 2028 (2022-2023 announcements).
+    Stage: No funding facts gathered this run. Flags: HQ outside region; regional site recorded as an office (decision
+    28). Evidence: https://www.flo.com/?p=35862 https://www.flo.com/en-us https://www.areadevelopment.com/newsitems/6-9-2022/flo-auburn-hills-michigan.shtml
+    Region sources: medc-clean-energy-race. Confidence: low. Unresolved: HQ city, founding year, headcount, funding
+    not confirmed from fetched pages (site says chargers assembled in Michigan and Quebec). Auburn Hills plant announced
+    June 2022; was assembling CoRe+ chargers in Apr 2023 with Ultra production planned from 2024; no 2025-2026 plant
+    status found.'
+  offices:
+  - place: Auburn Hills, MI
+    kind: plant
+    source: https://www.flo.com/press-release/flo-holds-ribbon-cutting-event-at-michigan-facility/
+- id: manner-polymers
+  name: Manner Polymers
+  website: https://mannerpolymers.com
+  careers_url: null
+  hq: McKinney, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: PVC compounds for building, automotive and other uses; no climate case under the rubric.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Privately held (https://www.mannerpolymers.com); no
+    venture rounds found. Flags: HQ outside region; PVC compounds, not specifically EV/solar products; regional
+    site recorded as an office (decision 28). Evidence: https://www.mannerpolymers.com Region sources: e2-announcements.
+    Confidence: medium. Unresolved: Site says it started in California ''more than 60 years ago'' (no exact year);
+    headcount not found.'
+  offices:
+  - place: Mt. Vernon, IL
+    kind: plant
+    source: https://mannerpolymers.com/manner-polymers-celebrates-the-opening-of-its-solar-powered-plant-in-mt-vernon/
+- id: nsg-group-pilkington-north-america
+  name: NSG Group (Pilkington North America)
+  website: https://www.nsg.com/
+  careers_url: null
+  hq: Japan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Flat glass, including glass for solar panels (Pilkington North America plants in northwest Ohio).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Nippon Sheet Glass HQ outside region parent may be delisting regional site
+      recorded as an office; not independent.
+  notes: 'No job board found on the company''s site. Stage: Pilkington North America is part of Nippon Sheet Glass
+    (NSG Group). nsg.com links a ''Notice Regarding the Delisting of the Company'' under Shares & Bonds, suggesting
+    NSG is going or has gone private; details not read. Flags: subsidiary of Nippon Sheet Glass; HQ outside region;
+    parent may be delisting; regional site recorded as an office (decision 28). Evidence: https://www.nsg.com/en/about-nsg
+    Region sources: e2-announcements. Confidence: low. Unresolved: Founded year (''100 years of history'' link),
+    headcount, delisting date, and the Ohio solar-glass plant details (Rossford / Lake Township) not confirmed.'
+  offices:
+  - place: Toledo, OH
+    kind: office
+    source: https://www.nsg.com/en/contact-us/global-addresses
+- id: star-charge
+  name: Star Charge
+  website: https://starcharge.com
+  careers_url: null
+  hq: China
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - charging
+  - ev
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: EV chargers (AC, DC fast and bidirectional, 7-480 kW); US plant in Columbus, OH with initial capacity
+      over 20,000 chargers a year.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Columbus plant announced Dec 2023, production planned
+    Q1 2024 (https://www.sme.org/technologies/articles/2023/december/star-charge-opens-first-u.s.-plant-in-central-ohio/).
+    Ownership/listing of the Chinese parent not verified. Flags: HQ outside region (foreign parent); regional site
+    recorded as an office (decision 28). Evidence: https://www.sme.org/technologies/articles/2023/december/star-charge-opens-first-u.s.-plant-in-central-ohio/
+    https://www.starcharge.com/am/star-charge-expands-its-manufacturing-to-usa-in-central-ohio-to-meet-increasing-needs
+    Region sources: e2-announcements. Confidence: medium. Unresolved: Current output of the Columbus plant not confirmed
+    (an Oct 2025 StarCharge Americas item references the Ohio facility; that page returned 404). Parent HQ, founded,
+    headcount not verified.'
+  offices:
+  - place: Columbus, OH
+    kind: plant
+    source: https://www.starcharge.com/about-us/brand-story
+- id: toyota
+  name: Toyota
+  website: https://www.toyota.com/
+  careers_url: null
+  hq: Japan
+  ats:
+    type: workday
+    board: toyota
+  read: manual
+  sectors:
+  - energy-storage
+  - ev
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Vehicle maker, still mostly combustion; electric models are a small share.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'Board workday:toyota.wd503.myworkdayjobs.com/TMNA seen 2026-11-25, linked from the company''s own site:
+    role count not read (no public feed). Stage: Toyota Motor Corporation is publicly listed (general knowledge;
+    listing and year not verified this session). Flags: over 1,000 employees; HQ outside region; R&D site, not manufacturing,
+    in region; regional site recorded as an office (decision 28). Region sources: e2-announcements. Confidence:
+    low. Unresolved: No page fetched successfully (Toyota pressroom URL 404); York Township battery lab facts not
+    verified.'
+  categories:
+  - automotive
+  offices:
+  - place: Princeton, IN
+    kind: plant
+    source: https://iedc.in.gov/events/news/details/2026/11/10/gov.-braun-grows-manufacturing-jobs-with-multi-million-dollar-toyota-investment
+  - place: Jackson, TN
+    kind: plant
+    source: https://global.toyota/en/company/profile/facilities/manufacturing-worldwide/north_america.html

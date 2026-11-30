@@ -1,0 +1,218 @@
+# Proposals 06 (mountain-west, decision 28): companies headquartered elsewhere with a sourced site in the region,
+# recorded with their offices instead of excluded. Built by workstream A2 with the region's own judge on
+# 2026-11-29; the region's existing proposals file is unchanged. climate.basis 'agent', approved false.
+
+registry_version: 0
+companies:
+- id: century-lithium-formerly-cypress-development
+  name: Century Lithium (formerly Cypress Development)
+  website: https://www.centurylithium.com/
+  careers_url: null
+  hq: Vancouver, BC
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Developing the Angel Island lithium claystone project in Esmeralda County, NV, planned as integrated
+      open-pit mining through on-site battery-grade lithium carbonate production; has a demonstration plant.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Listed on TSXV (LCE) and OTCQX (CYDVF); listing year
+    not found. Flags: pre-production developer; lithium: mine plus planned on-site lithium carbonate processing;
+    currently a demonstration plant only; HQ outside region (Vancouver per input, not confirmed); regional site
+    recorded as an office (decision 28). Evidence: https://www.centurylithium.com/ Region sources: nv-goed-lithium-loop.
+    Confidence: medium. Unresolved: HQ not stated on home page (/about 404); demonstration plant location (Amargosa
+    Valley per input) not confirmed; former name and founding year not confirmed. Latest news 2026-11-19 (baseline
+    studies accepted).'
+  offices:
+  - place: Esmeralda County, NV
+    kind: site
+    source: https://centurylithium.com/projects/angel-island-mine/
+  - place: Tonopah, NV
+    kind: plant
+    source: https://centurylithium.com/projects/angel-island-mine/
+- id: ioneer
+  name: ioneer
+  website: https://www.ioneer.com/
+  careers_url: null
+  hq: Sydney, Australia
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Rhyolite Ridge lithium-boron project in Esmeralda County, NV, with lithium and boric acid to be mined
+      and processed on site.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Listed on ASX (INR) and Nasdaq (IONR); listing years
+    not stated on fetched pages. Closed a $996M US DOE loan; project described as permitted and construction-ready.
+    Flags: pre-production developer; lithium: mine plus planned on-site processing plant; HQ outside region (Sydney
+    per input, not confirmed); regional site recorded as an office (decision 28). Evidence: https://www.ioneer.com/
+    https://www.ioneer.com/about/ Region sources: nv-goed-lithium-loop, nv-battery-coalition. Confidence: medium.
+    Unresolved: HQ, Reno office, founding year, headcount and FID/construction status not found on fetched pages;
+    Dealroom 404.'
+  offices:
+  - place: Reno, NV
+    kind: office
+    source: https://www.ioneer.com/contact/
+  - place: Esmeralda County, NV
+    kind: site
+    source: https://www.ioneer.com/rhyolite-ridge-project/about-rhyolite-ridge/
+- id: ls-electric
+  name: LS Electric
+  website: https://www.ls-electric.com/
+  careers_url: null
+  hq: Anyang, South Korea
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  - grid
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Power equipment maker; its Utah campus (LS Electric Utah / MCM Engineering II, Iron County) builds switchgear
+      and power distribution equipment; US transformers are made in Memphis, TN, not Utah.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; public, with a listing or offering reported in 2026.
+  notes: 'No board found: home page not readable (error: ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred
+    in violation of protocol (_ssl.c:1035)). Stage: LS ELECTRIC Co., Ltd., Korean listed company; listing year not
+    confirmed this session. Utah unit: MCM Engineering II became part of LS Electric America in 2020 per one source,
+    2022 per another. Plans about $168M by 2030 to triple Utah switchgear capacity (ECM, 2026-10-23). Flags: HQ
+    outside region; site: Enoch / Iron County, UT; Utah plant makes switchgear, not transformers (input guess was
+    transformers); Utah expansion aimed at data center / hyperscale / AI markets; likely over 1,000 employees (group;
+    not sourced); regional site recorded as an office (decision 28). Evidence: https://www.ecmweb.com/product-sourcing-supply/news/55414015/ls-electric-invests-168m-in-utah-switchgear-production-expansion
+    https://inlandportauthority.utah.gov/?p=8386 https://www.areadevelopment.com/newsItems/1-12-2026/mcm-engineering-ii-enoch-utah.shtml
+    Region sources: ut-search. Confidence: medium. Unresolved: Group headcount, founding year and listing year not
+    retrieved; ls-electric.com home page gave no text; HQ city taken from input.'
+  offices:
+  - place: Enoch, UT
+    kind: plant
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Lincolnshire, IL
+    kind: office
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Bastrop, TX
+    kind: plant
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Irving, TX
+    kind: office
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Santa Fe Springs, CA
+    kind: office
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Duluth, GA
+    kind: office
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+  - place: Charlotte, NC
+    kind: office
+    source: https://www.lselectricamerica.com/company/ls-electric-america
+- id: octillion-power-systems
+  name: Octillion Power Systems
+  website: https://www.octillion.com/
+  careers_url: null
+  hq: Richmond, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - ev
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Lithium-ion battery systems for EV, off-highway, commercial equipment, marine and grid storage markets;
+      opened the 40,000 sq ft 'Nevada One' plant in Reno on 2025-01-30 with 1 GWh planned capacity.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (error: ConnectTimeout: _ssl.c:1018: The handshake operation timed
+    out). Headcount note: Reno plant was to employ 40-50 at peak (2025 press); company-wide headcount not found.
+    Flags: HQ outside region (California per press); site: Reno, NV; regional site recorded as an office (decision
+    28). Evidence: https://prnewswire.com/news-releases/octillion-power-systems-inaugurates-new-battery-factory-in-nevada-302360638.html
+    https://www.areadevelopment.com/newsItems/2-5-2025/octillion-power-systems-reno-nevada.shtml Region sources:
+    nv-search. Confidence: medium. Unresolved: www.octillion.com serves a certificate for landingpage.com (site
+    may have lapsed); no reporting after the plant opening found; Dealroom 404; founded and funding not found.'
+  offices:
+  - place: Reno, NV
+    kind: plant
+    source: https://www.prnewswire.com/news-releases/octillion-power-systems-inaugurates-new-battery-factory-in-nevada-302360638.html
+  - place: Richmond, CA
+    kind: office
+    source: https://www.prnewswire.com/news-releases/octillion-power-systems-inaugurates-new-battery-factory-in-nevada-302360638.html
+- id: panasonic-energy-of-north-america
+  name: Panasonic Energy of North America
+  website: https://na.panasonic.com/us/panasonic-energy
+  careers_url: null
+  hq: Newark, NJ
+  ats:
+    type: icims
+    board: napanasonic
+  read: manual
+  sectors:
+  - energy-storage
+  - ev
+  stage: subsidiary
+  founded: 2014
+  headcount:
+    value: 4000
+    as_of: '2026-11-24'
+    source: Panasonic Energy website (https://energy.na.panasonic.com/our-story)
+  climate:
+    tier: core
+    reason: Cylindrical lithium-ion battery cells, mainly for EVs, made at the Gigafactory in Sparks, NV since 2017;
+      also a De Soto, KS plant (opened 2025, over 30 GWh).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 4,000 people (Panasonic Energy website, 2026-11-24). Owned by Panasonic HQ outside region; not independent.
+  notes: 'Board icims:napanasonic seen 2026-11-25, linked from the company''s own site: role count not read (no
+    public feed). Headcount note: More than 4,000 employees at the Sparks operation alone; undated, date is when
+    read. De Soto plans up to 4,000 jobs. Founded: https://energy.na.panasonic.com/our-story. Stage: Division of
+    Panasonic Corporation of North America (Panasonic group, Japan). Flags: over 1,000 employees; subsidiary of
+    Panasonic; HQ outside region; main plant in Sparks, NV; regional site recorded as an office (decision 28). Evidence:
+    https://energy.na.panasonic.com/our-story https://na.panasonic.com/news/panasonic-to-add-campus-in-reno-as-electric-vehicle-market-revs-up
+    Region sources: nv-goed-lithium-loop, nv-battery-coalition. Confidence: high. Unresolved: Exact legal HQ of
+    the energy unit: a press release places the parent in Newark, NJ; entity name varies (PENA vs PECNA).'
+  offices:
+  - place: Sparks, NV
+    kind: plant
+    source: https://energy.na.panasonic.com/our-story
+  - place: De Soto, KS
+    kind: plant
+    source: https://energy.na.panasonic.com/our-story

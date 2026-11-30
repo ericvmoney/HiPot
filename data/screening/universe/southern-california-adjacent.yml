@@ -332,6 +332,22 @@ companies:
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
+- name: Boeing
+  website: https://www.boeing.com
+  hq: Arlington, VA
+  sources:
+  - labj-voyaging-space-beach
+  - ssbcrack-moon-2026
+  - rose-ieo-2025
+  - laedc-aerospace
+  - longbeach-gov
+  registry_id: boeing
+  decision: registry
+  reason: Registry entry 'boeing' is the same company under its current name.
+  ats:
+    type: workday
+    token: boeing
+  open_roles: null
 - name: Camtech
   website: https://camtechcorp.com
   hq: Irvine, CA
@@ -820,6 +836,18 @@ companies:
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
+- name: L3Harris (Aerojet Rocketdyne)
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - ssbcrack-moon-2026
+  - rose-ieo-2025
+  - laedc-aerospace
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: Registry entry 'l3harris-technologies' is the same company under its current name.
+  ats: null
+  open_roles: null
 - name: LeFiell Manufacturing
   website: https://lefiell.com
   hq: Santa Fe Springs, CA
@@ -910,6 +938,16 @@ companies:
   registry_id: mayman-aerospace
   decision: registry
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Meggitt Defense Systems
+  website: https://meggittdefense.com
+  hq: Irvine, CA
+  sources:
+  - aerospace-coffee-irvine
+  registry_id: meggitt-defense-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup out.'
   ats: null
   open_roles: null
 - name: Menlo Microsystems
@@ -1014,6 +1052,18 @@ companies:
   registry_id: neuron-industries
   decision: registry
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - ssbcrack-moon-2026
+  - rose-ieo-2025
+  - laedc-aerospace
+  registry_id: northrop-grumman
+  decision: registry
+  reason: Registry entry 'northrop-grumman' is the same company under its current name.
   ats: null
   open_roles: null
 - name: Northwood Space
@@ -1221,6 +1271,16 @@ companies:
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
   ats: null
   open_roles: null
+- name: Precision Castparts Corp. (PCC)
+  website: https://www.precast.com
+  hq: Lake Oswego, OR
+  sources:
+  - brighterfutures-oc
+  registry_id: precision-castparts
+  decision: registry
+  reason: Registry entry 'precision-castparts' is the same company under its current name.
+  ats: null
+  open_roles: null
 - name: Prime Lightworks
   website: null
   hq: Culver City, CA
@@ -1243,6 +1303,19 @@ companies:
     2014), but no news after about 2019-2020 was found and its site could not be read, so whether it is still active
     is not established
   ats: null
+  open_roles: null
+- name: QuantalRF
+  website: https://quantalrf.com
+  hq: Zurich, Switzerland
+  sources:
+  - sd-hardtech50-2026
+  - sd-hardtech50-2025
+  registry_id: quantalrf
+  decision: registry
+  reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 6ae15d5f-4f3e-4c5c-961a-2f3d066a44f7
   open_roles: null
 - name: Rainmaker
   website: https://rainmaker.com
@@ -1391,6 +1464,16 @@ companies:
   registry_id: shinkei-systems
   decision: registry
   reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Shur-Lok Company
+  website: https://shur-lok.com
+  hq: Irvine, CA
+  sources:
+  - aerospace-coffee-irvine
+  registry_id: shur-lok-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup out.'
   ats: null
   open_roles: null
 - name: SiLC Technologies
@@ -1572,6 +1655,17 @@ companies:
   registry_id: null
   decision: duplicate
   reason: Acquired by Ampaire in 2023, which is already in the registry.
+  ats: null
+  open_roles: null
+- name: Terran Orbital (incl. Tyvak)
+  website: https://terranorbital.com
+  hq: Boca Raton, FL
+  sources:
+  - aerospace-coffee-irvine
+  - web-search-summaries
+  registry_id: terran-orbital-incl-tyvak
+  decision: registry
+  reason: 'Proposed in proposals-05-southern-california-adjacent.yml: out, startup out.'
   ats: null
   open_roles: null
 - name: TetraVue
@@ -1796,14 +1890,6 @@ companies:
   ats: null
   open_roles: null
 excluded:
-- name: Boeing
-  sources:
-  - labj-voyaging-space-beach
-  - ssbcrack-moon-2026
-  - rose-ieo-2025
-  - laedc-aerospace
-  - longbeach-gov
-  reason: Headquartered in Arlington, VA; El Segundo and Long Beach are sites.
 - name: GKN Aerospace
   sources:
   - brighterfutures-oc
@@ -1812,46 +1898,10 @@ excluded:
   sources:
   - evonexus
   reason: Headquartered in West Lafayette, IN (its own contact page).
-- name: L3Harris (Aerojet Rocketdyne)
-  sources:
-  - ssbcrack-moon-2026
-  - rose-ieo-2025
-  - laedc-aerospace
-  reason: Headquartered in Melbourne, FL; its Southern California propulsion operation is one site.
-- name: Meggitt Defense Systems
-  sources:
-  - aerospace-coffee-irvine
-  reason: A division of Parker Hannifin (Cleveland, OH; in the registry); Irvine is one site.
-- name: Northrop Grumman
-  sources:
-  - ssbcrack-moon-2026
-  - rose-ieo-2025
-  - laedc-aerospace
-  reason: Headquartered in Falls Church, VA; its Southern California operations are sites.
 - name: Polytenna
   sources:
   - evonexus
   reason: Headquartered in Saskatoon, SK, Canada (its own contact page).
-- name: Precision Castparts Corp. (PCC)
-  sources:
-  - brighterfutures-oc
-  reason: Headquartered in Lake Oswego, OR (listed in the Pacific Northwest adjacent list); Garden Grove is one
-    site.
-- name: QuantalRF
-  sources:
-  - sd-hardtech50-2026
-  - sd-hardtech50-2025
-  reason: Headquartered in Zurich, Switzerland; Newport Beach is its US office.
-- name: Shur-Lok Company
-  sources:
-  - aerospace-coffee-irvine
-  reason: Part of Precision Castparts (Lake Oswego, OR; listed in the Pacific Northwest adjacent list); Irvine is
-    one site.
-- name: Terran Orbital (incl. Tyvak)
-  sources:
-  - aerospace-coffee-irvine
-  - web-search-summaries
-  reason: Headquartered in Boca Raton, FL, outside the region; no main site in the region found.
 - name: Wiliot
   sources:
   - sd-hardtech50-2026

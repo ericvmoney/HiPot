@@ -195,6 +195,19 @@ companies:
   reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in.'
   ats: null
   open_roles: null
+- name: Albemarle
+  website: https://www.albemarle.com
+  hq: Charlotte, NC
+  sources:
+  - nv-goed-lithium-loop
+  - nv-battery-coalition
+  - unr-tech-hub
+  registry_id: albemarle
+  decision: registry
+  reason: Registry entry 'albemarle' is the same company under its current name. Headquartered elsewhere with a
+    sourced regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: Alpha Tech Research Corp
   website: null
   hq: Utah
@@ -336,6 +349,17 @@ companies:
   registry_id: carbon-utility
   decision: registry
   reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Century Lithium (formerly Cypress Development)
+  website: https://www.centurylithium.com/
+  hq: Vancouver, BC
+  sources:
+  - nv-goed-lithium-loop
+  registry_id: century-lithium-formerly-cypress-development
+  decision: registry
+  reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
   ats: null
   open_roles: null
 - name: Ceramatec
@@ -628,6 +652,28 @@ companies:
   reason: 'Proposed in proposals-02-mountain-west.yml: out, startup in.'
   ats: null
   open_roles: null
+- name: ioneer
+  website: https://www.ioneer.com/
+  hq: Sydney, Australia
+  sources:
+  - nv-goed-lithium-loop
+  - nv-battery-coalition
+  registry_id: ioneer
+  decision: registry
+  reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
+  ats: null
+  open_roles: null
+- name: Jabil
+  website: https://www.jabil.com/
+  hq: St. Petersburg, FL
+  sources:
+  - ut-search
+  registry_id: null
+  decision: not-in-scope
+  reason: Contract manufacturing for other companies' products (services).
+  ats: null
+  open_roles: null
 - name: K2 Energy Solutions
   website: https://k2batterystore.com/
   hq: Henderson, NV
@@ -735,6 +781,29 @@ companies:
   reason: 'Proposed in proposals-02-mountain-west.yml: enabling, startup in.'
   ats: null
   open_roles: null
+- name: LS Electric
+  website: https://www.ls-electric.com/
+  hq: Anyang, South Korea
+  sources:
+  - ut-search
+  registry_id: ls-electric
+  decision: registry
+  reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
+  ats: null
+  open_roles: null
+- name: Lucid Group
+  website: https://lucidmotors.com/
+  hq: Newark, CA
+  sources:
+  - gpec-av-ev
+  - az-search
+  registry_id: lucid-motors
+  decision: registry
+  reason: Registry entry 'lucid-motors' is the same company under its current name. Headquartered elsewhere with
+    a sourced regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: Lyten
   website: https://lyten.com
   hq: San Jose, CA
@@ -748,6 +817,17 @@ companies:
   ats:
     type: workday
     token: lyten.wd503/Lyten_External_Career_Site
+  open_roles: null
+- name: Magna International
+  website: https://www.magna.com/
+  hq: Aurora, ON
+  sources:
+  - gpec-av-ev
+  registry_id: magna-international
+  decision: registry
+  reason: Same company as 'magna-international', proposed in proposals-05-midwest-adjacent.yml. Headquartered elsewhere
+    with a sourced regional site (decision 28).
+  ats: null
   open_roles: null
 - name: Meyer Burger
   website: https://www.meyerburger.com/
@@ -834,6 +914,17 @@ companies:
     type: greenhouse
     token: null
   open_roles: null
+- name: Octillion Power Systems
+  website: https://www.octillion.com/
+  hq: Richmond, CA
+  sources:
+  - nv-search
+  registry_id: octillion-power-systems
+  decision: registry
+  reason: 'Proposed in proposals-02-mountain-west.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
+  ats: null
+  open_roles: null
 - name: Osazda Energy
   website: https://www.osazda.com
   hq: Albuquerque, NM
@@ -888,6 +979,18 @@ companies:
   registry_id: palladias
   decision: registry
   reason: 'Proposed in proposals-02-mountain-west.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Panasonic Energy of North America
+  website: https://na.panasonic.com/us/panasonic-energy
+  hq: Newark, NJ
+  sources:
+  - nv-goed-lithium-loop
+  - nv-battery-coalition
+  registry_id: panasonic-energy-of-north-america
+  decision: registry
+  reason: 'Proposed in proposals-02-mountain-west.yml: core, startup out. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
   ats: null
   open_roles: null
 - name: Power Energy
@@ -1281,18 +1384,6 @@ excluded:
   sources:
   - nm-aea
   reason: Headquartered in Laramie, WY, outside the region; no main site in the region found.
-- name: Albemarle
-  sources:
-  - nv-goed-lithium-loop
-  - nv-battery-coalition
-  - unr-tech-hub
-  reason: Headquartered in Charlotte, NC (listed in the Southeast); Silver Peak, NV is one site.
-- name: Century Lithium (formerly Cypress Development)
-  sources:
-  - nv-goed-lithium-loop
-  reason: Headquartered in Vancouver, BC; its Nevada project is a pre-production lithium mine with planned on-site
-    processing, and mine operators and pre-production mine projects are out even with an on-site chemical plant
-    planned (owner ruling A6b line).
 - name: Desert Mountain Energy
   sources:
   - heinrich-abqj-2026
@@ -1306,7 +1397,10 @@ excluded:
   sources:
   - az-tech-council-battery
   - gpec-av-ev
-  reason: Headquartered in Dallas, TX, outside the region; no main site in the region found.
+  reason: 'Headquartered in Dallas, TX, outside the region; no main site in the region found. Decision 28 check
+    (2026-11-29): its regional site is closed or sold. Ecobat sold its Casa Grande, AZ anode fabrication facility
+    to Inppamet (announced 2025-09-02, https://ecobat.com/2025/09/ecobat-announces-sale-of-arizona-anode-business-to-inppamet/)
+    and its Casa Grande lithium-ion recyc'
 - name: Entek
   sources:
   - nv-goed-lithium-loop
@@ -1331,18 +1425,10 @@ excluded:
 - name: Infineon Technologies
   sources:
   - gpec-av-ev
-  reason: Headquartered in Neubiberg, Germany; Mesa, AZ is one site.
-- name: ioneer
-  sources:
-  - nv-goed-lithium-loop
-  - nv-battery-coalition
-  reason: Headquartered in Sydney, Australia; its Nevada project is a pre-production lithium-boron mine with planned
-    on-site processing, and mine operators and pre-production mine projects are out even with an on-site chemical
-    plant planned (owner ruling A6b line).
-- name: Jabil
-  sources:
-  - ut-search
-  reason: Headquartered in St. Petersburg, FL; Salt Lake City is one office.
+  reason: 'Headquartered in Neubiberg, Germany; Mesa, AZ is one site. Decision 28 check (2026-11-29): its regional
+    site is closed or sold. KTAR (Phoenix Business Journal) article dated 2026-08-08 says Infineon is closing its
+    Mesa manufacturing plant at 550 West Juanita Avenue by Sept. 30, laying off 98; so closed as of today. Source
+    is news, not Infineon''s'
 - name: KORE Power
   sources:
   - az-tech-council-battery
@@ -1354,19 +1440,6 @@ excluded:
   - gpec-av-ev
   - az-search
   reason: Headquartered in Toronto, ON, outside the region; no main site in the region found.
-- name: LS Electric
-  sources:
-  - ut-search
-  reason: Headquartered in Anyang, South Korea; its Utah switchgear plant is one site.
-- name: Lucid Group
-  sources:
-  - gpec-av-ev
-  - az-search
-  reason: Headquartered in Newark, CA, outside the region; no main site in the region found.
-- name: Magna International
-  sources:
-  - gpec-av-ev
-  reason: Headquartered in Aurora, ON, Canada.
 - name: MetOxs Electrochemicals
   sources:
   - ua-tla-portfolio
@@ -1379,15 +1452,6 @@ excluded:
   sources:
   - az-search2
   reason: Headquartered outside the US (China (parent, city not confirmed); site); no main site in the region found.
-- name: Octillion Power Systems
-  sources:
-  - nv-search
-  reason: Headquartered in Richmond, CA; Reno is a plant.
-- name: Panasonic Energy of North America
-  sources:
-  - nv-goed-lithium-loop
-  - nv-battery-coalition
-  reason: Headquartered in Newark, NJ, outside the region; no main site in the region found.
 - name: SolarEdge Technologies
   sources:
   - ut-search

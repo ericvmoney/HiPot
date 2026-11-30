@@ -335,6 +335,17 @@ companies:
   reason: Acquired by UbiQD and absorbed.
   ats: null
   open_roles: null
+- name: Boeing
+  website: https://www.boeing.com
+  hq: Arlington, VA
+  sources:
+  - cta-members
+  registry_id: boeing
+  decision: registry
+  reason: Registry entry 'boeing' is the same company under its current name. Headquartered elsewhere with a sourced
+    regional site (decision 28).
+  ats: null
+  open_roles: null
 - name: CarbonQuest
   website: https://carbonquest.com
   hq: Spokane Valley, WA
@@ -343,6 +354,16 @@ companies:
   registry_id: carbonquest
   decision: registry
   reason: 'Proposed in proposals-02-pacific-northwest.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Clobotics
+  website: https://www.clobotics.com/wind
+  hq: Singapore
+  sources:
+  - cta-members
+  registry_id: null
+  decision: not-in-scope
+  reason: Wind-turbine blade inspection and repair services.
   ats: null
   open_roles: null
 - name: Corumat
@@ -476,8 +497,8 @@ companies:
   - arpa-e
   registry_id: null
   decision: closed
-  reason: 'Closed: ceased operations and filed a voluntary Chapter 7 petition, per its Form 8-K filed 2026-11-13 (Item
-    1.03; SEC CIK 0001819438). It was a public company (NYSE: GWH).'
+  reason: 'Closed: ceased operations and filed a voluntary Chapter 7 petition, per its Form 8-K filed 2026-11-13
+    (Item 1.03; SEC CIK 0001819438). It was a public company (NYSE: GWH).'
   ats: null
   open_roles: null
 - name: Eviation Aircraft
@@ -510,6 +531,18 @@ companies:
   registry_id: first-mode
   decision: registry
   reason: 'Proposed in proposals-02-pacific-northwest.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: FOM Technologies
+  website: https://www.fomtechnologies.com
+  hq: Kastrup, Denmark
+  sources:
+  - cta-members
+  - wa-commerce-cef
+  registry_id: fom-technologies
+  decision: registry
+  reason: 'Proposed in proposals-02-pacific-northwest.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
   ats: null
   open_roles: null
 - name: GemaTEG
@@ -1322,14 +1355,6 @@ companies:
     token: d5ca7713-e342-4b90-89f2-0d351ff60dbb
   open_roles: null
 excluded:
-- name: Boeing
-  sources:
-  - cta-members
-  reason: Headquartered in Arlington, VA, outside the region; no main site in the region found.
-- name: Clobotics
-  sources:
-  - cta-members
-  reason: Headquartered in Singapore; the Seattle office was not confirmed as a main site.
 - name: Columbia Power Technologies (C-Power)
   sources:
   - osu-terra-2010
@@ -1346,11 +1371,6 @@ excluded:
   sources:
   - web-search-snippets
   reason: Its site footer gives Culver City, CA.
-- name: FOM Technologies
-  sources:
-  - cta-members
-  - wa-commerce-cef
-  reason: Headquartered in Kastrup, Denmark; Seattle is a sales office.
 - name: Kyoto Fusioneering America
   sources:
   - cta-members

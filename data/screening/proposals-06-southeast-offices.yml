@@ -1,0 +1,865 @@
+# Proposals 06 (southeast, decision 28): companies headquartered elsewhere with a sourced site in the region,
+# recorded with their offices instead of excluded. Built by workstream A2 with the region's own judge on
+# 2026-11-29; the region's existing proposals file is unchanged. climate.basis 'agent', approved false.
+
+registry_version: 0
+companies:
+- id: advanced-nano-projects
+  name: Advanced Nano Projects
+  website: https://www.anapro.com
+  careers_url: null
+  hq: South Korea
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - battery-materials
+  - energy-storage
+  stage: public
+  founded: 2001
+  headcount: null
+  climate:
+    tier: core
+    reason: Carbon nanomaterials (conductive additives for EV battery cathodes and anodes), also for solar and display
+      markets.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 2001 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Stage: Believed listed on KOSDAQ (Korea); not confirmed by
+    a page fetched in this pass Flags: Input name is a misspelling; the company is Advanced Nano Products. Plant:
+    built and opened (ribbon cut March 2024); production volume not confirmed. anapro.com returned an empty page
+    to the fetcher.; regional site recorded as an office (decision 28). Evidence: K e n t u c Region sources: e2-ky.
+    Confidence: low.'
+  offices:
+  - place: Elizabethtown, KY
+    kind: plant
+    source: https://newkentuckyhome.ky.gov/Newsroom/NewsPage/20220825_ANP
+- id: aesc-envision-aesc
+  name: AESC (Envision AESC)
+  website: https://www.aesc-group.com
+  careers_url: null
+  hq: Yokohama, Japan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - ev
+  stage: subsidiary
+  founded: 2007
+  headcount: null
+  climate:
+    tier: core
+    reason: Lithium-ion battery cells and modules for EVs and energy storage.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Envision Group HQ outside region Florence; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://en.wikipedia.org/wiki/Automotive_Energy_Supply_Corporation.
+    Stage: Nissan sold its battery unit incl. AESC to China''s Envision Group in August 2018 (Nissan kept 25%);
+    NEC''s 49% also sold to Envision (Wikipedia). Flags: subsidiary of Envision Group; HQ outside region; Florence,
+    SC plant halted; regional site recorded as an office (decision 28). Evidence: https://en.wikipedia.org/wiki/Automotive_Energy_Supply_Corporation
+    Region sources: e2-sc, cp-sc-2024, c2es-se, c2es-sc, tid-ky, siteselection-ky, sace-onepagers. Confidence: medium.
+    Unresolved: Wikipedia gives founding as 2007 (infobox) and 2008 (history). Bowling Green, KY plant status after
+    2024 not found. Which US plant went to Fixx Energy is not stated. Headcount not found.'
+  offices:
+  - place: Florence County, SC
+    kind: plant
+    source: https://www.sccommerce.com/newsroom/aesc-expanding-florence-county-electric-vehicle-gigafactory
+- id: autel-energy
+  name: Autel Energy
+  website: https://autelenergy.com
+  careers_url: null
+  hq: Not stated on own site
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - charging
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: EV chargers (AC and DC fast, MaxiCharger line), battery storage and charging management software.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Parent not confirmed; Autel Intelligent Technology (Shenzhen)
+    went public in 2020 per Wikipedia''s Autel Robotics page, but no fetched source ties Autel Energy to it. Flags:
+    HQ outside region (China, likely); identity of parent unconfirmed; regional site recorded as an office (decision
+    28). Evidence: https://www.autelenergy.com https://en.wikipedia.org/wiki/Autel_Robotics Region sources: e2-nc,
+    cp-nc-2025. Confidence: low. Unresolved: Parent company, HQ, Greensboro NC facility, founding year, headcount.
+    autelenergy.com/about-us returned HTTP 500.'
+  offices:
+  - place: Greensboro, NC
+    kind: office
+    source: https://autelenergy.us/pages/contact-us
+- id: baltimore-aircoil-company
+  name: Baltimore Aircoil Company
+  website: https://www.baltimoreaircoil.com
+  careers_url: null
+  hq: Dayton, TN
+  ats:
+    type: ukg
+    board: recruiting2.ultipro.com/AMS1003AMSII/JobBoard/15976ef7-7f1f-4b2f-8a0c-0e0ac1193dd8
+  read: manual
+  sectors:
+  - energy-storage
+  stage: null
+  founded: 1938
+  headcount:
+    value: 2000
+    as_of: '2026-11-24'
+    source: Baltimore Aircoil Company about page (https://www.baltimoreaircoil.com/about)
+  climate:
+    tier: core
+    reason: 'Evaporative and dry cooling equipment: cooling towers, closed-circuit coolers, evaporative condensers,
+      hybrid and adiabatic coolers, ice thermal storage, immersion cooling tanks.'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 2,000 people (Baltimore Aircoil Company about page, 2026-11-24); founded 1938 and no equity raise in
+      the last 5 years found, so no growth sign.
+  notes: 'Board ukg:recruiting2.ultipro.com/AMS1003AMSII/JobBoard/15976ef7-7f1f-4b2f-8a0c-0e0ac1193dd8 seen 2026-11-25,
+    linked from the company''s own site: role count not read (no public feed). Headcount note: ''More than 2,000
+    global team members''; undated, fetched 2026-11-24. Founded: https://www.baltimoreaircoil.com/about. Stage:
+    About page calls its team ''employee-owners''; parent not named on the fetched pages (Amsted Industries, employee-owned,
+    not confirmed this pass). Flags: over 1,000 employees; HQ outside region (Maryland, not confirmed on fetched
+    page); regional site recorded as an office (decision 28). Evidence: https://www.baltimoreaircoil.com/ https://www.baltimoreaircoil.com/about
+    Region sources: cp-tn-2024. Confidence: medium. Unresolved: HQ city; parent company; Dayton, TN plant and its
+    heat pump component products not mentioned on fetched pages.'
+  offices:
+  - place: Dayton, TN
+    kind: plant
+    source: https://www.baltimoreaircoil.com/contact-us
+  - place: Jessup, MD
+    kind: office
+    source: https://www.baltimoreaircoil.com/contact-us
+  - place: Milford, DE
+    kind: plant
+    source: https://www.baltimoreaircoil.com/contact-us
+  - place: Madera, CA
+    kind: plant
+    source: https://www.baltimoreaircoil.com/contact-us
+- id: bard-manufacturing
+  name: Bard Manufacturing
+  website: https://www.bardhvac.com
+  careers_url: null
+  hq: Bryan, OH
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - geothermal
+  - buildings
+  stage: null
+  founded: 1914
+  headcount: null
+  climate:
+    tier: core
+    reason: Wall-mount and interior HVAC units including heat pumps, air conditioners and geothermal units (also
+      telecom/data-room cooling lines).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1914 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.bardhvac.com/about/. Stage: private, no
+    venture rounds: fourth-generation family-owned business with plants in Bryan OH, Madison GA and Saltillo, Mexico.
+    https://www.bardhvac.com/about/ Flags: HQ outside region (Ohio); family-owned; regional site recorded as an
+    office (decision 28). Evidence: https://www.bardhvac.com https://www.bardhvac.com/about/ Region sources: cp-ga-2025.
+    Confidence: medium. Unresolved: Madison GA heat pump expansion details (press release linked but not read);
+    headcount.'
+  offices:
+  - place: Madison, GA
+    kind: plant
+    source: https://www.bardhvac.com/resources/industry-information/bard-announces-expansion-of-madison-georgia-facility/
+- id: becq
+  name: Becq
+  website: https://becqtech.com
+  careers_url: null
+  hq: Oak Ridge, TN
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - fission
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Designs, manufactures and installs high-temperature, lightweight neutron radiation shielding for reactor
+      containment.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Innovation Crossroads cohort 2020; site footer reads
+    ''Copyright 2022 Neutroelectric, LLC'' (relationship not explained). Flags: possible link to or rename as Neutroelectric,
+    LLC; nuclear shielding; regional site recorded as an office (decision 28). Evidence: https://www.becqtech.com/
+    https://innovationcrossroads.ornl.gov/people/p9569/ Region sources: ornl-ic. Confidence: low. Unresolved: HQ,
+    status (site last dated 2022), ownership by Neutroelectric not confirmed, funding, headcount.'
+  offices:
+  - place: Knoxville, TN
+    kind: office
+    source: https://www.becqtech.com/contact-us
+  - place: Camden, NJ
+    kind: office
+    source: https://www.becqtech.com/contact-us
+- id: dai-nippon-printing-dnp
+  name: Dai Nippon Printing (DNP)
+  website: https://www.global.dnp
+  careers_url: null
+  hq: Shinjuku, Tokyo, Japan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  stage: public
+  founded: 1876
+  headcount:
+    value: 38246
+    as_of: '2023-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Dai_Nippon_Printing)
+  climate:
+    tier: core
+    reason: Printing and materials conglomerate; makes lithium-ion battery pouch materials (US plant reported at
+      Linwood, NC).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '38,246 people (Wikipedia, 2023-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: Consolidated, 2023 (year only, first day used).
+    Founded: https://en.wikipedia.org/wiki/Dai_Nippon_Printing. Stage: Tokyo Stock Exchange (7912); listing year
+    not found. https://en.wikipedia.org/wiki/Dai_Nippon_Printing Flags: over 1,000 employees; HQ outside region
+    (Japan); battery materials a small part of a printing conglomerate; regional site recorded as an office (decision
+    28). Evidence: https://en.wikipedia.org/wiki/Dai_Nippon_Printing https://www.global.dnp/news/ Region sources:
+    e2-nc, cp-nc-2025. Confidence: medium. Unresolved: No fetched source confirms the Linwood NC battery pouch plant,
+    its date or status.'
+  offices:
+  - place: Concord, NC
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: New York, NY
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Torrance, CA
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: San Jose, CA
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Mount Pleasant, PA
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Salem, NH
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Orlando, FL
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Cranbury, NJ
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: San Antonio, TX
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+  - place: Brooklyn, NY
+    kind: office
+    source: https://www.global.dnp/ja/corporate/location/
+- id: elevra-lithium-formerly-piedmont-lithium
+  name: Elevra Lithium (formerly Piedmont Lithium)
+  website: https://piedmontlithium.com
+  careers_url: null
+  hq: Brisbane, Australia
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 2016
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Lithium: spodumene concentrate producer (North American Lithium, Quebec) developing the Carolina Lithium
+      integrated mine and lithium hydroxide project in Gaston County, NC. Mine operators are out (owner ruling A6b).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2016, public, with a listing or offering reported in 2025.
+  notes: 'No job board found on the company''s site. Founded: https://en.wikipedia.org/wiki/Piedmont_Lithium. Stage:
+    Dual-listed on ASX (ELV) and Nasdaq (ELVR) (elevra.com). Merger completed 2025-08-29 US time; Sayona and Piedmont
+    holders each ~50% (Nasdaq / Sayona ASX filing). Piedmont was listed on Nasdaq (PLL), redomiciled to the US 2021-05-17;
+    Piedmont founded 2016 as an Australian company (Wikipedia). Elevra listing year: 2025. Flags: mining operator;
+    HQ outside region (Brisbane); former Piedmont HQ Belmont, NC; regional site recorded as an office (decision
+    28). Evidence: https://elevra.com https://en.wikipedia.org/wiki/Piedmont_Lithium https://www.nasdaq.com/articles/piedmont-sayona-complete-merger-form-elevra-lithium-major-hard-rock-lithium-platform
+    Region sources: c2es-se, cp-tn-2024. Confidence: high. Unresolved: Status of the Etowah, TN lithium hydroxide
+    plant not found (2023: declined $141.7M DOE grant, pursued ATVM loan). Carolina Lithium got its state mining
+    permit 2024-04-15; still greenfield. Headcount not found.'
+  offices:
+  - place: Gaston County, NC
+    kind: site
+    source: https://www.elevra.com/projects/carolina-lithium/
+- id: enersys
+  name: EnerSys
+  website: https://www.enersys.com
+  careers_url: null
+  hq: Reading, PA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - charging
+  stage: public
+  founded: 1999
+  headcount:
+    value: 9000
+    as_of: '2013-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/EnerSys)
+  climate:
+    tier: core
+    reason: Industrial batteries (lead-acid and lithium), chargers, power systems and enclosures for motive power,
+      telecom, data center, aerospace and defense.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '9,000 people (Wikipedia, 2013-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: 9,000 (2013, year only); stale. Founded: https://en.wikipedia.org/wiki/EnerSys.
+    Stage: NYSE: ENS (Wikipedia); listing year not found. Flags: over 1,000 employees; HQ outside region; Greenville
+    plant now defense/aerospace-focused; regional site recorded as an office (decision 28). Evidence: https://en.wikipedia.org/wiki/EnerSys
+    https://www.enersys.com/en/about-us/ https://investor.enersys.com/news/news-details/2024/ENERSYS-SELECTS-GREENVILLE-SOUTH-CAROLINA-TO-ADVANCE-ITS-LITHIUM-BATTERY-PRODUCTION-IN-THE-UNITED-STATES-02-14-2024/default.aspx
+    https://lasvegassun.com/news/2026/jul/23/enersys-refines-plans-for-defensefocused-lithium-c/ Region sources:
+    cp-sc-2024, c2es-se, c2es-sc. Confidence: high. Unresolved: Greenville plan details from search snippets of
+    the July 2026 release (not fetched). Current headcount not found.'
+  offices:
+  - place: Richmond, KY
+    kind: plant
+    source: https://www.enersys.com/en/about-us/manufacturing-locations/richmondusabatt/
+- id: fenecon
+  name: Fenecon
+  website: https://fenecon.de
+  careers_url: null
+  hq: Germany
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - buildings
+  stage: null
+  founded: null
+  headcount:
+    value: 400
+    as_of: '2026-11-24'
+    source: Fenecon website (https://www.fenecon.com/en/)
+  climate:
+    tier: core
+    reason: Battery energy storage systems for homes, commercial and industrial sites.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 400 people (Fenecon website, 2026-11-24); founding year and funding not found, so included as a missing
+      figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Site says ''more than 400'' employees; undated
+    (as_of is retrieval date). Stage: Not found. Flags: HQ outside region (Germany); regional site recorded as an
+    office (decision 28). Evidence: https://www.fenecon.com/en/ Region sources: c2es-se. Confidence: medium. Unresolved:
+    fenecon.de redirects to fenecon.com; site links fenecon.us but does not mention a Greenville, SC factory or
+    its status. HQ city, founded year and ownership not stated.'
+  offices:
+  - place: Greenville, SC
+    kind: plant
+    source: https://fenecon.us/
+- id: fermi-energy
+  name: Fermi Energy
+  website: https://fermienergy.com
+  careers_url: null
+  hq: Binghamton, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - battery-materials
+  - energy-storage
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Cathode active materials for lithium-ion batteries (low-temperature-calcined NMC/NCA drop-in and Mn/Fe-based
+      fast-charging chemistry).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Grant-funded (DOE, ARPA-E 2023, NSF 2024, NYSERDA-linked
+    New Energy New York 2025, VIPC CCF 2023) per own site; no equity round found. Flags: HQ outside region (Binghamton,
+    NY); Blacksburg, VA is R&D site; regional site recorded as an office (decision 28). Evidence: https://fermienergy.com/
+    Region sources: activate, third-derivative. Confidence: medium. Unresolved: Founding year, headcount, any equity
+    round.'
+  offices:
+  - place: Blacksburg, VA
+    kind: lab
+    source: https://www.fermienergy.com
+- id: hounen-solar
+  name: Hounen Solar
+  website: null
+  careers_url: null
+  hq: Zhejiang, China
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Solar module assembly (about 1 GW/yr at Orangeburg, SC).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Zhejiang Haoneng Optoelectric HQ outside region; not independent.
+  notes: 'No job board found on the company''s site. Headcount note: 2023 announcement planned 200 jobs at Orangeburg;
+    not a current headcount. Stage: Hounen Solar America is a unit of Zhejiang Haoneng Optoelectric (pv-tech, March
+    2023). Flags: subsidiary of Zhejiang Haoneng Optoelectric; HQ outside region (China); regional site recorded
+    as an office (decision 28). Evidence: https://www.pv-tech.org/us-arm-of-hounen-solar-to-set-up-1gw-us-module-assembly-plant-in-south-carolina/
+    https://governor.sc.gov/node/2416 https://mercomindia.com/hounen-to-set-up-3-gw-solar-module-plant-in-south-carolina
+    Region sources: e2-sc, cp-sc-2024. Confidence: medium. Unresolved: Search snippets only. $33M, 145 Millennium
+    Drive, Orangeburg plant announced March 2023; Mercom reports 1 GW there as of 2024 and a planned 3 GW SC facility
+    with construction from 2026. Domain, founded year and current output not confirmed.'
+  offices:
+  - place: Orangeburg, SC
+    kind: plant
+    source: https://www.hounensolar.com/orangeburg-1gw
+- id: itron
+  name: Itron
+  website: https://www.itron.com
+  careers_url: null
+  hq: Liberty Lake, WA
+  ats:
+    type: workday
+    board: itron
+  read: manual
+  sectors:
+  - grid
+  stage: public
+  founded: 1977
+  headcount:
+    value: 5635
+    as_of: '2021-01-01'
+    source: Wikipedia (citing FY2021 SEC annual filing) (https://en.wikipedia.org/wiki/Itron)
+  climate:
+    tier: core
+    reason: Smart meters and modules, grid edge devices, networks and utility software.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '5,635 people (Wikipedia (citing FY2021 SEC annual filing), 2021-01-01): over the 4,000 cap and its
+      tolerance.'
+  notes: 'Board workday:itron.wd5.myworkdayjobs.com/Early_Careers seen 2026-11-25, linked from the company''s own
+    site: role count not read (no public feed). Headcount note: 5,635; fiscal 2021 (year only). Founded: https://en.wikipedia.org/wiki/Itron.
+    Stage: Nasdaq: ITRI (Wikipedia); listing year not found. Flags: over 1,000 employees; HQ outside region; substantial
+    software and services revenue; regional site recorded as an office (decision 28). Evidence: https://en.wikipedia.org/wiki/Itron
+    Region sources: cp-sc-2024. Confidence: high. Unresolved: Oconee County, SC site and expansion not confirmed.'
+  offices:
+  - place: West Union, SC
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/780571/000078057126000033/itri-20251231.htm
+  - place: Raleigh, NC
+    kind: office
+    source: https://na.itron.com/locations
+  - place: Austin, TX
+    kind: office
+    source: https://na.itron.com/locations
+  - place: Santa Clara, CA
+    kind: office
+    source: https://na.itron.com/locations
+  - place: Beltsville, MD
+    kind: office
+    source: https://na.itron.com/locations
+  - place: Chicago, IL
+    kind: office
+    source: https://na.itron.com/locations
+  - place: San Antonio, TX
+    kind: office
+    source: https://na.itron.com/locations
+  - place: San Diego, CA
+    kind: office
+    source: https://na.itron.com/locations
+  - place: Waseca, MN
+    kind: office
+    source: https://na.itron.com/locations
+- id: kanadevia-inova-hitachi-zosen-inova-usa
+  name: Kanadevia Inova (Hitachi Zosen Inova USA)
+  website: https://www.kanadevia-inova.com
+  careers_url: null
+  hq: Zurich, Switzerland
+  ats:
+    type: smartrecruiters
+    board: KanadeviaInova
+  read: manual
+  sectors: []
+  stage: subsidiary
+  founded: 1933
+  headcount:
+    value: 3500
+    as_of: '2026-11-24'
+    source: Kanadevia Inova website (https://www.kanadevia-inova.com/)
+  climate:
+    tier: core
+    reason: Designs, builds and operates waste-to-energy and renewable natural gas plants (thermal waste treatment,
+      anaerobic digestion, gas upgrading, CO2 liquefaction).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 3,500 people (Kanadevia Inova website, 2026-11-24). Owned by Kanadevia Corporation; not independent.
+  notes: 'Board smartrecruiters:KanadeviaInova seen 2026-11-25, linked from the company''s own site: 213 open roles.
+    Headcount note: Group-wide ''more than 3,500''; North American headcount not stated. Founded 1933 is the group
+    (as L. von Roll AG). Founded: https://www.kanadevia-inova.com/na/kanadevia-inova-north-america. Stage: Part
+    of Kanadevia Corporation (formerly Hitachi Zosen, Japan) since 2010 per https://www.kanadevia-inova.com/na/kanadevia-inova-north-america
+    Flags: subsidiary of Kanadevia Corporation (Japan); over 1,000 employees; HQ outside US (group); NA HQ Knoxville;
+    builds and operates plants for others (EPC and O&M); regional site recorded as an office (decision 28). Evidence:
+    https://www.kanadevia-inova.com/ https://www.kanadevia-inova.com/na/kanadevia-inova-north-america Region sources:
+    cp-tn-2024. Confidence: high. Unresolved: North American headcount.'
+  offices:
+  - place: Knoxville, TN
+    kind: office
+    source: https://www.kanadevia-inova.com/na/kanadevia-inova-north-america
+  - place: San Luis Obispo, CA
+    kind: office
+    source: https://www.kanadevia-inova.com/na/kanadevia-inova-north-america
+- id: mercedes-benz
+  name: Mercedes-Benz
+  website: https://www.mercedes-benz.com
+  careers_url: null
+  hq: Stuttgart, Germany
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - ev
+  stage: public
+  founded: 1926
+  headcount:
+    value: 175264
+    as_of: '2024-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Mercedes-Benz_Group)
+  climate:
+    tier: out
+    reason: Cars and vans, still mostly combustion; electric models are a small share.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '175,264 people (Wikipedia, 2024-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: 175,264 (2024, year only); article table also
+    shows about 179,000. Founded: https://en.wikipedia.org/wiki/Mercedes-Benz_Group. Stage: Frankfurt Stock Exchange
+    (MBG), DAX component (Wikipedia); listing year not found. Flags: over 1,000 employees; HQ outside region; regional
+    site recorded as an office (decision 28). Evidence: https://en.wikipedia.org/wiki/Mercedes-Benz_Group Region
+    sources: c2es-se, madeinalabama-battery. Confidence: high. Unresolved: Ladson/Charleston electric-van production
+    and the Bibb County, AL battery plant not confirmed from the part of the page read.'
+  categories:
+  - automotive
+  offices:
+  - place: Vance, AL
+    kind: plant
+    source: https://mbusi.com/about/contact-info/
+  - place: Woodstock, AL
+    kind: plant
+    source: https://mbusi.com/about/contact-info/
+- id: microvast
+  name: Microvast
+  website: https://www.microvast.com
+  careers_url: null
+  hq: Stafford, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - battery-materials
+  - energy-storage
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Lithium-ion battery cells, modules, packs and energy storage systems for commercial vehicles, specialty
+      vehicles and storage, with in-house cathode, anode and electrolyte chemistry.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; public, with a listing or offering reported in 2021.
+  notes: 'No board found: robots.txt asks automated clients to stay out; site not read. Stage: Company site describes
+    itself as publicly traded (Nasdaq: MVST); FY2025 10-K on SEC EDGAR https://www.sec.gov/Archives/edgar/data/1760689/000162828026018264/mvst-20251231.htm.
+    Listing year (2021, via SPAC) not confirmed this pass. Flags: HQ outside region; primary capacity in Huzhou,
+    China per FY2025 10-K; separator plant cancelled 2023; regional site recorded as an office (decision 28). Evidence:
+    https://microvast.com/ https://microvast.com/?p=3526 https://www.bloomberg.com/news/articles/2023-07-05/microvast-pulls-kentucky-battery-plant-plans-after-funding-nixed
+    https://www.utilitydive.com/news/energy-department-cancels-200m-microvast-grant-electric-vehicle-charging-battery-life/651116/
+    https://clarksvillenow.com/?p=476099 Region sources: cp-tn-2024. Confidence: medium. Unresolved: HQ and founded
+    year not confirmed from a fetched page; headcount; whether the Clarksville plant is producing now. Sources disagree
+    whether the cancelled separator plant was in Clarksville (Wikipedia) or Hopkinsville, KY (Bloomberg, ENR, company).'
+  offices:
+  - place: Clarksville, TN
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1760689/000162828026018264/mvst-20251231.htm
+- id: phenogy
+  name: Phenogy
+  website: null
+  careers_url: null
+  hq: Switzerland
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - grid
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Sodium-ion battery energy storage systems for grid-scale and long-duration use.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not found. Flags: HQ outside region (Swiss company);
+    US HQ in region; regional site recorded as an office (decision 28). Evidence: https://columbiasc.gov/?p=776507
+    https://www.energy-storage.news/peak-energy-phenogy-deploy-sodium-ion-bess-projects-in-us-and-europe/ Region
+    sources: c2es-se. Confidence: low. Unresolved: Search snippets only: Swiss company announced US HQ in Columbia,
+    SC in January 2025; deployed a sodium-ion BESS near Bremen Airport, Germany. Domain, founded year, funding,
+    headcount and any US manufacturing not found.'
+  offices:
+  - place: Columbia, SC
+    kind: office
+    source: https://www.phenogy.com/northamerica
+- id: powerbox
+  name: PowerBox
+  website: https://www.powerboxtech.com
+  careers_url: null
+  hq: Champaign, IL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - solar
+  stage: seed
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: 'Industrial energy management: PowerNode on-site hardware plus Energy Management Platform software coordinating
+      solar, batteries and grid/backup power.'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Stage: Techstars Alabama EnergyTech Accelerator 2025 cohort;
+    a search-result summary of CB Insights lists a seed round dated 2025-10-08 (CB Insights page not fetched) Flags:
+    Website lists both addresses without naming an HQ; Made in Alabama calls it Illinois-based.; regional site recorded
+    as an office (decision 28). Evidence: p o w e r b Region sources: madeinalabama-battery. Confidence: low.'
+  offices:
+  - place: Tuscaloosa, AL
+    kind: office
+    source: https://www.powerboxtech.com/
+- id: ritz-instrument-transformers
+  name: Ritz Instrument Transformers
+  website: https://www.ritzusa.com
+  careers_url: null
+  hq: Hamburg, Germany
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - grid
+  stage: null
+  founded: null
+  headcount:
+    value: 1300
+    as_of: '2024-07-23'
+    source: Georgia Governor's Office (https://gov.georgia.gov/press-releases/2024-07-23/gov-kemp-ritz-instrument-transformers-expands-adds-130-jobs-burke-co)
+  climate:
+    tier: core
+    reason: High-voltage instrument transformers (grid equipment).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 1,300 people (Georgia Governor's Office, 2024-07-23); founding year and funding not found, so included
+      as a missing figure (owner rule B3).
+  notes: 'No board found: home page not readable (202). Headcount note: ''Over 1,300 employees across nine facilities
+    worldwide'' (Ritz Group). Stage: Ownership not stated; part of ''Ritz Group''. US presence in Georgia for over
+    30 years; $28M new Waynesboro HV factory announced 2024-07-23, operations expected late 2025, 130 jobs. https://gov.georgia.gov/press-releases/2024-07-23/gov-kemp-ritz-instrument-transformers-expands-adds-130-jobs-burke-co
+    Flags: HQ outside region (Germany); over 1,000 employees; regional site recorded as an office (decision 28).
+    Evidence: https://gov.georgia.gov/press-releases/2024-07-23/gov-kemp-ritz-instrument-transformers-expands-adds-130-jobs-burke-co
+    https://tdworld.com/utility-business/news/55128544/ritz-instrument-transformers-invests-28-million-in-new-high-voltage-factory
+    Region sources: cp-ga-2025. Confidence: medium. Unresolved: ritzusa.com returned no readable content. Whether
+    the new Waynesboro plant opened; founding year; ownership.'
+  offices:
+  - place: Lavonia, GA
+    kind: plant
+    source: https://www.ritzusa.com/about/
+  - place: Waynesboro, GA
+    kind: plant
+    source: https://www.ritzusa.com/opening-2026/
+- id: syensqo
+  name: Syensqo
+  website: https://www.syensqo.com
+  careers_url: null
+  hq: Brussels, Belgium
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - industrial-heat
+  stage: public
+  founded: 2023
+  headcount:
+    value: 13000
+    as_of: '2025-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Syensqo)
+  climate:
+    tier: core
+    reason: Specialty materials and chemicals, including fluoropolymers such as PVDF used as lithium-ion battery
+      binder.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '13,000 people (Wikipedia, 2025-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'No board found: home page not readable (406). Headcount note: 2025 global figure (year only, first day
+    used). Founded: https://en.wikipedia.org/wiki/Syensqo. Stage: Spun off from Solvay and listed on Euronext Brussels
+    (SYENS) on 2023-12-11. https://en.wikipedia.org/wiki/Syensqo Flags: over 1,000 employees; public company; HQ
+    outside region (Belgium); regional site recorded as an office (decision 28). Evidence: https://en.wikipedia.org/wiki/Syensqo
+    Region sources: cp-ga-2025. Confidence: high. Unresolved: syensqo.com returned 406. Augusta GA battery-material
+    (PVDF) expansion status not confirmed; Wikipedia only mentions an Augusta facility for EV battery materials.'
+  offices:
+  - place: Augusta, GA
+    kind: plant
+    source: https://georgia.org/press-release/syensqo-breaks-ground-new-ev-material-facility-augusta
+  - place: Alpharetta, GA
+    kind: office
+    source: https://georgia.org/press-release/syensqo-breaks-ground-new-ev-material-facility-augusta
+- id: tritium
+  name: Tritium
+  website: https://tritiumcharging.com
+  careers_url: null
+  hq: Brisbane, Australia
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - charging
+  - ev
+  stage: subsidiary
+  founded: 2001
+  headcount: null
+  climate:
+    tier: out
+    reason: DC fast EV chargers and, newly, an 800 VDC rectifier (GRID-FLEX) for data-center power. Data-center
+      equipment and computing are out (owner decision 13).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Exicom Tele-Systems HQ outside region regional site recorded as an office;
+      not independent.
+  notes: 'No job board found on the company''s site. Headcount note: Acquisition preserved over 300 jobs (Wikipedia);
+    Lebanon, TN plant was planned for 500 staff. Founded: https://en.wikipedia.org/wiki/Tritium_(company). Stage:
+    Declared insolvency April 2024 with over $500M debt; acquired by Exicom Tele-Systems (India) August 2024 (Wikipedia).
+    Flags: subsidiary of Exicom Tele-Systems; HQ outside region; regional site recorded as an office (decision 28).
+    Evidence: https://en.wikipedia.org/wiki/Tritium_(company) https://www.tritiumpower.com/ https://www.tritiumpower.com/about-us/
+    Region sources: e2-tn, cp-tn-2024, livability-tn, epb-ev. Confidence: high. Unresolved: tritiumcharging.com
+    now redirects to tritiumpower.com. Current status of the Lebanon, TN factory not found (Wikipedia lists it among
+    sites whose jobs the acquisition preserved). Earlier Nasdaq listing year not found.'
+  offices:
+  - place: Lebanon, TN
+    kind: plant
+    source: https://www.tritiumpower.com/locations/
+- id: turntide-technologies
+  name: Turntide Technologies
+  website: https://turntide.com
+  careers_url: null
+  hq: Sunnyvale, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - components
+  stage: null
+  founded: 2013
+  headcount:
+    value: 421
+    as_of: '2026-11-24'
+    source: Built In (https://builtin.com/company/turntide-technologies)
+  climate:
+    tier: core
+    reason: Axial flux electric motors and power electronics, electric propulsion units, hybrid systems, ePTO and
+      high-voltage LFP battery systems for rail.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 421 people (Built In, 2026-11-24); founded 2013.
+  notes: 'No job board found on the company''s site. Headcount note: Built In profile, undated and possibly stale.
+    Founded: https://builtin.com/company/turntide-technologies. Stage: Venture-backed; rounds not verified this
+    pass (Dealroom slugs 404). Flags: HQ possibly outside region (Built In says Sunnyvale, CA; own site names no
+    HQ, lists Alpharetta, GA office); product line has shifted to axial flux motors (switched-reluctance motors
+    in input not on current site); regional site recorded as an office (decision 28). Evidence: https://turntide.com/
+    https://builtin.com/company/turntide-technologies Region sources: bev. Confidence: medium. Unresolved: Current
+    HQ, funding stage, current headcount.'
+  offices:
+  - place: Alpharetta, GA
+    kind: office
+    source: https://turntide.com/

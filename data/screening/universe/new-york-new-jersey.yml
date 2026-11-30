@@ -784,6 +784,17 @@ companies:
   reason: 'Proposed in proposals-02-new-york-new-jersey.yml: enabling, startup out.'
   ats: null
   open_roles: null
+- name: EMR USA
+  website: https://emrgroup.com
+  hq: Warrington, United Kingdom
+  sources:
+  - inven-nj-ewaste
+  registry_id: emr-usa
+  decision: registry
+  reason: 'Proposed in proposals-02-new-york-new-jersey.yml: core, startup in. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
+  ats: null
+  open_roles: null
 - name: Energy Catalysis
   website: null
   hq: Bordentown, NJ
@@ -1298,6 +1309,17 @@ companies:
   registry_id: materium-technologies
   decision: registry
   reason: 'Proposed in proposals-02-new-york-new-jersey.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Mersen
+  website: https://www.mersen.us
+  hq: Courbevoie, France
+  sources:
+  - choosenj-clean-energy
+  registry_id: mersen
+  decision: registry
+  reason: 'Proposed in proposals-02-new-york-new-jersey.yml: core, startup out. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
   ats: null
   open_roles: null
 - name: Metal Light
@@ -2003,6 +2025,17 @@ companies:
   reason: 'Inferred: only 2009-2011 news found and no website.'
   ats: null
   open_roles: null
+- name: Southwire
+  website: https://www.southwire.com
+  hq: New Jersey
+  sources:
+  - njeda-osw-assessment
+  registry_id: southwire
+  decision: registry
+  reason: 'Proposed in proposals-02-new-york-new-jersey.yml: core, startup out. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
+  ats: null
+  open_roles: null
 - name: SSI Aeration
   website: https://ssiaeration.com
   hq: Poughkeepsie, NY
@@ -2090,6 +2123,17 @@ companies:
   registry_id: swind-power
   decision: registry
   reason: 'Proposed in proposals-02-new-york-new-jersey.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Taprogge America
+  website: https://taprogge.com
+  hq: Wetter
+  sources:
+  - inven-ny-water
+  registry_id: taprogge-america
+  decision: registry
+  reason: 'Proposed in proposals-02-new-york-new-jersey.yml: core, startup out. Headquartered elsewhere with a sourced
+    regional site (decision 28).'
   ats: null
   open_roles: null
 - name: TerraCycle
@@ -2364,10 +2408,6 @@ excluded:
   sources:
   - newlab-posts
   reason: Headquartered in Detroit, MI, outside the region; no main site in the region found.
-- name: EMR USA
-  sources:
-  - inven-nj-ewaste
-  reason: 'Headquartered outside the US (Warrington, United Kingdom; site: Camden); no main site in the region found.'
 - name: Fermi Energy
   sources:
   - activate-ny
@@ -2379,7 +2419,9 @@ excluded:
 - name: IceStone
   sources:
   - bny-tenants
-  reason: Production has moved from the Brooklyn Navy Yard to Georgia.
+  reason: 'Production has moved from the Brooklyn Navy Yard to Georgia. Decision 28 check (2026-11-29): its regional
+    site is closed or sold. Production moved from the Brooklyn Navy Yard to Georgia (no Georgia city named on the
+    home or contact page, so not added). Site still lists a 718 phone number but no Brooklyn address.'
 - name: LS Cable & System America
   sources:
   - njeda-osw-assessment
@@ -2389,10 +2431,6 @@ excluded:
   sources:
   - inven-nj-smart-grid
   reason: Its site gives Bethlehem, PA as headquarters.
-- name: Mersen
-  sources:
-  - choosenj-clean-energy
-  reason: Headquartered in Courbevoie, France; its New Jersey site was not confirmed.
 - name: NextGen Battery Technologies
   sources:
   - njeda-csit-seed-r1
@@ -2405,18 +2443,10 @@ excluded:
   sources:
   - builtin-nyc-greentech
   reason: Headquartered outside the US (Jerusalem, Israel); no main site in the region found.
-- name: Southwire
-  sources:
-  - njeda-osw-assessment
-  reason: Headquartered in Carrollton, GA; no main site in the region found.
 - name: Swft
   sources:
   - inven-ny-ev
   reason: Headquartered in Bloomington, MN, outside the region; no main site in the region found.
-- name: Taprogge America
-  sources:
-  - inven-ny-water
-  reason: 'Headquartered outside the US (Wetter (Ruhr), Germany; site: Farmingdal); no main site in the region found.'
 - name: Voltic
   sources:
   - yc
