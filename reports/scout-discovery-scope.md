@@ -81,7 +81,15 @@ Accelerators and lab programs to add:
 
 Cost: A2 has hit its usage limit twice in two days. Step 1 is a few days of A2's time. It is cheaper than another regional pass, since each list is read once.
 
-## 5. Owner decisions needed
+## 5. Owner decisions
+
+**Answered 2026-11-30** (PLAN.md decisions 30 to 32):
+1. Portfolio pass: yes, after the Southeast adjacent list, with a monthly re-read.
+2. SBIR from USAspending.gov: yes.
+3. SEC Form D: Eric will give a contact address. Not started until then.
+4. Search API: not asked yet. It comes after steps 1 to 3.
+
+The questions as put:
 
 1. **Run the national portfolio pass** (step 1), with a monthly re-read? Recommended.
 2. **SBIR awards from USAspending.gov.** sbir.gov blocks scripts, and our rule is to stop on a block. USAspending is a separate official government system built for programmatic use, publishing the same awards. Using it is not a workaround of a permission refusal, but it reaches data a site has refused us. Recommended yes, but only Eric can rule.
