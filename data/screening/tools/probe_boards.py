@@ -130,35 +130,82 @@ SUFFIX_WORDS = {"energy", "technologies", "technology", "power", "systems", "lab
                 "materials", "solutions", "enterprises", "aero", "aviation", "electric", "tech"}
 
 
+BLOCKED_FILE = Path(__file__).resolve().parent.parent / "blocked-sites.yml"
+MAX_REDIRECTS = 5
+
+
+def load_blocked(path: Path = BLOCKED_FILE) -> list[str]:
+    """Hosts (or host/path prefixes) in blocked-sites.yml: never fetched, subdomains included."""
+    if not path.exists():
+        return []
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return [str(site["host"]).lower().strip("/") for site in data.get("sites") or [] if site.get("host")]
+
+
+def blocked_entry(url: str, blocked: list[str]) -> str | None:
+    """The blocked-sites entry that covers this URL, if any."""
+    parts = urlsplit(url)
+    host = parts.netloc.lower().split(":")[0]
+    host_path = host + parts.path.lower()
+    for entry in blocked:
+        entry_host = entry.split("/")[0]
+        if "/" in entry:
+            if host_path.startswith(entry) or host_path.removeprefix("www.").startswith(entry):
+                return entry
+        elif host == entry_host or host.endswith("." + entry_host):
+            return entry
+    return None
+
+
 class Fetcher:
-    def __init__(self) -> None:
+    def __init__(self, blocked: list[str] | None = None) -> None:
+        # Redirects are followed by hand so that each hop is checked against the blocked list and never
+        # downgraded from https to http.
         self.client = httpx.Client(headers={"User-Agent": CLIENT_NAME, "Accept": "*/*"},
-                                   timeout=TIMEOUT, follow_redirects=True)
+                                   timeout=TIMEOUT, follow_redirects=False)
+        self.blocked = load_blocked() if blocked is None else blocked
         self.locks: dict[str, threading.Lock] = {}
         self.last: dict[str, float] = {}
         self.refused: dict[str, str] = {}
         self.guard = threading.Lock()
 
     def get(self, url: str) -> tuple[int | None, str, str]:
-        """Return (status, text, final_url). Status None means a network error."""
+        """Return (status, text, final_url). Status None means a network error or a fetch not made."""
+        for _ in range(MAX_REDIRECTS + 1):
+            status, text, final, location = self._get_one(url)
+            if status not in (301, 302, 303, 307, 308) or not location:
+                return status, text, final
+            target = urljoin(url, location)
+            if url.startswith("https://") and target.startswith("http://"):
+                return None, f"skipped: redirect from https to http ({target})", url
+            url = target
+        return None, "skipped: too many redirects", url
+
+    def _get_one(self, url: str) -> tuple[int | None, str, str, str | None]:
         host = urlsplit(url).netloc.lower()
+        entry = blocked_entry(url, self.blocked)
+        if entry:
+            return None, f"skipped: on the blocked-sites list ({entry})", url, None
         with self.guard:
             lock = self.locks.setdefault(host, threading.Lock())
         with lock:
             if host in self.refused:
-                return None, f"skipped: host refused earlier ({self.refused[host]})", url
+                return None, f"skipped: host refused earlier ({self.refused[host]})", url, None
             wait = self.last.get(host, 0) + MIN_GAP - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
+            location = None
             try:
                 response = self.client.get(url)
                 status, text, final = response.status_code, response.text, str(response.url)
+                location = response.headers.get("location")
             except Exception as error:  # network errors are data here, not failures
                 status, text, final = None, f"error: {type(error).__name__}: {error}"[:200], url
             self.last[host] = time.monotonic()
             if status in (401, 403, 429):
                 self.refused[host] = f"HTTP {status} on {url}"
-            return status, text, final
+            return status, text, final, location
 
 
 def clean(text: str) -> str:

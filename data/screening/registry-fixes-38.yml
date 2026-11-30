@@ -1,0 +1,17 @@
+# Registry fixes 38: Holcim US's Ravena quarry (supervisor, 2026-11-30). Written by workstream A2.
+# Found in the NY metro and New Jersey adjacent pass: the NY DEC Mined Land Permits dataset (official open data on
+# data.ny.gov) lists the Ravena Quarry, mine 40032, Town of Coeymans, Albany County, limestone, status active, with
+# permittee Holcim (US) Inc. Decision 28: a sourced regional site becomes an office (`kind: offices`, full list).
+# holcim-us had no offices on main (checked 2026-11-30), so the list is this one site.
+
+fixes:
+- id: holcim-us
+  name: Holcim US
+  kind: offices
+  offices:
+  - place: Coeymans, NY
+    kind: site
+    source: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40032
+  reason: NY DEC lists the Ravena Quarry (mine 40032, Coeymans, Albany County, limestone, active) under permittee
+    Holcim (US) Inc.; Holcim's North American business now operates as Amrize.
+  checked: '2026-11-30'

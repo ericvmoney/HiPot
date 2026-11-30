@@ -1,0 +1,4231 @@
+# Proposals 02 (the New York metro area and New Jersey (adjacent categories)): new companies for the registry, from workstream A2.
+# Same shape as companies.yml. Every entry is a proposal: climate.basis 'agent', approved false.
+# Startup test (agreed 2026-11-24): independent of any company at or over 4,000 people; under
+# 4,000 people (up to 5,000 with tolerance; included when no figure exists); and at least one
+# growth sign (founded within 15 years, an equity raise within 5 years, or public under 5 years).
+# read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards.
+
+registry_version: 0
+status: final
+companies:
+- id: 110-sand-company
+  name: 110 Sand Company
+  website: null
+  careers_url: null
+  hq: Suffolk County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a mine in the Town of Huntington, Suffolk County, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists mine ''110 Sand Co.'' (mine 10001, Huntington, Suffolk County, status A, permit end 2025-09-22) with permittee
+    West Hills Silica Sand Mining Corp; no website checked; identified by state (DEC) mine record; Broad Hollow
+    Estates site from MSHA not found in DEC. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=10001
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount;
+    relation between 110 Sand Company and permittee West Hills Silica Sand Mining Corp; DEC permit end date has
+    passed.'
+  categories:
+  - mining
+- id: advanced-acoustic-concepts
+  name: Advanced Acoustic Concepts
+  website: https://www.aac-ny.com
+  careers_url: null
+  hq: Hauppauge, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount:
+    value: 200
+    as_of: '2022-07-28'
+    source: Defense News (https://defensenews.com/industry/2022/07/28/thales-announces-new-deal-to-bolster-foothold-in-us-defense-market)
+  climate:
+    tier: out
+    reason: 'Sonar and undersea warfare systems for the U.S. Navy: anti-submarine warfare, mine countermeasures,
+      sonar signal processing and acoustic training systems. Adjacent (Defense), not clean tech under the rubric
+      (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 200 people (Defense News, 2022-07-28). Owned by Thales Defense & Security; not independent.
+  notes: 'No board found: robots.txt asks automated clients to stay out; site not read. Headcount note: ''more than
+    200 employees'' (Defense News, 2022-07-28); lower bound used. Stage: Defense News, 2022-07-28: Thales Defense
+    and Security ''has acquired full ownership of Advanced Acoustic Concepts'', previously a Thales and Leonardo
+    DRS joint venture. Flags: Own site aac-ny.com not readable (TLS internal error). Hauppauge is from the 2011
+    article; no newer page confirming the town was read. Thales''s own press release page came back empty; navalnews.com
+    answered 403. Subsidiary of Thales Defense & Security (Thales group). Has Maryland and Pennsylvania fa. Evidence:
+    https://defensenews.com/industry/2022/07/28/thales-announces-new-deal-to-bolster-foothold-in-us-defense-market
+    (2022-07-28: full ownership by Thales Defense and Security; more than 200 employees; about $80M revenue in 2021;
+    undersea warfare technology) https://www.militaryaerospace.com/defense-executive/article/16716357/drs-sonar-systems-beefs-up-undersea-warfare-technology-expertise-with-acquisition-of-advanced-acoustic-concepts
+    (2011-01-11: AAC of Hauppauge, N.Y.; sonar systems, signal processing, acoustic training systems) https://www.marinetechnologynews.com/news/advanced-acoustic-concepts-selects-615536
+    (2021-11-30: based in New York, facilities in Maryland and Pennsylvania) Region sources: sbu-spir. Confidence:
+    low.'
+  categories:
+  - defense
+- id: aerco
+  name: AERCO
+  website: https://www.aerco.com
+  careers_url: null
+  hq: Blauvelt, NY
+  ats:
+    type: workday
+    board: wattswater
+  read: manual
+  sectors: []
+  stage: subsidiary
+  founded: 1949
+  headcount: null
+  climate:
+    tier: out
+    reason: Commercial and industrial condensing boilers, electric and electrode boilers, and high-efficiency water
+      heaters. Adjacent (Combustion, oil and gas), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Watts Water corporate HQ in Blauvelt; not independent.
+  notes: 'Board workday:wattswater.wd5.myworkdayjobs.com/External seen 2026-11-30, linked from the company''s own
+    site: role count not read (no public feed). Founded: https://www.aerco.com/our-story/about-aerco. Stage: A member
+    of the Watts family (Watts Water); acquisition year not stated (https://www.aerco.com/). Flags: subsidiary of
+    Watts Water; corporate HQ in Blauvelt, NY since 2011: 163,000 sq ft with a 12,000 sq ft engineering lab; fuel
+    type (natural gas) not stated on pages read; also sells electric boilers. Evidence: https://www.aerco.com/ https://www.aerco.com/our-story/about-aerco
+    Region sources: own-site-checks. Confidence: high. Unresolved: Headcount, year Watts acquired it.'
+  categories:
+  - oil-gas
+- id: aerodefense
+  name: AeroDefense
+  website: https://www.aerodefense.tech
+  careers_url: null
+  hq: Oceanport, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2015
+  headcount: null
+  climate:
+    tier: out
+    reason: 'AirWarden drone detection: Remote ID receivers and RF spectrum sensors, with tracking, alert and reporting
+      software. Adjacent (Defense, Autonomy and robotics), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2015.
+  notes: 'No job board found on the company''s site. Founded: https://aerodefense.tech/about. Stage: Not found.
+    Flags: counter-UAS detection; customers include stadiums, universities, prisons, law enforcement and military
+    installations (three US Air Force contracts listed); defense not clearly the main business; hardware sensors
+    plus software; address on own site: 1000 Sanger Ave, Suite 18, Oceanport, NJ 07757. Evidence: https://aerodefense.tech
+    https://aerodefense.tech/about Region sources: beststartup-nj-drones. Confidence: medium. Unresolved: headcount,
+    funding (Dealroom slug aerodefense 404)'
+  categories:
+  - autonomy-robotics
+  - defense
+- id: aescape
+  name: Aescape
+  website: https://www.aescape.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: ashby
+    board: aescape
+  read: auto
+  sectors: []
+  stage: null
+  founded: 2017
+  headcount:
+    value: 86
+    as_of: '2026-11-24'
+    source: Dealroom; undated, so as_of is the day it was read (https://dealroom.co/companies/aescape)
+  climate:
+    tier: out
+    reason: Robotic massage system (physical AI and robotics for body therapy) offered at 150+ partner locations.
+      Adjacent (Autonomy and robotics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 86 people (Dealroom; undated, so as_of is the day it was read, 2026-11-24); founded 2017.
+  notes: 'Board ashby:aescape seen 2026-11-30, linked from the company''s own site: 6 open roles, 3 US-remote. Headcount
+    note: Dealroom figure 86 (band under 100); undated Founded: https://dealroom.co/companies/aescape. Stage: Late-stage
+    VC round, $83M, March 2025, $332M valuation, investors include Valor Equity Partners, per Dealroom; Series letter
+    not given, so not marked late Flags: builds robots but sells sessions through gyms, spas and wellness centers
+    (service model); own site gives no address; New York City per Dealroom. Evidence: https://www.aescape.com/ https://www.aescape.com/about
+    https://dealroom.co/companies/aescape Region sources: nycrobotics-ecosystem. Confidence: medium. Unresolved:
+    street address; round letter'
+  categories:
+  - autonomy-robotics
+- id: air-industries-group
+  name: Air Industries Group
+  website: https://www.airindustriesgroup.com
+  careers_url: null
+  hq: Bay Shore, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 1941
+  headcount:
+    value: 160
+    as_of: '2026-03-07'
+    source: Form 10-K (https://www.sec.gov/Archives/edgar/data/1009891/000121390026035731/ea0282298-10k_airindustries.htm)
+  climate:
+    tier: out
+    reason: 'Precision aerospace and defense assemblies and components: landing gear, arresting gear, engine mounts,
+      flight controls, jet engine components. Defense is its main business (owner ruling A3).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 160 people (Form 10-K, 2026-03-07); public, with a listing or offering reported in 2026.
+  notes: 'No job board found on the company''s site. Founded: https://www.sec.gov/Archives/edgar/data/1009891/000121390026035731/ea0282298-10k_airindustries.htm.
+    Stage: NYSE American: AIRI (10-K filed 2026-03-27). Listing year not found. Flags: defense is main business:
+    military end-use was about 58.3% of 2025 net sales (69.9% in 2024); subsidiaries Air Industries Machining, Nassau
+    Tool Works and Sterling Engineering; manufacturing centers on Long Island, NY and in Barkhamsted, CT (CT is
+    outside the region); HQ 1460 Fifth Avenue, Bay Shore. Evidence: https://www.airindustriesgroup.com/ https://www.sec.gov/Archives/edgar/data/1009891/000121390026035731/ea0282298-10k_airindustries.htm
+    Region sources: sbu-spir, addapt-members. Confidence: high. Unresolved: listing year'
+  categories:
+  - aerospace-space
+  - defense
+- id: amag-consulting
+  name: AMAG Consulting
+  website: https://amagnm.com
+  careers_url: null
+  hq: Schenectady, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Nanometrology calibration wafers and chips (AMAG7 and AMAG6 line-space and high-aspect-ratio hole structures)
+      and SimuSEM SEM-image simulation software. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: The company behind the brand is AMAG Consulting, LLC.
+    It sells physical test and calibration wafers plus software. The address is a mailing address (Schenectady,
+    Albany area); no fab or plant is named. A supplier directory gives founded 2019 and 1-10 employees, but the
+    company''s own pages do not. It. Evidence: https://amagnm.com (legal name AMAG Consulting, LLC in the footer;
+    calibration wafers and chips patterned with the AMAG7 reticle; SimuSEM software) https://amagnm.com/pages/contact
+    (mailing address: 221 Featherwood Court, Schenectady, NY 12303) https://leansupplai.com/suppliers/22571 (supplier
+    directory: founded 2019, 1-10 employees, Schenectady; third-party, not confirmed by the company) Region sources:
+    ceg-flyer-2024. Confidence: low.'
+  categories:
+  - semis-electronics
+- id: amd
+  name: AMD
+  website: https://www.amd.com
+  careers_url: null
+  hq: Santa Clara, CA
+  ats:
+    type: icims
+    board: internal-amd
+  read: manual
+  sectors: []
+  stage: public
+  founded: 1969
+  headcount:
+    value: 31000
+    as_of: '2025-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/AMD)
+  climate:
+    tier: out
+    reason: Processors, GPUs and data-center chips. Data-center equipment and computing are out (owner decision
+      13).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '31,000 people (Wikipedia, 2025-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'Board icims:internal-amd seen 2026-11-30, linked from the company''s own site: role count not read (no
+    public feed). Headcount note: Wikipedia infobox ''c. 31,000 (2025)''; year only, so first day of it Founded:
+    https://en.wikipedia.org/wiki/AMD. Stage: Nasdaq: AMD; went public in September 1972 and debuted on the NYSE
+    in 1979 (Wikipedia) Flags: over 1,000 employees; HQ outside region; regional site: Fishkill, NY (https://www.governor.ny.gov/news/governor-hochul-announces-establishment-world-class-amd-design-centers-new-york-state):
+    research and design center at Westgate Business Park, Village of Fishkill, Dutchess County, opened 2023, for
+    design and validation of mixed-signal ICs and processor packaging; a design office, not a plant; second NY site
+    in Monroe County (Rochester area, outside region); up to 165 new jobs committed across both NY sites by 2025;
+    own locations page timed out; Poughkeepsie R&D site appears only in search results; regional site recorded as
+    an office (decision 28). Evidence: https://www.governor.ny.gov/news/governor-hochul-announces-establishment-world-class-amd-design-centers-new-york-state
+    https://en.wikipedia.org/wiki/AMD Region sources: thinkdutchess. Confidence: high. Unresolved: current headcount
+    at Fishkill'
+  categories:
+  - data-centers
+  - semis-electronics
+  offices:
+  - place: Fishkill, NY
+    kind: lab
+    source: https://www.governor.ny.gov/news/governor-hochul-announces-establishment-world-class-amd-design-centers-new-york-state
+- id: american-aerospace-controls
+  name: American Aerospace Controls
+  website: https://www.a-a-c.com
+  careers_url: null
+  hq: Farmingdale, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1965
+  headcount: null
+  climate:
+    tier: out
+    reason: Standard and custom electrical transducers (AC and DC current, voltage, frequency), current shunts and
+      pressure sensors. Adjacent (Aerospace and space, Semiconductors and electronics), not clean tech under the
+      rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1965 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.a-a-c.com/. Stage: Private, no venture
+    rounds: ''privately-held, 100% woman-owned small business'' (own site) Flags: address 570 Smith Street, Farmingdale
+    NY 11735. Evidence: https://www.a-a-c.com/ Region sources: addapt-members. Confidence: high. Unresolved: headcount'
+  categories:
+  - aerospace-space
+  - semis-electronics
+- id: american-autowire
+  name: American Autowire
+  website: https://www.americanautowire.com
+  careers_url: null
+  hq: Bellmawr, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Wiring harnesses and kits for classic, restoration and custom vehicles, hand-built at its Southern New
+      Jersey facility. Adjacent (Automotive), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds found. Flags: parts supplier
+    (aftermarket); makes harnesses in NJ. Evidence: https://www.americanautowire.com/ Region sources: inven-nj-autoparts.
+    Confidence: medium. Unresolved: Exact city, founded year, headcount, ownership.'
+  categories:
+  - automotive
+- id: american-technical-ceramics
+  name: American Technical Ceramics
+  website: https://rfs.kyocera-avx.com
+  careers_url: null
+  hq: Fountain Inn, SC
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: RF, microwave and millimeter-wave ceramic multilayer and single-layer capacitors and custom thin-film
+      circuits. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by KYOCERA AVX; not independent.
+  notes: 'No job board found on the company''s site. Headcount note: parent KYOCERA AVX says it employs more than
+    15,000 (https://www.kyocera-avx.com/about/) Stage: AVX agreed on June 18, 2007 to acquire ATC for $24.75 per
+    share in cash, about $231 million; ATC went public in 1986 and traded on AMEX as AMK (https://www.sec.gov/Archives/edgar/data/766430/000095013607004229/file2.htm).
+    KYOCERA AVX timeline: 2007 ''AVX acquires American Technical Ceramics (ATC)''; AVX became a wholly owned Kyocera
+    subsidiary in 2020 (https://www.kyocera-avx.com/about/) Flags: subsidiary of KYOCERA AVX (Kyocera); over 1,000
+    employees (parent); regional site: Long Island, NY (https://rfs.kyocera-avx.com/careers says NY positions are
+    on Long Island); ATC was headquartered in Huntington Station, NY per the 2007 release; the regional operation
+    is the ATC unit''s own base (with Jacksonville, FL), not the parent''s HQ; current Huntington Station street
+    address not shown on a page read; regional site recorded as an office (decision 28). Evidence: https://rfs.kyocera-avx.com/careers
+    https://www.sec.gov/Archives/edgar/data/766430/000095013607004229/file2.htm https://www.kyocera-avx.com/about/
+    Region sources: stonybrook-spir. Confidence: medium. Unresolved: founded year (1966 only in search results),
+    unit headcount'
+  categories:
+  - semis-electronics
+  offices:
+  - place: Long Island, NY
+    kind: site
+    source: https://rfs.kyocera-avx.com/careers
+- id: asbury-advanced-materials
+  name: Asbury Advanced Materials
+  website: https://www.asbury.com
+  careers_url: null
+  hq: Asbury, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1895
+  headcount: null
+  climate:
+    tier: out
+    reason: Natural and synthetic graphite, cokes, coals and other carbons, foundry supplies, coatings, graphene,
+      lubricant additives and alloys for industrial uses. Adjacent (Mining and exploration), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1895 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: No company figure found. MSHA lists the Asbury
+    Plant (operator Asbury Graphite Mills Inc, Hunterdon County) with 53 employees. Founded: https://www.asbury.com/about-us/locations/.
+    Stage: Private, family-led for four generations per own site; no venture rounds found. Flags: processor, not
+    a confirmed miner: own site describes sourcing, manufacturing and distribution and names no mine; MSHA lists
+    its Asbury, NJ plant under graphite; HQ 405 Old Main St, Asbury, NJ; R&D center in South Plainfield, NJ; plants
+    in MI, LA, NC, PA, Canada, Mexico, Germany, Netherlands, China and Sri Lanka (own locations page). Evidence:
+    https://www.asbury.com https://www.asbury.com/about-us/locations/ https://minesnearme.com/mine/msha/2800956
+    (secondary: a third-party copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high.
+    Unresolved: Headcount; whether any group company (for example in Sri Lanka) runs a mine was not checked.'
+  categories:
+  - mining
+- id: ashwin-ushas
+  name: Ashwin-Ushas
+  website: https://ashwin-ushas.com
+  careers_url: null
+  hq: Marlboro, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1992
+  headcount: null
+  climate:
+    tier: out
+    reason: Infrared electrochromic skins for spacecraft thermal control and camouflage, electro-osmotic membranes,
+      ionic-liquid Li-ion batteries, gas and chemical sensors, electrochromic eyewear and a potentiostat instrument.
+      Adjacent (Defense, Aerospace and space), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1992 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://ashwin-ushas.com/about. Stage: Not stated;
+    founded 1992 as a research company; appears private, no venture rounds found. Flags: largely contract R&D for
+    government clients (own site lists DoD, NASA and DOE as clients); unclear how much is product sales; defense
+    appears a main client, together with NASA and DOE; address on own site: 2 Timber Lane, Unit 301, Marlboro, NJ
+    07746. Evidence: https://ashwin-ushas.com https://ashwin-ushas.com/about Region sources: beststartup-nj-aero.
+    Confidence: medium. Unresolved: headcount, ownership, share of revenue from products vs research contracts'
+  categories:
+  - aerospace-space
+  - defense
+- id: ausco
+  name: Ausco
+  website: https://www.auscoinc.com
+  careers_url: null
+  hq: Farmingdale, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1957
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Miniature fluid control components and systems: valves, manifolds and hydraulic systems, built to specification.
+      Adjacent (Aerospace and space), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1957 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.auscoinc.com/. Stage: Private, no venture
+    rounds: ''privately owned company'' (own site) Flags: single 85,000 sq ft facility at 425 Smith Street, Farmingdale
+    NY 11735 (design, manufacturing, test); footer credits GWP Inc.; relationship not stated (possibly the web developer).
+    Evidence: https://www.auscoinc.com/ https://www.auscoinc.com/about Region sources: addapt-members. Confidence:
+    high. Unresolved: headcount'
+  categories:
+  - aerospace-space
+- id: braen-stone
+  name: Braen Stone
+  website: https://www.braenstone.com
+  careers_url: null
+  hq: Haledon, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - buildings
+  stage: null
+  founded: 1904
+  headcount: null
+  climate:
+    tier: out
+    reason: Aggregates (crushed granite and limestone, concrete sand, fill), recycled materials, hot mix asphalt
+      and rock salt from quarries in northern New Jersey. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1904 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: No company figure found. MSHA mine employment:
+    Braen Stone of Sparta (operator Braen Royalties, LLC) 31. Founded: https://braenstone.com. Stage: Private, no
+    venture rounds found; own site mentions its founder''s values ''almost 120 years ago'' but names no owners.
+    Flags: mining operator: runs operating quarries (''FOB at five quarries''; Sparta, NJ quarry on MSHA); HQ inferred:
+    own site gives Haledon, NJ as the PO box and main phone line, but names no headquarters; locations: Haledon,
+    Ringwood, Franklin, Sparta NJ and Whitehall, NY (Whitehall is upstate, outside the region); MSHA operator Braen
+    Aggregates LLC (from input) not checked. Evidence: https://braenstone.com https://braenstone.com/contact/ https://minesnearme.com/mine/msha/2800019
+    (secondary: a third-party copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high.
+    Unresolved: Exact HQ street address; headcount; owners.'
+  categories:
+  - mining
+- id: brick-wall-corp
+  name: Brick-Wall Corp
+  website: null
+  careers_url: null
+  hq: Lacey Township, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - industrial-heat
+  stage: subsidiary
+  founded: null
+  headcount:
+    value: 10
+    as_of: '2026-01-01'
+    source: MSHA via minesnearme.com (https://minesnearme.com/mine/msha/2800480)
+  climate:
+    tier: out
+    reason: Asphalt manufacturing, construction and demolition recycling, and sand and gravel mining (washed sand
+      certified for precast concrete) in Lacey Township, NJ. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 10 people (MSHA via minesnearme.com, 2026-01-01). Owned by The Hesse Companies; not independent.
+  notes: 'No job board found on the company''s site. Headcount note: MSHA-reported employment at Plant #2 (Forked
+    River) only; mirror page undated (2026 copyright), as_of is year only. Stage: Division of The Hesse Companies
+    (Atlantic Highlands, NJ), per http://www.thehessecompanies.com/company/brickwall/ (brickwallcorp.com redirects
+    there); parent tagline ''Building New Jersey''s Infrastructure Since 1908''. Flags: subsidiary of The Hesse
+    Companies (parent office Atlantic Highlands, NJ); mining operator: runs an operating sand and gravel pit (Plant
+    #2, Forked River, MSHA 2800480, active); also an asphalt producer and NJDEP Class B recycling facility. Evidence:
+    http://www.thehessecompanies.com/company/brickwall/ https://minesnearme.com/mine/msha/2800480 (secondary: a
+    third-party copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high. Unresolved: Founding
+    year of Brick-Wall itself; company headcount.'
+  categories:
+  - mining
+- id: callahan-and-nannini-quarry
+  name: Callahan & Nannini Quarry
+  website: null
+  careers_url: null
+  hq: Orange County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Crushed stone from a gneiss quarry at Blooming Grove, Orange County, NY. Mine operators are out (owner
+      ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Callahan & Nannini Quarry Inc''s Callahan & Nannini Quarry (mine 30081, Blooming Grove, Orange County,
+    gneiss, status A, modified 2026-02-04); no website checked; identified by state (DEC) mine record; DEC name
+    is Callahan & Nannini Quarry Inc and commodity gneiss, not shale as in the input. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30081
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: callanan-industries
+  name: Callanan Industries
+  website: https://www.callanan.com
+  careers_url: null
+  hq: Albany, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: subsidiary
+  founded: 1883
+  headcount: null
+  climate:
+    tier: out
+    reason: Aggregates, asphalt, asphalt emulsion and ready-mix concrete, plus highway paving construction, across
+      New York State. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by CRH; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://www.callanan.com/about-us/history. Stage:
+    Bought by Oldcastle, Inc. (a CRH subsidiary) in 1985; since 2018 ''A CRH Company'' under CRH Americas Materials
+    (own history page). Flags: subsidiary of CRH (via Oldcastle / CRH Americas Materials); Albany corporate office
+    is the subsidiary''s own HQ; mining operator: operating quarries; DEC lists South Bethlehem Quarry (mine 40033,
+    Coeymans, Albany County, limestone, status A), Cordell Road Sand Pit (Colonie, Albany County), Wynantskill Pit
+    and Cropseyville quarries (Rensselaer County); also quarries outside region (Kingston/Ulster, Sullivan, Madison,
+    Montgomery, Monroe counties); also a paving contractor. Evidence: https://www.callanan.com/ https://www.callanan.com/about-us/history
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40033 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40506
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40019 Region sources: minesnearme-ny. Confidence:
+    high. Unresolved: Street address of Albany office; headcount.'
+  categories:
+  - mining
+- id: chemprene
+  name: Chemprene
+  website: https://www.chemprene.com
+  careers_url: null
+  hq: Beacon, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1950
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Rubber-coated textiles: lightweight conveyor belting, coated fabrics, molded diaphragms (including
+      automotive) and precision molded products. Adjacent (Automotive, Advanced manufacturing), not clean tech under
+      the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by AMMEGA Group parts supplier; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://www.chemprene.com/. Stage: Member of AMMEGA
+    Group (https://www.chemprene.com/quality/). Flags: subsidiary of AMMEGA Group; parts supplier (automotive diaphragms
+    are one line among several); Beacon is in Dutchess County (in region); 483 Fishkill Ave is its only address
+    shown. Evidence: https://www.chemprene.com/ https://www.chemprene.com/quality/ Region sources: coi-directory-2026.
+    Confidence: high. Unresolved: Headcount; whether Beacon is AMMEGA''s own regional HQ or only a plant (it is
+    the only site shown).'
+  categories:
+  - advanced-manufacturing
+  - automotive
+- id: chip-scan
+  name: Chip Scan
+  website: https://www.chipscan.us
+  careers_url: null
+  hq: Rockaway Beach, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2014
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Microelectronics hardware assurance: the ESPY hardware appliance, YOLO OT cybersecurity software, Deep
+      Lift FPGA/ASIC reverse engineering, plus anti-tamper, red-teaming and modernization services. Adjacent (Semiconductors
+      and electronics, Defense), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2014.
+  notes: 'No job board found on the company''s site. Founded: https://chipscan.us/about. Stage: funded through DoD
+    SBIR contracts (first in 2014, Phase 2 in 2016), a 2018 prime contract and a 2022 contract vehicle; no venture
+    rounds found Flags: defense appears to be the main business: DoD-focused, DMEA-accredited Trusted Supplier,
+    Navy and AFRL agreements (not stated in those words); partly software and services firm (engineering services);
+    one hardware appliance; HQ 88-08 Rockaway Beach Blvd, Ste. 205, Rockaway Beach, NY 11693 (Queens). Evidence:
+    https://chipscan.us/ https://chipscan.us/about Region sources: nordtech-members. Confidence: medium. Unresolved:
+    headcount; share of revenue from hardware'
+  categories:
+  - defense
+  - semis-electronics
+- id: ciena
+  name: Ciena
+  website: https://www.ciena.com/products/interconnects/optics-for-co-packaged-applications
+  careers_url: null
+  hq: Hanover, MD
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 2020
+  headcount:
+    value: 50
+    as_of: '2025-09-01'
+    source: Ciena press release (SEC 8-K exhibit) (https://www.sec.gov/Archives/edgar/data/936395/000162828025042266/a250922pressrelease.htm)
+  climate:
+    tier: out
+    reason: Ultra-compact, low-power co-packaged and near-packaged optics modules (up to 6.4 Tb/s) and active electrical
+      copper cables for AI data-center interconnects. Data-center equipment and computing are out (owner decision
+      13).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 50 people (Ciena press release (SEC 8-K exhibit), 2025-09-01). Owned by Ciena; not independent.
+  notes: 'No board found: site refused automated client (HTTP 403 on robots.txt); site not read. Headcount note:
+    release says the deal adds ''50+ talented engineers''; month only (September 2025), so first day of it; total
+    Nubis headcount not stated; Dealroom band <100 Founded: https://dealroom.co/companies/nubis-communications.
+    Stage: Ciena agreed in September 2025 to buy Nubis for $270 million in cash, expected to close in Ciena''s fiscal
+    Q4 2025 (https://www.sec.gov/Archives/edgar/data/936395/000162828025042266/a250922pressrelease.htm); closing
+    on October 7, 2025 appears only in search results. Before that Nubis raised $10-50M (Series A2, Series B investors
+    per Dealroom) Flags: acquired by Ciena (public; Hanover, MD HQ is from the input, ciena.com is blocked and was
+    not fetched); regional site: New Providence, NJ (https://www.sec.gov/Archives/edgar/data/936395/000162828025042266/a250922pressrelease.htm):
+    Nubis was ''headquartered in New Providence, New Jersey'' at the 2025 announcement; whether the site continues
+    under Ciena is not shown; main customers are data centers (AI workloads); input note said Springfield, NJ; the
+    release says New Providence; regional site recorded as an office (decision 28). Evidence: https://www.sec.gov/Archives/edgar/data/936395/000162828025042266/a250922pressrelease.htm
+    https://dealroom.co/companies/nubis-communications Region sources: photonics-engine. Confidence: medium. Unresolved:
+    closing date confirmed only in search results; current status of the New Jersey site'
+  categories:
+  - data-centers
+  - semis-electronics
+  offices:
+  - place: New Providence, NJ
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/936395/000162828025042266/a250922pressrelease.htm
+- id: clayton-companies
+  name: Clayton Companies
+  website: https://claytonco.com
+  careers_url: null
+  hq: Lakewood, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: 1951
+  headcount: null
+  climate:
+    tier: out
+    reason: Ready-mix concrete and sand, gravel and stone aggregates; Clayton Sand Company runs three hydraulic
+      dredge sand mines. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1951 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: No company figure found; own site cites a fleet
+    of over 200 concrete mixers. MSHA mine employment: Jackson Plant (operator Clayton Sand Company) 14. Founded:
+    http://claytonco.com/. Stage: Private ''Clayton family of companies''; no venture rounds found. Flags: mining
+    operator: runs three dredge sand mines (MSHA: Jackson Plant and Clayton Sand-Lacey Plant, Ocean County; Woodland
+    Plant, Burlington County, operator not read); HQ is a PO box in Lakewood, NJ only; mainly a ready-mix concrete
+    producer (nine ready-mix plants). Evidence: http://claytonco.com/ https://minesnearme.com/mine/msha/2800547
+    (secondary: a third-party copy of MSHA data, decision 29) https://minesnearme.com/new-jersey/ocean (secondary:
+    a third-party copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high. Unresolved:
+    HQ street address (locations page 404); headcount.'
+  categories:
+  - mining
+- id: cohesive-robotics
+  name: Cohesive Robotics
+  website: https://cohesiverobotics.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Turnkey robotic workcells for surface finishing and welding in high-mix manufacturing, run by its Argus
+      OS software; also contract finishing services. Adjacent (Autonomy and robotics, Advanced manufacturing), not
+      clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: $350K, March 2026, round type undisclosed; investors
+    Techstars and FuzeHub, per VCBacked (https://www.vcbacked.co/company/cohesive-robotics) Flags: also sells contract
+    finishing services alongside its workcells; own site gives no city; Brooklyn per VCBacked; Brooklyn Navy Yard
+    Building 240 per input tenant page. Evidence: https://www.cohesiverobotics.com/ https://www.vcbacked.co/company/cohesive-robotics
+    Region sources: bny-tenants. Confidence: medium. Unresolved: founded (own site copyright 2022-2026 only); headcount;
+    Dealroom profile not found (404)'
+  categories:
+  - advanced-manufacturing
+  - autonomy-robotics
+- id: control-instruments-corporation
+  name: Control Instruments Corporation
+  website: https://www.controlinstruments.com
+  careers_url: null
+  hq: Fairfield, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1969
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Gas detection and solvent vapor monitoring: flammability (LEL) analyzers, BTU analyzers, flammable
+      gas and oxygen monitors, infrared process analyzers. Adjacent (Combustion, oil and gas), not clean tech under
+      the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1969 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.controlinstruments.com/about-us. Stage:
+    Private, no venture rounds found; ownership not stated. Flags: oil and gas is one application area among printing,
+    coating, packaging, semiconductor, pharmaceutical and chemical; says all products are made in its own facility
+    (location not named; Fairfield is its address). Evidence: https://www.controlinstruments.com/ https://www.controlinstruments.com/about-us
+    Region sources: njmep-minj. Confidence: high. Unresolved: Headcount, ownership.'
+  categories:
+  - oil-gas
+- id: cpi-aerostructures
+  name: CPI Aerostructures
+  website: https://www.cpiaero.com
+  careers_url: null
+  hq: Edgewood, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - electric-aviation
+  stage: public
+  founded: 1980
+  headcount:
+    value: 192
+    as_of: '2025-12-31'
+    source: Form 10-K (https://www.sec.gov/Archives/edgar/data/889348/000199937126007357/cvu-10k_123125.htm)
+  climate:
+    tier: out
+    reason: 'Aircraft structures and systems: wing structures, inlets and nacelles, pods, secondary structures,
+      kitting, welding and MRO. Defense is its main business (owner ruling A3).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 192 people (Form 10-K, 2025-12-31); public, with a listing or offering reported in 2026.
+  notes: 'No job board found on the company''s site. Headcount note: full-time employees; 212 at 2024-12-31 Founded:
+    https://www.cpiaero.com/our-history. Stage: NYSE American: CVU. Publicly traded since the 1990s (Nasdaq); listed
+    on the American Stock Exchange on September 5, 2000 (10-K filed 2026-03-31) Flags: defense is main business:
+    80% of 2025 revenue from defense prime subcontracts plus 11% direct government sales; part of the business is
+    MRO and kitting services, but mainly a structures manufacturer; HQ 91 Heartland Blvd, Edgewood NY 11717. Evidence:
+    https://www.cpiaero.com/ https://www.cpiaero.com/our-history https://investors.cpiaero.com/events-and-presentations/news/news-details/2026/CPI-Aerostructures-Reports-Third-Quarter-and-Nine-Month-2026-Results/default.aspx
+    https://www.sec.gov/Archives/edgar/data/889348/000199937126007357/cvu-10k_123125.htm Region sources: addapt-members.
+    Confidence: high. Unresolved: exact first listing year in the 1990s'
+  categories:
+  - aerospace-space
+  - defense
+- id: cranesville-block
+  name: Cranesville Block
+  website: https://www.cranesville.com
+  careers_url: null
+  hq: Amsterdam, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: 1947
+  headcount: null
+  climate:
+    tier: out
+    reason: Ready-mix concrete, concrete block, precast, sand, stone and wall systems from over 25 plants across
+      New York State. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1947 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.cranesville.com/ourstory. Stage: Private,
+    no venture rounds; ''remains family owned and operated'' (own site). Flags: HQ outside region (1250 Riverfront
+    Center, Amsterdam, Montgomery County); regional site: Hudson Valley Sand and Stone mine, Moreau, Saratoga County,
+    NY (DEC mine 50039, Cranesville Aggregate Companies Inc, status A) (https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50039);
+    regional site: Van Buren Bank, Fox Farm Bank and Plant 5 pits, Glenville, Schenectady County, NY (DEC mines
+    40093, 40452, 40150) (https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40150); regional site: concrete
+    plants at Albany, Scotia, Fishkill, Poughkeepsie and Rock Tavern (https://www.cranesville.com/locations); mining
+    operator: operating sand and gravel pits; mainly a concrete producer. Evidence: https://www.cranesville.com/
+    https://www.cranesville.com/ourstory https://www.cranesville.com/locations https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50039
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40093 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40452
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Headcount.'
+  categories:
+  - mining
+- id: crye-precision
+  name: Crye Precision
+  website: https://www.cryeprecision.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Combat uniforms, armor vests, outerwear, headborne systems, belts, packs and pouches, made in the USA.
+      Adjacent (Defense), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Ownership not stated on its own site; no venture rounds
+    found. Flags: defense likely the main business (tactical combat gear; site says ''serving those who protect
+    freedom'') but its own home page does not name military customers; address 63 Flushing Ave, Building 100, Brooklyn
+    NY 11205 (Brooklyn Navy Yard). Evidence: https://www.cryeprecision.com/ Region sources: bny-tenants. Confidence:
+    medium. Unresolved: founded; headcount; ownership; customer mix (/about-us returned 404)'
+  categories:
+  - defense
+- id: crystal-is
+  name: Crystal IS
+  website: https://www.crystal-is.com
+  careers_url: null
+  hq: Green Island, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1997
+  headcount: null
+  climate:
+    tier: out
+    reason: Bulk single-crystal aluminum nitride (AlN) substrates (2-inch and 100 mm) and AlN-based UVC LEDs. Adjacent
+      (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Asahi Kasei own site answered HTTP 521 on 2026-11-30; not independent.
+  notes: 'No board found: home page not readable (521). Founded: https://www.asahi-kasei.com/news/2024/e240612.html.
+    Stage: Asahi Kasei (Tokyo) acquired Crystal IS in 2011 (Asahi Kasei release, 2024-06-12). Green Island is the
+    subsidiary''s own HQ and substrate plant. Flags: subsidiary of Asahi Kasei; own site answered HTTP 521 on 2026-11-30
+    (not readable); facts from the parent''s release; founded 1997 at Rensselaer Polytechnic Institute, Troy, NY.
+    Evidence: https://crystal-is.com https://www.asahi-kasei.com/news/2024/e240612.html Region sources: ceg-flyer-2024,
+    nordtech-members. Confidence: high. Unresolved: headcount'
+  categories:
+  - semis-electronics
+- id: cubefabs
+  name: CubeFabs
+  website: https://cubefabs.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2010
+  headcount: null
+  climate:
+    tier: out
+    reason: AI-driven modular micro-factories for new materials (first focus gallium oxide, a wide-bandgap semiconductor)
+      and nControl process-control software; its nSpec optical inspection line moved to Nanotronics Inspection Systems,
+      Inc. Adjacent (Advanced manufacturing, Semiconductors and electronics), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 2010 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://cubefabs.com/overview. Stage: funding not
+    stated on its own site; no Dealroom profile found at /companies/cubefabs or /companies/nanotronics (404) Flags:
+    renamed from Nanotronics after 15 years (rename date not stated); located in the Brooklyn Navy Yard (no street
+    address on its site); inspection-system product line now under a separate entity, Nanotronics Inspection Systems,
+    Inc.; founded year from tagline ''since 2010''. Evidence: https://cubefabs.com/ https://cubefabs.com/overview
+    https://cubefabs.com/resources/nanotronics-is-now-cubefabs Region sources: bny-summit, stonybrook-spir. Confidence:
+    medium. Unresolved: funding stage, headcount, rename date, whether any factory is built or operating'
+  categories:
+  - advanced-manufacturing
+  - semis-electronics
+- id: cvd-equipment
+  name: CVD Equipment
+  website: https://www.cvdequipment.com
+  careers_url: null
+  hq: Central Islip, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Chemical vapor deposition and thermal process equipment, now refocusing on spare parts, quartz and service.
+      Adjacent (Semiconductors and electronics, Advanced manufacturing), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Nasdaq: CVV (own site); listing year not found Flags:
+    on September 10, 2026 its board approved a restructuring: it will no longer pursue new CVD system orders and
+    will focus on spare parts, quartz and service while fulfilling existing commitments (own site); own site says
+    ''40 years of experience''. Evidence: https://www.cvdequipment.com/ Region sources: stonybrook-spir. Confidence:
+    high. Unresolved: founded year, listing year, headcount'
+  categories:
+  - advanced-manufacturing
+  - semis-electronics
+- id: dick-s-concrete
+  name: Dick's Concrete
+  website: null
+  careers_url: null
+  hq: Orange County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Concrete supplier with permitted sand and gravel mines in Orange and Sullivan counties, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Dick''s Concrete Co Inc''s Fischer Lane Mine (mine 30528, Goshen, Orange County, sand and gravel, status
+    A, permit end 2026-06-03) and Spring Glen (Sullivan County); no Port Jervis pit found in DEC under this name
+    (input came from MSHA); no website checked; identified by state (DEC) mine record; mainly a concrete supplier.
+    Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30528 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30226
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount;
+    Port Jervis crushed-stone pit not confirmed; DEC permit end date for Fischer Lane has passed.'
+  categories:
+  - mining
+- id: dorsey-metrology-international
+  name: Dorsey Metrology International
+  website: https://www.dorseymetrology.com
+  careers_url: null
+  hq: Poughkeepsie, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1955
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Precision metrology products: optical comparators, dial indicators, bore gages, snap gages and large-diameter
+      gages. Adjacent (Advanced manufacturing), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1955 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.dorseymetrology.com/. Stage: private,
+    no venture rounds found; ownership not stated Flags: 53 Oakley St, Poughkeepsie, NY 12601. Evidence: https://www.dorseymetrology.com/
+    Region sources: thinkdutchess. Confidence: high. Unresolved: headcount'
+  categories:
+  - advanced-manufacturing
+- id: e-tetz-and-sons
+  name: E. Tetz & Sons
+  website: https://www.etetz.com
+  careers_url: null
+  hq: Orange County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Sand and gravel and crushed stone (shale) from pits and quarries in Orange and Sullivan counties, NY.
+      Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (error: ConnectTimeout: [WinError 10060] A connection attempt failed
+    because the connected party did not properly respond after a period of time, or established connection failed
+    because connected host). Stage: Private; no funding found. Flags: mining operator: DEC lists E Tetz & Sons LLC''s
+    Slate Hill Site (mine 30246, Wawayanda, Orange County, sand and gravel, status A) and Chester Site (mine 30002,
+    Chester, Orange County, shale, status A), plus Mongaup Valley Quarry and Summitville Mine in Sullivan County;
+    own site not readable (connection refused on 2026-11-30); identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30246
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30002 Region sources: minesnearme-ny. Confidence:
+    medium. Unresolved: Own site (etetz.com refused connection), HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: east-coast-mines-and-materials
+  name: East Coast Mines & Materials
+  website: null
+  careers_url: null
+  hq: Suffolk County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a mine in the Town of Southampton, Suffolk County, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists East Coast Mines & Materials Corp''s East Coast Mines (mine 10020, Southampton, Suffolk County, status
+    A, permit end 2025-10-26); no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=10020
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount;
+    DEC permit end date has passed.'
+  categories:
+  - mining
+- id: easy-aerial
+  name: Easy Aerial
+  website: https://ezaerial.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2014
+  headcount: null
+  climate:
+    tier: out
+    reason: Tethered drones and military-grade drone-in-a-box systems (EZ Mobile, EZ Lite+, AirBoss handheld control
+      station) for monitoring and surveillance. Adjacent (Autonomy and robotics, Defense, Aerospace and space),
+      not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2014.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom band under 100, no figure Founded:
+    https://dealroom.co/companies/easy-aerial. Stage: Dealroom lists SBIR and AFWERX (government programs) at a
+    ''Seed'' stage, no round amount or date; total equity funding shown as $10-50M range; valuation $100-250M (2026).
+    Round stage not confirmed. Flags: now branded EZ Aerial; defense appears to be the main business: own site shows
+    DoD, Army, Navy, Air Force, SOCOM, DTRA logos and says systems delivered for global defense and commercial use;
+    own site names no city; Dealroom says New York City; Brooklyn Navy Yard location not confirmed (input note says
+    the lease may have ended). Evidence: https://ezaerial.com/ https://dealroom.co/companies/easy-aerial Region
+    sources: bny-tenants. Confidence: medium. Unresolved: current street address; headcount figure; funding rounds'
+  categories:
+  - aerospace-space
+  - autonomy-robotics
+  - defense
+- id: edmund-optics
+  name: Edmund Optics
+  website: https://www.edmundoptics.com
+  careers_url: null
+  hq: Barrington, NJ
+  ats:
+    type: icims
+    board: edmundoptics
+  read: manual
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Stock and custom optical components, lenses and imaging optics sold business to business. Adjacent (Semiconductors
+      and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'Board icims:edmundoptics seen 2026-11-30, linked from the company''s own site: role count not read (no
+    public feed). Stage: private, no venture rounds found; ownership not stated on the page read Flags: own site
+    is on the blocked list and was not fetched; facts from Wikipedia only; predecessor Edmund Scientific founded
+    1942; industrial division split off 1984 and renamed Edmund Optics in 2001 (Wikipedia); Barrington, NJ facility
+    also houses fulfillment; manufacturing sites not stated. Evidence: https://en.wikipedia.org/wiki/Edmund_Optics
+    Region sources: photonics-engine. Confidence: medium. Unresolved: founded year as Edmund Optics (1942 or 1984
+    or 2001 depending on definition), headcount, manufacturing sites'
+  categories:
+  - semis-electronics
+- id: emagin
+  name: eMagin
+  website: https://www.emagin.com
+  careers_url: null
+  hq: Hopewell Junction, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: OLED microdisplays (white OLED and direct-patterned dPd) for military, medical, industrial and consumer
+      uses. Adjacent (Semiconductors and electronics, Defense), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Samsung Display; not independent.
+  notes: 'No job board found on the company''s site. Stage: Acquired by Samsung Display Co., Ltd. (a subsidiary
+    of Samsung Electronics) for $2.08 per share in cash, about $218 million; completion announced in a 2023 8-K
+    exhibit, after which its shares stopped trading on NYSE American. The exhibit gives no day; October 18, 2023
+    appears only in search results. Dealroom shows ''IPO 2003'' (no exchange). https://www.sec.gov/Archives/edgar/data/1046995/000110465923109777/tm2328594d1_ex99-1.htm
+    Flags: subsidiary of Samsung Display (acquired 2023); regional operation is the subsidiary''s own headquarters
+    and plant: the release says it continues to operate under the eMagin name in its Hopewell Junction, NY facilities;
+    own site shows a Hudson Valley cleanroom and packaging line and an office at 700 South Drive, Suite 201, Hopewell
+    Junction, NY 12533; second site San Jose, CA (eMagin/Samsung Semiconductor); former public company (NYSE American);
+    military is its first-listed market and it cites a $3.2M US Army award; defense not stated as the main business;
+    Dealroom profile is stale: shows Bellevue HQ, founded 1996 and still listed. Evidence: https://emagin.com/ https://www.sec.gov/Archives/edgar/data/1046995/000110465923109777/tm2328594d1_ex99-1.htm
+    https://dealroom.co/companies/emagin Region sources: thinkdutchess. Confidence: high. Unresolved: founded year
+    (own site ''Since 2000''; Dealroom 1996), headcount'
+  categories:
+  - defense
+  - semis-electronics
+- id: everlasting-valve-company
+  name: Everlasting Valve Company
+  website: https://www.everlastingvalveusa.com
+  careers_url: null
+  hq: South Plainfield, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Rotating-disc valves for severe service: boiler blowdown, process, bulk material and diverter valves.
+      Adjacent (Combustion, oil and gas, Mining and exploration), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Armstrong International serves cement; not independent.
+  notes: 'No job board found on the company''s site. Stage: Owned by Armstrong International since 1982 (https://www.everlastingvalveusa.com/about/).
+    Flags: subsidiary of Armstrong International; serves cement, refining, power, oil production, chemicals, mining
+    and boilers; oil and gas not the main stated customer; in business since 1906 per site (formal founding date
+    not given); in-house machining, assembly and testing; plant location not named. Evidence: https://www.everlastingvalveusa.com/
+    https://www.everlastingvalveusa.com/about/ Region sources: njmep-minj. Confidence: high. Unresolved: Founded
+    year, headcount, whether South Plainfield is the plant.'
+  categories:
+  - mining
+  - oil-gas
+- id: fauna-robotics
+  name: Fauna Robotics
+  website: https://faunarobotics.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Sprout humanoid robot platform for developers, enterprises and researchers, designed in New York City
+      and assembled in America. Adjacent (Autonomy and robotics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site shows backers Kleiner Perkins, Lux Capital,
+    Quiet, Village Global; no round details. Flags: no street address on own site. Evidence: https://faunarobotics.com/
+    https://faunarobotics.com/about Region sources: nycrobotics-ecosystem. Confidence: medium. Unresolved: founded;
+    headcount; round stage (Dealroom slug fauna-robotics 404)'
+  categories:
+  - autonomy-robotics
+- id: frequency-electronics
+  name: Frequency Electronics
+  website: https://www.freqelec.com
+  careers_url: null
+  hq: Uniondale, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 1961
+  headcount:
+    value: 242
+    as_of: '2026-07-17'
+    source: Form 10-K (FY ended 2026-04-30) (https://www.sec.gov/Archives/edgar/data/39020/000118518526002997/feim10k043026.htm)
+  climate:
+    tier: out
+    reason: 'Precision timing and frequency equipment: rubidium atomic frequency standards, GPS payload timing,
+      assured PNT and synchronization systems, RF and microwave modules. Defense is its main business (owner ruling
+      A3).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 242 people (Form 10-K (FY ended 2026-04-30), 2026-07-17); public, with a listing or offering reported
+      in 2026.
+  notes: 'No job board found on the company''s site. Headcount note: 232 full-time and 10 part-time; ''currently
+    employs'', dated by the filing date Founded: https://www.sec.gov/Archives/edgar/data/39020/000118518526002997/feim10k043026.htm.
+    Stage: Nasdaq Global Market: FEIM (10-K filed 2026-07-17). Listing year not found. Flags: defense is main business:
+    about 91% of FY2026 sales under US Government contracts; regional site: Northvale, NJ (https://www.sec.gov/Archives/edgar/data/39020/000118518526002997/feim10k043026.htm);
+    other sites outside region: Garden Grove, CA and Boulder, CO; HQ at 55 Charles Lindbergh Blvd, Uniondale (Mitchel
+    Field). Evidence: https://freqelec.com/ https://www.sec.gov/Archives/edgar/data/39020/000118518526002997/feim10k043026.htm
+    Region sources: sbu-spir, stonybrook-spir. Confidence: high. Unresolved: listing year'
+  categories:
+  - aerospace-space
+  - defense
+  - semis-electronics
+- id: gammon-technical-products
+  name: Gammon Technical Products
+  website: https://www.gammontech.com
+  careers_url: null
+  hq: Manasquan, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Aviation fuel quality control, refueling and handling equipment (inventor and manufacturer). Adjacent
+      (Aerospace and space), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds; own site says family-owned
+    and operated, third generation, over 60 years. Flags: address on own site: 2300 Highway 34, Manasquan, NJ 08736;
+    sells through about 50 international and 30+ US distributors; main customer types not stated. Evidence: https://gammontech.com
+    Region sources: beststartup-nj-aero. Confidence: high. Unresolved: founding year, headcount'
+  categories:
+  - aerospace-space
+- id: geminatio
+  name: Geminatio
+  website: https://www.geminatio.com
+  careers_url: null
+  hq: Schenectady, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2021
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Spin-on patterning materials (LEAP process: Trencher, Remover and Masker) that double pattern density
+      on existing lithography tracks. Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2021.
+  notes: 'No job board found on the company''s site. Founded: https://geminatio.com. Stage: Not found. Flags: own
+    site gives only ''founded in Schenectady, New York''; current address not confirmed. Evidence: https://geminatio.com
+    Region sources: ceg-flyer-2024, nordtech-members. Confidence: medium. Unresolved: current address, headcount,
+    funding (Dealroom slug geminatio 404)'
+  categories:
+  - semis-electronics
+- id: general-aviation
+  name: General Aviation
+  website: https://generalaviation.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: greenhouse
+    board: general
+  read: auto
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Digital air traffic control tower systems (camera arrays, radio, ADS-B, audio and weather sensors) feeding
+      a remote controller station, plus controller staffing. Adjacent (Aerospace and space), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'Board greenhouse:general seen 2026-11-30, token matched by name; board page checked: 1 open roles. Flags:
+    own site says only ''US built & supported'', no city; New York only per the Newlab board (input note); also
+    provides remote controller staffing (service). Evidence: https://generalaviation.com/ https://www.generalaviation.com/about
+    Region sources: newlab-getro. Confidence: low. Unresolved: location; founded; headcount; funding (Dealroom slug
+    general-aviation 404)'
+  categories:
+  - aerospace-space
+- id: globalfoundries
+  name: GlobalFoundries
+  website: https://gf.com
+  careers_url: null
+  hq: Malta, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 2009
+  headcount:
+    value: 14000
+    as_of: '2025-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/GlobalFoundries)
+  climate:
+    tier: out
+    reason: Semiconductor foundry manufacturing chips for other companies, with fabs in Malta NY, Burlington VT,
+      Dresden, Singapore and others. Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '14,000 people (Wikipedia, 2025-01-01): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: About 14,000 in 2025 (year only). Founded:
+    https://gf.com/about-us/. Stage: Listed on Nasdaq (GFS) in 2021 (gf.com about page; IPO 2021-10-28 per Wikipedia).
+    Wikipedia says Mubadala holds about 82%. Flags: over 1,000 employees; majority-owned by Mubadala (about 82%,
+    per Wikipedia); own site names Malta, NY as global HQ and main fab; two new NY fabs announced under a US-Japan
+    initiative (up to $21B). Evidence: https://gf.com/about-us/ https://gf.com/ https://en.wikipedia.org/wiki/GlobalFoundries
+    Region sources: ceg-flyer-2024, ceg-flyer-2025, esd-semis, nycreates-partners. Confidence: high.'
+  categories:
+  - semis-electronics
+- id: gmb-north-america
+  name: GMB North America
+  website: https://www.gmb.net
+  careers_url: null
+  hq: Burlington, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1943
+  headcount: null
+  climate:
+    tier: out
+    reason: Aftermarket water pumps, fan clutches, fuel pumps, universal joints, timing belt kits, wheel bearings
+      and hub assemblies, tensioners and idlers. Adjacent (Automotive), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1943 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.gmb.net/. Stage: Parent not named on its
+    site; 1943 is the founding of GMB in Japan. Flags: parts supplier; likely the North American arm of a Japanese
+    maker (parent not named on site); whether the NJ site makes or only distributes not stated. Evidence: https://www.gmb.net/
+    https://gmb.net/about/ Region sources: inven-nj-autoparts. Confidence: medium. Unresolved: Parent company, NJ
+    site role, headcount.'
+  categories:
+  - automotive
+- id: go-foton
+  name: Go!Foton
+  website: https://www.gofoton.com
+  careers_url: null
+  hq: Somerset, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Fiber optic connectivity and passive optical components (for example the PEACOC fiber distribution platform
+      and hardened terminals for drop cables), per a trade directory. Adjacent (Semiconductors and electronics,
+      Data-center equipment), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: ownership not stated on pages read Flags: own site pages
+    returned only the name (script-rendered); address and products from the Lightwave buyer''s guide: 28 World''s
+    Fair Dr, Somerset, NJ 08873; establishment year 1980 and 1,200 employees appear only in search results, not
+    on a page read. Evidence: https://lightwaveonline.com/directory/components/collimators/company/14161963/gofoton
+    https://www.gofoton.com/about-us Region sources: photonics-engine. Confidence: medium. Unresolved: founded year,
+    headcount, ownership, manufacturing sites; whether data centers are the main customers'
+  categories:
+  - data-centers
+  - semis-electronics
+- id: grosso-materials
+  name: Grosso Materials
+  website: null
+  careers_url: null
+  hq: Orange County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Shale mine at Crawford, Orange County, NY. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Grosso Materials Inc''s Grosso Materials mine (mine 30109, Crawford, Orange County, shale, status A, modified
+    2025-05-30); no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30109
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: hamamatsu-corporation
+  name: Hamamatsu Corporation
+  website: https://www.hamamatsu.com/us/en.html
+  careers_url: null
+  hq: Bridgewater, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1953
+  headcount:
+    value: 4262
+    as_of: '2025-09-30'
+    source: Hamamatsu Photonics corporate profile (https://www.hamamatsu.com/us/en/our-company/corporate-profile.html)
+  climate:
+    tier: out
+    reason: Photonic detectors, light sources and optical sensors (parent Hamamatsu Photonics K.K.). Adjacent (Semiconductors
+      and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 4,262 people (Hamamatsu Photonics corporate profile, 2025-09-30). Owned by Hamamatsu Photonics K.K.;
+      not independent.
+  notes: 'No job board found on the company''s site. Headcount note: parent Hamamatsu Photonics K.K. employees as
+    of September 30, 2025; US subsidiary headcount not stated Founded: https://www.hamamatsu.com/us/en/our-company/corporate-profile.html.
+    Stage: US arm Hamamatsu Corporation is an affiliate of Hamamatsu Photonics K.K., listed on the Tokyo Stock Exchange
+    Prime Market (6965); parent established September 29, 1953; listing year not stated Flags: subsidiary of Hamamatsu
+    Photonics K.K. (Japan, public); over 1,000 employees (parent); regional site: Bridgewater, NJ (https://www.hamamatsu.com/us/en/our-company/corporate-profile.html),
+    360 Foothill Road, Bridgewater, NJ 08807; this is the US subsidiary''s own headquarters; pages read do not say
+    what the US arm does (sales, engineering or manufacturing); may be mainly sales. Evidence: https://www.hamamatsu.com/us/en/our-company/corporate-profile.html
+    https://www.hamamatsu.com/us/en.html Region sources: photonics-engine. Confidence: medium. Unresolved: activities
+    at Bridgewater; US headcount'
+  categories:
+  - semis-electronics
+- id: harlem-valley-sand-and-gravel
+  name: Harlem Valley Sand and Gravel
+  website: null
+  careers_url: null
+  hq: Dutchess County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a pit at Amenia, Dutchess County, NY. Mine operators are out (owner
+      ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Harlem Valley Materials Supply Inc''s Harlem Valley Sand & Gravel mine (mine 30001, Amenia, Dutchess County,
+    status A, modified 2025-03-24); no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30001
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: hdx-reman
+  name: HDX Reman
+  website: https://hdxreman.com
+  careers_url: null
+  hq: Pennsauken, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Remanufactured transmissions and differentials for heavy-duty trucks; drivetrain repair and rebuild.
+      Adjacent (Automotive), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds found; ownership not stated.
+    Flags: parts supplier (remanufacturer); site says headquartered in Pennsauken, NJ; where remanufacturing is
+    done not stated; former name TransAxle not mentioned on its site. Evidence: https://www.hdxreman.com/ Region
+    sources: inven-nj-autoparts. Confidence: medium. Unresolved: Founded year, headcount, ownership, link to TransAxle
+    LLC.'
+  categories:
+  - automotive
+- id: ho-ho-kus-inc
+  name: Ho-Ho-Kus Inc.
+  website: https://www.hohokusinc.com
+  careers_url: null
+  hq: Fair Lawn, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Precision aerospace hardware: latches, clamps, hinges and fasteners. Adjacent (Aerospace and space,
+      Defense), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not stated; own site says over 40 years of manufacturing
+    and engineering expertise. Flags: town confirmed on own contact page: 17-10 River Rd, Ste 2D, Fair Lawn, NJ
+    07410; own site names aerospace as its market; military or defense not mentioned; own site says facilities and
+    partners across the US and abroad, so not every product may be made in NJ. Evidence: https://hohokusinc.com
+    https://hohokusinc.com/contact Region sources: beststartup-nj-aero. Confidence: medium. Unresolved: founding
+    year, headcount, ownership'
+  categories:
+  - aerospace-space
+  - defense
+- id: horiba-scientific
+  name: HORIBA Scientific
+  website: https://www.horiba.com/usa/scientific/
+  careers_url: null
+  hq: Kyoto, Japan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1945
+  headcount:
+    value: 8288
+    as_of: '2019-12-31'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Horiba)
+  climate:
+    tier: out
+    reason: Raman, fluorescence, elemental and surface-characterization spectroscopy instruments and custom spectroscopy
+      solutions (HORIBA Group instruments). Adjacent (Semiconductors and electronics), not clean tech under the
+      rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '8,288 people (Wikipedia, 2019-12-31): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: HORIBA group employees as of December 31, 2019
+    (Wikipedia); old figure Founded: https://en.wikipedia.org/wiki/Horiba. Stage: HORIBA Scientific is a segment
+    of HORIBA, Ltd., listed on the Tokyo Stock Exchange (6856); listing year not found Flags: part of HORIBA, Ltd.
+    (Japan, public); over 1,000 employees (group); regional site: HORIBA New Jersey Optical Spectroscopy Center,
+    postal code 08854 (Piscataway area), Scientific segment (https://www.horiba.com/usa/contact/worldwide-locations/);
+    page gives no street address or city and does not say whether it manufactures; US entities are HORIBA Instruments
+    Inc. and others; HORIBA Scientific is not the group HQ; regional site recorded as an office (decision 28). Evidence:
+    https://www.horiba.com/usa/contact/worldwide-locations/ https://www.horiba.com/usa/ https://en.wikipedia.org/wiki/Horiba
+    Region sources: photonics-engine. Confidence: medium. Unresolved: what the NJ center does (manufacturing or
+    not); city confirmed only by postal code'
+  categories:
+  - semis-electronics
+  offices:
+  - place: Piscataway, NJ
+    kind: lab
+    source: https://www.horiba.com/usa/contact/worldwide-locations/
+- id: hypres
+  name: HYPRES
+  website: https://www.hypres.com
+  careers_url: null
+  hq: Elmsford, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Ultra-high-speed superconductor integrated circuits and cryogenic systems: digital-RF receivers, cryogen-free
+      test environments, cryopackaging and cryogenic test services. Adjacent (Semiconductors and electronics), not
+      clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: private, no venture rounds found; ownership not stated
+    Flags: 175 Clearbrook Road, Suite 141, Elmsford, NY 10523; markets are government and commercial; its receiver
+    targets defense SATCOM and signals intelligence; defense not stated as main business; latest news items on its
+    site are from 2023; SEEQC is a 2019 spin-out of Hypres (per seeqc.com/about), whose origins trace to IBM researchers
+    in 1983. Evidence: https://www.hypres.com/ https://seeqc.com/about Region sources: nordtech-members, stonybrook-spir.
+    Confidence: medium. Unresolved: founded year (copyright from 1996; origins 1983 per SEEQC page), headcount'
+  categories:
+  - semis-electronics
+- id: icarus-robotics
+  name: Icarus Robotics
+  website: https://icarusrobotics.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: seed
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Autonomous robots for work in orbit (logistics, manufacturing experiments); first IVA robot Joy scheduled
+      for ISS deployment in 2027. Adjacent (Aerospace and space, Autonomy and robotics), not clean tech under the
+      rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Stage: Seed, $6.1M, September 2025, per VCBacked (https://www.vcbacked.co/company/icarus-robotics)
+    Flags: based at Newlab, Brooklyn Navy Yard per own site; input note: Newlab board also lists an office in New
+    Castle, DE (not checked). Evidence: https://www.icarusrobotics.com/ https://www.icarusrobotics.com/about https://www.vcbacked.co/company/icarus-robotics
+    Region sources: newlab-getro, nycrobotics-ecosystem. Confidence: medium. Unresolved: founded; headcount'
+  categories:
+  - aerospace-space
+  - autonomy-robotics
+- id: intelibs
+  name: Intelibs
+  website: https://www.intelibs.com
+  careers_url: null
+  hq: Stony Brook, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: GPS over fiber and coax, RF over fiber, hybrid DAS and public-safety DAS (ERRCS) systems, plus connectivity
+      surveys. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: no venture rounds found; ownership not stated; started
+    in the Stony Brook University R&D Park incubation programs Flags: address CEWIT, Stony Brook University R&D
+    Park, 1500 Stony Brook Road, Suite 320, Stony Brook, NY 11794; site does not say whether it makes its products;
+    may be partly a DAS design and installation services firm; copyright from 2008; ''since 2008''. Evidence: https://www.intelibs.com/
+    https://www.intelibs.com/about-us Region sources: stonybrook-incubators, stonybrook-spir. Confidence: medium.
+    Unresolved: founded year, headcount, whether it manufactures'
+  categories:
+  - semis-electronics
+- id: james-l-taylor-manufacturing
+  name: James L. Taylor Manufacturing
+  website: https://www.jamesltaylor.com
+  careers_url: null
+  hq: Poughkeepsie, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Woodworking machinery: door and panel clamps, edge gluing and lamination systems, rough-mill automation
+      and lumber optimizers. Adjacent (Advanced manufacturing), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: private, no venture rounds found; ownership not stated
+    Flags: 130 Salt Point Turnpike, Poughkeepsie, NY 12603; own site says it has built woodworking machines in the
+    Hudson Valley for over 100 years. Evidence: https://www.jamesltaylor.com/ Region sources: thinkdutchess. Confidence:
+    high. Unresolved: founded year, headcount'
+  categories:
+  - advanced-manufacturing
+- id: jesel
+  name: Jesel
+  website: https://www.jesel.com
+  careers_url: null
+  hq: Lakewood, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1980
+  headcount: null
+  climate:
+    tier: out
+    reason: 'High-performance valvetrain parts: shaft and stud rocker arms, roller lifters, cam belt drives, overhead
+      cam followers and cam cores, made in-house in the USA. Adjacent (Automotive), not clean tech under the rubric
+      (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1980 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.jesel.com/. Stage: Private, no venture
+    rounds found. Flags: parts supplier (racing aftermarket); production described as in-house; address 1985 Cedar
+    Bridge Ave, Lakewood, NJ. Evidence: https://www.jesel.com/ https://www.jesel.com/contact-us Region sources:
+    njeda-advmfg. Confidence: high. Unresolved: Headcount, ownership.'
+  categories:
+  - automotive
+- id: kearfott
+  name: Kearfott
+  website: https://www.kearfott.com
+  careers_url: null
+  hq: Pine Brook, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1918
+  headcount: null
+  climate:
+    tier: out
+    reason: Inertial navigation and guidance systems (ring-laser-gyro INS/GPS), gyros, accelerometers, actuators
+      and motion-control components. Adjacent (Defense, Aerospace and space, Semiconductors and electronics), not
+      clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Astronautics Corporation of America; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://www.plantautomation-technology.com/suppliers/kearfott-corporation.
+    Stage: wholly owned subsidiary of Astronautics Corporation of America (plantautomation-technology supplier page);
+    bought in 1988 per Wikipedia Flags: subsidiary of Astronautics Corporation of America; Pine Brook, NJ is Kearfott''s
+    own HQ (19 Chapin Road, Building C, Pine Brook, NJ 07058), where it makes gimbaled and strapdown guidance and
+    navigation systems and inertial sensors; other sites: Black Mountain, NC and Matamoros, Mexico; defense likely
+    main business: products for military and commercial use, most listed applications military (submarines, ships,
+    tactical missiles, aircraft); not stated in those words; own site pages were script-rendered and empty; facts
+    from a supplier directory and Wikipedia. Evidence: https://www.plantautomation-technology.com/suppliers/kearfott-corporation
+    https://en.wikipedia.org/wiki/Kearfott_Corporation https://www.kearfott.com/ Region sources: photonics-engine.
+    Confidence: medium. Unresolved: headcount (500-1,000 range appears only in search results)'
+  categories:
+  - aerospace-space
+  - defense
+  - semis-electronics
+- id: kyber-labs
+  name: Kyber Labs
+  website: https://kyberlabs.ai
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Robotic manipulation hardware designed for AI control: general-purpose robotic hands and a two-armed
+      assembly system. Adjacent (Autonomy and robotics), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site lists investors (Cortical Ventures, Starburst
+    Ventures, Elliptic Ventures, Earthrise Ventures, Fundomo, Heuristic Capital and an individual angel) but no
+    round details. Flags: address 19 Morris Ave, Building 128, Newlab, Studio 204, Brooklyn NY 11205. Evidence:
+    https://kyberlabs.ai/ Region sources: newlab-getro, nycrobotics-ecosystem. Confidence: medium. Unresolved: founded;
+    headcount; round stage (Dealroom slug kyber-labs 404)'
+  categories:
+  - autonomy-robotics
+- id: lightera
+  name: Lightera
+  website: https://lightera.com
+  careers_url: null
+  hq: Norcross, GA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Optical fiber, fiber optic cables, connectivity hardware (closures, distribution frames, patch panels),
+      copper networking and specialty fiber. Adjacent (Semiconductors and electronics, Data-center equipment), not
+      clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 'no headcount found. Owned by Furukawa Electric HQ outside region regional site: Somerset; not independent.'
+  notes: 'No job board found on the company''s site. Stage: About page says Lightera unites Furukawa Electric, OFS
+    and Furukawa Electric LatAm and is part of Furukawa Electric (https://lightera.com/about-us/). Flags: subsidiary
+    of Furukawa Electric; HQ outside region; regional site: Somerset, NJ (https://lightera.com/about-us/); role
+    of the Somerset office not stated; regional site recorded as an office (decision 28). Evidence: https://www.lightera.com/
+    https://lightera.com/about-us/ Region sources: photonics-engine. Confidence: high. Unresolved: Founded year,
+    headcount, when OFS was renamed Lightera, and what the Somerset site does (office, plant or R&D) not stated
+    on its pages.'
+  categories:
+  - data-centers
+  - semis-electronics
+  offices:
+  - place: Somerset, NJ
+    kind: site
+    source: https://lightera.com/about-us/
+- id: lithoz-america
+  name: Lithoz America
+  website: https://lithoz.com/en/
+  careers_url: null
+  hq: Troy, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Ceramic 3D printers (lithography-based ceramic manufacturing) and ceramic printing materials. Adjacent
+      (Advanced manufacturing), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by a larger company; not independent.
+  notes: 'No job board found on the company''s site. Stage: Lithoz America is the US arm of Lithoz GmbH (Vienna);
+    its Troy office is a regional sales and support site, not the group HQ. Ownership of Lithoz GmbH not found.
+    Flags: HQ outside region; regional site: Troy, NY (https://www.lithoz.com/en/contact-usa/) - Lithoz America,
+    165 Jordan Road, Troy, NY 12180; the Troy site may be sales, service and applications only (role not stated).
+    Evidence: https://lithoz.com https://www.lithoz.com/en/contact-usa/ Region sources: ceg-flyer-2024. Confidence:
+    medium. Unresolved: founding year, headcount, what the Troy site does'
+  categories:
+  - advanced-manufacturing
+- id: lsi-computer-systems
+  name: LSI Computer Systems
+  website: https://www.lsicsi.com
+  careers_url: null
+  hq: Melville, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1969
+  headcount: null
+  climate:
+    tier: out
+    reason: Standard and custom ICs for motion control, quadrature encoder counting, LED drivers, timers and PIR
+      motion detection. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1969 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.lsicsi.com/about. Stage: private, no venture
+    rounds found; ownership not stated Flags: fabless (own site); one structured-data block calls it an independent
+    semiconductor manufacturer; 1235 Walt Whitman Rd, Melville, NY 11747. Evidence: https://www.lsicsi.com/ https://www.lsicsi.com/about
+    Region sources: stonybrook-spir. Confidence: high. Unresolved: headcount'
+  categories:
+  - semis-electronics
+- id: lux-semiconductors
+  name: Lux Semiconductors
+  website: https://www.luxsemiconductors.com
+  careers_url: null
+  hq: Albany, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: seed
+  founded: 2017
+  headcount: null
+  climate:
+    tier: out
+    reason: Metal substrates and interposers (System-on-Foil) with coaxial through-metal vias for advanced chip
+      packaging and system-in-package. Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2017.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom gives only ''under 100'' (no lower
+    bound); undated. Founded: https://dealroom.co/companies/lux-semiconductors. Stage: Dealroom calls it early-stage,
+    groups investors under Seed, disclosed equity funding $10-50M (range only); investors include NSF, DOE, Lockheed
+    Martin, Techstars and Innovation Crossroads. Stage label not certain. Flags: city from Dealroom only; own site
+    gives no address. Evidence: https://luxsemiconductors.com https://dealroom.co/companies/lux-semiconductors Region
+    sources: nycreates-partners, ceg-flyer-2024, nordtech-members. Confidence: medium. Unresolved: street address,
+    exact headcount, round details'
+  categories:
+  - semis-electronics
+- id: maingear
+  name: MAINGEAR
+  website: https://www.maingear.com
+  careers_url: null
+  hq: Warren, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Custom high-performance gaming desktops, gaming laptops and workstations, plus accessories. Adjacent
+      (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: No funding information found; Dealroom slug maingear
+    returned 404. Flags: builds PCs from others'' components (system integrator); assembly location not stated.
+    Evidence: https://www.maingear.com/ https://maingear.com/pages/contact Region sources: choosenj-mfg. Confidence:
+    medium. Unresolved: Founded year, headcount, ownership, where systems are assembled.'
+  categories:
+  - semis-electronics
+- id: marktech-optoelectronics
+  name: Marktech Optoelectronics
+  website: https://www.marktechopto.com
+  careers_url: null
+  hq: Latham, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1985
+  headcount: null
+  climate:
+    tier: out
+    reason: UV, visible, NIR and SWIR LED emitters and photodiode detectors, plus silicon photodetector wafers and
+      InP epiwafers. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1985 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://marktechopto.com/about-marktech-optoelectronics.
+    Stage: private, no venture rounds found; own site calls it a veteran-owned business Flags: HQ and R&D center
+    at 3 Northway Lane N, Latham, NY 12110; manufacturing plant in Simi Valley, CA, plus manufacturing in Japan
+    (not in the region). Evidence: https://marktechopto.com/ https://marktechopto.com/about-marktech-optoelectronics
+    Region sources: stonybrook-spir. Confidence: high. Unresolved: headcount'
+  categories:
+  - semis-electronics
+- id: marotta-controls
+  name: Marotta Controls
+  website: https://marotta.com
+  careers_url: null
+  hq: Montville, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - components
+  stage: null
+  founded: 1943
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Pressure, power, motion, fluid and electronic control systems: actuation and pneumatic systems, solenoid
+      and pressure-control valves, satellite propulsion components, shipboard valves, power conversion electronics
+      and brushless DC motors. Space is out by decision.'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1943 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.marotta.com/about. Stage: Private, no
+    venture rounds; own site says family-owned small business. Flags: serves military and commercial markets (aerospace,
+    naval/marine, space, tactical); defense share not stated, defense likely a large part; other sites: Parsippany,
+    NJ (20 Waterview Blvd) and Chaska, MN (Motorfox). Evidence: https://marotta.com https://www.marotta.com/about
+    Region sources: beststartup-nj-aero. Confidence: high. Unresolved: headcount; defense share of revenue'
+  categories:
+  - aerospace-space
+  - defense
+- id: mediatek
+  name: MediaTek
+  website: https://www.mediatek.com
+  careers_url: null
+  hq: Hsinchu, Taiwan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  - components
+  stage: public
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Fabless semiconductor company: chips for smartphones, smart home, networking and connectivity, IoT,
+      laptops, automotive and data centers, plus ASICs. Data-center equipment and computing are out (owner decision
+      13).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Large public company (Taiwan); listing year not found
+    on pages read. Flags: HQ outside region; regional site: Warren, NJ (https://www.mediatek.com/company/contact-us);
+    role of the Warren office (6G lab per Choose NJ) not stated on its own page; fabless (designs chips, does not
+    make them); over 1,000 employees likely but not sourced; regional site recorded as an office (decision 28).
+    Evidence: https://www.mediatek.com/ https://www.mediatek.com/company/contact-us Region sources: choosenj-mfg.
+    Confidence: high. Unresolved: Listing year, founded year, headcount; size and function of the Warren office.'
+  categories:
+  - semis-electronics
+  offices:
+  - place: Warren, NJ
+    kind: office
+    source: https://www.mediatek.com/company/contact-us
+- id: metrohm-spectro
+  name: Metrohm Spectro
+  website: https://www.metrohm.com/en_us.html
+  careers_url: null
+  hq: Plainsboro, NJ
+  ats:
+    type: adp
+    board: 395cae96-7082-4d61-a78e-66e5f9367d34
+  read: manual
+  sectors: []
+  stage: subsidiary
+  founded: 1943
+  headcount:
+    value: 3200
+    as_of: '2024-01-01'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Metrohm)
+  climate:
+    tier: out
+    reason: Raman spectroscopy analyzers and components (lasers and diode light sources), engineered and produced
+      in the USA by Metrohm Spectro. Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 3,200 people (Wikipedia, 2024-01-01). Owned by Metrohm AG; not independent.
+  notes: 'Board adp:395cae96-7082-4d61-a78e-66e5f9367d34 seen 2026-11-30, linked from the company''s own site: role
+    count not read (no public feed). Headcount note: Metrohm group about 3,200 employees as of 2024 (year only,
+    so first day of it); Metrohm Spectro headcount not stated Founded: https://en.wikipedia.org/wiki/Metrohm. Stage:
+    Metrohm Spectro is a US subsidiary of Metrohm AG, which is wholly owned by the Metrohm Foundation since 1982
+    (Wikipedia) Flags: subsidiary of Metrohm AG (Switzerland), foundation-owned; over 1,000 employees (group); regional
+    site: Plainsboro, NJ (https://www.metrohm.com/en_us/company/about-us.html): ''engineered and produced by Metrohm
+    Spectro (Plainsboro, NJ)'', a plant and the subsidiary''s own base; street address not shown. Evidence: https://www.metrohm.com/en_us/company/about-us.html
+    https://en.wikipedia.org/wiki/Metrohm Region sources: photonics-engine. Confidence: high. Unresolved: Metrohm
+    Spectro founded year and headcount; Plainsboro street address'
+  categories:
+  - semis-electronics
+- id: minerals-technologies
+  name: Minerals Technologies
+  website: https://www.mineralstech.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: icims
+    board: mineralstech
+  read: manual
+  sectors:
+  - industrial-heat
+  stage: public
+  founded: null
+  headcount:
+    value: 4000
+    as_of: '2026-11-30'
+    source: Minerals Technologies company overview (https://www.mineralstech.com/about/company-overview)
+  climate:
+    tier: out
+    reason: 'Specialty minerals and mineral-based products: bentonite and other minerals for household and personal
+      care, SIVO cat litter, foundry and steelmaking products, and PFAS remediation adsorbents. Mine operators are
+      out (owner ruling A6b).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 4,000 people (Minerals Technologies company overview, 2026-11-30); founding year and funding not found,
+      so included as a missing figure (owner rule B3).
+  notes: 'Board icims:mineralstech seen 2026-11-30, linked from the company''s own site: role count not read (no
+    public feed). Headcount note: Approximately 4,000; undated, date is when read Stage: Listed on the NYSE as MTX
+    (own company overview; SEC EDGAR); listing year not found. Flags: over 1,000 employees; HQ 622 Third Avenue,
+    New York, NY 10017 (SEC EDGAR business address); own site says headquartered in New York City; mining operator:
+    mine-to-market minerals company with production in 34 countries and over 110 locations; no mine or plant in
+    the region found (HQ only); large incumbent ($2.1B net sales 2025). Evidence: https://www.mineralstech.com/
+    https://www.mineralstech.com/about/company-overview https://www.mineralstech.com/investors/corporate-overview
+    https://data.sec.gov/submissions/CIK0000891014.json Region sources: own-site-checks. Confidence: high. Unresolved:
+    Founding year and NYSE listing year not found on fetched pages; specific mine locations.'
+  categories:
+  - mining
+- id: monumental-labs
+  name: Monumental Labs
+  website: https://www.monumentallabs.co
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: ashby
+    board: monumental
+  read: auto
+  sectors: []
+  stage: seed
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Stone sculpture and architectural stonework milled by robots and finished by hand. Adjacent (Autonomy
+      and robotics, Advanced manufacturing), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'Board ashby:monumental seen 2026-11-30, token matched by name; board page checked: 28 open roles. Stage:
+    Seed, $9.0M, July 2025 per VCBacked (https://www.vcbacked.co/company/monumental-labs); Fast Company (reposted
+    by HumanProgress, 2025-09-04) reports an $8M venture round Flags: location sources disagree: Fast Company (Sept
+    2025) says its new headquarters is a 1930s warehouse on the northern edge of Brooklyn being turned into a stonecutting
+    factory; VCBacked says Mount Vernon (Westchester); both in region; described as 2 years old in Sept 2025. Evidence:
+    https://monumentallabs.co/ https://humanprogress.org/ai-robots-can-already-carve-stone-statues-entire-buildings-are-next/
+    https://www.vcbacked.co/company/monumental-labs Region sources: nycrobotics-ecosystem. Confidence: medium. Unresolved:
+    founded year; headcount; exact site'
+  categories:
+  - advanced-manufacturing
+  - autonomy-robotics
+- id: mpi-systems
+  name: MPI Systems
+  website: https://www.mpi-systems.com
+  careers_url: null
+  hq: Poughkeepsie, NY
+  ats:
+    type: icims
+    board: mpisystems
+  read: manual
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Wax-room and ceramic core injection machines, wax prep and transfer, assembly and automation equipment
+      for investment casting. Adjacent (Advanced manufacturing), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'Board icims:mpisystems seen 2026-11-30, linked from the company''s own site: role count not read (no public
+    feed). Stage: private, no venture rounds found; ownership not stated Flags: Poughkeepsie facility named only
+    in a news headline on its own site; no street address given. Evidence: https://www.mpi-systems.com/ https://www.mpi-systems.com/about-us
+    Region sources: thinkdutchess. Confidence: medium. Unresolved: founded year, street address, headcount'
+  categories:
+  - advanced-manufacturing
+- id: new-york-quarries
+  name: New York Quarries
+  website: https://www.newyorkquarries.com
+  careers_url: null
+  hq: Alcove, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: null
+  founded: 1948
+  headcount: null
+  climate:
+    tier: out
+    reason: Quarries, fabricates and installs Alcove bluestone and Onondaga limestone for building and landscaping.
+      Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1948 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.newyorkquarries.com/about-us-1. Stage:
+    Private, no venture rounds; third-generation O''Brien family business (own site). Flags: mining operator: operating
+    quarry (DEC mine 40727 Mossy Hill Quarry (Alcove Pit), Coeymans, Albany County, bluestone, status A); HQ 305
+    County Route 111, Alcove (Albany County), in region; dimension stone, not aggregate. Evidence: https://www.newyorkquarries.com/
+    https://www.newyorkquarries.com/about-us-1 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40727
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Headcount.'
+  categories:
+  - mining
+- id: nextiles
+  name: Nextiles
+  website: https://www.nextiles.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2018
+  headcount: null
+  climate:
+    tier: out
+    reason: Form-fitting wearable sensor garments (arm and knee sleeves) and a fabric force plate, with athlete-health
+      software for coaches. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2018.
+  notes: 'No job board found on the company''s site. Founded: https://www.nextiles.com/about. Stage: own site names
+    backers (US Air Force, Drive by DraftKings, MSG Sports, the NBA, National Science Foundation) but no rounds
+    or amounts; no Dealroom profile at /companies/nextiles (404) Flags: address 19 Morris Ave, Bldg 128, Brooklyn,
+    NY 11205; sports wearables; hardware plus software. Evidence: https://www.nextiles.com/ https://www.nextiles.com/about
+    Region sources: newlab-sitemap. Confidence: high. Unresolved: funding stage, headcount'
+  categories:
+  - semis-electronics
+- id: nokia-bell-labs
+  name: Nokia Bell Labs
+  website: https://www.bell-labs.com
+  careers_url: null
+  hq: Murray Hill, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1925
+  headcount: null
+  climate:
+    tier: out
+    reason: Industrial research lab of Nokia in telecommunications, information technology and materials science;
+      no products of its own. Adjacent (Semiconductors and electronics, Data-center equipment), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Nokia research lab; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://en.wikipedia.org/wiki/Bell_Labs. Stage: Owned
+    by Nokia since 2016 (earlier AT&T/Western Electric, Lucent, Alcatel-Lucent), per https://en.wikipedia.org/wiki/Bell_Labs.
+    Flags: subsidiary of Nokia; research lab, not a product business; not checked on its own site: bell-labs.com
+    redirects to nokia.com, which is on the blocked list. Evidence: https://en.wikipedia.org/wiki/Bell_Labs Region
+    sources: photonics-engine, choosenj-mfg. Confidence: medium. Unresolved: Own site not readable (redirect to
+    blocked nokia.com). Headcount not found. Planned move of the HQ from Murray Hill to New Brunswick (HELIX) appeared
+    only in search snippets; the pages found (njbiz.com, pix11.com) answered 403 and njbmagazine.com is blocked,
+    so not recorded as fact.'
+  categories:
+  - data-centers
+  - semis-electronics
+- id: nomis-power
+  name: NoMIS Power
+  website: https://www.nomispower.com
+  careers_url: null
+  hq: Albany, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Silicon carbide power semiconductor devices (3.3 kV and 6.5 kV SiC MOSFETs) and packaging. Adjacent
+      (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not found; own site names government programs (PowerAmerica,
+    ARPA-E, NSF, DOE, NYSERDA) that supported work, not equity rounds. Flags: address on own site: 251 Fuller Rd,
+    Albany, NY 12203 (Albany NanoTech complex); founders tied to SUNY Polytechnic Institute; spinout status not
+    stated. Evidence: https://nomispower.com https://nomispower.com/about Region sources: ceg-flyer-2024. Confidence:
+    medium. Unresolved: founding year, headcount, funding (Dealroom slug nomis-power 404)'
+  categories:
+  - semis-electronics
+- id: norlite
+  name: Norlite
+  website: https://www.norliteagg.com
+  careers_url: null
+  hq: Cohoes, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Expanded shale lightweight ceramic aggregate, made by expanding and vitrifying shale in a rotary kiln.
+      Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site carries Tradebe branding and lists Norlite
+    Agg as a Tradebe business unit, but does not state ownership; not confirmed. Flags: mining operator: operating
+    shale pit (DEC mine 40002 Norlite-Cohoes Shale/Clay Pit, permittee Norlite LLC, Cohoes, Albany County, status
+    A; permit end date 2025-02-11); probably part of Tradebe (Spain-based waste management group), not confirmed;
+    regional site: Cohoes, NY (https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40002). Evidence: https://www.norliteagg.com/
+    https://www.norliteagg.com/norlite https://www.norliteagg.com/contact-us-0 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40002
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site gives no address, founding year or
+    owner; HQ; headcount.'
+  categories:
+  - mining
+- id: north-atlantic-industries
+  name: North Atlantic Industries
+  website: https://www.naii.com
+  careers_url: null
+  hq: Bohemia, NY
+  ats:
+    type: paylocity
+    board: 03d28297-d3eb-4490-a5a8-e525e673a55a
+  read: manual
+  sectors: []
+  stage: null
+  founded: 1955
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Rugged COTS embedded computing: multifunction I/O boards, single-board computers, rugged systems and
+      VPX power supplies for defense and industrial systems. Adjacent (Defense, Semiconductors and electronics),
+      not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1955 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'Board paylocity:03d28297-d3eb-4490-a5a8-e525e673a55a seen 2026-11-30, linked from the company''s own site:
+    role count not read (no public feed). Founded: https://www.naii.com/about. Stage: Calls itself an ''independent
+    supplier''; ownership not stated; no venture rounds found. Flags: defense likely the main business (ground,
+    naval and rotary-wing defense programs), share not stated; address 116 Wilbur Place, Bohemia NY 11716; SPIR
+    list name North Atlantic Instruments (founded with an instrumentation focus). Evidence: https://www.naii.com/
+    https://www.naii.com/about Region sources: sbu-spir, stonybrook-spir. Confidence: medium. Unresolved: headcount;
+    ownership'
+  categories:
+  - defense
+  - semis-electronics
+- id: onsemi
+  name: onsemi
+  website: https://www.onsemi.com
+  careers_url: null
+  hq: Scottsdale, AZ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 1999
+  headcount:
+    value: 26000
+    as_of: '2026-11-30'
+    source: onsemi About page (https://www.onsemi.com/company/about-onsemi)
+  climate:
+    tier: out
+    reason: Power and sensing semiconductors (MOSFETs, image sensors, EliteSiC silicon carbide devices); over 80,000
+      parts. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '26,000 people (onsemi About page, 2026-11-30): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Stage: onsemi is a listed public company (Nasdaq: ON); its
+    About page describes the global company with about 26,000 employees. Flags: The registry company is onsemi itself
+    (HQ Scottsdale, AZ), with its East Fishkill, NY manufacturing facility as the in-region site. Headcount is company-wide,
+    and as_of is the fetch date. The stock listing comes from general knowledge, not a fetched page.; regional site
+    recorded as an office (decision 28). Evidence: https://www.onsemi.com/company/about-onsemi/locations (North
+    America: ''East Fishkill, New York, USA'' - Manufacturing Facility; Scottsdale, Arizona - Headquarters, Design
+    Center) https://www.onsemi.com/company/about-onsemi (founded 1999; about 26,000 employees; HQ Scottsdale, AZ;
+    over 80,000 parts) Region sources: thinkdutchess. Confidence: low.'
+  categories:
+  - semis-electronics
+  offices:
+  - place: East Fishkill, NY
+    kind: plant
+    source: https://www.onsemi.com/company/about-onsemi/locations
+- id: orbitbeyond
+  name: ORBITBeyond
+  website: https://www.orbitbeyond.com
+  careers_url: null
+  hq: Bridgewater, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 30
+    as_of: '2026-11-30'
+    source: ORBITBeyond (own site) (https://orbitbeyond.com)
+  climate:
+    tier: out
+    reason: Lunar landers and lunar surface services (precision landing with up to 1,000 kg payload, surface power,
+      data and mobility), with missions planned for 2029 and 2031. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 30 people (ORBITBeyond (own site), 2026-11-30); founding year and funding not found, so included as
+      a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Own site says ''over 30 experts''; undated,
+    read 2026-11-30. Stage: Not found. Flags: regional site: Bridgewater, NJ (https://orbitbeyond.com) at 100 Somerset
+    Corporate Blvd; second office in Huntsville, AL; hardware not yet flown: missions targeted 2029 (OB-1) and 2031
+    (OB-2). Evidence: https://orbitbeyond.com Region sources: beststartup-nj-aero. Confidence: medium. Unresolved:
+    founding year, funding (Dealroom slug orbitbeyond 404)'
+  categories:
+  - aerospace-space
+- id: pallette-stone
+  name: Pallette Stone
+  website: https://www.dacollinscompanies.com
+  careers_url: null
+  hq: Wilton, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Limestone aggregate from its Saratoga Springs quarry and sand and gravel from its South Corinth pit.
+      Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by D.A. Collins Companies; not independent.
+  notes: 'No job board found on the company''s site. Stage: Part of the Materials Group of D.A. Collins Companies,
+    a family-owned civil construction group (75th anniversary in 2023, footer 1948), HQ 269 Ballard Road, Wilton,
+    NY. Flags: subsidiary of D.A. Collins Companies (family-owned, Wilton, NY); hq given is the parent''s; mining
+    operator: operating quarry (DEC mine 50044 Saratoga Springs Quarry, Saratoga County, limestone, status A; also
+    South Corinth Bank, mine 50364); regional site: Saratoga Quarry & Plant, 373 Washington Street, Saratoga Springs,
+    NY (https://dacollinscompanies.com/services/service-materials/materials-locations/); parent is mainly a civil
+    construction contractor. Evidence: https://www.dacollinscompanies.com/ https://dacollinscompanies.com/about/
+    https://dacollinscompanies.com/services/service-materials/materials-locations/ https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50044
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Pallette Stone''s own founding year and headcount.'
+  categories:
+  - mining
+- id: peckham-industries
+  name: Peckham Industries
+  website: https://www.peckham.com
+  careers_url: null
+  hq: Brewster, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - industrial-heat
+  stage: null
+  founded: 1924
+  headcount: null
+  climate:
+    tier: out
+    reason: Asphalt, aggregates, precast concrete, paving and pavement recycling in NY and New England, from its
+      own quarries. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1924 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: Timeline says over 1,000 members attended the
+    2024 centennial; no employee count stated Founded: https://peckham.com/timelines/. Stage: Private, no venture
+    rounds; fourth-generation family-owned since 1924 (own site). Flags: mining operator: operating quarries; DEC
+    lists Peckham Materials Corp''s Pleasant Valley Quarry (mine 30027, Dutchess County, dolostone, status A) and
+    Coy Rd Pit (Saratoga County); other Peckham Materials quarries outside region: Catskill (Greene), Chestertown
+    (Warren), Hudson Falls and Easton (Washington); timeline says Peckham bought the Patterson Quarry (1969) and
+    Wingdale Quarry (1985); DEC now lists those under Putnam Materials Corp and Wingdale Materials LLC, ownership
+    link not confirmed; HQ address 172 Prospect Hill Road, Brewster, NY (Putnam County). Evidence: https://www.peckham.com/
+    https://peckham.com/timelines/ https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30027 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50265
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Headcount.'
+  categories:
+  - mining
+- id: photonics-industries-international
+  name: Photonics Industries International
+  website: https://www.photonix.com
+  careers_url: null
+  hq: Ronkonkoma, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1993
+  headcount: null
+  climate:
+    tier: out
+    reason: Diode-pumped solid-state lasers from nanosecond to femtosecond, plus Ti:Sapphire and OPO specialty lasers,
+      made in the USA. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1993 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.photonix.com/about. Stage: private, no
+    venture rounds found; own site says ''a privately-held company'' Flags: HQ and 67,500 sq ft manufacturing facility
+    at 1800 Ocean Ave, Ronkonkoma, NY 11779. Evidence: https://www.photonix.com/ https://www.photonix.com/about
+    Region sources: stonybrook-spir. Confidence: high. Unresolved: headcount'
+  categories:
+  - semis-electronics
+- id: pompa-bros
+  name: Pompa Bros
+  website: null
+  careers_url: null
+  hq: Saratoga County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Dolostone quarry and sand and gravel pits in Saratoga County, NY. Mine operators are out (owner ruling
+      A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Pompa Bros Inc''s Milton Quarry (mine 50065, Milton, Saratoga County, dolostone, status A, modified 2026-07-20),
+    Julick Pit (Milton), Coy Rd Pit (Greenfield, granite) and Wells Rd Pit (Corinth); no website checked; identified
+    by state (DEC) mine record; input said limestone; DEC says dolostone. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50065
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50499 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50263
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: princeton-innotech
+  name: Princeton Innotech
+  website: https://www.princetoninnotech.com
+  careers_url: null
+  hq: Princeton, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: High-power, high-speed special-purpose VCSEL lasers; also developing low-cost chiplets and 3D modules
+      for AI edge computing hardware, and atomic sensors. Adjacent (Semiconductors and electronics), not clean tech
+      under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: No funding information on its site; Dealroom slug princeton-innotech
+    returned 404. Flags: legal name on site is Princeton Innotech Inc.; the NORDTECH name Fuceltech is not shown
+    on its site; says it works with a limited number of customers. Evidence: https://princetoninnotech.com/ https://princetoninnotech.com/about-us.php
+    Region sources: nordtech-members. Confidence: medium. Unresolved: Founded year, headcount, funding; Fuceltech
+    relationship not confirmed.'
+  categories:
+  - semis-electronics
+- id: putnam-materials
+  name: Putnam Materials
+  website: null
+  careers_url: null
+  hq: Patterson, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Crushed stone from the Patterson Quarry, Putnam County, NY. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Putnam Materials Corp''s Patterson Quarry (mine 30042, Patterson, Putnam County, limestone, status A);
+    DEC gives limestone; input said granite; Peckham''s own timeline says it bought a Patterson Quarry in 1969;
+    whether Putnam Materials Corp belongs to Peckham is not confirmed; no website checked; identified by state (DEC)
+    mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30042 https://peckham.com/timelines/
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, owner, HQ address, founding year,
+    headcount.'
+  categories:
+  - mining
+- id: qunnect
+  name: Qunnect
+  website: https://quconn.com
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: series-a
+  founded: 2017
+  headcount:
+    value: 43
+    as_of: '2026-11-30'
+    source: Dealroom (https://dealroom.co/companies/qunnect)
+  climate:
+    tier: out
+    reason: Quantum networking hardware that runs on standard telecom fiber, including a quantum memory buffer that
+      stores and releases qubits on demand. Adjacent (Semiconductors and electronics), not clean tech under the
+      rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 43 people (Dealroom, 2026-11-30); founded 2017, funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom shows 43 employees, undated (as_of
+    is the read date), band <100 Founded: https://dealroom.co/companies/qunnect. Stage: Series A $10M, June 2025
+    (Cisco Investments, Airbus Ventures, Quantonation); early VC $8M, October 2022; total disclosed $10-50M, per
+    Dealroom. https://dealroom.co/companies/qunnect Flags: Brooklyn Navy Yard tenant, Building 77 (tenant page);
+    Dealroom says New York City; domain quconn.com is from the Brooklyn Navy Yard tenant page; it did not resolve
+    (DNS error), so its own site was not read; Stony Brook University spin-out (per search results only, not recorded
+    as fact). Evidence: https://www.brooklynnavyyard.org/tenants/qunnect/ https://dealroom.co/companies/qunnect
+    Region sources: bny-summit, stonybrook-spir. Confidence: medium. Unresolved: own site not readable; founded
+    year only from Dealroom'
+  categories:
+  - semis-electronics
+- id: r-j-valente-gravel
+  name: R J Valente Gravel
+  website: null
+  careers_url: null
+  hq: Rensselaer County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Sandstone quarry at Grafton and sand and gravel pits in Rensselaer, Saratoga and Greene counties, NY.
+      Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists R J Valente Gravel Inc''s Grafton Quarry (mine 40693, Grafton, Rensselaer County, sandstone, status A),
+    Ruchlicki Pit and Bank #7 (Halfmoon, Saratoga) and New Baltimore Pit (Greene); no website checked; identified
+    by state (DEC) mine record; input said Grafton limestone; DEC says sandstone; separate DEC permittee Valente
+    Materials Group LP holds Bentley Pit (Petersburg, Rensselaer); relation not checked. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40693
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=50507 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40223
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: red-wing-sand-and-gravel
+  name: Red Wing Sand & Gravel
+  website: null
+  careers_url: null
+  hq: Stormville, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Sand and gravel from several pits in Dutchess and Columbia counties, NY. Mine operators are out (owner
+      ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; listed as a brand of Package Pavement (Stormville,
+    NY, ''since 1951''); ownership structure not stated. Flags: mining operator: DEC lists Red Wing Properties Inc''s
+    Billings Site (mine 30044, La Grange, Dutchess County, status A), Roe-Jan Mine (Milan), White School House Road
+    Mine (Rhinebeck) and Elizaville Mining Operation (Columbia County); Package Pavement (675 Leetown Road, Stormville,
+    NY) lists Red Wing among its brands'' websites; Roe-Jan Mine permit end date 2021-09-13 has passed though status
+    is A. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30044 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30393
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30197 https://www.packagepavement.com/ Region sources:
+    minesnearme-ny. Confidence: medium. Unresolved: Red Wing''s own site not found or read; HQ address; founding
+    year; headcount.'
+  categories:
+  - mining
+- id: reflex-robotics
+  name: Reflex Robotics
+  website: https://www.reflexrobotics.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: ashby
+    board: ReflexRobotics
+  read: auto
+  sectors: []
+  stage: seed
+  founded: 2014
+  headcount: null
+  climate:
+    tier: out
+    reason: General-purpose wheeled humanoid robots for industrial operations, built in-house and sold for a hardware
+      cost plus a monthly fee. Adjacent (Autonomy and robotics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2014, funding round reported in 2024.
+  notes: 'Board ashby:ReflexRobotics seen 2026-11-30, linked from the company''s own site: 8 open roles. Headcount
+    note: Dealroom band under 100, no figure Founded: https://dealroom.co/companies/reflex-robotics. Stage: Dealroom
+    shows investors (8090 partners, SNR, Khosla Ventures) entering at Seed; total funding $10-50M range; valuation
+    $25-50M (2024). Own site lists backers Khosla Ventures, Liquid 2, Collab Fund, 8090 Industries, Tishman Speyer,
+    SNR. No round amount or date found. Flags: Dealroom founding year 2014 looks early for this startup; not confirmed
+    elsewhere; own site gives no address; Dealroom says New York City; Brooklyn Navy Yard BLDG 77 per input tenant
+    page. Evidence: https://www.reflexrobotics.com/ https://dealroom.co/companies/reflex-robotics Region sources:
+    bny-tenants, nycrobotics-ecosystem. Confidence: medium. Unresolved: street address; founding year confirmation;
+    round details'
+  categories:
+  - autonomy-robotics
+- id: reliacoat-technologies
+  name: ReliaCoat Technologies
+  website: https://www.reliacoat.com
+  careers_url: null
+  hq: Bohemia, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: In-situ and ex-situ thermal spray coating measurement sensors and diagnostic instruments, plus process
+      monitoring sensors and design software. Adjacent (Advanced manufacturing), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: no venture rounds found; own site lists US Air Force
+    and Navy SBIR awards Flags: 35 Orville Drive, Suite 1, Bohemia, NY 11716. Evidence: https://www.reliacoat.com/
+    Region sources: stonybrook-spir. Confidence: high. Unresolved: founded year, headcount'
+  categories:
+  - advanced-manufacturing
+- id: roanoke-sand-and-gravel
+  name: Roanoke Sand & Gravel
+  website: null
+  careers_url: null
+  hq: Suffolk County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a mid-island pit in the Town of Brookhaven, Suffolk County, NY. Mine
+      operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Roanoke Sand & Gravel Corp''s Mid Island mine (mine 10005, Brookhaven, Suffolk County, status A, permit
+    end 2030-06-19); Yaphank site reclaimed; no website checked; identified by state (DEC) mine record. Evidence:
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=10005 Region sources: minesnearme-ny. Confidence:
+    medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: route-82-sand-and-gravel
+  name: Route 82 Sand & Gravel
+  website: null
+  careers_url: null
+  hq: Dutchess County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a pit in the Town of Washington, Dutchess County, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Route 82 Sand and Gravel Inc''s mine (mine 30021, Washington, Dutchess County, status A, modified 2026-08-07);
+    no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30021
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: schatz-bearing
+  name: Schatz Bearing
+  website: https://www.schatzbearing.com
+  careers_url: null
+  hq: Poughkeepsie, NY
+  ats:
+    type: icims
+    board: jobs-schatz
+  read: manual
+  sectors:
+  - electric-aviation
+  - components
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Precision ball bearings for aircraft and airframe controls, space, eVTOL, military, medical, semiconductor
+      and industrial uses, including thin-section and angular-contact bearings. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Arxis; not independent.
+  notes: 'Board icims:jobs-schatz seen 2026-11-30, linked from the company''s own site: role count not read (no
+    public feed). Stage: Own site: Arxis, Inc. (Nasdaq: ARXS, formed with Arcline Investment Management) completed
+    its acquisition of Schatz Bearing Corporation on 2026-09-02. Poughkeepsie (10 Fairview Avenue) is the subsidiary''s
+    own HQ and AS9100 plant. Flags: subsidiary of Arxis, Inc. (acquired 2026-09-02); defense one of several markets;
+    share not stated; ITAR registered. Evidence: https://schatzbearing.com https://www.schatzbearing.com/about Region
+    sources: coi-profiles, thinkdutchess. Confidence: high. Unresolved: founding year, headcount'
+  categories:
+  - advanced-manufacturing
+  - aerospace-space
+  - defense
+- id: screen-semiconductor-solutions
+  name: SCREEN Semiconductor Solutions
+  website: https://www.screen.co.jp/en
+  careers_url: null
+  hq: Kyoto, Japan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Semiconductor manufacturing equipment: wafer cleaning, coat/develop tracks, annealing, measurement
+      and inspection, and advanced packaging lithography. Adjacent (Semiconductors and electronics), not clean tech
+      under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 'no headcount found. Owned by SCREEN Holdings regional site: Albany; not independent.'
+  notes: 'No board found: home page not readable (error: ConnectError: [Errno 11001] getaddrinfo failed). Stage:
+    Part of SCREEN Holdings Co., Ltd. (Kyoto). The Albany operation is a separate new company, SCREEN Advanced Technology
+    Center of America (ATCA), an R&D center, not a plant. Listing year of SCREEN Holdings not found. Flags: HQ outside
+    region; subsidiary of SCREEN Holdings; regional site: Albany, NY (https://www.governor.ny.gov/news/governor-hochul-announces-75-million-strategic-partnership-between-ny-creates-and-screen)
+    - SCREEN ATCA R&D center at Albany NanoTech, 10,000 sq ft cleanroom in NanoFab Reflection plus 5,000 sq ft offices,
+    $75M+ over the first three years, signed 2025-12-16, opened 2026-04 (https://www.governor.ny.gov/news/governor-hochul-celebrates-official-opening-major-new-rd-center-ny-creates-albany-nanotech);
+    over 1,000 employees likely for the group (not checked); regional site recorded as an office (decision 28).
+    Evidence: https://www.screen.co.jp/spe/en https://www.governor.ny.gov/news/governor-hochul-announces-75-million-strategic-partnership-between-ny-creates-and-screen
+    https://www.governor.ny.gov/news/governor-hochul-celebrates-official-opening-major-new-rd-center-ny-creates-albany-nanotech
+    Region sources: nycreates-partners, ceg-flyer-2024. Confidence: high. Unresolved: headcount, founding year,
+    listing year of the parent'
+  categories:
+  - semis-electronics
+  offices:
+  - place: Albany, NY
+    kind: lab
+    source: https://www.governor.ny.gov/news/governor-hochul-announces-75-million-strategic-partnership-between-ny-creates-and-screen
+- id: seashore-asphalt-corporation
+  name: Seashore Asphalt Corporation
+  website: https://seashoreasphalt.com
+  careers_url: null
+  hq: Woodbine, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 6
+    as_of: '2026-01-01'
+    source: MSHA via minesnearme.com (https://minesnearme.com/mine/msha/2800961)
+  climate:
+    tier: out
+    reason: Asphalt materials and sand products (Seashore Sand), plus hauling, from Woodbine, Cape May County, NJ.
+      Adjacent (Mining and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 6 people (MSHA via minesnearme.com, 2026-01-01); founding year and funding not found, so included as
+      a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: MSHA-reported employment at its sand and gravel
+    pit only; mirror page undated (2026 copyright), as_of is year only. Company total not found. Stage: Private;
+    no venture rounds found. Flags: mainly an asphalt producer; also runs an operating sand and gravel pit (MSHA
+    2800961, active); own site: 1701 Dennisville-Petersburg Rd, Woodbine, NJ; ''now offering sand products'' at
+    a newly added facility. Evidence: https://www.seashoreasphalt.com https://minesnearme.com/mine/msha/2800961
+    (secondary: a third-party copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high.
+    Unresolved: Founding year; company headcount; owner.'
+  categories:
+  - mining
+- id: seeqc
+  name: SEEQC
+  website: https://seeqc.com
+  careers_url: null
+  hq: Elmsford, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: series-b
+  founded: 2019
+  headcount:
+    value: 46
+    as_of: '2026-11-30'
+    source: Dealroom (https://dealroom.co/companies/seeqc)
+  climate:
+    tier: out
+    reason: Digital quantum computing platform putting qubit control on superconducting chips, with its own superconductor
+      multi-layer chip foundry and foundry services. Adjacent (Semiconductors and electronics), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 46 people (Dealroom, 2026-11-30); founded 2019, funding round reported in 2026.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom shows 46 employees, undated (as_of
+    is the read date), band <100 Founded: https://seeqc.com/about. Stage: Series B, $30M, January 2025 (ArcTern
+    Ventures, SIP Global Partners, NordicNinja, BlueYard), per Dealroom; ''Late VC'' other financing June 2026 with
+    no amount (Cal Comp Electronics Thailand); total disclosed $50-100M. https://dealroom.co/companies/seeqc Flags:
+    US office 150 Clearbrook Road, Elmsford, NY 10523; also London, UK and Naples, Italy; spin-out of HYPRES; founded
+    year differs: own site 2019, Dealroom 2018; foundry location not stated on its site. Evidence: https://seeqc.com/
+    https://seeqc.com/about https://seeqc.com/contact https://dealroom.co/companies/seeqc Region sources: nordtech-members,
+    newlab-sitemap. Confidence: high.'
+  categories:
+  - semis-electronics
+- id: sensitron-semiconductor
+  name: Sensitron Semiconductor
+  website: https://www.sensitron.com
+  careers_url: null
+  hq: Deer Park, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - components
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'High-reliability power electronics: solid state power controllers, motor controllers, power distribution
+      units, rectifiers, space-level diodes and transistors, TVS modules and custom hybrids. Space is out by decision.'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: private, no venture rounds found; ownership not stated
+    Flags: city not confirmed: home page gives only phone (631) 586-7600 (Long Island); its Find Us page was not
+    reachable (404 on guessed paths); Deer Park unconfirmed; markets: commercial aerospace, space, defense, medical;
+    defense not stated as main business; own site claims over 50 years of heritage. Evidence: https://www.sensitron.com/
+    Region sources: stonybrook-spir. Confidence: medium. Unresolved: HQ city, founded year, headcount'
+  categories:
+  - aerospace-space
+  - defense
+  - semis-electronics
+- id: shock-tech
+  name: Shock Tech
+  website: https://www.shocktech.com
+  careers_url: null
+  hq: Mahwah, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Custom shock and vibration isolation, shock-energy attenuation and acoustic noise solutions, designed
+      and manufactured in house. Adjacent (Aerospace and space, Defense), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds; own site says privately
+    held, American-owned certified small business, operating for more than two decades. Flags: markets per own site:
+    aerospace and defense; defense share not stated; HQ, engineering and manufacturing at 211 Island Road, Mahwah,
+    NJ 07430. Evidence: https://shocktech.com https://www.shocktech.com/about Region sources: beststartup-nj-aero.
+    Confidence: high. Unresolved: founding year, headcount, defense share'
+  categories:
+  - aerospace-space
+  - defense
+- id: skyline-robotics
+  name: Skyline Robotics
+  website: https://www.skylinerobotics.com
+  careers_url: null
+  hq: New York, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 2017
+  headcount: null
+  climate:
+    tier: out
+    reason: Ozmo autonomous high-rise window-cleaning robot; also a micro tunnel-boring machine (proof of concept)
+      and a guide robot in development. Adjacent (Autonomy and robotics), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by S.TECH; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://www.skylinerobotics.com/. Stage: Own site:
+    ''S.TECH acquired Skyline Robotics and keeps developing its technology''; date not stated Flags: acquired by
+    S.TECH (date not found); offices 120 Broadway, 36th Floor, New York and Yakum, Israel; whether New York is still
+    the main base after the acquisition not confirmed. Evidence: https://www.skylinerobotics.com/ Region sources:
+    nycrobotics-ecosystem, beststartup-nyc-robotics. Confidence: medium. Unresolved: acquisition date; headcount;
+    parent''s location'
+  categories:
+  - autonomy-robotics
+- id: solid-state-cooling-systems
+  name: Solid State Cooling Systems
+  website: https://www.sscooling.com
+  careers_url: null
+  hq: Wappingers Falls, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Thermoelectric recirculating chillers (ThermoCube) including semiconductor, rackmount, cold-plate and
+      lab-automation models. Adjacent (Semiconductors and electronics, Advanced manufacturing), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: private, no venture rounds found; ownership not stated
+    Flags: main office 167 Myers Corners Road, Wappingers Falls, NY 12590 (Dutchess County). Evidence: https://www.sscooling.com/
+    https://www.sscooling.com/contact-us Region sources: thinkdutchess. Confidence: high. Unresolved: founded year
+    (site says ''over 32 years of experience''), headcount'
+  categories:
+  - advanced-manufacturing
+  - semis-electronics
+- id: sparrow-mining-of-suffolk
+  name: Sparrow Mining of Suffolk
+  website: null
+  careers_url: null
+  hq: Suffolk County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Construction sand and gravel from a pit in the Town of Brookhaven, Suffolk County, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Sparrow Mining Of Suffolk LLC''s Sparrow Mining (mine 10060, Brookhaven, Suffolk County, status A, permit
+    end 2022-10-05, modified 2025-11-24); Ranco Sand & Stone name (from MSHA) not in DEC record; no website checked;
+    identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=10060
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount;
+    DEC permit end date has passed.'
+  categories:
+  - mining
+- id: spellman-high-voltage-electronics
+  name: Spellman High Voltage Electronics
+  website: https://www.spellmanhv.com
+  careers_url: null
+  hq: Hauppauge, NY
+  ats:
+    type: workday
+    board: spellmanhv
+  read: manual
+  sectors: []
+  stage: null
+  founded: 1947
+  headcount:
+    value: 2100
+    as_of: '2026-11-30'
+    source: Spellman (company statement) (https://www.spellmanhv.com/en/About)
+  climate:
+    tier: out
+    reason: High-voltage power supplies, X-ray generators and Monoblock X-ray sources for medical, analytical, semiconductor,
+      security and industrial equipment makers. Adjacent (Semiconductors and electronics), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 2,100 people (Spellman (company statement), 2026-11-30); founded 1947 and no equity raise in the last
+      5 years found, so no growth sign.
+  notes: 'Board workday:spellmanhv.wd1.myworkdayjobs.com/en seen 2026-11-30, linked from the company''s own site:
+    role count not read (no public feed). Headcount note: own page says ''over 2,100 employees in North America,
+    Europe and Asia''; undated (as_of is the read date) Founded: https://www.spellmanhv.com/en/About. Stage: private,
+    no venture rounds; own site says ''family owned and managed'' Flags: over 1,000 employees; corporate HQ Hauppauge,
+    NY; another NY site in Valhalla, NY; also Mexico, Germany, UK, Japan, China, Korea, India; six production centers
+    (locations not tied to them). Evidence: https://www.spellmanhv.com/ https://www.spellmanhv.com/en/About Region
+    sources: stonybrook-spir. Confidence: high. Unresolved: which sites manufacture'
+  categories:
+  - semis-electronics
+- id: standard-bots
+  name: Standard Bots
+  website: https://standardbots.com
+  careers_url: null
+  hq: Glen Cove, NY
+  ats:
+    type: ashby
+    board: StandardBots
+  read: auto
+  sectors: []
+  stage: series-c
+  founded: 2015
+  headcount:
+    value: 133
+    as_of: '2026-11-24'
+    source: Dealroom; undated, so as_of is the day it was read (https://dealroom.co/companies/standard-bots)
+  climate:
+    tier: out
+    reason: AI-native industrial robot arms (Spark, Core, Thor) and the Bolt robot, taught by demonstration, designed
+      and assembled in Glen Cove, NY. Adjacent (Autonomy and robotics, Advanced manufacturing), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 133 people (Dealroom; undated, so as_of is the day it was read, 2026-11-24); founded 2015, funding round
+      reported in 2026.
+  notes: 'Board ashby:StandardBots seen 2026-11-30, linked from the company''s own site: 25 open roles, 8 US-remote.
+    Headcount note: Dealroom figure 133 (band 100-500); undated Founded: https://dealroom.co/companies/standard-bots.
+    Stage: Series C, $200M at $1B valuation, June 2026, led by General Catalyst and RoboStrategy per Dealroom (https://dealroom.co/companies/standard-bots);
+    own site mentions the $200M Series C Evidence: https://standardbots.com/ https://standardbots.com/about https://dealroom.co/companies/standard-bots
+    Region sources: nycrobotics-ecosystem, beststartup-nyc-robotics. Confidence: high.'
+  categories:
+  - advanced-manufacturing
+  - autonomy-robotics
+- id: standard-motor-products
+  name: Standard Motor Products
+  website: https://www.smpcorp.com
+  careers_url: null
+  hq: Long Island City, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 1919
+  headcount:
+    value: 6500
+    as_of: '2026-11-30'
+    source: SMP website (https://www.smpcorp.com/)
+  climate:
+    tier: out
+    reason: Replacement parts for the automotive aftermarket (vehicle control, temperature control) and engineered
+      vehicle control and thermal management products for other markets. Adjacent (Automotive), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '6,500 people (SMP website, 2026-11-30): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: Over 6,500 employees and 54 facilities; undated,
+    date is when read. Founded: https://www.smpcorp.com/our-company/our-history/. Stage: Publicly owned from 1960
+    (over the counter); listed on the NYSE in 1977 as SMP (https://www.smpcorp.com/our-company/our-history/). Flags:
+    over 1,000 employees; parts supplier (mainly aftermarket); Long Island City HQ has a 20,000 sq ft engineering
+    lab and test facility plus office, product development and cataloging (https://www.smpcorp.com/our-company/our-facilities/);
+    no manufacturing listed in NY, NJ or CT. Evidence: https://www.smpcorp.com/ https://www.smpcorp.com/our-company/our-facilities/
+    https://www.smpcorp.com/our-company/our-history/ Region sources: smp-site. Confidence: high.'
+  categories:
+  - automotive
+- id: starfire-systems
+  name: Starfire Systems
+  website: https://www.starfiresystems.com
+  careers_url: null
+  hq: Glenville, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1988
+  headcount: null
+  climate:
+    tier: out
+    reason: Silicon-based pre-ceramic polymers (SMP-10, SMP-750), the SHP-199 hafnium carbide precursor, sol-gel
+      oxide-forming materials and specialty silanes, for ceramic matrix composites, aerospace, armor and semiconductors.
+      Adjacent (Semiconductors and electronics, Advanced manufacturing), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1988 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Flags: A specialty-materials maker (Albany/Schenectady area)
+    whose polymers are physical products. Its pages name no parent company and give no headcount.. Evidence: https://www.starfiresystems.com
+    (Starfire Systems Inc., 8 Sarnowski Drive, Glenville, NY 12302; pre-ceramic polymers and specialty silanes)
+    https://www.starfiresystems.com/about (founded 1988; SMP-10; opened a new facility in 2016; SHP-199 patent noted
+    in a February 2024 release; markets include aerospace, armor, electronics, nuclear, semiconductor) Region sources:
+    ceg-flyer-2024. Confidence: low.'
+  categories:
+  - advanced-manufacturing
+  - semis-electronics
+- id: starman-new-photonics
+  name: Starman New Photonics
+  website: null
+  careers_url: null
+  hq: Warren, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: High-speed optical transceivers for AI infrastructure, made by precision manufacturing, assembly and
+      packaging in a 100,000 sq ft facility being renovated in Warren, NJ. Adjacent (Semiconductors and electronics,
+      Data-center equipment), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: NJEDA release (2026-06-18) says the project
+    will create 250 jobs; current headcount not stated. Stage: NJEDA approved a tax credit of $7.5M a year for five
+    years ($37.5M) for a $150M project, the first award under the Next New Jersey Manufacturing Program (2026-06-18).
+    Described as newly formed; no venture rounds found. Flags: main customers are AI data centers; newly formed
+    (per NJEDA, 2026); plant being renovated, not yet confirmed operating; no website found; HQ city from the NJEDA
+    release (project site); release does not name an HQ. Evidence: https://www.njeda.gov/njeda-approves-first-award-under-next-new-jersey-manufacturing-program/
+    Region sources: njeda-nextnjmfg. Confidence: medium. Unresolved: No website, founded year, parent or affiliates
+    (the OFC exhibitor news page failed with a certificate error), or current headcount.'
+  categories:
+  - data-centers
+  - semis-electronics
+- id: stavola
+  name: Stavola
+  website: https://www.stavola.com
+  careers_url: null
+  hq: Bound Brook, NJ
+  ats:
+    type: ukg
+    board: recruiting2.ultipro.com/ARC1026ARCOI/JobBoard/2af23579-6cf8-4926-be1a-3bc74872c197
+  read: manual
+  sectors:
+  - recycling
+  - buildings
+  stage: subsidiary
+  founded: 1948
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Aggregates-led construction materials: hard rock quarries, asphalt plants, recycled aggregates and
+      contracting. Mine operators are out (owner ruling A6b).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Arcosa; not independent.
+  notes: 'Board ukg:recruiting2.ultipro.com/ARC1026ARCOI/JobBoard/2af23579-6cf8-4926-be1a-3bc74872c197 seen 2026-11-30,
+    linked from the company''s own site: role count not read (no public feed). Founded: https://www.sec.gov/Archives/edgar/data/1739445/000173944524000141/exh991pressrelease-stavola.htm.
+    Stage: Arcosa (HQ Dallas, TX) completed the acquisition on 2024-10-01 for $1.2B (Arcosa 8-K exhibit 99.1). Flags:
+    subsidiary of Arcosa (HQ Dallas, TX); the regional operation is Stavola''s own base; mining operator: five hard
+    rock quarries (Bound Brook, Beaver Run/Lafayette, Oldwick NJ; Summit/Good Spring and Archbald PA), twelve asphalt
+    plants, three recycled aggregates sites; serves the New York-New Jersey metro area. Evidence: https://www.stavola.com/
+    https://www.stavola.com/About https://www.sec.gov/Archives/edgar/data/1739445/000173944524000141/exh991pressrelease-stavola.htm
+    Region sources: minesnearme-nj. Confidence: high. Unresolved: HQ town (Bound Brook is a quarry; main phone 732
+    area code), headcount.'
+  categories:
+  - mining
+- id: telegrid-technologies
+  name: TELEGRID Technologies
+  website: https://www.telegrid.com
+  careers_url: null
+  hq: East Hanover, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Unmanned aircraft systems work (drone package delivery, AeroGRID+ drone swarm technology) and wireless
+      mesh networks; whether it sells hardware, software or services is not stated. Adjacent (Autonomy and robotics,
+      Aerospace and space), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not found. Flags: town confirmed on own contact page:
+    8G Great Meadow Lane, East Hanover, NJ 07936; other offices San Diego, CA and Cincinnati, OH; may be mainly
+    software, networking or services: own site does not say it builds hardware. Evidence: https://telegrid.com https://telegrid.com/contact
+    Region sources: beststartup-nj-drones. Confidence: low. Unresolved: what it actually sells, founding year, headcount,
+    customers'
+  categories:
+  - aerospace-space
+  - autonomy-robotics
+- id: thalle-industries
+  name: Thalle Industries
+  website: https://www.thalleindustries.com
+  careers_url: null
+  hq: Fishkill, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Virgin and recycled aggregate, asphalt and ready-mix concrete from its Fishkill quarry and asphalt plant
+      and its Elmsford and Montrose Virtual Quarry recycling sites. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds found; family-run (Pacchiana
+    family named on own site). Flags: mining operator: operating quarry (DEC mine 30069 Thalle Fishkill Quarry,
+    Fishkill, Dutchess County, gneiss, status A); all three sites in region: Fishkill (Dutchess), Elmsford (Westchester),
+    Montrose (Westchester); also a recycler of rock, concrete and asphalt. Evidence: https://thalleindustries.com/
+    https://thalleindustries.com/about-thalle-industries/company/ https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30069
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Own site names no headquarters (sites at 172 Route
+    9 Fishkill, 50 S. Warehouse Lane Elmsford, 2099 Albany Post Rd Montrose); founding year not stated ("More Than
+    40 Years"); headcount.'
+  categories:
+  - mining
+- id: thorlabs
+  name: Thorlabs
+  website: https://www.thorlabs.com
+  careers_url: null
+  hq: Newton, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1989
+  headcount:
+    value: 1500
+    as_of: '2026-11-30'
+    source: Wikipedia (https://en.wikipedia.org/wiki/Thorlabs)
+  climate:
+    tier: out
+    reason: 'Photonics equipment: optics, optomechanics, fiber optics, lasers, optical instrumentation and vibration
+      isolation; about 20,000 products, roughly 90% made in-house. Adjacent (Semiconductors and electronics), not
+      clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 1,500 people (Wikipedia, 2026-11-30); founded 1989 and no equity raise in the last 5 years found, so
+      no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: Wikipedia infobox gives 1,500, undated (as_of
+    is the read date); not a company statement Founded: https://en.wikipedia.org/wiki/Thorlabs. Stage: private,
+    no venture rounds; privately held, owned by its founder (Wikipedia) Flags: over 1,000 employees; own site pages
+    returned only the name (script-rendered); facts from Wikipedia; NJ sites per Wikipedia: Newton HQ (manufacturing,
+    R&D, sales) and Andover Township machine shop; other plants in MD, MI, VA, TX, Canada, UK, Germany. Evidence:
+    https://en.wikipedia.org/wiki/Thorlabs https://www.thorlabs.com/ Region sources: photonics-engine. Confidence:
+    medium. Unresolved: dated headcount from a company statement'
+  categories:
+  - semis-electronics
+- id: tilcon-new-york
+  name: Tilcon New York
+  website: https://www.tilconny.com
+  careers_url: null
+  hq: Parsippany, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1981
+  headcount:
+    value: 700
+    as_of: '2026-11-30'
+    source: Tilcon New York website (https://www.tilconny.com/)
+  climate:
+    tier: out
+    reason: Crushed stone and construction aggregates from quarries, asphalt and paving. Mine operators are out
+      (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 700 people (Tilcon New York website, 2026-11-30). Owned by CRH; not independent.
+  notes: 'No job board found on the company''s site. Headcount note: 700+ team members; undated, date is when read.
+    Founded: https://www.tilconny.com/. Stage: Site links to CRH under About and uses a crhna.com payroll portal;
+    CRH ownership not stated in words. Flags: mining operator: runs quarries (19 operating locations); subsidiary
+    of CRH (inferred from site links); quarry list (Mount Hope, Pompton Lakes, Perth Amboy, Clinton Point, Haverstraw,
+    West Nyack, Goshen) not confirmed: locations page is a map that did not render. Evidence: https://www.tilconny.com/
+    https://www.tilconny.com/locations Region sources: minesnearme-nj, minesnearme-ny. Confidence: medium. Unresolved:
+    Names and towns of its quarries.'
+  categories:
+  - mining
+- id: trap-rock-industries
+  name: Trap Rock Industries
+  website: https://www.traprock.com
+  careers_url: null
+  hq: Princeton, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - buildings
+  stage: null
+  founded: 1968
+  headcount: null
+  climate:
+    tier: out
+    reason: Crushed stone, recycled concrete aggregate and hot mix asphalt from its own quarries and plants. Mine
+      operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1968 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.traprock.com/. Stage: Private, no venture
+    rounds; owned by the Stavola family, who bought the Kingston quarry in 1966 (https://traprock.com/our-history/).
+    Flags: mining operator: runs Kingston, Pennington and Lambertville quarries, NJ (https://traprock.com/locations/);
+    family-owned by the Stavola family; not the same company as Stavola (Arcosa) per pages read, relationship not
+    stated. Evidence: https://www.traprock.com/ https://traprock.com/locations/ https://traprock.com/our-history/
+    Region sources: minesnearme-nj. Confidence: high. Unresolved: Headcount.'
+  categories:
+  - mining
+- id: troy-sand-and-gravel
+  name: Troy Sand & Gravel
+  website: https://www.troysandandgravel.com
+  careers_url: null
+  hq: Cohoes, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1957
+  headcount: null
+  climate:
+    tier: out
+    reason: Sand, gravel, crushed stone and other aggregates for New York's Capital Region from pits and quarries
+      in Rensselaer, Saratoga and Columbia counties. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1957 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.troysandandgravel.com/about-us. Stage:
+    Private, no venture rounds; Clemente family business with sister brands Bonded Concrete, 21st Century Concrete
+    and Century Aggregates (own site). Flags: mining operator: operating pits and quarries; DEC lists West Sand
+    Lake Operation (mine 40007, Sand Lake, Rensselaer County, shale, status A), Nassau Quarry (sandstone), Weir,
+    Dyer Lease, Cammarota, Tayer and Onderdonk Ridge pits (Rensselaer), Providence and Lower Newtown Road (Saratoga);
+    HQ 621 Columbia Street Extension, Cohoes (Albany County), in region; sister company Century Aggregates is in
+    this batch. Evidence: https://www.troysandandgravel.com/about-us https://www.troysandandgravel.com/locations
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40007 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40820
+    Region sources: minesnearme-ny. Confidence: high. Unresolved: Headcount; home page content was truncated.'
+  categories:
+  - mining
+- id: ttm-technologies
+  name: TTM Technologies
+  website: https://www.telephonics.com
+  careers_url: null
+  hq: Santa Ana, CA
+  ats:
+    type: workday
+    board: ttmtech
+  read: manual
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Defense electronics: radar, surveillance and communication (mission) systems. Defense is its main business
+      (owner ruling A3).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by TTM Technologies; not independent.
+  notes: 'Board workday:ttmtech.wd5.myworkdayjobs.com/jobs seen 2026-11-30, linked from the company''s own site:
+    role count not read (no public feed). Stage: TTM Technologies bought Telephonics from Griffon Corporation, closed
+    June 27, 2022, about $330M cash (TTM 8-K, https://www.sec.gov/Archives/edgar/data/1116942/000119312522182826/d371862d8k.htm)
+    Flags: subsidiary of TTM Technologies (acquired 2022); telephonics.com now redirects to ttm.com, brand folded
+    into TTM; hq given is TTM''s (200 East Sandpointe, Santa Ana, CA); regional site: Farmingdale, NY (https://www.ttm.com/en/about-ttm/global-locations):
+    TTM Farmingdale, 815 Broad Hollow Rd, an aerospace and defense facility; the page does not name Telephonics;
+    defense is main business; regional site recorded as an office (decision 28). Evidence: https://www.ttm.com/
+    https://www.ttm.com/en/about-ttm/global-locations https://www.sec.gov/Archives/edgar/data/1116942/000119312522182826/d371862d8k.htm
+    Region sources: sbu-spir. Confidence: medium. Unresolved: headcount at Farmingdale; founding year; TTM listing
+    year'
+  categories:
+  - aerospace-space
+  - defense
+  offices:
+  - place: Farmingdale, NY
+    kind: plant
+    source: https://www.ttm.com/en/about-ttm/global-locations
+- id: ulc-technologies
+  name: ULC Technologies
+  website: https://ulctechnologies.com
+  careers_url: null
+  hq: Hauppauge, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Utility robotics and tools: CISBOT cast-iron gas-main sealing robot, live gas main inspection cameras,
+      drawdown compressors for emissions recovery, vacuum excavation tools and GPR mapping robot. Adjacent (Autonomy
+      and robotics, Combustion, oil and gas), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by SPX Technologies Hauppauge; not independent.
+  notes: 'No job board found on the company''s site. Stage: Own site: ''ULC Technologies, LLC is part of SPX Technologies'';
+    acquisition date not stated Flags: subsidiary of SPX Technologies; Hauppauge (88 Arkay Drive) is ULC''s own
+    USA headquarters; UK office in Feltham; main customers are gas utilities (PSE&G, Con Edison, Cadent, Orange
+    & Rockland, Elizabethtown Gas, PG&E); also makes electric and solar construction products. Evidence: https://ulctechnologies.com/
+    https://ulctechnologies.com/about/ Region sources: nycrobotics-ecosystem, own-site-checks. Confidence: high.
+    Unresolved: founded; headcount; acquisition date'
+  categories:
+  - autonomy-robotics
+  - oil-gas
+- id: ultra-motion
+  name: Ultra Motion
+  website: https://www.ultramotion.com
+  careers_url: null
+  hq: Long Island, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1994
+  headcount: null
+  climate:
+    tier: out
+    reason: Electromechanical linear and rotary servo actuators for flight, subsea, autonomous and extreme-environment
+      systems. Adjacent (Aerospace and space, Defense, Autonomy and robotics, Advanced manufacturing), not clean
+      tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1994 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Founded: https://www.ultramotion.com/. Stage: Ownership not
+    stated; no venture rounds found. Flags: own site gives only a 631 phone number, no address; Cutchogue appears
+    only in search snippets (directory pages were 403 or not fetched), not confirmed; founded year from own site
+    footer ''1994 - 2026''. Evidence: https://www.ultramotion.com/ https://www.ultramotion.com/contact Region sources:
+    sbu-spir, stonybrook-spir. Confidence: medium. Unresolved: town; headcount; ownership'
+  categories:
+  - advanced-manufacturing
+  - aerospace-space
+  - autonomy-robotics
+  - defense
+- id: warren-w-fane
+  name: Warren W. Fane
+  website: null
+  careers_url: null
+  hq: Rensselaer County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Sand and gravel pits in Rensselaer and Saratoga counties, NY. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Warren W Fane Inc''s Hemstreet Park Pit (mine 40289, Schaghticoke, Rensselaer County, status A), Rt. 67/Spaulding,
+    Ward Bank, Perry, Goodermote Farm pits (Rensselaer) and Halfmoon and Stillwater mines (Saratoga); Warren Fane
+    Trucking Inc holds Poestenkill Mine; no website checked; identified by state (DEC) mine record; no ''Valente
+    pit'' found under Fane in DEC; the Valente pits are R J Valente Gravel''s or Valente Materials Group''s; Callanan''s
+    history says it bought Fane Concrete and Fane Asphalt in 1995; relation to Warren W Fane Inc not established.
+    Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40289 https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40570
+    https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=51097 Region sources: minesnearme-ny. Confidence:
+    medium. Unresolved: Own site, HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: weiss-aug-group
+  name: Weiss-Aug Group
+  website: https://www.weiss-aug.com
+  careers_url: null
+  hq: East Hanover, NJ
+  ats:
+    type: paylocity
+    board: bef88ce1-8b7a-4b85-8b04-cd042b5ac1cf
+  read: manual
+  sectors: []
+  stage: null
+  founded: 1972
+  headcount: null
+  climate:
+    tier: out
+    reason: Precision metal stamping, injection and insert molding, assemblies and tooling for medical, automotive,
+      aerospace and industrial customers. Adjacent (Advanced manufacturing), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1972 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'Board paylocity:bef88ce1-8b7a-4b85-8b04-cd042b5ac1cf seen 2026-11-30, linked from the company''s own site:
+    role count not read (no public feed). Founded: https://weiss-aug.com/about-us/. Stage: Private, no venture rounds
+    found; ownership not stated on its site. Flags: contract manufacturer (makes parts to customers'' designs);
+    eight facilities in US and Mexico; NJ sites East Hanover (world HQ), Fairfield and Denville (new). Evidence:
+    https://www.weiss-aug.com/ https://weiss-aug.com/about-us/ https://weiss-aug.com/locations/ Region sources:
+    choosenj-mfg. Confidence: high. Unresolved: Headcount and ownership.'
+  categories:
+  - advanced-manufacturing
+- id: weldon-materials
+  name: Weldon Materials
+  website: https://www.weldonmaterials.com
+  careers_url: null
+  hq: Westfield, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: 1898
+  headcount: null
+  climate:
+    tier: out
+    reason: Crushed aggregates, hot mix asphalt and ready-mix concrete from a trap rock quarry in Watchung and a
+      granite quarry in Lake Hopatcong, NJ, with nine asphalt plants and three ready-mix plants. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1898 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Headcount note: No company figure found. MSHA mine employment:
+    Lake Hopatcong Quarry (operator Weldon Quarry Company LLC) 23; Fanwood Mine and Mill, Watchung (operator Fanwood
+    Crushed Stone, controlled by the Weldon family per MSHA) 30 on minesnearme, 26 on stonequarries.net. Founded:
+    https://weldonmaterials.com. Stage: Private family business (own site: ''A family business established in the
+    1890''s'', ''SINCE 1898''); no venture rounds found. Flags: mining operator: runs operating quarries (Lake Hopatcong,
+    NJ; Watchung, NJ); address 141 Central Ave, Westfield, NJ is given as contact info, not labelled HQ; also asphalt
+    and ready-mix producer; Fanwood Crushed Stone (separate input line) appears to be its Watchung quarry. Evidence:
+    https://weldonmaterials.com https://minesnearme.com/mine/msha/2800034 (secondary: a third-party copy of MSHA
+    data, decision 29) https://stonequarries.net/quarry/fanwood-mine-and-mill-nj-2800007 (secondary: a third-party
+    copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high. Unresolved: Company headcount;
+    ownership structure beyond ''Weldon Materials and its subsidiaries''.'
+  categories:
+  - mining
+- id: wexco-industries
+  name: WEXCO Industries
+  website: https://www.wexcoind.com
+  careers_url: null
+  hq: Pine Brook, NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Designs and assembles windshield wiper systems for trucks, buses, off-highway, RV, marine, construction,
+      mining, specialty and agricultural vehicles. Adjacent (Automotive), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private, no venture rounds found; ownership not stated.
+    Flags: parts supplier; assembly location not stated; has a Brazil sales office. Evidence: https://www.wexcoind.com/
+    Region sources: inven-nj-autoparts. Confidence: medium. Unresolved: Founded year, headcount, where systems are
+    made.'
+  categories:
+  - automotive
+- id: whibco
+  name: Whibco
+  website: https://www.whibco.com
+  careers_url: null
+  hq: Southern NJ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1841
+  headcount: null
+  climate:
+    tier: out
+    reason: Standard and specialty industrial sand and gravel for construction, foundries and other industries;
+      calls itself America's oldest producer of industrial sands. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 'no headcount found. Owned by Sjogren mining operator: runs sand and gravel plants; not independent.'
+  notes: 'No job board found on the company''s site. Headcount note: No company figure found. MSHA mine employment:
+    Port Elizabeth Plant 30, Dorchester Plant 1 (operator Whibco of New Jersey, Inc.). Founded: https://www.whibco.com.
+    Stage: Own site: ''Whibco of New Jersey, Inc. - A Sjogren Company''. Flags: subsidiary of Sjogren; mining operator:
+    runs sand and gravel plants (Port Elizabeth and Dorchester, Cumberland County, NJ); HQ address not given; Southern
+    New Jersey per own site. Evidence: https://www.whibco.com https://minesnearme.com/mine/msha/2800546 (secondary:
+    a third-party copy of MSHA data, decision 29) https://minesnearme.com/mine/msha/2800567 (secondary: a third-party
+    copy of MSHA data, decision 29) Region sources: minesnearme-nj. Confidence: high. Unresolved: HQ street address;
+    what Sjogren is and whether Whibco NJ is its HQ or only a plant; headcount.'
+  categories:
+  - mining
+- id: william-e-dailey-inc
+  name: William E. Dailey Inc
+  website: null
+  careers_url: null
+  hq: Rensselaer County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Limestone quarry at Hoosick, Rensselaer County, NY. Mine operators are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists William E Dailey Inc''s Hoosick Quarry (mine 40670, Hoosick, Rensselaer County, limestone, status A, last
+    modified 2016); no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=40670
+    Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, HQ address, founding year, headcount;
+    whether the company is mainly a contractor.'
+  categories:
+  - mining
+- id: wingdale-materials
+  name: Wingdale Materials
+  website: null
+  careers_url: null
+  hq: Dutchess County, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Crushed stone from a schist quarry at Wingdale (Town of Dover), Dutchess County, NY. Mine operators
+      are out (owner ruling A6b).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Private; no funding found. Flags: mining operator: DEC
+    lists Wingdale Materials LLC''s Wingdale Quarry (mine 30061, Dover, Dutchess County, schist, status A); Peckham''s
+    own timeline says it bought the Wingdale Quarry in 1985; whether Wingdale Materials LLC belongs to Peckham is
+    not confirmed; no website checked; identified by state (DEC) mine record. Evidence: https://data.ny.gov/resource/va8e-9s3h.json?mine_id_number=30061
+    https://peckham.com/timelines/ Region sources: minesnearme-ny. Confidence: medium. Unresolved: Own site, owner,
+    HQ address, founding year, headcount.'
+  categories:
+  - mining
+- id: wright-electric
+  name: Wright Electric
+  website: https://www.weflywright.com
+  careers_url: null
+  hq: Malta, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2016
+  headcount:
+    value: 49
+    as_of: '2026-11-24'
+    source: Dealroom; undated, so as_of is the day it was read (https://dealroom.co/companies/wright-electric)
+  climate:
+    tier: out
+    reason: 'Power systems for aerospace and defense: expeditionary generators (DenseGen), motors, batteries and
+      multi-megawatt electric aircraft propulsion. Adjacent (Aerospace and space, Defense), not clean tech under
+      the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 49 people (Dealroom; undated, so as_of is the day it was read, 2026-11-24); founded 2016.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom figure 49 (band under 100); undated
+    Founded: https://www.weflywright.com/about. Stage: Investors Evergreen Climate Solutions, Y Combinator, Lionheart
+    Ventures, Endure Capital (own site); Dealroom equity funding $0-10M range; latest recorded financing a $3.3M
+    FAA grant, August 2024. Round stage not found. Flags: named customers mostly military (AFSOC, USMC, PACAF, USTRANSCOM,
+    US Air Force) plus NASA, ARPA-E, FAA; defense may now be the main business; address 107 Hermes Rd, Suite 125,
+    Malta NY 12020 (Saratoga County, Albany area); electric-aircraft origin; clean tech also fits. Evidence: https://www.weflywright.com/
+    https://www.weflywright.com/about https://dealroom.co/companies/wright-electric Region sources: ceg-industries.
+    Confidence: high. Unresolved: round stage'
+  categories:
+  - aerospace-space
+  - defense
+- id: x-ray-optical-systems
+  name: X-Ray Optical Systems
+  website: https://www.xos.com
+  careers_url: null
+  hq: East Greenbush, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1990
+  headcount: null
+  climate:
+    tier: out
+    reason: X-ray fluorescence elemental analyzers (Sindie sulfur, Clora chlorine) and X-ray optics (polycapillary
+      and doubly curved crystal optics). Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Veralto. No headcount on its pages.; not independent.
+  notes: 'No job board found on the company''s site. Stage: https://www.xos.com/about-us: ''XOS is a Veralto company''
+    (earlier acquired by Danaher). Flags: Albany area (Rensselaer County). Subsidiary of Veralto. No headcount on
+    its pages.. Evidence: https://www.xos.com (XRF analyzers and X-ray optics; 15 Tech Valley Drive, East Greenbush,
+    NY 12061) https://www.xos.com/about-us (founded 1990 in upstate New York; acquired by Danaher; now a Veralto
+    company; subsidiary in Shenzhen, China; optics on NASA''s Perseverance rover) Region sources: stonybrook-spir.
+    Confidence: low.'
+  categories:
+  - semis-electronics
+- id: xallent
+  name: Xallent
+  website: https://www.xallent.com
+  careers_url: null
+  hq: Albany, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Nanoscale semiconductor test: fine-pitch probing systems for thin-film materials, chiplets and advanced
+      packages (HITS, developed with MPI Corporation). Adjacent (Semiconductors and electronics), not clean tech
+      under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not found. Flags: address on own site: 251 Fuller Road,
+    CESTM Building L313, Albany, NY 12203 (Albany NanoTech complex). Evidence: https://xallent.com https://xallent.com/about
+    Region sources: nycreates-partners, ceg-flyer-2024, nordtech-members. Confidence: medium. Unresolved: founding
+    year, headcount, funding (Dealroom slug xallent 404)'
+  categories:
+  - semis-electronics
+- id: xanadu-quantum-technologies
+  name: Xanadu Quantum Technologies
+  website: https://www.xanadu.ai
+  careers_url: null
+  hq: Toronto, ON, Canada
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 2016
+  headcount:
+    value: 350
+    as_of: '2026-11-30'
+    source: Xanadu (own site) (https://www.xanadu.ai/about)
+  climate:
+    tier: out
+    reason: Photonic quantum computers and photonic chips. Adjacent (Semiconductors and electronics), not clean
+      tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 350 people (Xanadu (own site), 2026-11-30); founded 2016.
+  notes: 'No job board found on the company''s site. Headcount note: Own site says 350+ people; undated, read 2026-11-30.
+    The Quantum Insider listing shows a 101-500 FTE band. Founded: https://www.xanadu.ai/about. Stage: Own site
+    lists the stock as XNDU on Nasdaq and TSX; listing date and route (SPAC or IPO) not found on pages read. Flags:
+    HQ outside region; regional site: Albany, NY (https://thequantuminsider.com/2026/07/09/xanadu-accelerates-us-growth-with-new-york-state-office/)
+    - dedicated office announced 2026-07-09; no street address and no link to Albany NanoTech in that release; regional
+    site recorded as an office (decision 28). Evidence: https://www.xanadu.ai/about https://www.xanadu.ai/ https://thequantuminsider.com/2026/07/09/xanadu-accelerates-us-growth-with-new-york-state-office/
+    Region sources: nycreates-partners, nordtech-members. Confidence: high. Unresolved: listing date; whether the
+    Albany office is at Albany NanoTech'
+  categories:
+  - semis-electronics
+  offices:
+  - place: Albany, NY
+    kind: office
+    source: https://thequantuminsider.com/2026/07/09/xanadu-accelerates-us-growth-with-new-york-state-office/
+- id: yincae-advanced-materials
+  name: YINCAE Advanced Materials
+  website: https://www.yincae.com
+  careers_url: null
+  hq: Menands, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Electronic packaging materials: underfills, solder joint encapsulants, die attach, thermal interface,
+      optoelectronic and wafer-level materials, conformal coatings, made in the USA. Adjacent (Semiconductors and
+      electronics), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not stated; own site says 30+ years of operations. Flags:
+    address per Military+Aerospace Electronics directory: 93 Broadway, Menands, NY 12204 (Albany County); earlier
+    Albany address 19 Walker Way (search result says it moved in 2026-05; relocation release not read). Evidence:
+    https://yincae.com https://www.militaryaerospace.com/14060739 Region sources: ceg-flyer-2024. Confidence: medium.
+    Unresolved: founding year, headcount, ownership'
+  categories:
+  - semis-electronics
