@@ -34,6 +34,13 @@ Written 2026-11-27 so the owner and any AI assistant can restart without the old
 | **M4**, employer side | Not started. |
 | **M5**, off artifacts | Not started. |
 
+**Paused 2026-11-30 at about 09:00 MT (internet going off). To restart:**
+- **Refresh:** the 02:00 refresh died when the PC slept (about 03:10 to 08:32). A restart was stopped on purpose before the outage. The last good collection is 2026-11-29: `data/jobs.raw.json` and `data/state/seen.json` were left untouched, and no lock is held. Start it again with `Start-ScheduledTask -TaskName "HiPot daily refresh"`, or `uv run python -m tools.refresh`. It takes about 5 hours, and the PC must not sleep. Then republish the shared board, which needs Eric's yes for a by-hand publish.
+- **Open owner question:** set the Windows task to wake the PC and keep it awake while it runs (`-WakeToRun`, plus a power setting). It needs Eric's approval because it changes system settings.
+- **Scout (A2), on its branch:** the Southeast adjacent list (judging was interrupted by a usage limit); registry-fixes-39 (clear the two headcounts taken from minesnearme, and the "www." match in probe_boards); then the national portfolio and SBIR pass (decisions 30 and 31).
+- **Dealroom:** stopped entirely after a second permission refusal, this time on a profile page. The supervisor ruled this pending Eric, who had allowed profile pages in decision 25.
+- **Main:** d3c18f4 and later, with 2,816 companies, 2,768 listed. Everything is merged and pushed.
+
 **In flight when this was written:**
 - A full collection was running, started 2026-11-27 at 12:28. If it did not finish, run it again (section 3, step 5).
 - The owner's review of great-match highlighting: four roles were flagged that are outside his background.
