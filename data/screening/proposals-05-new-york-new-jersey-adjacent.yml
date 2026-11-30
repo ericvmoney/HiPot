@@ -6,7 +6,7 @@
 # read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards.
 
 registry_version: 0
-status: draft
+status: final
 companies:
 - id: 110-sand-company
   name: 110 Sand Company
@@ -40,6 +40,46 @@ companies:
     passed.'
   categories:
   - mining
+- id: advanced-acoustic-concepts
+  name: Advanced Acoustic Concepts
+  website: https://www.aac-ny.com
+  careers_url: null
+  hq: Hauppauge, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: null
+  headcount:
+    value: 200
+    as_of: '2022-07-28'
+    source: Defense News (https://defensenews.com/industry/2022/07/28/thales-announces-new-deal-to-bolster-foothold-in-us-defense-market)
+  climate:
+    tier: out
+    reason: 'Sonar and undersea warfare systems for the U.S. Navy: anti-submarine warfare, mine countermeasures,
+      sonar signal processing and acoustic training systems. Adjacent (Defense), not clean tech under the rubric
+      (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 200 people (Defense News, 2022-07-28). Owned by Thales Defense & Security; not independent.
+  notes: 'No board found: robots.txt asks automated clients to stay out; site not read. Headcount note: ''more than
+    200 employees'' (Defense News, 2022-07-28); lower bound used. Stage: Defense News, 2022-07-28: Thales Defense
+    and Security ''has acquired full ownership of Advanced Acoustic Concepts'', previously a Thales and Leonardo
+    DRS joint venture. Flags: Own site aac-ny.com not readable (TLS internal error). Hauppauge is from the 2011
+    article; no newer page confirming the town was read. Thales''s own press release page came back empty; navalnews.com
+    answered 403. Subsidiary of Thales Defense & Security (Thales group). Has Maryland and Pennsylvania fa. Evidence:
+    https://defensenews.com/industry/2022/07/28/thales-announces-new-deal-to-bolster-foothold-in-us-defense-market
+    (2022-07-28: full ownership by Thales Defense and Security; more than 200 employees; about $80M revenue in 2021;
+    undersea warfare technology) https://www.militaryaerospace.com/defense-executive/article/16716357/drs-sonar-systems-beefs-up-undersea-warfare-technology-expertise-with-acquisition-of-advanced-acoustic-concepts
+    (2011-01-11: AAC of Hauppauge, N.Y.; sonar systems, signal processing, acoustic training systems) https://www.marinetechnologynews.com/news/advanced-acoustic-concepts-selects-615536
+    (2021-11-30: based in New York, facilities in Maryland and Pennsylvania) Region sources: sbu-spir. Confidence:
+    low.'
+  categories:
+  - defense
 - id: aerco
   name: AERCO
   website: https://www.aerco.com
@@ -169,6 +209,39 @@ companies:
   categories:
   - aerospace-space
   - defense
+- id: amag-consulting
+  name: AMAG Consulting
+  website: https://amagnm.com
+  careers_url: null
+  hq: Schenectady, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Nanometrology calibration wafers and chips (AMAG7 and AMAG6 line-space and high-aspect-ratio hole structures)
+      and SimuSEM SEM-image simulation software. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: The company behind the brand is AMAG Consulting, LLC.
+    It sells physical test and calibration wafers plus software. The address is a mailing address (Schenectady,
+    Albany area); no fab or plant is named. A supplier directory gives founded 2019 and 1-10 employees, but the
+    company''s own pages do not. It. Evidence: https://amagnm.com (legal name AMAG Consulting, LLC in the footer;
+    calibration wafers and chips patterned with the AMAG7 reticle; SimuSEM software) https://amagnm.com/pages/contact
+    (mailing address: 221 Featherwood Court, Schenectady, NY 12303) https://leansupplai.com/suppliers/22571 (supplier
+    directory: founded 2019, 1-10 employees, Schenectady; third-party, not confirmed by the company) Region sources:
+    ceg-flyer-2024. Confidence: low.'
+  categories:
+  - semis-electronics
 - id: amd
   name: AMD
   website: https://www.amd.com
@@ -2980,6 +3053,45 @@ companies:
     Own website; HQ address.'
   categories:
   - mining
+- id: onsemi
+  name: onsemi
+  website: https://www.onsemi.com
+  careers_url: null
+  hq: Scottsdale, AZ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: public
+  founded: 1999
+  headcount:
+    value: 26000
+    as_of: '2026-11-30'
+    source: onsemi About page (https://www.onsemi.com/company/about-onsemi)
+  climate:
+    tier: out
+    reason: Power and sensing semiconductors (MOSFETs, image sensors, EliteSiC silicon carbide devices); over 80,000
+      parts. Adjacent (Semiconductors and electronics), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '26,000 people (onsemi About page, 2026-11-30): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Stage: onsemi is a listed public company (Nasdaq: ON); its
+    About page describes the global company with about 26,000 employees. Flags: The registry company is onsemi itself
+    (HQ Scottsdale, AZ), with its East Fishkill, NY manufacturing facility as the in-region site. Headcount is company-wide,
+    and as_of is the fetch date. The stock listing comes from general knowledge, not a fetched page.; regional site
+    recorded as an office (decision 28). Evidence: https://www.onsemi.com/company/about-onsemi/locations (North
+    America: ''East Fishkill, New York, USA'' - Manufacturing Facility; Scottsdale, Arizona - Headquarters, Design
+    Center) https://www.onsemi.com/company/about-onsemi (founded 1999; about 26,000 employees; HQ Scottsdale, AZ;
+    over 80,000 parts) Region sources: thinkdutchess. Confidence: low.'
+  categories:
+  - semis-electronics
+  offices:
+  - place: East Fishkill, NY
+    kind: plant
+    source: https://www.onsemi.com/company/about-onsemi/locations
 - id: orbitbeyond
   name: ORBITBeyond
   website: https://www.orbitbeyond.com
@@ -4071,6 +4183,39 @@ companies:
     https://www.smpcorp.com/our-company/our-history/ Region sources: smp-site. Confidence: high.'
   categories:
   - automotive
+- id: starfire-systems
+  name: Starfire Systems
+  website: https://www.starfiresystems.com
+  careers_url: null
+  hq: Glenville, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1988
+  headcount: null
+  climate:
+    tier: out
+    reason: Silicon-based pre-ceramic polymers (SMP-10, SMP-750), the SHP-199 hafnium carbide precursor, sol-gel
+      oxide-forming materials and specialty silanes, for ceramic matrix composites, aerospace, armor and semiconductors.
+      Adjacent (Semiconductors and electronics, Advanced manufacturing), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1988 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Flags: A specialty-materials maker (Albany/Schenectady area)
+    whose polymers are physical products. Its pages name no parent company and give no headcount.. Evidence: https://www.starfiresystems.com
+    (Starfire Systems Inc., 8 Sarnowski Drive, Glenville, NY 12302; pre-ceramic polymers and specialty silanes)
+    https://www.starfiresystems.com/about (founded 1988; SMP-10; opened a new facility in 2016; SHP-199 patent noted
+    in a February 2024 release; markets include aerospace, armor, electronics, nuclear, semiconductor) Region sources:
+    ceg-flyer-2024. Confidence: low.'
+  categories:
+  - advanced-manufacturing
+  - semis-electronics
 - id: starman-new-photonics
   name: Starman New Photonics
   website: null
@@ -4939,6 +5084,37 @@ companies:
   categories:
   - aerospace-space
   - defense
+- id: x-ray-optical-systems
+  name: X-Ray Optical Systems
+  website: https://www.xos.com
+  careers_url: null
+  hq: East Greenbush, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1990
+  headcount: null
+  climate:
+    tier: out
+    reason: X-ray fluorescence elemental analyzers (Sindie sulfur, Clora chlorine) and X-ray optics (polycapillary
+      and doubly curved crystal optics). Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Veralto. No headcount on its pages.; not independent.
+  notes: 'No job board found on the company''s site. Stage: https://www.xos.com/about-us: ''XOS is a Veralto company''
+    (earlier acquired by Danaher). Flags: Albany area (Rensselaer County). Subsidiary of Veralto. No headcount on
+    its pages.. Evidence: https://www.xos.com (XRF analyzers and X-ray optics; 15 Tech Valley Drive, East Greenbush,
+    NY 12061) https://www.xos.com/about-us (founded 1990 in upstate New York; acquired by Danaher; now a Veralto
+    company; subsidiary in Shenzhen, China; optics on NASA''s Perseverance rover) Region sources: stonybrook-spir.
+    Confidence: low.'
+  categories:
+  - semis-electronics
 - id: xallent
   name: Xallent
   website: https://www.xallent.com
