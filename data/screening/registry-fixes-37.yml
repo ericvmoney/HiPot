@@ -1,0 +1,17 @@
+# Registry fixes 37: Mariana Minerals' Copper One mine (supervisor, 2026-11-29). Written by workstream A2.
+# Mariana Minerals bought Lisbon Valley Mining Company in Q4 2025 and restarted its copper mine in San Juan County, UT,
+# as Copper One (found in the Mountain West adjacent identity pass, scratchpad unchecked_mtnadj_out.yml). Decision 28:
+# a sourced regional site becomes an office (`kind: offices`, full list). Its pending purchase of US Magnesium's plant
+# assets is left out until that sale closes.
+
+fixes:
+- id: mariana-minerals
+  name: Mariana Minerals
+  kind: offices
+  offices:
+  - place: San Juan County, UT
+    kind: site
+    source: https://www.sltrib.com/news/2026/04/29/autonomous-copper-mine-restarts/
+  reason: Mariana Minerals runs the Copper One copper mine in Lisbon Valley, San Juan County, UT (formerly Lisbon Valley
+    Mining Company, bought in Q4 2025); the restart was marked on 2026-04-27.
+  checked: '2026-11-29'
