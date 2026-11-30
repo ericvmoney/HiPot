@@ -13,6 +13,7 @@ sites:
 - {host: dealroom.co/api/, what: permission-refusal, date: 2026-11-27, region: texas-adjacent, note: "ordinary profile pages at /companies/<slug> stay allowed; never look up an unknown slug another way"}
 - {host: sandiegobusiness.org, what: permission-refusal, date: 2026-11-27, region: southern-california-adjacent}
 - {host: herouxdevtek.com, what: permission-refusal, date: 2026-11-29, region: midwest-adjacent, note: "a curl fetch was refused after its pages came back empty to WebFetch"}
+- {host: dealroom.co/companies/bharat_forge, what: permission-refusal, date: 2026-11-30, region: southeast-adjacent, note: "an ordinary Dealroom profile page refused by the permission check ('Unauthorized Access'); the helper stopped using Dealroom for the rest of its batch"}
 - {host: he360.com, what: permission-refusal, date: 2026-11-30, region: southeast-adjacent, note: "WebFetch itself answered that it is unable to fetch from www.he360.com (HawkEye 360)"}
 - {host: pva.net, what: permission-refusal, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "following its own 301 redirect to http://www.pva.net/ was refused"}
 - {host: nevadagoldmines.com, what: permission-refusal, date: 2026-11-29, region: mountain-west-adjacent, note: "a retry with a trailing-dot hostname, after a TLS certificate mismatch, was refused"}
@@ -239,6 +240,26 @@ sites:
 - {host: teraflex.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: altoncoal.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: gem.wiki, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: firestoneip.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: firestoneairide.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: radionwtn.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: ir.martinmarietta.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: concreteproducts.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: arcat.com, what: robots, date: 2026-11-30, region: southeast-adjacent, note: "robots.txt answered 403"}
+- {host: businessalabama.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: media.mitsubishicars.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: scdailygazette.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: cimtech.ai, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: everythingrf.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: mbdainc.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: blackstone.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: metal-am.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: prattwhitney.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: terma.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: hondajet.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: hk-usa.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: investor.honeywell.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
+- {host: investor.honeywellaerospace.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
 - {host: ga-asi.com, what: 403, date: 2026-11-30, region: southeast-adjacent, note: "board probe (www.ga-asi.com/careers)"}
 - {host: careers.leidos.com, what: 403, date: 2026-11-30, region: southeast-adjacent, note: "board probe"}
 - {host: titomic.com, what: 403, date: 2026-11-30, region: southeast-adjacent}
