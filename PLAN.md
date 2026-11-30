@@ -299,6 +299,17 @@ Decided by Eric on 2026-11-24:
     - When the board runs on the owner's machine through `tools.serve_board`, the persona and My Roles are also saved to `local-data/` in the repository folder. That folder is git-ignored and never committed. They come back when the page is reloaded or the server restarts.
     - The local server only listens on 127.0.0.1 and only accepts requests from its own page.
     - The shared artifact is unchanged: the persona stays in the tab, and My Roles stays in the browser.
+30. **National portfolio pass** (Eric, 2026-11-30; scope in reports/scout-discovery-scope.md):
+    - After the Southeast adjacent list, A2 reads each investor's and accelerator's portfolio once into a national index, `data/screening/portfolios/`. The index is matched against the registry, and new companies go through the usual identity pass and are routed to regions by HQ and offices.
+    - The hard-tech investors never read for the adjacent lists come first. The index is re-read monthly, reporting only new entries.
+    - Robots.txt rules apply (decision 17). Shield Capital (it bars Anthropic agents) and Techstars (it refused us) stay out.
+31. **SBIR and STTR awards from USAspending.gov** (Eric, 2026-11-30):
+    - sbir.gov blocks scripted requests. The scout may read the same federal awards from USAspending.gov's official API, a separate government system built for programmatic use.
+    - This is not a workaround of a permission refusal. If USAspending itself blocks or refuses, stop as usual.
+32. **SEC Form D** (Eric, 2026-11-30):
+    - Eric will give a contact address for SEC's client rule; sec.gov answered 403 to a generic client name.
+    - Not started until he gives it. Never use his personal or work email by default.
+    - SEC's fair-access limits apply, and bulk files are downloads that need his approval.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.
