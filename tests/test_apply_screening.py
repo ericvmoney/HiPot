@@ -156,6 +156,15 @@ def test_offices_are_set_by_a_fix_and_validate():
     assert "offices" not in company
 
 
+def test_an_hq_fix_needs_a_source():
+    from tools.apply_screening import set_hq
+    company = {"id": "denso", "hq": "Japan", "notes": None}
+    set_hq(company, {"id": "denso", "kind": "hq", "hq": "Southfield, MI"})                 # no source: ignored
+    assert company["hq"] == "Japan"
+    set_hq(company, {"id": "denso", "kind": "hq", "hq": "Southfield, MI", "source": "https://example.com/about"})
+    assert company["hq"] == "Southfield, MI" and "HQ corrected" in company["notes"]
+
+
 def test_probe_skips_a_board_a_registry_fix_found_retired():
     found = {"company_id": "kiverdi", "careers_url": None, "outcome": "ats-found",
              "ats": [{"type": "bamboohr", "board": "kiverdi", "readable": True}]}

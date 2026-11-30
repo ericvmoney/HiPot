@@ -210,6 +210,17 @@ def categorize(company: dict, fix: dict) -> None:
         company["notes"] = f"{company.get('notes') or ''} {note}".strip()
 
 
+def set_hq(company: dict, fix: dict) -> None:
+    """Correct a company's HQ: `kind: hq`, `hq: "City, ST"` and a `source`. For an HQ that
+    is wrong or only a country ("Japan" for a US subsidiary based in Southfield, MI)."""
+    if fix.get("kind") != "hq" or not fix.get("hq") or not fix.get("source"):
+        return
+    company["hq"] = fix["hq"]
+    note = f"HQ corrected to {fix['hq']} ({fix['source']})."
+    if note not in (company.get("notes") or ""):
+        company["notes"] = f"{company.get('notes') or ''} {note}".strip()
+
+
 def set_offices(company: dict, fix: dict) -> None:
     """A company's other sites (decision 28): `kind: offices` with the full list of
     {place, kind, source}. An empty list clears them."""
@@ -463,6 +474,7 @@ def main() -> int:
             new_website(companies[fix["id"]], fix)
             categorize(companies[fix["id"]], fix)
             set_offices(companies[fix["id"]], fix)
+            set_hq(companies[fix["id"]], fix)
 
     probes = [e for path in sorted(SCREENING.glob(PROBE_FILES)) for e in load_yaml(path).get("companies", [])]
     checked = board_fixed(fixes)
