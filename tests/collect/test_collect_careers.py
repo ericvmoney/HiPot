@@ -282,6 +282,9 @@ def test_successfactors_microdata_and_reading_on_past_an_unread_system():
     "<h2>Open Positions</h2><div>No items found.</div>" + LONG,
     "<h2>Open Positions</h2><p>Currently, our team is complete, but the future holds endless possibilities!</p>" + LONG,  # Iontra
     "<p>If job openings are listed below, click on the position. If no postings are listed, we are still interested.</p>" + LONG,  # Ampt
+    # Magrathea: its Greenhouse board is retired (registry-fixes-34) but still embedded; the page's own words count.
+    '<h2>Careers</h2><p>Next year we will hire new team members. Please contact us for interest in upcoming roles.</p>'
+    '<script src="https://boards.greenhouse.io/embed/job_board/js?for=magrathea"></script>' + LONG,
 ])
 def test_more_no_openings_notices(page):
     assert careers.read(CAREERS, FakeSite({CAREERS: page}), context()).status == "none-open"

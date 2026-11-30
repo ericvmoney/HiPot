@@ -1,0 +1,17 @@
+# Registry fixes 34 (A1, 2026-11-29): a retired job board found by the first run that collected the adjacent-only
+# companies. The board is also listed in RETIRED_BOARDS (pipeline/collect/probe_careers.py), so the careers reader
+# reads the page's own text instead of the Greenhouse embed it still carries.
+
+fixes:
+- id: magrathea
+  name: Magrathea
+  ats: {type: other, board: "https://www.magratheametals.com/careers"}
+  careers_url: https://www.magratheametals.com/careers
+  source: >-
+    https://www.magratheametals.com/careers still embeds Greenhouse (boards.greenhouse.io/embed/job_board/js?for=magrathea),
+    but the Greenhouse job board API answered 404 for 'magrathea' on 2026-11-29. The page itself says the company will
+    hire in Salt Lake City in 2027 and asks people to contact it about upcoming roles.
+  note: >-
+    No working board; the careers reader reports the page's notice as none-open. Put the Greenhouse board back once
+    boards-api.greenhouse.io/v1/boards/magrathea/jobs answers.
+  checked: '2026-11-29'
