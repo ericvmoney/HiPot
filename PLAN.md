@@ -299,6 +299,11 @@ Decided by Eric on 2026-11-24:
     - When the board runs on the owner's machine through `tools.serve_board`, the persona and My Roles are also saved to `local-data/` in the repository folder. That folder is git-ignored and never committed. They come back when the page is reloaded or the server restarts.
     - The local server only listens on 127.0.0.1 and only accepts requests from its own page.
     - The shared artifact is unchanged: the persona stays in the tab, and My Roles stays in the browser.
+29. **Third-party copies of government records** (Eric, 2026-11-30):
+    - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
+    - It can be listed once its own site or the official record confirms it.
+    - Official open data, such as NY DEC permits on data.ny.gov, counts as the record itself.
+    - Prompted by about 45 small New Jersey quarry operators in the NY-NJ adjacent pass, whose only source was such a copy because msha.gov's search is a script app.
 28. **Companies with several sites** (Eric, 2026-11-29):
     - A company is found everywhere it works, not only at its HQ.
     - The registry gains `offices` (place, kind, source), set through `kind: offices` fixes. The Companies page and region coverage use HQ plus offices plus open roles' places.
