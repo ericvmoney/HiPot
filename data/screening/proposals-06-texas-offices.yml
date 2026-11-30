@@ -1,0 +1,71 @@
+# Proposals 06 (texas, decision 28): companies headquartered elsewhere with a sourced site in the region,
+# recorded with their offices instead of excluded. Built by workstream A2 with the region's own judge on
+# 2026-11-29; the region's existing proposals file is unchanged. climate.basis 'agent', approved false.
+
+registry_version: 0
+companies:
+- id: hithium
+  name: Hithium
+  website: https://hithium.com
+  careers_url: null
+  hq: Xiamen, China
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - grid
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Battery cells (LFP and sodium-ion), modules and utility, C&I and residential energy storage systems.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Listing status not stated on site. Flags: HQ outside
+    region; Texas plant (Mesquite, per input) not mentioned on home page; regional site recorded as an office (decision
+    28). Evidence: https://en.hithium.com/ Region sources: web-tx-battery-mfg. Confidence: medium. Unresolved: Mesquite
+    TX plant, founding year, headcount and any stock listing not verified.'
+  offices:
+  - place: Mesquite, TX
+    kind: plant
+    source: https://www.hithium.com/about/plants.html
+- id: xcharge-north-america
+  name: XCharge North America
+  website: https://xcharge.com
+  careers_url: null
+  hq: XCharge group has dual HQ in Germany and the US
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - solar
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: EV charging equipment (C6, C7 chargers; GridLink and GridOne battery-integrated chargers) and solar
+      energy solutions.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by XCharge Group HQ outside region; not independent.
+  notes: 'No job board found on the company''s site. Stage: North American arm of XCharge Group; group listed on
+    Nasdaq (XCH) in 2024 per prior knowledge, not verified (investors.xcharge.com returned 403). Flags: subsidiary
+    of XCharge Group; HQ outside region (group); regional site recorded as an office (decision 28). Evidence: https://www.xcharge.com
+    Region sources: e2-texas. Confidence: low. Unresolved: Kyle, TX facility not confirmed; listing details and
+    headcount not verified.'
+  offices:
+  - place: Kyle, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1979887/000119312526182198/ck0001979887-20251231.htm

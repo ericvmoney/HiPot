@@ -1,0 +1,226 @@
+# Proposals 06 (bay-area, decision 28): companies headquartered elsewhere with a sourced site in the region,
+# recorded with their offices instead of excluded. Built by workstream A2 with the region's own judge on
+# 2026-11-29; the region's existing proposals file is unchanged. climate.basis 'agent', approved false.
+
+registry_version: 0
+companies:
+- id: airform
+  name: Airform
+  website: https://www.airform.space
+  careers_url: null
+  hq: San Francisco, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Airform One, a residential water-based (liquid-loop) heat pump with indoor and outdoor units.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: legal entity Form Industries; site says ''Designed in
+    Hawaii. Built in America'' - HQ may be outside region; regional site recorded as an office (decision 28). Evidence:
+    https://airform.space Region sources: third-derivative. Confidence: low. Unresolved: HQ (directory says San
+    Francisco; site suggests Hawaii), founded year, headcount, funding.'
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://airform.space/about
+  - place: Kailua, HI
+    kind: office
+    source: https://airform.space/about
+- id: dioxycle
+  name: Dioxycle
+  website: https://dioxycle.com
+  careers_url: null
+  hq: Saint-Ouen-sur-Seine, France
+  ats:
+    type: lever
+    board: Dioxycle
+  read: auto
+  sectors:
+  - hydrogen
+  - buildings
+  stage: series-a
+  founded: 2020
+  headcount:
+    value: 45
+    as_of: '2026-11-24'
+    source: Dealroom (https://dealroom.co/companies/dioxycle)
+  climate:
+    tier: core
+    reason: Electrolyzers installed downstream of industrial emitters that convert CO2 into chemicals and fuels,
+      chiefly ethylene.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 45 people (Dealroom, 2026-11-24); founded 2020, funding round reported in 2023.
+  notes: 'Board lever:Dioxycle seen 2026-11-24, linked from the company''s own site: 7 open roles. Headcount note:
+    Dealroom figure, undated; band <100. Founded: https://dealroom.co/companies/dioxycle. Stage: Series A $17M,
+    July 2023 (Gigascale, Breakthrough Energy Ventures, Lowercarbon) per Dealroom; Dealroom shows 4 events, only
+    2 visible. https://dealroom.co/companies/dioxycle Flags: HQ outside region (France); Bay Area site per input,
+    not verified; regional site recorded as an office (decision 28). Evidence: https://dealroom.co/companies/dioxycle
+    Region sources: lowercarbon, bev. Confidence: medium. Unresolved: size and nature of the Bay Area site; any
+    round after 2023'
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://dioxycle.com/about-us/
+- id: earthen
+  name: EarthEn
+  website: https://www.earthen.energy/
+  careers_url: null
+  hq: Phoenix, AZ
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Modular heat battery that stores renewable electricity or waste heat in a solid media bed and delivers
+      steam or hot air at 200-500 C; also a supercritical-CO2 based long-duration storage system.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (404). Stage: Grant funded: NSF STTR award (July 2024 press release),
+    DOE Office of Electricity support. Aggregators report about $750K total over 3 rounds, last dated 2023-08-16
+    (unverified). No priced venture round found. Flags: HQ possibly outside region (Phoenix, AZ); regional site
+    recorded as an office (decision 28). Evidence: https://www.earthen.energy https://prnewswire.com/news-releases/earthen-awarded-nsf-funding-to-revolutionize-heat-battery-for-long-duration-energy-storage-302191783.html
+    https://www.etn.news/energy-storage/earthen-secures-u-s-doe-support-for-its-supercritical-co2-based-energy-storage-technology
+    Region sources: calseed-awardees. Confidence: medium. Unresolved: HQ (sources disagree: Phoenix, AZ vs San Francisco),
+    founding year, headcount; site does not state location. Dealroom and Built In SF had no profile; Greentown article
+    returned 403.'
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://www.earthen.energy/about
+- id: hexium
+  name: Hexium
+  website: https://hexium.com
+  careers_url: null
+  hq: Austin, TX
+  ats:
+    type: greenhouse
+    board: hexium
+  read: auto
+  sectors:
+  - fusion
+  - fission
+  stage: null
+  founded: 2023
+  headcount:
+    value: 17
+    as_of: '2026-11-24'
+    source: Built In SF; undated, so as_of is the day it was read (https://www.builtinsf.com/company/hexium)
+  climate:
+    tier: core
+    reason: Atomic vapor laser isotope separation (AVLIS) to produce enriched lithium-6 and lithium-7, initially
+      for fusion and nuclear uses.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 17 people (Built In SF; undated, so as_of is the day it was read, 2026-11-24); founded 2023.
+  notes: 'Board greenhouse:hexium seen 2026-11-24, linked from the company''s own site: 4 open roles, 1 US-remote.
+    Headcount note: Built In 17 (undated, unclaimed profile). Founded: https://www.builtinsf.com/company/hexium.
+    Stage: Launched from stealth April 2025 with $12M plus $4M mainly non-dilutive (Power Technology, TechCrunch
+    2025-04-15); aggregators list a further ~$13M round July 2025. Series letter not stated. Flags: HQ outside region
+    (Austin, TX per Built In); regional site recorded as an office (decision 28). Evidence: https://hexium.com https://www.builtinsf.com/company/hexium
+    https://www.power-technology.com/news/hexium-enriched-lithium-production/ https://techcrunch.com/2025/04/15/fusion-power-has-a-fuel-problem-hexium-has-a-laser-powered-solution/
+    Region sources: doe-ott-climr. Confidence: medium. Unresolved: Whether there is a Bay Area site (LLNL collaboration
+    suggests possible Livermore presence); round labels.'
+  offices:
+  - place: Livermore, CA
+    kind: lab
+    source: https://job-boards.greenhouse.io/hexium
+- id: lumileds
+  name: Lumileds
+  website: https://lumileds.com
+  careers_url: null
+  hq: Netherlands
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: null
+  founded: null
+  headcount:
+    value: 9000
+    as_of: '2026-11-24'
+    source: Built In SF (https://www.builtinsf.com/company/lumileds)
+  climate:
+    tier: out
+    reason: LED components for general and automotive lighting; general lighting is not clean tech (as in registry
+      fixes 20).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: '9,000 people (Built In SF, 2026-11-24): over the 4,000 cap and its tolerance.'
+  notes: 'No job board found on the company''s site. Headcount note: Built In says about 9,000; undated. Built In''s
+    ''founded 1907'' reflects Philips heritage, not used. Stage: Private, no venture rounds. Prepackaged Chapter
+    11 in 2022 under Apollo ownership, lenders took equity (aggregator, unverified). Aug 18 2026: Gallant Capital
+    Partners bought a majority of its senior secured term loans; governance unchanged (financialcontent.com / Business
+    Wire). Flags: over 1,000 employees; HQ outside region (Netherlands); debt restructuring history; regional site
+    recorded as an office (decision 28). Evidence: https://lumileds.com/company/ https://www.builtinsf.com/company/lumileds
+    https://www.financialcontent.com/article/bizwire-2026-8-18-lumileds-aligns-capital-structure-to-enable-transformation-and-continue-customer-support
+    Region sources: kb-ba-hardware. Confidence: medium. Unresolved: Size of San Jose presence; current equity owners.'
+  offices:
+  - place: San Jose, CA
+    kind: plant
+    source: https://lumileds.com/company/contact/
+- id: verdagy
+  name: Verdagy
+  website: https://verdagy.com
+  careers_url: null
+  hq: Moss Landing, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - hydrogen
+  stage: series-b
+  founded: 2016
+  headcount:
+    value: 50
+    as_of: '2026-11-24'
+    source: Dealroom (https://dealroom.co/companies/verdagy)
+  climate:
+    tier: core
+    reason: Industrial-scale alkaline water electrolyzers, cells and plants for green hydrogen.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 50 people (Dealroom, 2026-11-24); founded 2016, funding round reported in 2024.
+  notes: 'No job board found on the company''s site. Headcount note: Dealroom band under 100; team down 20.6% over
+    the past year; undated. Founded: https://dealroom.co/companies/verdagy. Stage: Dealroom: Series B Aug 2023,
+    $73M; $40M DOE grant March 2024. Investors on site: Shell Ventures, Yara Growth Ventures, Khosla, Samsung. Flags:
+    HQ in Monterey County (Moss Landing), outside core Bay Area; factory in Newark, CA; regional site recorded as
+    an office (decision 28). Evidence: https://www.verdagy.com https://dealroom.co/companies/verdagy Region sources:
+    kb-ba-hardware. Confidence: high.'
+  offices:
+  - place: Newark, CA
+    kind: plant
+    source: https://verdagy.com/contact

@@ -1,0 +1,1043 @@
+# Registry fixes 29: offices besides the HQ (decision 28, step 3) for registry companies that other regions' lists had
+# excluded for being headquartered elsewhere, or named under another name (a unit or brand). Written by workstream A2 on
+# 2026-11-29. Each entry is `kind: offices` with the full list (tools/apply_screening.set_offices), so offices set
+# earlier are kept; the HQ is not repeated. Sources were read by helpers on 2026-11-29 (scratchpad offices_s3_*_out.yml);
+# sites only planned, under construction, stale, from our own input or not the company's own were dropped.
+
+fixes:
+- id: keysight-technologies
+  name: Keysight Technologies
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1601046/000160104625000127/keys-20251031.htm
+  - place: Santa Clara, CA
+    kind: office
+    source: https://www.keysight.com/sg/en/cmp/keysight-ai-data-center-summit.html
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Santa Rosa, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: lockheed-martin-space
+  name: Lockheed Martin Space
+  kind: offices
+  offices:
+  - place: Sunnyvale, CA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Huntsville, AL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Denver, CO
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Cape Canaveral, FL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Valley Forge, PA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Bethesda, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Palmdale, CA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Marietta, GA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Greenville, SC
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Fort Worth, TX
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Troy, AL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Camden, AR
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Ocala, FL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Orlando, FL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Lexington, KY
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Grand Prairie, TX
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Stratford, CT
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Moorestown, NJ
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Owego, NY
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Syracuse, NY
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  - place: Manassas, VA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Littleton, CO) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: ge-aerospace
+  name: GE Aerospace
+  kind: offices
+  offices:
+  - place: Lynn, MA
+    kind: plant
+    source: https://www.geaerospace.com/lynn
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Evendale) or under another
+    name; the sites are sourced to its own pages, filings or state releases.'
+- id: lightmatter
+  name: Lightmatter
+  kind: offices
+  offices:
+  - place: Boston, MA
+    kind: office
+    source: https://lightmatter.com/contact-us/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Mountain View, CA) or
+    under another name; the sites are sourced to its own pages, filings or state releases.'
+- id: raytheon-rtx
+  name: Raytheon (RTX)
+  kind: offices
+  offices:
+  - place: Aurora, CO
+    kind: office
+    source: https://careers.rtx.com/global/en/raytheon-aurora-co-location
+  - place: Andover, MA
+    kind: plant
+    source: https://www.rtx.com/news/2025/05/12/where-radars-are-born
+  - place: Charlotte, NC
+    kind: office
+    source: https://www.rtx.com/who-we-are/corporate-and-business-headquarters
+  - place: East Hartford, CT
+    kind: office
+    source: https://www.rtx.com/who-we-are/corporate-and-business-headquarters
+  - place: Chula Vista, CA
+    kind: plant
+    source: https://www.rtx.com/who-we-are/global-presence
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Arlington, VA) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: beam-global
+  name: Beam Global
+  kind: offices
+  offices:
+  - place: Broadview, IL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1398805/000168316825002475/beam_i10k-123124.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (San Diego, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: denso-international-america
+  name: DENSO International America
+  kind: offices
+  offices:
+  - place: Battle Creek, MI
+    kind: plant
+    source: https://bcunlimited.org/2023/09/12/63mdensoinvestment/
+  - place: Southfield, MI
+    kind: office
+    source: https://bcunlimited.org/2023/09/12/63mdensoinvestment/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Japan) or under another
+    name; the sites are sourced to its own pages, filings or state releases.'
+- id: honda-development-and-manufacturing-of-america
+  name: Honda Development & Manufacturing of America
+  kind: offices
+  offices:
+  - place: Timmonsville, SC
+    kind: plant
+    source: https://global.honda/en/about/group/manufacturing-facilities/index.html
+  - place: Swepsonville, NC
+    kind: plant
+    source: https://global.honda/en/about/group/manufacturing-facilities/index.html
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Marysville, OH) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: nucor
+  name: Nucor
+  kind: offices
+  offices:
+  - place: Crawfordsville, IN
+    kind: plant
+    source: https://investors.nucor.com/news/news-details/2026/Nucor-to-Expand-Utility-Towers--Structures-Facility-in-Indiana/default.aspx
+  - place: St. Joe, IN
+    kind: plant
+    source: https://investors.nucor.com/news/news-details/2026/Nucor-to-Invest-59-Million-to-Expand-Production-Capabilities-at-its-Vulcraft-Indiana-Manufacturing-Facility/default.aspx
+  - place: Waterloo, IN
+    kind: plant
+    source: https://investors.nucor.com/news/news-details/2026/Nucor-to-Invest-59-Million-to-Expand-Production-Capabilities-at-its-Vulcraft-Indiana-Manufacturing-Facility/default.aspx
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Charlotte, NC) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: stellantis-north-america
+  name: Stellantis North America
+  kind: offices
+  offices:
+  - place: Belvidere, IL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1605484/000160548425000081/a99110142025_stla.htm
+  - place: Toledo, OH
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1605484/000160548425000081/a99110142025_stla.htm
+  - place: Warren, MI
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1605484/000160548425000081/a99110142025_stla.htm
+  - place: Detroit, MI
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1605484/000160548425000081/a99110142025_stla.htm
+  - place: Kokomo, IN
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1605484/000160548425000081/a99110142025_stla.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Auburn Hills, MI) or
+    under another name; the sites are sourced to its own pages, filings or state releases.'
+- id: collins-aerospace
+  name: Collins Aerospace
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: plant
+    source: https://www.rtx.com/news/news-center/2025/02/25/rtxs-collins-aerospace-selected-by-boeing-to-provide-aces-ii-ejection-seats-for
+  - place: Troy, OH
+    kind: plant
+    source: https://www.rtx.com/collinsaerospace/news/stories/2025/05/wheels-in-a-week
+  - place: Uniontown, OH
+    kind: lab
+    source: https://www.rtx.com/collinsaerospace/what-we-do/industries/business-aviation/exteriors/ice-detection-and-protection-systems/ice-protection-systems/ice-protection-services-and-support/icing-wind-tunnel
+  - place: Chula Vista, CA
+    kind: plant
+    source: https://www.rtx.com/collinsaerospace/who-we-are/about-us/global/north-america
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Charlotte, NC) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: entegris
+  name: Entegris
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Danbury, CT
+    kind: lab
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Aurora, IL
+    kind: lab
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Bedford, MA
+    kind: lab
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Chaska, MN
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Fremont, CA
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: San Luis Obispo, CA
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Franklin, MA
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Bloomington, MN
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Reno, NV
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Pennsauken, NJ
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Riegelwood, NC
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Hillsboro, OR
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Ambler, PA
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Burnet, TX
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Decatur, TX
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  - place: Round Rock, TX
+    kind: office
+    source: https://www.entegris.com/en/home/about-us/locations.html
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Billerica, MA) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: general-atomics
+  name: General Atomics
+  kind: offices
+  offices:
+  - place: Dayton, OH
+    kind: office
+    source: https://www.ga-asi.com/ga-asi-opening-a-new-facility-in-dayton-ohio
+  - place: Poway, CA
+    kind: office
+    source: https://www.ga-asi.com/contact
+  - place: Palmdale, CA
+    kind: site
+    source: https://www.ga-asi.com/ga-asi-teams-with-us-navy-to-demonstrate-collaborative-autonomous-mission-planning-for-simulated-battle
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (San Diego, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: northrop-grumman
+  name: Northrop Grumman
+  kind: offices
+  offices:
+  - place: Aurora, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Boulder, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Englewood, CO
+    kind: plant
+    source: https://news.northropgrumman.com/sensors/Northrop-Grumman-Expands-Colorado-Footprint-to-Bolster-Production-of-Space-Ground-Systems
+  - place: Sierra Vista, AZ
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: El Segundo, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Mojave, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Palmdale, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: San Diego, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Melbourne, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: St. Augustine, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Iuka, MS
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Moss Point, MS
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Beavercreek, OH
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Oklahoma City, OK
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Clearfield, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Layton, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Huntsville, AL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Madison, AL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Mesa, AZ
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Northridge, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Warner Robins, GA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Lake Charles, LA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Elkton, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Elk River, MN
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Plymouth, MN
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Ogden, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Roy, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Dulles, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: McLean, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Radford, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Keyser, WV
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Manhattan Beach, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: McClellan, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Sunnyvale, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Woodland Hills, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Apopka, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Rolling Meadows, IL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Annapolis, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Annapolis Junction, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Baltimore, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Elkridge, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Halethorpe, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Linthicum, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Sykesville, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Bethpage, NY
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Williamsville, NY
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Cincinnati, OH
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Salt Lake City, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Chantilly, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Charlottesville, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Waynesboro, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Chandler, AZ
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Gilbert, AZ
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Azusa, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Carson, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Los Angeles, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Oxnard, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Redondo Beach, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Beltsville, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Hanover, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Devens, MA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Corinne, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Magna, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Tremonton, UT
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Fairfax, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  - place: Sterling, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Falls Church, VA) or
+    under another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: sierra-nevada-corporation
+  name: Sierra Nevada Corporation
+  kind: offices
+  offices:
+  - place: Englewood, CO
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Beavercreek, OH
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Clovis, NM
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Arlington, VA
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Dayton, OH
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Fayetteville, NC
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Folsom, CA
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Fort Walton Beach, FL
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Greenville, TX
+    kind: plant
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Hagerstown, MD
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Herndon, VA
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Honolulu, HI
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Huntsville, AL
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Jacksonville, FL
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Lexington Park, MD
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Los Gatos, CA
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Omaha, NE
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Phoenix, AZ
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Plano, TX
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: San Antonio, TX
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  - place: Wichita, KS
+    kind: office
+    source: https://www.sncorp.com/who-we-are/global-reach
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Sparks, NV) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: albemarle
+  name: Albemarle
+  kind: offices
+  offices:
+  - place: Silver Peak, NV
+    kind: plant
+    source: https://www.albemarle.com/locations
+  - place: Baton Rouge, LA
+    kind: lab
+    source: https://www.albemarle.com/locations
+  - place: Magnolia, AR
+    kind: plant
+    source: https://www.albemarle.com/locations
+  - place: New Johnsonville, TN
+    kind: plant
+    source: https://www.albemarle.com/locations
+  - place: Kings Mountain, NC
+    kind: plant
+    source: https://www.albemarle.com/locations
+  - place: Pasadena, TX
+    kind: plant
+    source: https://www.albemarle.com/locations
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Charlotte, NC) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: lucid-motors
+  name: Lucid Motors
+  kind: offices
+  offices:
+  - place: Casa Grande, AZ
+    kind: plant
+    source: https://www.lucidmotors.com/company
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Newark, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: boeing
+  name: Boeing
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://jobs.boeing.com/location/colorado-springs-colorado-united-states-jobs/185/6252001-5417618-5417598/4
+  - place: Aurora, CO
+    kind: office
+    source: https://jobs.boeing.com/location/aurora-colorado-united-states-jobs/185/6252001-5417618-5412347/4
+  - place: Everett, WA
+    kind: plant
+    source: https://www.boeing.com/company/about-bca/washington
+  - place: Renton, WA
+    kind: plant
+    source: https://www.boeing.com/company/about-bca/washington
+  - place: Auburn, WA
+    kind: plant
+    source: https://www.boeing.com/company/about-bca/washington
+  - place: Frederickson, WA
+    kind: plant
+    source: https://www.boeing.com/company/about-bca/washington
+  - place: Seattle, WA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Portland, OR
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Wichita, KS
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Charleston, SC
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Los Angeles, CA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Tulsa, OK
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Salt Lake City, UT
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: St. Louis, MO
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Philadelphia, PA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Mesa, AZ
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Huntsville, AL
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Oklahoma City, OK
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Heath, OH
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Washington, DC
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Houston, TX
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Kennedy Space Center, FL
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: San Antonio, TX
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Dallas, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Miami, FL
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: Jacksonville, FL
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm
+  - place: El Segundo, CA
+    kind: plant
+    source: https://jobs.boeing.com/boeing-in-california
+  - place: Seal Beach, CA
+    kind: office
+    source: https://jobs.boeing.com/location/seal-beach-california-united-states-jobs/185/6252001-5332921-5379524-5394086/4
+  - place: Long Beach, CA
+    kind: office
+    source: https://jobs.boeing.com/location/seal-beach-california-united-states-jobs/185/6252001-5332921-5379524-5394086/4
+  - place: Huntington Beach, CA
+    kind: office
+    source: https://jobs.boeing.com/location/seal-beach-california-united-states-jobs/185/6252001-5332921-5379524-5394086/4
+  - place: Victorville, CA
+    kind: office
+    source: https://jobs.boeing.com/location/seal-beach-california-united-states-jobs/185/6252001-5332921-5379524-5394086/4
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Arlington, VA) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: l3harris-technologies
+  name: L3Harris Technologies
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://careers.l3harris.com/en/colorado
+  - place: Loveland, CO
+    kind: site
+    source: https://careers.l3harris.com/en/colorado
+  - place: Centennial, CO
+    kind: office
+    source: https://careers.l3harris.com/en/colorado
+  - place: Redmond, WA
+    kind: plant
+    source: https://www.l3harris.com/newsroom/press-release/2025/12/l3harris-delivers-most-powerful-thrusters-nasas-lunar-gateway
+  - place: Canoga Park, CA
+    kind: plant
+    source: https://www.l3harris.com/newsroom/editorial/2026/10/l3harris-expanding-los-angeles-site-increase-capacity-precision-liquid
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Melbourne, FL) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Keeps the offices set earlier.'
+- id: spacex
+  name: SpaceX
+  kind: offices
+  offices:
+  - place: Redmond, WA
+    kind: plant
+    source: https://boards-api.greenhouse.io/v1/boards/spacex/jobs
+  - place: Woodinville, WA
+    kind: office
+    source: https://boards-api.greenhouse.io/v1/boards/spacex/jobs
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Starbase, TX) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: archer
+  name: Archer
+  kind: offices
+  offices:
+  - place: Covington, GA
+    kind: plant
+    source: https://investors.archer.com/news/news-details/2024/Archer-Completes-Construction-of-High-Volume-Manufacturing-Facility/default.aspx
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (San Jose, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: borgwarner
+  name: BorgWarner
+  kind: offices
+  offices:
+  - place: Arden, NC
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Seneca, SC
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Bellwood, IL
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Cadillac, MI
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Dixon, IL
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Hanover Park, IL
+    kind: office
+    source: https://www.borgwarner.com/company/locations
+  - place: Hood River, OR
+    kind: office
+    source: https://www.borgwarner.com/company/locations
+  - place: Ithaca, NY
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Kokomo, IN
+    kind: lab
+    source: https://www.borgwarner.com/company/locations
+  - place: Livonia, MI
+    kind: plant
+    source: https://www.borgwarner.com/company/locations
+  - place: Northborough, MA
+    kind: lab
+    source: https://www.borgwarner.com/company/locations
+  - place: Wilsonville, OR
+    kind: office
+    source: https://www.borgwarner.com/company/locations
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Auburn Hills, MI) or
+    under another name; the sites are sourced to its own pages, filings or state releases.'
+- id: clarios
+  name: Clarios
+  kind: offices
+  offices:
+  - place: Winston-Salem, NC
+    kind: plant
+    source: https://www.clarios.com/careers
+  - place: Toledo, OH
+    kind: plant
+    source: https://www.clarios.com/careers
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Glendale, WI) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: cummins
+  name: Cummins
+  kind: offices
+  offices:
+  - place: Fletcher, NC
+    kind: plant
+    source: https://edpnc.com/news/cummins-meritor-announcement/
+  - place: Forest City, NC
+    kind: plant
+    source: https://edpnc.com/news/cummins-meritor-announcement/
+  - place: Laurinburg, NC
+    kind: plant
+    source: https://edpnc.com/news/cummins-meritor-announcement/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Columbus, IN) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: ford-motor-company
+  name: Ford Motor Company
+  kind: offices
+  offices:
+  - place: Louisville, KY
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Stanton, TN
+    kind: plant
+    source: https://www.fromtheroad.ford.com/us/en/articles/2021/ford-to-lead-americas-shift-to-electric-vehicles
+  - place: Glendale, KY
+    kind: plant
+    source: https://www.fromtheroad.ford.com/us/en/articles/2025/ford-reinvests-trucks-hybrids-affordable-electric-vehicles
+  - place: Chicago, IL
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Flat Rock, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Claycomo, MO
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Wayne, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Avon Lake, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Brook Park, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Lima, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Ypsilanti, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Sterling Heights, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Dearborn, MI) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: forge-nano
+  name: Forge Nano
+  kind: offices
+  offices:
+  - place: Morrisville, NC
+    kind: plant
+    source: https://www.forgenano.com/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Thornton, CO) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: hyundai-mobis-north-america
+  name: Hyundai Mobis North America
+  kind: offices
+  offices:
+  - place: West Point, GA
+    kind: plant
+    source: https://georgia.org/press-releases/2022/second-global-automotive-supplier-hyundai-metaplant-create-1500-jobs
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Plymouth, MI) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: john-deere
+  name: John Deere
+  kind: offices
+  offices:
+  - place: Kernersville, NC
+    kind: plant
+    source: https://jobs.deere.com/successfactors/job/Kernersville-John-Deere-Kernersville-Maintenance-Technician-Nort-27284/1301144900/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Moline, IL) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: oshkosh
+  name: Oshkosh
+  kind: offices
+  offices:
+  - place: Spartanburg, SC
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/775158/000119312526054061/osk-20251231.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Oshkosh, WI) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: princeton-nuenergy
+  name: Princeton NuEnergy
+  kind: offices
+  offices:
+  - place: Chester, SC
+    kind: plant
+    source: https://pnecycle.com/the-u-s-battery-circular-economy-advances-with-pnes-south-carolina-flagship-recycling-facility/
+  - place: Princeton, NJ
+    kind: office
+    source: https://pnecycle.com/the-u-s-battery-circular-economy-advances-with-pnes-south-carolina-flagship-recycling-facility/
+  - place: McKinney, TX
+    kind: plant
+    source: https://pnecycle.com/the-u-s-battery-circular-economy-advances-with-pnes-south-carolina-flagship-recycling-facility/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Monmouth Junction) or
+    under another name; the sites are sourced to its own pages, filings or state releases.'
+- id: ultium-cells
+  name: Ultium Cells
+  kind: offices
+  offices:
+  - place: Spring Hill, TN
+    kind: plant
+    source: https://tnecd.com/news/ultium-cells-to-invest-additional-1-billion-in-spring-hill/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Warren, OH) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: zf-north-america
+  name: ZF North America
+  kind: offices
+  offices:
+  - place: Gray Court, SC
+    kind: plant
+    source: https://www.sccommerce.com/news/zf-group-expands-manufacturing-facility-laurens-county
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Northville, MI) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: precision-castparts
+  name: Precision Castparts
+  kind: offices
+  offices:
+  - place: Valencia, CA
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Compton, CA
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: North Hollywood, CA
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Gardena, CA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Garden Grove, CA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Santa Ana, CA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Irvine, CA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Grafton, MA
+    kind: plant
+    source: https://www.precast.com
+  - place: Mojave, CA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Wilder, KY
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Seattle, WA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Canton, MI
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Nashville, TN
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Jenkintown, PA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Woodinville, WA
+    kind: plant
+    source: https://www.pccfasteners.com/companies/
+  - place: Algona, WA
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Phoenix, AZ
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Kent, WA
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Spanish Fork, UT
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  - place: Tulsa, OK
+    kind: plant
+    source: https://www.pccaero.com/companies/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Lake Oswego, OR) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: gs-vortex-systems
+  name: GS Vortex Systems
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://gsvortex.com/about-us/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Houston, TX) or under
+    another name; the sites are sourced to its own pages, filings or state releases. Its own About page says it is based in
+    Austin, TX; the registry gives Houston.'
+- id: sanmina
+  name: Sanmina
+  kind: offices
+  offices:
+  - place: Georgetown, TX
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm
+  - place: Secaucus, NJ
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm
+  - place: Huntsville, AL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (San Jose, CA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: interlune
+  name: Interlune
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: lab
+    source: https://www.interlune.space/press-release/interlune-implants-helium-into-simulated-moon-dirt-advancing-the-ability-to-test-moon-bound-hardware-on-earth
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Seattle, WA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
+- id: mythic
+  name: Mythic
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://jobs.lever.co/mythic-ai.com/
+  - place: Palo Alto, CA
+    kind: office
+    source: https://jobs.lever.co/mythic-ai.com/
+  - place: Ann Arbor, MI
+    kind: office
+    source: https://jobs.lever.co/mythic-ai.com/
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Redwood City, CA) or
+    under another name; the sites are sourced to its own pages, filings or state releases.'
+- id: square-robot
+  name: Square Robot
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: office
+    source: https://www.squarerobot.com/about-us
+  reason: 'Decision 28: named by another region''s list, which had excluded it for its headquarters (Westborough, MA) or under
+    another name; the sites are sourced to its own pages, filings or state releases.'
