@@ -1,0 +1,881 @@
+# Registry fixes 35: decision 28, step 4 group 2: listed companies read on the last board with no open roles, whose
+# only placement was their HQ (283 companies, outside Colorado and the larger-company group). Their other US sites
+# become offices (`kind: offices`, full list), from their own pages or SEC filings read by helpers on 2026-11-29
+# (scratchpad offices_s4_g2_*_out.yml). Left out: the HQ itself, places with no town or state, sites only planned or
+# past, and places that may be the HQ under another name. Also HQ corrections (`kind: hq`) where the company's own page
+# labels another headquarters or gives a single address elsewhere.
+
+fixes:
+- id: mettle-ops
+  name: Mettle Ops
+  kind: hq
+  hq: Sterling Heights, MI
+  source: https://www.mettleops.com/
+  reason: Its own page calls Sterling Heights, MI its headquarters; the registry had Madison Heights.
+- id: sigma-powertrain
+  name: Sigma Powertrain
+  kind: hq
+  hq: Livonia, MI
+  source: https://sigmapowertrain.com/contact/
+  reason: Its home and contact pages say "Based in Livonia, Michigan" and give only that address; no page names Wayne, MI.
+- id: aries-clean-technologies
+  name: Aries Clean Technologies
+  kind: hq
+  hq: The Woodlands, TX
+  source: https://ariescleantech.com/contact-aries/
+  reason: Its contact page gives its headquarters at 2202 Timberloch Dr., The Woodlands, TX; the registry had Franklin, TN.
+- id: gradiant
+  name: Gradiant
+  kind: hq
+  hq: Boston, MA
+  source: https://gradiant.com/contact/global-offices/
+  reason: Its global offices page lists Boston, not Woburn, as a headquarters.
+- id: orbital-operations
+  name: Orbital Operations
+  kind: hq
+  hq: Long Beach, CA
+  source: https://www.orbitalops.tech/company/
+  reason: Its company page says its headquarters is in Long Beach; the registry had Los Angeles.
+- id: whisper-aero
+  name: Whisper Aero
+  kind: hq
+  hq: Nashville, TN
+  source: https://whisper.aero/careers
+  reason: Its careers page calls Nashville its corporate office; Crossville, TN, the registry's HQ, holds its campus and flight
+    test site and stays as an office.
+- id: powersecure
+  name: PowerSecure
+  kind: hq
+  hq: Durham, NC
+  source: https://powersecure.com/contact?hsLang=en
+  reason: Its contact page gives a single address, in Durham, NC; the registry had Wake Forest.
+- id: hago-energetics
+  name: Hago Energetics
+  kind: hq
+  hq: Bakersfield, CA
+  source: https://hagoenergetics.com/contact-us/
+  reason: Its contact page gives a single address, in Bakersfield, CA; the registry had Irvine.
+- id: resource-chemical
+  name: ReSource Chemical
+  kind: hq
+  hq: Oakland, CA
+  source: https://www.resourcechemicalcorp.com/careers
+  reason: The only place its own site names is Oakland, CA; the registry had Berkeley.
+- id: terawatt-technology
+  name: TeraWatt Technology
+  kind: hq
+  hq: San Francisco, CA
+  source: https://terawatt-technology.com/
+  reason: Its site footer gives a San Francisco address and names no Milpitas site; the registry had Milpitas.
+- id: thiozen
+  name: Thiozen
+  kind: hq
+  hq: Pasadena, CA
+  source: https://thiozen.com/contact
+  reason: The registry had no HQ; its contact page gives a single address, in Pasadena, CA.
+- id: calysta
+  name: Calysta
+  kind: hq
+  hq: San Mateo, CA
+  source: https://calysta.com/careers/
+  reason: Its own page labels San Mateo, CA its headquarters ("Calysta is headquartered in San Mateo, CA."); the registry
+    had Menlo Park, CA.
+- id: ferveret
+  name: Ferveret
+  kind: hq
+  hq: San Jose, CA
+  source: https://ferveret.com/contact-us
+  reason: 'Its own page labels San Jose, CA its headquarters ("Headquarters: 735 East Brokaw Road San Jose, California");
+    the registry had San Francisco, CA.'
+- id: industrial-microbes
+  name: Industrial Microbes
+  kind: hq
+  hq: Emeryville, CA
+  source: https://www.imicrobes.com/contact
+  reason: 'Its own page labels Emeryville, CA its headquarters ("Headquarters: 1250 45th St Ste 520, Emeryville CA 94608");
+    the registry had Alameda, CA.'
+- id: mytra
+  name: Mytra
+  kind: hq
+  hq: Brisbane, CA
+  source: https://mytra.ai/company
+  reason: Its own page gives a single US address, in Brisbane, CA ("Brisbane, CA"); the registry had South San Francisco,
+    CA.
+- id: overview-energy
+  name: Overview Energy
+  kind: hq
+  hq: Ashburn, VA
+  source: https://api.ashbyhq.com/posting-api/job-board/overviewenergy
+  reason: Its own page labels Ashburn, VA its headquarters ("Ashburn HQ"); the registry had Northern Virginia.
+- id: heart-aerospace
+  name: Heart Aerospace
+  kind: hq
+  hq: Torrance, CA
+  source: https://heartaerospace.com/careers/
+  reason: Its own page gives a single US address, in Torrance, CA ("1830 West 205th Street Torrance, CA 90501 United States");
+    the registry had El Segundo (Los Angeles), CA.
+- id: nanotech-materials
+  name: Nanotech Materials
+  kind: hq
+  hq: Katy, TX
+  source: https://nanotechmaterials.com/contact/
+  reason: 'Its own page labels Katy, TX its headquarters ("Headquarters: 21401 Park Row Blvd, Suite 360, Katy, TX 77449");
+    the registry had Houston, TX.'
+- id: omco-solar
+  name: OMCO Solar
+  kind: hq
+  hq: Phoenix, AZ
+  source: https://omcosolar.com/contact/
+  reason: 'Its own page labels Phoenix, AZ its headquarters ("Headquarters: 4550 W. Watkins St. Phoenix, AZ 85043"); the registry
+    had Alabama.'
+- id: delta-electronics-americas
+  name: Delta Electronics Americas
+  kind: offices
+  offices:
+  - place: Research Triangle Park, NC
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Plano, TX
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Round Rock, TX
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Lowell, MA
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Livonia, MI
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Houston, TX
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Eastvale, CA
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: San Diego, CA
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Bellevue, WA
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Pewaukee, WI
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: Oakland, NJ
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  - place: San Jose, CA
+    kind: office
+    source: https://psu.deltaww.com/en/contact/sales-offices
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: diamond-foundry
+  name: Diamond Foundry
+  kind: offices
+  offices:
+  - place: Wenatchee, WA
+    kind: plant
+    source: https://www.df.com/our-foundries
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: eeli
+  name: EELI
+  kind: offices
+  offices:
+  - place: San Leandro, CA
+    kind: site
+    source: https://www.eeli.tech/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: electricfish-energy
+  name: ElectricFish Energy
+  kind: offices
+  offices:
+  - place: Detroit, MI
+    kind: office
+    source: https://www.electricfish.co/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: elroy-air
+  name: Elroy Air
+  kind: offices
+  offices:
+  - place: Byron, CA
+    kind: site
+    source: https://jobs.lever.co/elroyair
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: enzinc
+  name: EnZinc
+  kind: offices
+  offices:
+  - place: Oakland, CA
+    kind: plant
+    source: https://enzinc.com/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: mariana-minerals
+  name: Mariana Minerals
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: office
+    source: https://marianaminerals.com/
+  - place: Ann Arbor, MI
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/marianaminerals
+  - place: Moab, UT
+    kind: site
+    source: https://api.ashbyhq.com/posting-api/job-board/marianaminerals
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: sparkz
+  name: Sparkz
+  kind: offices
+  offices:
+  - place: Sacramento, CA
+    kind: plant
+    source: https://sparkz.energy/about/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: aalyria
+  name: Aalyria
+  kind: offices
+  offices:
+  - place: Mountain View, CA
+    kind: office
+    source: https://www.aalyria.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: aetherflux-cowboy-space-corporation
+  name: Aetherflux (Cowboy Space Corporation)
+  kind: offices
+  offices:
+  - place: Kent, WA
+    kind: plant
+    source: https://cowboyspace.com/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: aeva
+  name: Aeva
+  kind: offices
+  offices:
+  - place: Milpitas, CA
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1789029/000119312526116518/aeva-20251231.htm
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: atomic-machines
+  name: Atomic Machines
+  kind: offices
+  offices:
+  - place: Santa Clara, CA
+    kind: office
+    source: https://job-boards.greenhouse.io/atomicmachines
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: auradine
+  name: Auradine
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://jobs.lever.co/velaura/
+  - place: Boston, MA
+    kind: office
+    source: https://jobs.lever.co/velaura/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: d-matrix
+  name: d-Matrix
+  kind: offices
+  offices:
+  - place: Carlsbad, CA
+    kind: office
+    source: https://www.d-matrix.ai/contact/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: velaura-ai
+  name: Velaura AI
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://jobs.lever.co/velaura/
+  - place: Boston, MA
+    kind: office
+    source: https://jobs.lever.co/velaura/
+  - place: Durham, NC
+    kind: office
+    source: https://jobs.lever.co/velaura/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: gradiant
+  name: Gradiant
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: office
+    source: https://gradiant.com/contact/global-offices/
+  - place: Boise, ID
+    kind: office
+    source: https://gradiant.com/contact/global-offices/
+  - place: Phoenix, AZ
+    kind: office
+    source: https://gradiant.com/contact/global-offices/
+  - place: Syracuse, NY
+    kind: office
+    source: https://gradiant.com/contact/global-offices/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: 6k
+  name: 6K
+  kind: offices
+  offices:
+  - place: Burgettstown, PA
+    kind: site
+    source: https://www.6kinc.com/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: markforged
+  name: Markforged
+  kind: offices
+  offices:
+  - place: Billerica, MA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1816613/000095017025046869/mkfg-20241231.htm
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: american-battery-solutions
+  name: American Battery Solutions
+  kind: offices
+  offices:
+  - place: Springboro, OH
+    kind: plant
+    source: https://www.americanbatterysolutions.com/facilities
+  - place: Hudson, MA
+    kind: site
+    source: https://www.americanbatterysolutions.com/facilities
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: mettle-ops
+  name: Mettle Ops
+  kind: offices
+  offices:
+  - place: Madison Heights, MI
+    kind: lab
+    source: https://www.mettleops.com/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: path-robotics
+  name: Path Robotics
+  kind: offices
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://www.path-robotics.com/about
+  - place: Palo Alto, CA
+    kind: office
+    source: https://www.path-robotics.com/about
+  - place: New York, NY
+    kind: office
+    source: https://www.path-robotics.com/about
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: sygaldry-technologies
+  name: Sygaldry Technologies
+  kind: offices
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/sygaldry-technologies
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: altairnano
+  name: Altairnano
+  kind: offices
+  offices:
+  - place: Anderson, IN
+    kind: site
+    source: https://altairnano.com/contact-altairnano/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: ampcera
+  name: Ampcera
+  kind: offices
+  offices:
+  - place: San Jose, CA
+    kind: office
+    source: https://www.ampcera.com/pages/about-us
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: carbogenics-usa
+  name: Carbogenics USA
+  kind: offices
+  offices:
+  - place: Raton, NM
+    kind: plant
+    source: https://www.carbogenics.com/carbogenics-usa-secures-first-us-production-facility-in-raton-new-mexico/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: dragonfly-energy
+  name: Dragonfly Energy
+  kind: offices
+  offices:
+  - place: Sparks, NV
+    kind: lab
+    source: https://www.sec.gov/Archives/edgar/data/1847986/000149315226013635/form10-k.htm
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: tpi-composites
+  name: TPI Composites
+  kind: offices
+  offices:
+  - place: Newton, IA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1455684/000119312526124194/tpicq-20251231.htm
+  - place: Santa Teresa, NM
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1455684/000119312526124194/tpicq-20251231.htm
+  - place: Des Moines, IA
+    kind: site
+    source: https://tpicomposites.com/locations/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: amogy
+  name: Amogy
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: plant
+    source: https://amogy.co/careers?hsLang=en
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: andluca-technologies
+  name: Andluca Technologies
+  kind: offices
+  offices:
+  - place: Rochester, NY
+    kind: plant
+    source: https://www.andluca.com/contact
+  - place: Oakland, CA
+    kind: office
+    source: https://www.andluca.com/contact
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: carbonquest
+  name: CarbonQuest
+  kind: offices
+  offices:
+  - place: New York, NY
+    kind: office
+    source: https://carbonquest.com/contact
+  - place: Washington, DC
+    kind: office
+    source: https://carbonquest.com/contact
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: hevi
+  name: Hevi
+  kind: offices
+  offices:
+  - place: White Marsh, MD
+    kind: plant
+    source: https://gethevi.com/contact-us/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: resintech
+  name: ResinTech
+  kind: offices
+  offices:
+  - place: West Berlin, NJ
+    kind: plant
+    source: https://resintech.com/facilities
+  - place: Forest Hill, MD
+    kind: plant
+    source: https://resintech.com/facilities
+  - place: Sarasota, FL
+    kind: plant
+    source: https://resintech.com/facilities
+  - place: Chicago, IL
+    kind: plant
+    source: https://resintech.com/facilities
+  - place: Houston, TX
+    kind: plant
+    source: https://resintech.com/facilities
+  - place: Gardena, CA
+    kind: plant
+    source: https://resintech.com/facilities
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: gravitics
+  name: Gravitics
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: https://job-boards.greenhouse.io/graviticsinc
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: lumotive
+  name: Lumotive
+  kind: offices
+  offices:
+  - place: Milpitas, CA
+    kind: office
+    source: https://www.lumotive.com/contact
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: orchard-robotics
+  name: Orchard Robotics
+  kind: offices
+  offices:
+  - place: San Francisco, CA
+    kind: office
+    source: https://www.orchard.ai/company-careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: overland-ai
+  name: Overland AI
+  kind: offices
+  offices:
+  - place: Burlingame, CA
+    kind: office
+    source: https://www.overland.ai/facilities
+  - place: Washington, DC
+    kind: office
+    source: https://www.overland.ai/facilities
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: bedrock-robotics
+  name: Bedrock Robotics
+  kind: offices
+  offices:
+  - place: New York, NY
+    kind: office
+    source: https://www.bedrockrobotics.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: giga-energy
+  name: Giga Energy
+  kind: offices
+  offices:
+  - place: Long Beach, CA
+    kind: plant
+    source: https://www.gigaenergy.com/factories
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: accelerate-wind
+  name: Accelerate Wind
+  kind: offices
+  offices:
+  - place: New York, NY
+    kind: office
+    source: https://acceleratewind.com/careers-1
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: aries-clean-technologies
+  name: Aries Clean Technologies
+  kind: offices
+  offices:
+  - place: Linden, NJ
+    kind: plant
+    source: https://ariescleantech.com/contact-aries/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: delta-star
+  name: Delta Star
+  kind: offices
+  offices:
+  - place: San Carlos, CA
+    kind: plant
+    source: https://www.deltastar.com/manufacturing-facilities/
+  - place: Charlotte, NC
+    kind: office
+    source: https://www.deltastar.com/newsroom/delta-star-opens-charlotte-office/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: omco-solar
+  name: OMCO Solar
+  kind: offices
+  offices:
+  - place: Pierceton, IN
+    kind: plant
+    source: https://omcosolar.com/about/
+  - place: Talladega, AL
+    kind: plant
+    source: https://omcosolar.com/about/
+  - place: Huntsville, AL
+    kind: plant
+    source: https://omcosolar.com/about/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: arbor-energy
+  name: Arbor Energy
+  kind: offices
+  offices:
+  - place: San Bernardino, CA
+    kind: site
+    source: https://arbor.co/careers/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: clairity-technology
+  name: Clairity Technology
+  kind: offices
+  offices:
+  - place: Las Vegas, NV
+    kind: site
+    source: https://clairitytech.com/about
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: maxwell-vehicles
+  name: Maxwell Vehicles
+  kind: offices
+  offices:
+  - place: Downey, CA
+    kind: plant
+    source: https://www.maxwellvehicles.com/careers.html
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: tae-technologies
+  name: TAE Technologies
+  kind: offices
+  offices:
+  - place: Irvine, CA
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/tae-power-solutions
+  - place: Houston, TX
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/tae-power-solutions
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: tellus-power-green
+  name: Tellus Power Green
+  kind: offices
+  offices:
+  - place: Irvine, CA
+    kind: office
+    source: https://telluspowergreen.com/us/contact-us/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: castelion
+  name: Castelion
+  kind: offices
+  offices:
+  - place: Allen, TX
+    kind: office
+    source: https://www.castelion.com/careers/
+  - place: Midland, TX
+    kind: site
+    source: https://www.castelion.com/careers/
+  - place: Washington, DC
+    kind: office
+    source: https://www.castelion.com/careers/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: hadrian
+  name: Hadrian
+  kind: offices
+  offices:
+  - place: Mesa, AZ
+    kind: plant
+    source: https://www.hadrian.co/careers
+  - place: Cherokee, AL
+    kind: site
+    source: https://www.hadrian.co/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: mach-industries
+  name: Mach Industries
+  kind: offices
+  offices:
+  - place: Victorville, CA
+    kind: site
+    source: https://job-boards.greenhouse.io/machindustries
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: machina-labs
+  name: Machina Labs
+  kind: offices
+  offices:
+  - place: Chatsworth, CA
+    kind: plant
+    source: https://machinalabs.ai/contact-us
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: miso-robotics
+  name: Miso Robotics
+  kind: offices
+  offices:
+  - place: Los Angeles, CA
+    kind: lab
+    source: https://www.misorobotics.com
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: neros
+  name: Neros
+  kind: offices
+  offices:
+  - place: Los Angeles, CA
+    kind: plant
+    source: https://www.neros.tech
+  - place: Torrance, CA
+    kind: office
+    source: https://job-boards.greenhouse.io/nerostechnologies
+  - place: Washington, DC
+    kind: office
+    source: https://www.neros.tech/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: northwood-space
+  name: Northwood Space
+  kind: offices
+  offices:
+  - place: Washington, DC
+    kind: office
+    source: https://www.northwoodspace.io/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: orbital-operations
+  name: Orbital Operations
+  kind: offices
+  offices:
+  - place: Barstow, CA
+    kind: site
+    source: https://www.orbitalops.tech/company/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: skyryse
+  name: Skyryse
+  kind: offices
+  offices:
+  - place: Camarillo, CA
+    kind: site
+    source: https://www.skyryse.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: turion-space
+  name: Turion Space
+  kind: offices
+  offices:
+  - place: Washington, DC
+    kind: office
+    source: https://www.turionspace.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: scalvy
+  name: Scalvy
+  kind: offices
+  offices:
+  - place: Sunnyvale, CA
+    kind: office
+    source: https://scalvy.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: xgs-energy
+  name: XGS Energy
+  kind: offices
+  offices:
+  - place: Palo Alto, CA
+    kind: office
+    source: https://www.xgsenergy.com/contact/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: 9-mothers
+  name: 9 Mothers
+  kind: offices
+  offices:
+  - place: Burnet, TX
+    kind: site
+    source: https://9mothers.com/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: fab2
+  name: fab2
+  kind: offices
+  offices:
+  - place: Lockhart, TX
+    kind: plant
+    source: https://fab2.com
+  - place: San Francisco, CA
+    kind: plant
+    source: https://fab2.com
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: neurophos
+  name: Neurophos
+  kind: offices
+  offices:
+  - place: Sunnyvale, CA
+    kind: office
+    source: https://neurophos.com/careers.html
+  - place: Pasadena, CA
+    kind: office
+    source: https://neurophos.com
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: persona-ai
+  name: Persona AI
+  kind: offices
+  offices:
+  - place: Pensacola, FL
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/persona.ai
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: tau-systems
+  name: TAU Systems
+  kind: offices
+  offices:
+  - place: Carlsbad, CA
+    kind: lab
+    source: https://www.tausystems.com
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: traysar
+  name: Traysar
+  kind: offices
+  offices:
+  - place: Lockhart, TX
+    kind: site
+    source: https://api.ashbyhq.com/posting-api/job-board/traysar
+  - place: El Segundo, CA
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/traysar
+  - place: Washington, DC
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/traysar
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: venus-aerospace
+  name: Venus Aerospace
+  kind: offices
+  offices:
+  - place: Oceanside, CA
+    kind: office
+    source: https://jobs.lever.co/venusaero
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: antares
+  name: Antares
+  kind: offices
+  offices:
+  - place: Idaho Falls, ID
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/Antares
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: dexmate
+  name: Dexmate
+  kind: offices
+  offices:
+  - place: Fremont, CA
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/dexmate
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: epic-cleantec
+  name: Epic Cleantec
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://epiccleantec.com/contact-us
+  - place: Las Vegas, NV
+    kind: office
+    source: https://epiccleantec.com/contact-us
+  - place: San Diego, CA
+    kind: office
+    source: https://epiccleantec.com/contact-us
+  - place: Scottsdale, AZ
+    kind: office
+    source: https://epiccleantec.com/contact-us
+  - place: Spokane, WA
+    kind: office
+    source: https://epiccleantec.com/contact-us
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: hyliion
+  name: Hyliion
+  kind: offices
+  offices:
+  - place: Milford, OH
+    kind: lab
+    source: https://www.sec.gov/Archives/edgar/data/1759631/000162828026011278/hyln-20251231.htm
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: ion-clean-energy
+  name: ION Clean Energy
+  kind: offices
+  offices:
+  - place: Houston, TX
+    kind: office
+    source: https://ioncleanenergy.com/contact
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: resolute-grid
+  name: Resolute Grid
+  kind: offices
+  offices:
+  - place: Austin, TX
+    kind: site
+    source: https://resolutegrid.com/careers/
+  - place: San Francisco, CA
+    kind: office
+    source: https://resolutegrid.com/careers/
+  - place: Minneapolis, MN
+    kind: office
+    source: https://resolutegrid.com/careers/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: whisper-aero
+  name: Whisper Aero
+  kind: offices
+  offices:
+  - place: Crossville, TN
+    kind: site
+    source: https://whisper.aero/careers
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
+- id: yaskawa-solectria-solar
+  name: Yaskawa Solectria Solar
+  kind: offices
+  offices:
+  - place: Waukegan, IL
+    kind: office
+    source: https://solectria.com/about-us/locations/
+  - place: Buffalo Grove, IL
+    kind: plant
+    source: https://solectria.com/about-us/locations/
+  - place: Franklin, WI
+    kind: plant
+    source: https://solectria.com/about-us/locations/
+  reason: 'Decision 28, step 4 (larger companies): its other US sites, from its own pages or SEC filing.'
