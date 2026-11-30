@@ -1,0 +1,170 @@
+# Registry fixes 28: offices besides the HQ (decision 28) for registry companies named by the Colorado lists, whose
+# Colorado sites the plant rule used to exclude. Written by workstream A2. Each entry is `kind: offices` with the full
+# list (tools/apply_screening.set_offices); the HQ stays in `hq` and is not repeated. Every place cites the company's own
+# page or its SEC filing, read by helpers on 2026-11-29 (scratchpad offices_co_a_out.yml and offices_co_b_out.yml).
+# The Colorado adjacent companies not yet in the registry are proposed, with offices, in
+# proposals-05-colorado-adjacent.yml.
+
+fixes:
+- id: atom-computing
+  name: Atom Computing
+  kind: offices
+  offices:
+  - place: Boulder, CO
+    kind: office
+    source: https://atom-computing.com/careers/
+  - place: Austin, TX
+    kind: office
+    source: https://atom-computing.com/careers/
+  reason: 'Colorado adjacent list (decision 28): headquartered in Berkeley, CA; its careers page names a Boulder office. Other
+    US sites from the same source.'
+- id: intel
+  name: Intel
+  kind: offices
+  offices:
+  - place: Fort Collins, CO
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Austin, TX
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Chandler, AZ
+    kind: plant
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Columbia, SC
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: DuPont, WA
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Folsom, CA
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Hillsboro, OR
+    kind: plant
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Hudson, MA
+    kind: office
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  - place: Rio Rancho, NM
+    kind: plant
+    source: https://www.intel.com/content/www/us/en/jobs/locations.html
+  reason: 'Colorado adjacent list (decision 28): headquartered in Santa Clara, CA; its careers ''Intel Facilities'' page lists
+    Fort Collins, Colorado (a design center). Other US sites from the same source.'
+- id: kratos-defense-and-security-solutions
+  name: Kratos Defense & Security Solutions
+  kind: offices
+  offices:
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Englewood, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Birmingham, AL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Huntsville, AL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Placerville, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: San Jose, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Jupiter, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Orlando, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Crane, IN
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Baltimore, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Princess Anne, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Lanham, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Reno, NV
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Bristow, OK
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Dallastown, PA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: York, PA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Plano, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Alexandria, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Herndon, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Chantilly, VA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: McClellan, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Roseville, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Sacramento, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Tehachapi, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Fort Walton Beach, FL
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Oxford, MI
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Oklahoma City, OK
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Arlington, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  - place: Round Rock, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+  reason: 'Colorado adjacent list (decision 28): headquartered in San Diego, CA; its FY2025 10-K Item 2 lists Colorado Springs
+    and Englewood, CO (kratosdefense.com refused our client and was not read). Other US sites from the same source.'
+- id: hecla-mining
+  name: Hecla Mining
+  kind: offices
+  offices:
+  - place: Creede, CO
+    kind: site
+    source: https://www.hecla.com/operations/
+  - place: Juneau, AK
+    kind: site
+    source: https://www.hecla.com/operations/
+  - place: Mullan, ID
+    kind: site
+    source: https://www.hecla.com/operations/
+  - place: Republic, WA
+    kind: site
+    source: https://www.hecla.com/operations/
+  - place: Noxon, MT
+    kind: site
+    source: https://www.hecla.com/operations/
+  - place: Libby, MT
+    kind: site
+    source: https://www.hecla.com/operations/
+  reason: 'Colorado adjacent list (decision 28): headquartered in Coeur d''Alene, ID; its operations page lists the San Juan
+    Silver exploration project at Creede, Colorado. Other US sites from the same source.'
