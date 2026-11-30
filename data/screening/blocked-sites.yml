@@ -13,6 +13,7 @@ sites:
 - {host: dealroom.co/api/, what: permission-refusal, date: 2026-11-27, region: texas-adjacent, note: "ordinary profile pages at /companies/<slug> stay allowed; never look up an unknown slug another way"}
 - {host: sandiegobusiness.org, what: permission-refusal, date: 2026-11-27, region: southern-california-adjacent}
 - {host: herouxdevtek.com, what: permission-refusal, date: 2026-11-29, region: midwest-adjacent, note: "a curl fetch was refused after its pages came back empty to WebFetch"}
+- {host: pva.net, what: permission-refusal, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "following its own 301 redirect to http://www.pva.net/ was refused"}
 - {host: nevadagoldmines.com, what: permission-refusal, date: 2026-11-29, region: mountain-west-adjacent, note: "a retry with a trailing-dot hostname, after a TLS certificate mismatch, was refused"}
 # Bot checks.
 - {host: greentownlabs.com, what: bot-check, date: 2026-11-24, region: boston}
@@ -237,6 +238,19 @@ sites:
 - {host: teraflex.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: altoncoal.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: gem.wiki, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: njbiz.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: pix11.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: directory.designnews.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: defenseadvancement.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: ciena.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "board probe; robots.txt answered 403"}
+- {host: lg.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "board probe"}
+- {host: hughes-treitler.com, what: 429, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: edc.nyc, what: bot-check, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "'Verifying your browser' page"}
+- {host: njbmagazine.com, what: robots, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "disallows all agents"}
+- {host: photonics.com, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: members.hia-li.org, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent, note: "HIA-LI member directory"}
+- {host: omnimesh.us, what: 403, date: 2026-11-30, region: new-york-new-jersey-adjacent}
+- {host: manleyperformance.com, what: 403, date: 2026-11-29, region: new-york-new-jersey-adjacent}
 - {host: grupomexico.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: engineeringnews.co.za, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
 - {host: miningweekly.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}

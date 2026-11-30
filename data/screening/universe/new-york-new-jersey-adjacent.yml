@@ -1,0 +1,2473 @@
+# Reference list for the New York metro area and New Jersey (adjacent categories): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: new-york-new-jersey-adjacent
+built: '2026-11-25'
+sources:
+- id: bny-tenants
+  name: Brooklyn Navy Yard tenant directory
+  url: https://www.brooklynnavyyard.org/tenant-sitemap.xml
+  note: 322 tenant slugs from the sitemap; tenant pages (https://www.brooklynnavyyard.org/tenants/<slug>/) read
+    for robotics and aerospace candidates
+- id: newlab-getro
+  name: Newlab startup job board company list
+  url: https://newlab.getro.com/sitemap.xml
+  note: 63 companies across all Newlab sites (Brooklyn, Detroit, New Orleans, Riyadh); company pages read for in-category
+    ones; Near Space Labs also listed
+- id: sbu-spir
+  name: Stony Brook University SPIR participating companies
+  url: https://www.stonybrook.edu/__admin-units/spir/about-us/participating-companies.html
+  note: About 600 names, historical and undated, no locations; only current Long Island aerospace and defense makers
+    checked
+- id: ceg-industries
+  name: Center for Economic Growth (Capital Region) industries page
+  url: https://www.ceg.org/explore-the-region/industries/
+- id: njit-ldi-defense
+  name: NJIT Learning and Development Initiative, Defense sector page
+  url: https://ldi.njit.edu/defense
+- id: nycrobotics-ecosystem
+  name: New York Robotics ecosystem page
+  url: https://nycrobotics.org/ecosystem
+  note: 20 startup logos (partial list, Tri-State); plus Standard Bots, a founding partner on the home page
+- id: esd-ge-aerospace
+  name: Empire State Development press release, GE Aerospace Niskayuna investment (2026-09-21)
+  url: https://esd.ny.gov/esd-media-center/press-releases/governor-hochul-announces-225-million-ge-aerospace-investment-schenectady-county
+- id: addapt-members
+  name: ADDAPT (Long Island aerospace and defense association) member organizations
+  url: https://addaptny.org/member-organizations/
+  note: Only members A to C were readable (page text truncated at CPI Aero / Cradle of Aviation Museum; /page/2/
+    returned the same; business-type pages answered 500)
+- id: beststartup-nj-aero
+  name: beststartup.us, 49 Best New Jersey Aerospace Companies and Startups
+  url: https://beststartup.us/49-best-new-jersey-aerospace-companies-and-startups/
+  note: Names only; each checked on its own site
+- id: beststartup-nj-drones
+  name: beststartup.us, 20 Best New Jersey Drones Companies and Startups
+  url: https://beststartup.us/20-best-new-jersey-drones-companies-and-startups/
+  note: Mostly drone service firms and non-drone companies
+- id: beststartup-nyc-robotics
+  name: beststartup.us, 52 Best New York City Robotics Companies and Startups
+  url: https://beststartup.us/52-best-new-york-city-robotics-companies-and-startups/
+  note: Mostly RPA software; Near Space Labs, Skyline Robotics and Standard Bots also listed
+- id: coi-profiles
+  name: Council of Industry (Hudson Valley) member profiles
+  url: https://www.councilofindustry.org/wp-sitemap-posts-profile-1.xml
+  note: 42 profile slugs; profile pages carry no company detail, so own sites checked
+- id: nycreates-partners
+  name: NY CREATES (Albany NanoTech) industry partners, partial list, plus its home page and Albany quantum/AI article
+  url: https://ny-creates.org/about-ny-creates/partners/
+  note: also https://ny-creates.org/why-the-worlds-quantum-and-ai-innovators-are-turning-to-albany/
+- id: ceg-flyer-2024
+  name: Center for Economic Growth, Advanced Electronics R&D and Manufacturing flyer (Jan 2024)
+  url: https://www.ceg.org/wp-content/uploads/2024/06/Advanced-Electronics-and-Manufacturing-2024.pdf
+  note: PDF read with a stdlib script; startups, cleanroom tenants and supply chain lists
+- id: ceg-flyer-2025
+  name: Center for Economic Growth, Advanced Electronics industry flyer 2025
+  url: https://www.ceg.org/wp-content/uploads/2026/02/Advanced-Electronics-Industry-Flyer-2025.pdf
+  note: names only the anchor companies
+- id: nordtech-members
+  name: NORDTECH (Northeast Regional Defense Technology Hub) fully executed members
+  url: https://www.nordtechub.org/members
+  note: 157 members, most outside the region; only in-region ones taken
+- id: esd-semis
+  name: Empire State Development semiconductors industry page
+  url: https://esd.ny.gov/industries/semiconductors
+  note: names 4 companies; only GlobalFoundries is in region
+- id: thinkdutchess
+  name: Think Dutchess Alliance for Business, semiconductor and advanced manufacturing pages
+  url: https://www.thinkdutchess.com/semiconductor/
+  note: also https://www.thinkdutchess.com/advanced-manufacturing/
+- id: stonybrook-incubators
+  name: Stony Brook University incubator companies (LIHTI, CEWIT, AERTC, Hot Spot, graduates)
+  url: https://stonybrook.edu/innovation/incubators/incubator-companies.html
+- id: stonybrook-spir
+  name: Stony Brook SPIR participating companies (historic list of partner companies)
+  url: https://www.stonybrook.edu/spir/about-us/participating-companies.html
+  note: decades-old list with many defunct or merged firms; only current makers checked on their own sites were
+    taken
+- id: bny-summit
+  name: Brooklyn Navy Yard Industry Summit expo tenants, plus tenant pages
+  url: https://www.brooklynnavyyard.org/yard-industry-summit/
+  note: tenant pages /tenants/actasys/ and /tenants/nanotronics/ read; the main directory page loads its listings
+    by script
+- id: newlab-sitemap
+  name: Newlab site (founder profile pages in its sitemap)
+  url: https://www.newlab.com/sitemap.xml
+  note: no member directory page exists
+- id: photonics-engine
+  name: Advancing Photonics Technologies NSF Engine consortium companies (Rutgers release on Newswise)
+  url: https://www.newswise.com/articles/rutgers-is-part-of-nsf-funded-consortium-to-advance-photonics-research-and-workforce-development
+  note: same 11 companies listed in the Princeton engineering release https://engineering.princeton.edu/?p=13448
+- id: njeda-nextnjmfg
+  name: NJEDA first Next New Jersey Manufacturing Program award (June 2026)
+  url: https://www.njeda.gov/njeda-approves-first-award-under-next-new-jersey-manufacturing-program/
+- id: choosenj-mfg
+  name: Choose New Jersey, advanced manufacturing industry page
+  url: https://www.choosenj.com/key-industries/manufacturing/
+- id: autos-nj
+  name: Alliance for Automotive Innovation, New Jersey economic insights (facility list)
+  url: https://theautos.org/resources/insights/nj
+  note: 34 NJ facilities listed, all offices, training or logistics (0 assembly, 0 parts plants, 0 R&D); kept only
+    national US headquarters; the NY page (theautos.org/resources/insights/ny) had only dealer and regional offices
+    in region, none kept
+- id: coi-directory-2026
+  name: Council of Industry (Hudson Valley) Spring 2026 member directory, HV MFG magazine p50
+  url: https://hvmfg.org/wp-content/uploads/2026/04/COI_HV_Mfg_2026_Spring_p50-member-directory.pdf?v=1776640347
+  note: PDF read with a stdlib script; searchable directory at members.councilofindustry.org did not render (JS)
+- id: minesnearme-nj
+  name: Mines Near Me, New Jersey county pages (MSHA active mines with operators)
+  url: https://minesnearme.com/new-jersey
+  note: 'county pages read: Morris, Sussex, Passaic, Somerset, Hunterdon, Cumberland, Ocean, Cape May, Warren, Burlington,
+    Atlantic, Gloucester, Salem, Middlesex, Camden (Monmouth and Mercer had no active MSHA mines); operator names
+    are MSHA data, most not checked on own sites'
+- id: minesnearme-ny
+  name: Mines Near Me, New York county pages (MSHA active mines with operators)
+  url: https://minesnearme.com/new-york
+  note: 'county pages read: Orange, Dutchess, Rockland, Putnam, Westchester (no active MSHA mines), Albany, Saratoga,
+    Rensselaer, Schenectady (none active), Suffolk'
+- id: inven-nj-autoparts
+  name: Inven, Top 20 automotive parts manufacturing companies in New Jersey
+  url: https://www.inven.ai/company-lists/top-20-automotive-parts-manufacturing-companies-in-new-jersey
+  note: distributors and general job shops on the list were skipped
+- id: njmep-minj
+  name: NJMEP Made in NJ company profiles
+  url: https://www.njmep.org/manufacturing-in-nj/made-in-nj-companies/
+  note: only individual profiles reached from searches; the 26-page name-only directory was not scanned
+- id: njeda-advmfg
+  name: NJEDA advanced-manufacturing tag archive, page 2
+  url: https://www.njeda.gov/tag/advanced-manufacturing/page/2
+  note: page 1 named no company in these categories
+- id: gevernova-releases
+  name: GE Vernova press release, Schenectady gas power investment (2025-08-19)
+  url: https://www.gevernova.com/news/press-releases/ge-vernova-plans-new-41-million-50-job-investment-schenectady-expand-gas-power
+- id: smp-site
+  name: Standard Motor Products, Our Company page
+  url: https://www.smpcorp.com/our-company
+  note: found through a web search
+- id: piaggio-release
+  name: Piaggio Group release on Piaggio Group Americas (2015-10-14)
+  url: https://www.piaggiogroup.com/en/node/615
+  note: dated 2015
+- id: own-site-checks
+  name: Companies known to the harvester, checked on their own sites
+  url: null
+  note: no list source; each checked on its own home page
+companies:
+- name: 110 Sand Company
+  website: null
+  hq: Suffolk County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: 110-sand-company
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Actasys
+  website: https://www.actasysinc.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-summit
+  registry_id: actasys
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Advanced Acoustic Concepts
+  website: https://www.aac-ny.com
+  hq: New York
+  sources:
+  - sbu-spir
+  registry_id: null
+  decision: null
+  reason: Its site could not be read; its town and status are not confirmed.
+  ats: null
+  open_roles: null
+- name: AERCO
+  website: https://www.aerco.com
+  hq: Blauvelt, NY
+  sources:
+  - own-site-checks
+  registry_id: aerco
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: wattswater.wd5.myworkdayjobs.com/External
+  open_roles: null
+- name: AeroDefense
+  website: https://www.aerodefense.tech
+  hq: Oceanport, NJ
+  sources:
+  - beststartup-nj-drones
+  registry_id: aerodefense
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aescape
+  website: https://www.aescape.com
+  hq: New York, NY
+  sources:
+  - nycrobotics-ecosystem
+  registry_id: aescape
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: aescape
+  open_roles: 6
+- name: Aether Manufacturing
+  website: https://www.aethermfg.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-summit
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining to customers'' CAD; plant in Erie, PA), not a maker
+    of its own products.'
+  ats: null
+  open_roles: null
+- name: Air Industries Group
+  website: https://www.airindustriesgroup.com
+  hq: Bay Shore, NY
+  sources:
+  - sbu-spir
+  - addapt-members
+  registry_id: air-industries-group
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: AljoGefa Precision Manufacturing
+  website: https://www.aljogefa.com
+  hq: Old Bethpage, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Almanac
+  website: https://almanac.systems
+  hq: New York, NY
+  sources:
+  - newlab-getro
+  registry_id: null
+  decision: null
+  reason: Its own site describes no product and gives no address.
+  ats: null
+  open_roles: null
+- name: Alpal Precision Machining
+  website: https://www.alpalprecision.com
+  hq: West Hempstead, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Alpha Manufacturing Corp.
+  website: https://alphamfgcorp.com
+  hq: Farmingdale, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract CNC machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: AMAG nanometro
+  website: null
+  hq: Albany, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company behind the brand.
+  ats: null
+  open_roles: null
+- name: AMD
+  website: https://www.amd.com
+  hq: Santa Clara, CA
+  sources:
+  - thinkdutchess
+  registry_id: amd
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: icims
+    token: internal-amd
+  open_roles: null
+- name: American Aerospace Controls
+  website: https://www.a-a-c.com
+  hq: Farmingdale, NY
+  sources:
+  - addapt-members
+  registry_id: american-aerospace-controls
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: American Autowire
+  website: https://www.americanautowire.com
+  hq: Bellmawr, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: american-autowire
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: American Pride Fasteners
+  website: https://www.americanpridefasteners.com
+  hq: Bay Shore, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: null
+  reason: Identified only from a legacy business-directory record; its site has an expired certificate.
+  ats: null
+  open_roles: null
+- name: American Products Company
+  website: https://amerprod.com
+  hq: Union, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining and assembly), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: American Technical Ceramics
+  website: https://rfs.kyocera-avx.com
+  hq: Fountain Inn, SC
+  sources:
+  - stonybrook-spir
+  registry_id: american-technical-ceramics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Amrize
+  website: https://www.amrize.com
+  hq: Chicago, IL
+  sources:
+  - minesnearme-ny
+  registry_id: null
+  decision: duplicate
+  reason: Amrize is Holcim's North American business, already in the registry (holcim-us); its Ravena, NY quarry
+    is still permitted to Holcim (US) Inc.
+  ats: null
+  open_roles: null
+- name: Aphelion Orbitals
+  website: https://aphelionorbitals.com
+  hq: Union City, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: null
+  reason: Its site shows nothing after 2018; status unknown.
+  ats: null
+  open_roles: null
+- name: Applied Materials (META Center)
+  website: https://www.appliedmaterials.com
+  hq: Santa Clara, CA
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - ceg-flyer-2025
+  registry_id: applied-materials
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Archimedes Products
+  website: https://www.archimedesproducts.com
+  hq: Bohemia, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Arkwin Industries
+  website: https://www.arkwin.com
+  hq: Bethpage, NY
+  sources:
+  - sbu-spir
+  - addapt-members
+  registry_id: null
+  decision: duplicate
+  reason: Part of TransDigm Group since 2013, already in the registry (transdigm-group).
+  ats: null
+  open_roles: null
+- name: Asbury Advanced Materials
+  website: https://www.asbury.com
+  hq: Asbury, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: asbury-advanced-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ashwin-Ushas
+  website: https://ashwin-ushas.com
+  hq: Marlboro, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: ashwin-ushas
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ASML
+  website: https://www.asml.com
+  hq: Veldhoven, Netherlands
+  sources:
+  - ceg-flyer-2024
+  registry_id: asml
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Ausco
+  website: https://www.auscoinc.com
+  hq: Farmingdale, NY
+  sources:
+  - addapt-members
+  registry_id: ausco
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Avionic Instruments
+  website: https://www.avionicinstruments.com
+  hq: Avenel, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: duplicate
+  reason: Part of TransDigm Group (FY2026 10-K, Exhibit 21.1), already in the registry (transdigm-group).
+  ats: null
+  open_roles: null
+- name: Aztec Materials
+  website: null
+  hq: Atlantic County, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: aztec-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: B&B Precision Components
+  website: null
+  hq: Ronkonkoma, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: BAE Systems (Greenlawn)
+  website: https://www.baesystems.com
+  hq: Broomfield, CO
+  sources:
+  - addapt-members
+  registry_id: bae-systems-space-and-mission-systems-formerly-ball-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Banner Metalcraft
+  website: https://www.bannermetalcraft.com
+  hq: Ronkonkoma, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print sheet-metal fabrication and machining), not a maker of
+    its own products.'
+  ats: null
+  open_roles: null
+- name: BH Aircraft Company
+  website: https://www.bhaircraft.com
+  hq: Ronkonkoma, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print weldments and assemblies), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Bistrian Gravel
+  website: null
+  hq: Suffolk County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: null
+  decision: null
+  reason: Its DEC mine permit ended in 2021; whether it still mines is not known.
+  ats: null
+  open_roles: null
+- name: BMW of North America
+  website: https://www.bmwusa.com
+  hq: Woodcliff Lake, NJ
+  sources:
+  - autos-nj
+  registry_id: null
+  decision: duplicate
+  reason: 'BMW''s US sales and distribution arm; BMW is in the registry (bmw-manufacturing). Out of scope: the US
+    sales and distribution arm of a foreign maker; it does not make vehicles or products here.'
+  ats: null
+  open_roles: null
+- name: Braen Stone
+  website: https://www.braenstone.com
+  hq: Haledon, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: braen-stone
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Breeze-Eastern
+  website: https://www.breeze-eastern.com
+  hq: Whippany, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: duplicate
+  reason: Part of TransDigm Group (FY2026 10-K, Exhibit 21.1), already in the registry (transdigm-group).
+  ats: null
+  open_roles: null
+- name: Bren-Tronics
+  website: https://www.bren-tronics.com
+  hq: Commack, NY
+  sources:
+  - sbu-spir
+  - addapt-members
+  registry_id: null
+  decision: duplicate
+  reason: Part of EnerSys since July 2024, already in the registry (enersys).
+  ats: null
+  open_roles: null
+- name: Brick-Wall Corp
+  website: null
+  hq: Lacey Township, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: brick-wall-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Brookhaven Technology Group
+  website: https://www.brookhaventech.com
+  hq: Stony Brook, NY
+  sources:
+  - stonybrook-incubators
+  - stonybrook-spir
+  registry_id: brookhaven-technology-group
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: CADCAM Lab
+  website: https://cadcamprofessional.com
+  hq: Long Island, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract CNC machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Callahan & Nannini Shale
+  website: null
+  hq: Orange County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: callahan-and-nannini-quarry
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Callanan Industries
+  website: https://www.callanan.com
+  hq: Albany, NY
+  sources:
+  - minesnearme-ny
+  registry_id: callanan-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Capy Machine Shop
+  website: https://capymachine.com
+  hq: Melville, NY
+  sources:
+  - addapt-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Century Aggregates
+  website: null
+  hq: Dutchess County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: null
+  decision: duplicate
+  reason: A sister brand of Troy Sand & Gravel (its own family-of-brands listing), which is in this list.
+  ats: null
+  open_roles: null
+- name: Chemprene
+  website: https://www.chemprene.com
+  hq: Beacon, NY
+  sources:
+  - coi-directory-2026
+  registry_id: chemprene
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Chip Scan
+  website: https://www.chipscan.us
+  hq: Rockaway Beach, NY
+  sources:
+  - nordtech-members
+  registry_id: chip-scan
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Clayton Companies
+  website: https://claytonco.com
+  hq: Lakewood, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: clayton-companies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cohesive Robotics
+  website: https://cohesiverobotics.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-tenants
+  registry_id: cohesive-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Control Instruments Corporation
+  website: https://www.controlinstruments.com
+  hq: Fairfield, NJ
+  sources:
+  - njmep-minj
+  registry_id: control-instruments-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: County Concrete
+  website: null
+  hq: Kenvil, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: county-concrete
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Covia
+  website: https://www.coviacorp.com
+  hq: Independence, OH
+  sources:
+  - minesnearme-nj
+  registry_id: covia
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: ukg
+    token: recruiting2.ultipro.com/COV1009COVI/JobBoard/c9bd3dac-047b-49f0-b334-6afe229b3eb1
+  open_roles: null
+- name: CPI Aerostructures
+  website: https://www.cpiaero.com
+  hq: Edgewood, NY
+  sources:
+  - addapt-members
+  registry_id: cpi-aerostructures
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Cranesville Block
+  website: https://www.cranesville.com
+  hq: Amsterdam, NY
+  sources:
+  - minesnearme-ny
+  registry_id: cranesville-block
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CRP Industries
+  website: https://www.crpindustries.com
+  hq: Cranbury, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: null
+  decision: null
+  reason: Its site failed a certificate check; may be mainly a distributor.
+  ats:
+    type: paylocity
+    token: 89303f31-d30a-4361-bf3c-ae1b99298cde
+  open_roles: null
+- name: Crye Precision
+  website: https://www.cryeprecision.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-tenants
+  registry_id: crye-precision
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Crystal IS
+  website: https://www.crystal-is.com
+  hq: Green Island, NY
+  sources:
+  - ceg-flyer-2024
+  - nordtech-members
+  registry_id: crystal-is
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CubeFabs (formerly Nanotronics)
+  website: https://cubefabs.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-summit
+  - stonybrook-spir
+  registry_id: cubefabs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CVD Equipment
+  website: https://www.cvdequipment.com
+  hq: Central Islip, NY
+  sources:
+  - stonybrook-spir
+  registry_id: cvd-equipment
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Diamond Materials
+  website: null
+  hq: Bridgeton, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: diamond-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Dick's Concrete
+  website: null
+  hq: Orange County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: dick-s-concrete
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Dorsey Metrology International
+  website: https://www.dorseymetrology.com
+  hq: Poughkeepsie, NY
+  sources:
+  - thinkdutchess
+  registry_id: dorsey-metrology-international
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Dun-Rite Sand & Gravel
+  website: null
+  hq: Vineland, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: dun-rite-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: E. Tetz & Sons
+  website: https://www.etetz.com
+  hq: Orange County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: e-tetz-and-sons
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: East Coast Mines & Materials
+  website: null
+  hq: Suffolk County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: east-coast-mines-and-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Easy Aerial
+  website: https://ezaerial.com
+  hq: New York, NY
+  sources:
+  - bny-tenants
+  registry_id: easy-aerial
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Edmund Optics
+  website: https://www.edmundoptics.com
+  hq: Barrington, NJ
+  sources:
+  - photonics-engine
+  registry_id: edmund-optics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: icims
+    token: edmundoptics
+  open_roles: null
+- name: eMagin
+  website: https://www.emagin.com
+  hq: Hopewell Junction, NY
+  sources:
+  - thinkdutchess
+  registry_id: emagin
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Empire Blended Products
+  website: null
+  hq: Bayville, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: empire-blended-products
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Everlasting Valve Company
+  website: https://www.everlastingvalveusa.com
+  hq: South Plainfield, NJ
+  sources:
+  - njmep-minj
+  registry_id: everlasting-valve-company
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Fanwood Crushed Stone
+  website: null
+  hq: Watchung, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: null
+  decision: duplicate
+  reason: Weldon Materials' Watchung trap rock quarry (MSHA lists the Weldon family as controller); Weldon Materials
+    is in this list.
+  ats: null
+  open_roles: null
+- name: Fauna Robotics
+  website: https://faunarobotics.com
+  hq: New York, NY
+  sources:
+  - nycrobotics-ecosystem
+  registry_id: fauna-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ferrari North America
+  website: https://www.ferrari.com/en-US
+  hq: Maranello, Italy
+  sources:
+  - autos-nj
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here.'
+  ats: null
+  open_roles: null
+- name: Ferry Machine Corporation
+  website: https://www.ferrymachine.com
+  hq: Oakland, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Frequency Electronics
+  website: https://www.freqelec.com
+  hq: Uniondale, NY
+  sources:
+  - sbu-spir
+  - stonybrook-spir
+  registry_id: frequency-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Gammon Technical Products
+  website: https://www.gammontech.com
+  hq: Manasquan, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: gammon-technical-products
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GE Aerospace Research Center
+  website: https://www.geaerospace.com
+  hq: Evendale
+  sources:
+  - esd-ge-aerospace
+  registry_id: ge-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: GE Vernova
+  website: https://www.gevernova.com
+  hq: Cambridge, MA
+  sources:
+  - gevernova-releases
+  registry_id: ge-vernova
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: gevernova.wd5/Vernova_ExternalSite
+  open_roles: null
+- name: Geminatio
+  website: https://www.geminatio.com
+  hq: Schenectady, NY
+  sources:
+  - ceg-flyer-2024
+  - nordtech-members
+  registry_id: geminatio
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: General Aviation
+  website: https://generalaviation.com
+  hq: New York, NY
+  sources:
+  - newlab-getro
+  registry_id: general-aviation
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: general
+  open_roles: 1
+- name: General Control Systems
+  website: https://generalcontrolsystems.com
+  hq: Albany, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Control systems integration and automation engineering (PLC, HMI/SCADA, robotics,
+    process control), with in-house building of control enclosures; serv'
+  ats: null
+  open_roles: null
+- name: Gibraltar Rock
+  website: null
+  hq: Belle Mead, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: gibraltar-rock
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GlobalFoundries
+  website: https://gf.com
+  hq: Malta, NY
+  sources:
+  - ceg-flyer-2024
+  - ceg-flyer-2025
+  - esd-semis
+  - nycreates-partners
+  registry_id: globalfoundries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: GMB North America
+  website: https://www.gmb.net
+  hq: Burlington, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: gmb-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Go!Foton
+  website: https://www.gofoton.com
+  hq: Somerset, NJ
+  sources:
+  - photonics-engine
+  registry_id: go-foton
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Grosso Materials
+  website: null
+  hq: Orange County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: grosso-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hamamatsu Corporation
+  website: https://www.hamamatsu.com/us/en.html
+  hq: Bridgewater, NJ
+  sources:
+  - photonics-engine
+  registry_id: hamamatsu-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hank Sanders Inc
+  website: null
+  hq: Hamburg, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: hank-sanders-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Harlem Valley Sand and Gravel
+  website: null
+  hq: Dutchess County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: harlem-valley-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Harmony Sand & Gravel
+  website: null
+  hq: Harmony, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: harmony-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: HDX Reman
+  website: https://hdxreman.com
+  hq: Pennsauken, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: hdx-reman
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ho-Ho-Kus Inc.
+  website: https://www.hohokusinc.com
+  hq: Fair Lawn, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: ho-ho-kus-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: HORIBA Scientific
+  website: https://www.horiba.com/usa/scientific/
+  hq: Kyoto, Japan
+  sources:
+  - photonics-engine
+  registry_id: horiba-scientific
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HYPRES
+  website: https://www.hypres.com
+  hq: Elmsford, NY
+  sources:
+  - nordtech-members
+  - stonybrook-spir
+  registry_id: hypres
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: IBM
+  website: https://www.ibm.com
+  hq: Armonk, NY
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - ceg-flyer-2025
+  - nordtech-members
+  - thinkdutchess
+  - stonybrook-spir
+  registry_id: ibm
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Icarus Robotics
+  website: https://icarusrobotics.com
+  hq: Brooklyn, NY
+  sources:
+  - newlab-getro
+  - nycrobotics-ecosystem
+  registry_id: icarus-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Intelibs
+  website: https://www.intelibs.com
+  hq: Stony Brook, NY
+  sources:
+  - stonybrook-incubators
+  - stonybrook-spir
+  registry_id: intelibs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ISC Industries
+  website: https://www.iscindustries.com
+  hq: Carlstadt, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: null
+  decision: null
+  reason: Its site reset the connection; may be mainly a distributor.
+  ats: null
+  open_roles: null
+- name: Jaguar Land Rover North America
+  website: https://www.jaguarlandrover.com
+  hq: Mahwah, NJ
+  sources:
+  - autos-nj
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here.'
+  ats: null
+  open_roles: null
+- name: James L. Taylor Manufacturing
+  website: https://www.jamesltaylor.com
+  hq: Poughkeepsie, NY
+  sources:
+  - thinkdutchess
+  registry_id: james-l-taylor-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: JDM Materials
+  website: null
+  hq: Camden County, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: jdm-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Jersey Sand Supply
+  website: null
+  hq: Barnegat, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: jersey-sand-supply
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Jesel
+  website: https://www.jesel.com
+  hq: Lakewood, NJ
+  sources:
+  - njeda-advmfg
+  registry_id: jesel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kearfott
+  website: https://www.kearfott.com
+  hq: Pine Brook, NJ
+  sources:
+  - photonics-engine
+  registry_id: kearfott
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kreisler Manufacturing
+  website: https://stsaero.com
+  hq: Elmwood Park, NJ
+  sources:
+  - njmep-minj
+  registry_id: null
+  decision: acquired
+  reason: Bought by United Flexible (Arlington Capital) in 2016; now listed under STS Aerospace (Smiths Group).
+  ats: null
+  open_roles: null
+- name: Kyber Labs
+  website: https://kyberlabs.ai
+  hq: Brooklyn, NY
+  sources:
+  - newlab-getro
+  - nycrobotics-ecosystem
+  registry_id: kyber-labs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: LG Electronics USA
+  website: https://www.lg.com/us
+  hq: Seoul, South Korea
+  sources:
+  - choosenj-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here.'
+  ats: null
+  open_roles: null
+- name: Lightera (formerly OFS)
+  website: https://lightera.com
+  hq: Norcross, GA
+  sources:
+  - photonics-engine
+  registry_id: lightera
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lithoz America
+  website: https://lithoz.com/en/
+  hq: Troy, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: lithoz-america
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lockheed Martin Rotary and Mission Systems (New Jersey)
+  website: https://www.lockheedmartin.com
+  hq: Littleton, CO
+  sources:
+  - njit-ldi-defense
+  registry_id: lockheed-martin-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: LSI Computer Systems (LSI/CSI)
+  website: https://www.lsicsi.com
+  hq: Melville, NY
+  sources:
+  - stonybrook-spir
+  registry_id: lsi-computer-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lux Semiconductors
+  website: https://www.luxsemiconductors.com
+  hq: Albany, NY
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - nordtech-members
+  registry_id: lux-semiconductors
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: MAINGEAR
+  website: https://www.maingear.com
+  hq: Warren, NJ
+  sources:
+  - choosenj-mfg
+  registry_id: maingear
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Manley Performance Engineering
+  website: https://www.manleyperformance.com
+  hq: Lakewood, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: null
+  decision: null
+  reason: manleyperformance.com answered 403; facts are from a list only.
+  ats: null
+  open_roles: null
+- name: Marktech Optoelectronics
+  website: https://www.marktechopto.com
+  hq: Latham, NY
+  sources:
+  - stonybrook-spir
+  registry_id: marktech-optoelectronics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Marotta Controls
+  website: https://marotta.com
+  hq: Montville, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: marotta-controls
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: McWilliams Forge
+  website: https://www.mcwilliamsforge.com
+  hq: Rockaway, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: duplicate
+  reason: Part of Precision Castparts (Wyman-Gordon group), already in the registry (precision-castparts).
+  ats: null
+  open_roles: null
+- name: MediaTek (Warren office)
+  website: https://www.mediatek.com
+  hq: Hsinchu, Taiwan
+  sources:
+  - choosenj-mfg
+  registry_id: mediatek
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Menlo Microsystems
+  website: https://menlomicro.com
+  hq: Irvine, CA
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  registry_id: menlo-microsystems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Metrohm Spectro
+  website: https://www.metrohm.com/en_us.html
+  hq: Plainsboro, NJ
+  sources:
+  - photonics-engine
+  registry_id: metrohm-spectro
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 395cae96-7082-4d61-a78e-66e5f9367d34
+  open_roles: null
+- name: Micron Technology
+  website: https://www.micron.com
+  hq: Boise, ID
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - ceg-flyer-2025
+  - esd-semis
+  registry_id: micron-technology
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: micron
+  open_roles: null
+- name: Minerals Technologies
+  website: https://www.mineralstech.com
+  hq: New York, NY
+  sources:
+  - own-site-checks
+  registry_id: minerals-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: icims
+    token: mineralstech
+  open_roles: null
+- name: Mission Materials
+  website: null
+  hq: Wantage, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: mission-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ML Industries
+  website: https://www.mlindustries.org
+  hq: Belleville, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Mojave Materials
+  website: null
+  hq: Woodbine, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: mojave-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Monumental Labs
+  website: https://www.monumentallabs.co
+  hq: Brooklyn, NY
+  sources:
+  - nycrobotics-ecosystem
+  registry_id: monumental-labs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: monumental
+  open_roles: 28
+- name: MPI Systems
+  website: https://www.mpi-systems.com
+  hq: Poughkeepsie, NY
+  sources:
+  - thinkdutchess
+  registry_id: mpi-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: icims
+    token: mpisystems
+  open_roles: null
+- name: Naceville Materials
+  website: null
+  hq: Columbia, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: naceville-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Near Space Labs
+  website: https://nearspacelabs.com
+  hq: New York, NY
+  sources:
+  - bny-tenants
+  - newlab-getro
+  - beststartup-nyc-robotics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: High-resolution (7 cm) aerial imagery captured by its own fleet of stratospheric
+    balloons and autonomous vehicles, sold as data programs and datasets;'
+  ats:
+    type: greenhouse
+    token: nearspacelabs
+  open_roles: 1
+- name: New York Quarries
+  website: https://www.newyorkquarries.com
+  hq: Alcove, NY
+  sources:
+  - minesnearme-ny
+  registry_id: new-york-quarries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Nextiles
+  website: https://www.nextiles.com
+  hq: Brooklyn, NY
+  sources:
+  - newlab-sitemap
+  registry_id: nextiles
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nokia Bell Labs
+  website: https://www.bell-labs.com
+  hq: Murray Hill, NJ
+  sources:
+  - photonics-engine
+  - choosenj-mfg
+  registry_id: nokia-bell-labs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NoMIS Power
+  website: https://www.nomispower.com
+  hq: Albany, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: nomis-power
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Norlite
+  website: https://www.norliteagg.com
+  hq: Cohoes, NY
+  sources:
+  - minesnearme-ny
+  registry_id: norlite
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: North Atlantic Industries
+  website: https://www.naii.com
+  hq: Bohemia, NY
+  sources:
+  - sbu-spir
+  - stonybrook-spir
+  registry_id: north-atlantic-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: 03d28297-d3eb-4490-a5a8-e525e673a55a
+  open_roles: null
+- name: North Church Gravel
+  website: null
+  hq: Franklin, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: north-church-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nubis Communications (Ciena)
+  website: https://www.ciena.com/products/interconnects/optics-for-co-packaged-applications
+  hq: Hanover, MD
+  sources:
+  - photonics-engine
+  registry_id: ciena
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: onsemi (East Fishkill fab)
+  website: https://www.onsemi.com
+  hq: Scottsdale, AZ
+  sources:
+  - thinkdutchess
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: ORBITBeyond
+  website: https://www.orbitbeyond.com
+  hq: Bridgewater, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: orbitbeyond
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pallette Stone
+  website: https://www.dacollinscompanies.com
+  hq: Wilton, NY
+  sources:
+  - minesnearme-ny
+  registry_id: pallette-stone
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Panasonic Corporation of North America
+  website: https://na.panasonic.com/us/panasonic-energy
+  hq: Newark, NJ
+  sources:
+  - choosenj-mfg
+  registry_id: panasonic-energy-of-north-america
+  decision: registry
+  reason: null
+  ats:
+    type: icims
+    token: napanasonic
+  open_roles: null
+- name: PC Sand & Gravel
+  website: null
+  hq: Great Meadows, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: pc-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Peckham Industries
+  website: https://www.peckham.com
+  hq: Brewster, NY
+  sources:
+  - minesnearme-ny
+  registry_id: peckham-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Photonics Industries International
+  website: https://www.photonix.com
+  hq: Ronkonkoma, NY
+  sources:
+  - stonybrook-spir
+  registry_id: photonics-industries-international
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Piaggio Group Americas
+  website: https://www.piaggiogroup.com
+  hq: Pontedera, Italy
+  sources:
+  - piaggio-release
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here. No New Jersey site was confirmed.'
+  ats: null
+  open_roles: null
+- name: Pliant Energy Systems
+  website: https://www.pliantenergy.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-tenants
+  registry_id: pliant-energy-systems
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.pliantenergy.com/employment
+  open_roles: null
+- name: Pompa Bros
+  website: null
+  hq: Saratoga County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: pompa-bros
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Valve & Automation (PVA)
+  website: https://www.pva.net
+  hq: Cohoes, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: null
+  decision: null
+  reason: Refused by this session's permission check (pva.net, 2026-11-30); only the harvest's facts, and the site
+    is not to be read by any route.
+  ats:
+    type: paylocity
+    token: '3997826'
+  open_roles: null
+- name: Princeton Innotech
+  website: https://www.princetoninnotech.com
+  hq: Princeton, NJ
+  sources:
+  - nordtech-members
+  registry_id: princeton-innotech
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Putnam Materials
+  website: null
+  hq: Patterson, NY
+  sources:
+  - minesnearme-ny
+  registry_id: putnam-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Qunnect
+  website: https://quconn.com
+  hq: Brooklyn, NY
+  sources:
+  - bny-summit
+  - stonybrook-spir
+  registry_id: qunnect
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: R J Valente Gravel
+  website: null
+  hq: Rensselaer County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: r-j-valente-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: R.E. Pierson Materials
+  website: null
+  hq: Southern NJ
+  sources:
+  - minesnearme-nj
+  registry_id: r-e-pierson-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Red Wing Sand & Gravel
+  website: null
+  hq: Stormville, NY
+  sources:
+  - minesnearme-ny
+  registry_id: red-wing-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Reflex Robotics
+  website: https://www.reflexrobotics.com
+  hq: New York, NY
+  sources:
+  - bny-tenants
+  - nycrobotics-ecosystem
+  registry_id: reflex-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: ReflexRobotics
+  open_roles: 8
+- name: ReliaCoat Technologies
+  website: https://www.reliacoat.com
+  hq: Bohemia, NY
+  sources:
+  - stonybrook-spir
+  registry_id: reliacoat-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Riverdale Quarry
+  website: null
+  hq: Riverdale, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: riverdale-quarry
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Riverline Aggregates
+  website: null
+  hq: Phillipsburg, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: riverline-aggregates
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Roanoke Sand & Gravel
+  website: null
+  hq: Suffolk County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: roanoke-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Route 82 Sand & Gravel
+  website: null
+  hq: Dutchess County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: route-82-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sahara Sand
+  website: null
+  hq: Southern NJ
+  sources:
+  - minesnearme-nj
+  registry_id: sahara-sand
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Samsung Electronics America
+  website: https://www.samsung.com/us/
+  hq: Suwon, South Korea
+  sources:
+  - choosenj-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here.'
+  ats:
+    type: workday
+    token: sec.wd3.myworkdayjobs.com/Samsung_Careers
+  open_roles: null
+- name: Saxton Falls Sand & Gravel
+  website: null
+  hq: Stanhope, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: saxton-falls-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Schatz Bearing
+  website: https://www.schatzbearing.com
+  hq: Poughkeepsie, NY
+  sources:
+  - coi-profiles
+  - thinkdutchess
+  registry_id: schatz-bearing
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: icims
+    token: jobs-schatz
+  open_roles: null
+- name: SCREEN Semiconductor Solutions
+  website: https://www.screen.co.jp/en
+  hq: Kyoto, Japan
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  registry_id: screen-semiconductor-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Seashore Asphalt Corporation
+  website: https://seashoreasphalt.com
+  hq: Woodbine, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: seashore-asphalt-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SEEQC
+  website: https://seeqc.com
+  hq: Elmsford, NY
+  sources:
+  - nordtech-members
+  - newlab-sitemap
+  registry_id: seeqc
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sensitron Semiconductor
+  website: https://www.sensitron.com
+  hq: Deer Park, NY
+  sources:
+  - stonybrook-spir
+  registry_id: sensitron-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Shock Tech
+  website: https://www.shocktech.com
+  hq: Mahwah, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: shock-tech
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SICAM Corporation
+  website: https://www.sicam.com
+  hq: Hillsborough, NJ
+  sources:
+  - choosenj-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract prototyping and short-run parts), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Skyline Robotics
+  website: https://www.skylinerobotics.com
+  hq: New York, NY
+  sources:
+  - nycrobotics-ecosystem
+  - beststartup-nyc-robotics
+  registry_id: skyline-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SMART Pad
+  website: null
+  hq: Albany, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: null
+  decision: null
+  reason: The facts step could not identify the company.
+  ats: null
+  open_roles: null
+- name: Solid State Cooling Systems
+  website: https://www.sscooling.com
+  hq: Wappingers Falls, NY
+  sources:
+  - thinkdutchess
+  registry_id: solid-state-cooling-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: South State Inc
+  website: null
+  hq: Bridgeton, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: null
+  decision: null
+  reason: May be mainly a heavy-construction contractor; its site answered 500.
+  ats: null
+  open_roles: null
+- name: Sparrow Mining of Suffolk
+  website: null
+  hq: Suffolk County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: sparrow-mining-of-suffolk
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Spartan Aggregates
+  website: null
+  hq: Sparta, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: spartan-aggregates
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Spellman High Voltage Electronics
+  website: https://www.spellmanhv.com
+  hq: Hauppauge, NY
+  sources:
+  - stonybrook-spir
+  registry_id: spellman-high-voltage-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: spellmanhv.wd1.myworkdayjobs.com/en
+  open_roles: null
+- name: Standard Bots
+  website: https://standardbots.com
+  hq: Glen Cove, NY
+  sources:
+  - nycrobotics-ecosystem
+  - beststartup-nyc-robotics
+  registry_id: standard-bots
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: StandardBots
+  open_roles: 25
+- name: Standard Motor Products
+  website: https://www.smpcorp.com
+  hq: Long Island City, NY
+  sources:
+  - smp-site
+  registry_id: standard-motor-products
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Starfire Systems
+  website: https://www.starfiresystems.com
+  hq: Glenville, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Starman New Photonics
+  website: null
+  hq: Warren, NJ
+  sources:
+  - njeda-nextnjmfg
+  registry_id: starman-new-photonics
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Starpilot
+  website: https://www.starpilot.ai
+  hq: Brooklyn, NY
+  sources:
+  - bny-tenants
+  registry_id: null
+  decision: null
+  reason: Its own site describes no product and gives no address.
+  ats: null
+  open_roles: null
+- name: Stavola
+  website: https://www.stavola.com
+  hq: Bound Brook, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: stavola
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting2.ultipro.com/ARC1026ARCOI/JobBoard/2af23579-6cf8-4926-be1a-3bc74872c197
+  open_roles: null
+- name: Stone Industries Inc
+  website: null
+  hq: Haledon, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: stone-industries-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: stone
+  open_roles: 247
+- name: Subaru of America
+  website: https://www.subaru.com
+  hq: Camden, NJ
+  sources:
+  - autos-nj
+  registry_id: null
+  decision: duplicate
+  reason: 'Subaru''s US sales and distribution arm; Subaru is in the registry (subaru-of-indiana-automotive). Out
+    of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products here.'
+  ats: null
+  open_roles: null
+- name: TELEGRID Technologies
+  website: https://www.telegrid.com
+  hq: East Hanover, NJ
+  sources:
+  - beststartup-nj-drones
+  registry_id: telegrid-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Telephonics
+  website: https://www.telephonics.com
+  hq: Santa Ana, CA
+  sources:
+  - sbu-spir
+  registry_id: ttm-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: ttmtech.wd5.myworkdayjobs.com/jobs
+  open_roles: null
+- name: Thalle Industries
+  website: https://www.thalleindustries.com
+  hq: Fishkill, NY
+  sources:
+  - minesnearme-ny
+  registry_id: thalle-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Thorlabs
+  website: https://www.thorlabs.com
+  hq: Newton, NJ
+  sources:
+  - photonics-engine
+  registry_id: thorlabs
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tilcon New York
+  website: https://www.tilconny.com
+  hq: Parsippany, NJ
+  sources:
+  - minesnearme-nj
+  - minesnearme-ny
+  registry_id: tilcon-new-york
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tokyo Electron (TEL Technology Center, America)
+  website: https://www.tel.com
+  hq: Tokyo, Japan
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - ceg-flyer-2025
+  registry_id: tel-manufacturing-and-engineering-of-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Trap Rock Industries
+  website: https://www.traprock.com
+  hq: Princeton, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: trap-rock-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Troy Sand & Gravel
+  website: https://www.troysandandgravel.com
+  hq: Cohoes, NY
+  sources:
+  - minesnearme-ny
+  registry_id: troy-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tuckahoe Sand & Gravel
+  website: null
+  hq: Woodbine, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: tuckahoe-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: U.S. Silica
+  website: https://www.ussilica.com
+  hq: Katy, TX
+  sources:
+  - minesnearme-nj
+  registry_id: u-s-silica
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ULC Technologies
+  website: https://ulctechnologies.com
+  hq: Hauppauge, NY
+  sources:
+  - nycrobotics-ecosystem
+  - own-site-checks
+  registry_id: ulc-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ultra Motion
+  website: https://www.ultramotion.com
+  hq: Long Island, NY
+  sources:
+  - sbu-spir
+  - stonybrook-spir
+  registry_id: ultra-motion
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Van Orden Sand and Gravel
+  website: null
+  hq: Ringwood, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: van-orden-sand-and-gravel
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Veeco
+  website: https://www.veeco.com
+  hq: Plainview, NY
+  sources:
+  - stonybrook-spir
+  registry_id: veeco-mbe-minnesota-operations
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Volvo Car USA
+  website: https://www.volvocars.com/us
+  hq: Mahwah, NJ
+  sources:
+  - autos-nj
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it does not make vehicles or products
+    here. No New Jersey site was confirmed.'
+  ats: null
+  open_roles: null
+- name: Vulcan Materials
+  website: https://www.vulcanmaterials.com
+  hq: Birmingham, AL
+  sources:
+  - minesnearme-nj
+  - minesnearme-ny
+  registry_id: vulcan-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ward Sand & Materials
+  website: null
+  hq: Vincentown, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: ward-sand-and-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Warren W. Fane
+  website: null
+  hq: Rensselaer County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: warren-w-fane
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Weiss-Aug Group
+  website: https://www.weiss-aug.com
+  hq: East Hanover, NJ
+  sources:
+  - choosenj-mfg
+  registry_id: weiss-aug-group
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: bef88ce1-8b7a-4b85-8b04-cd042b5ac1cf
+  open_roles: null
+- name: Weldon Materials
+  website: https://www.weldonmaterials.com
+  hq: Westfield, NJ
+  sources:
+  - minesnearme-nj
+  registry_id: weldon-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: WEXCO Industries
+  website: https://www.wexcoind.com
+  hq: Pine Brook, NJ
+  sources:
+  - inven-nj-autoparts
+  registry_id: wexco-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Whibco
+  website: https://www.whibco.com
+  hq: Southern NJ
+  sources:
+  - minesnearme-nj
+  registry_id: whibco
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Whippany Actuation Systems
+  website: https://www.whipactsys.com
+  hq: Whippany, NJ
+  sources:
+  - beststartup-nj-aero
+  registry_id: null
+  decision: duplicate
+  reason: Part of TransDigm Group (FY2026 10-K, Exhibit 21.1), already in the registry (transdigm-group).
+  ats: null
+  open_roles: null
+- name: William E. Dailey Inc
+  website: null
+  hq: Rensselaer County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: william-e-dailey-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wingdale Materials
+  website: null
+  hq: Dutchess County, NY
+  sources:
+  - minesnearme-ny
+  registry_id: wingdale-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wright Electric
+  website: https://www.weflywright.com
+  hq: Malta, NY
+  sources:
+  - ceg-industries
+  registry_id: wright-electric
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Xallent
+  website: https://www.xallent.com
+  hq: Albany, NY
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  - nordtech-members
+  registry_id: xallent
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Xanadu Quantum Technologies
+  website: https://www.xanadu.ai
+  hq: Toronto, ON, Canada
+  sources:
+  - nycreates-partners
+  - nordtech-members
+  registry_id: xanadu-quantum-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: XOS (X-Ray Optical Systems)
+  website: https://www.xos.com
+  hq: East Greenbush, NY
+  sources:
+  - stonybrook-spir
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: YINCAE Advanced Materials
+  website: https://www.yincae.com
+  hq: Menands, NY
+  sources:
+  - ceg-flyer-2024
+  registry_id: yincae-advanced-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-new-york-new-jersey-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+excluded:
+- name: ChemCubed
+  sources:
+  - stonybrook-incubators
+  reason: Its own site names no city; no site in the region found.
+- name: Hellma USA
+  sources:
+  - photonics-engine
+  reason: Part of Hellma (Muellheim, Germany); Plainview, NY is a sales and distribution office, and its cuvettes
+    are made in Germany.
+- name: King Engine Bearings
+  sources:
+  - inven-nj-autoparts
+  reason: Its pages do not mention a New Jersey office; no site in the region found.
+- name: KLA
+  sources:
+  - ceg-flyer-2024
+  reason: Headquartered in Milpitas, CA; no site in the region found.
+- name: Lam Research
+  sources:
+  - nycreates-partners
+  - ceg-flyer-2024
+  reason: Headquartered in Fremont, CA; no site in the region found.
+- name: Nerak
+  sources:
+  - thinkdutchess
+  reason: Headquartered in Hambuehren, Germany; its own site lists no US site.
+- name: Owl Autonomous Imaging
+  sources:
+  - nycreates-partners
+  reason: Headquartered in the Rochester, NY area (Fairport per Dealroom), outside the region.
+- name: Somatic
+  sources:
+  - beststartup-nyc-robotics
+  reason: Headquartered in Miami Beach, FL (Y Combinator profile); its own site names no site in the region.
+- name: Street Scene Equipment
+  sources:
+  - inven-nj-autoparts
+  reason: Its own site says it is based in Costa Mesa, CA; no New Jersey site.
