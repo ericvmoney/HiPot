@@ -1,0 +1,4360 @@
+# Reference list for the Southeast (adjacent categories): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: southeast-adjacent
+built: '2026-11-25'
+sources:
+- id: crp-tenants
+  name: Cummings Research Park (Huntsville) tenant directory
+  url: https://cummingsresearchpark.com/tenant-sitemap.xml
+  note: 253 tenant pages in the sitemap; about 60 candidate tenant pages read one by one
+- id: hsv-chamber
+  name: Huntsville/Madison County Chamber member directory (manufacturing, aerospace products, missile and space
+    vehicle categories)
+  url: https://cm.hsvchamber.org/list/ql/manufacturing-49
+  note: also /list/category/aerospace-products-and-services-4612, guided-missile-and-space-vehicle-manufacturing-2436,
+    manufacturer-missiles-space-vehicles-2934; member profile pages read for websites; the manufacturing list (129
+    results) was read to character 100000 of 104522
+- id: made-in-alabama
+  name: Made in Alabama (Alabama Department of Commerce) aerospace and defense sector pages
+  url: https://www.madeinalabama.com/sectors/aerospace-aviation/
+  note: also /sectors/defense/ and /industries/aerospace/
+- id: georgia-org
+  name: Georgia Department of Economic Development aerospace and defense pages
+  url: https://www.georgia.org/aerospace-manufacturing-georgia
+  note: also /industries/aerospace/defense (logos only)
+- id: gada-members
+  name: Georgia Aerospace & Defense Alliance members
+  url: https://georgiaaero.org/members
+- id: sc-commerce
+  name: South Carolina Department of Commerce aerospace industry page
+  url: https://www.sccommerce.com/industries/aerospace-industry
+  note: the SourceSC industry directory (scbizdev.sccommerce.com) now redirects to a general page; sccompetes.org
+    SC Aerospace cluster page names no companies
+- id: edpnc-aerospace
+  name: Economic Development Partnership of North Carolina aerospace page and aerospace brochure (REV 6/2026)
+  url: https://edpnc.com/industries/aerospace/
+  note: brochure https://edpnc.com/wp-content/uploads/2024/03/Aerospace-Brochure.pdf read with pdftext_A.py
+- id: vipc-portfolio
+  name: Virginia Innovation Partnership Corporation portfolio (VVP, CCF, RIF)
+  url: https://vipc.org/portfolio/
+  note: page text truncated at 'rizkly' (names A to R only); profile pages read for candidates
+- id: fairfax-eda
+  name: Fairfax County Economic Development Authority space and aerospace articles
+  url: https://fairfaxcountyeda.org/aerospace-ascends-to-new-heights-in-fairfax/
+  note: also /fairfax-nova-where-the-future-of-space-economy-is-being-invented/ and the Applied Atomics article
+- id: atdc-members
+  name: ATDC (Georgia Tech Advanced Technology Development Center) active members and alumni
+  url: https://atdc.org/startup-companies-atdc-active-members/
+  note: also /successful-startups-atdc-alumni/; ATDC lists no cities
+- id: tnecd-aerospace
+  name: Tennessee Department of Economic and Community Development (tnecd.com) aerospace and defense page and news
+    archive
+  url: https://tnecd.com/industry/aerospace-defense/
+  note: also /industries/aerospace-defense and archive pages 2 and 3
+- id: livability-chattanooga
+  name: 'Livability: Defense technology gains momentum in Greater Chattanooga'
+  url: https://livability.com/tn/chattanooga/education-careers-opportunity/defense-technology-gains-momentum-in-greater-chattanooga/
+- id: defensepost-rajant
+  name: 'The Defense Post: Rajant expands Kentucky facility for drone production (2026-05-29)'
+  url: https://thedefensepost.com/2026/05/29/rajant-kentucky-expansion-drone/
+  note: Kentucky's state aerospace page names no companies
+- id: atdc-active
+  name: Georgia Tech ATDC active members
+  url: https://atdc.org/startup-companies-atdc-active-members/
+  note: single page, 114 members; most are software or health
+- id: atdc-alumni
+  name: Georgia Tech ATDC alumni (graduates)
+  url: https://atdc.org/successful-startups-atdc-alumni/
+  note: names and categories only; many old graduates are defunct or acquired
+- id: gra-portfolio
+  name: Georgia Research Alliance portfolio companies
+  url: https://gra.org/page/1053/GRA_portfolio_companies.html
+  note: 212 entries, mostly life sciences; some entries are university projects, not companies; per-company pages
+    /company/ID read for 8
+- id: create-x-2025
+  name: Georgia Tech CREATE-X 2025 Demo Day
+  url: https://create-x.gatech.edu/2025-demo-day
+  note: student ventures, no websites listed; earlier years not read
+- id: edpnc-semis
+  name: 'EDPNC: Why North Carolina is emerging as a top destination for semiconductor companies'
+  url: https://edpnc.com/?p=33857
+- id: edpnc-news
+  name: Economic Development Partnership of NC news
+  url: https://edpnc.com/news-events/
+  note: news page plus the Prysmian release and the 'flurry of announcements' item
+- id: nc-commerce-releases
+  name: NC Department of Commerce press releases
+  url: https://www.commerce.nc.gov/news/press-releases
+  note: list pages 0-2 (Oct-Nov 2026) only; Domin and ACG releases read
+- id: beststartup-nc-semis
+  name: 'BestStartup.us: 32 best North Carolina semiconductor companies and startups'
+  url: https://beststartup.us/32-best-north-carolina-semiconductor-companies-and-startups/
+  note: list gives no cities; each kept company checked on its own site where readable
+- id: scra-sc-launch
+  name: SCRA SC Launch portfolio
+  url: https://scra.org/sc-launch/our-portfolio/
+  note: 68 names with websites only; hardware candidates checked on their own sites
+- id: sccommerce-news
+  name: SC Department of Commerce newsroom (new and expanding business)
+  url: https://www.sccommerce.com/newsroom/new-expanding-business
+  note: '12 items plus 2 featured; only USA Rare Earth kept (others: transformers, software, logistics, food)'
+- id: madeinalabama-news
+  name: Alabama Department of Commerce (Made in Alabama) news
+  url: https://www.madeinalabama.com/news/
+  note: pages 1-2
+- id: ky-sbir-matching
+  name: Kentucky Cabinet for Economic Development SBIR/STTR matching awards (Feb and Jul 2026)
+  url: https://newkentuckyhome.ky.gov/Newsroom/NewsPage/20260730_SBIRSTTR
+  note: also https://newkentuckyhome.ky.gov/Newsroom/NewsPage/20260226_SBIRAwardees
+- id: micron-va
+  name: 'Micron: Virginia (Manassas) expansion page'
+  url: https://www.micron.com/us-expansion/va
+  note: found by web search
+- id: tn-search-leads
+  name: Company home pages reached from a Tennessee advanced-manufacturing web search
+  url: https://www.branchtechnology.com/
+  note: the article the search pointed to (6amcity.com Chattanooga startups) came back empty; facts are from the
+    companies' own pages only
+- id: dc-search-leads
+  name: News articles reached from two data-center equipment web searches
+  url: https://www.wsoctv.com/news/local/siemens-expands-manufacturing-footprint-carolinas-support-data-center-growth/4ZUND4ZLMFBHZJ4CUWHFQEGGCU/
+  note: also https://www.yahoo.com/news/articles/data-center-cooling-tech-company-174434735.html (Peak+)
+- id: nist-chips-states
+  name: NIST CHIPS funding by state (NC, GA, VA, SC, TN, KY, AL pages)
+  url: https://www.nist.gov/states/chips/NC
+  note: '3 new: Absolics, USA Rare Earth, Crucible Metals; also confirms Wolfspeed, MACOM, Vulcan Elements, Micron,
+    Laser Thermal; KY and AL pages list no companies'
+- id: gdecd-hmg-suppliers
+  name: 'Georgia Dept. of Economic Development: Hyundai Motor Group Metaplant America and its suppliers, with the
+    linked GDEcD press releases'
+  url: https://georgia.org/hyundaimotorgroup
+  note: hub lists 17 suppliers; products and towns from 15 linked georgia.org releases read one by one; Kyungshin
+    from savannahjda.com
+- id: gdecd-automotive
+  name: 'Georgia Dept. of Economic Development: Automotive and Advanced Mobility pages'
+  url: https://www.georgia.org/industries/automotive
+  note: plus https://georgia.org/industries/automotive/advanced-mobility; mostly logos without towns
+- id: gdecd-bluebird-2026
+  name: 'GDEcD press release: Blue Bird invests $300 million in Peach County'
+  url: https://georgia.org/press-releases/2026/blue-bird-invests-300-million-peach-county
+- id: sccommerce-auto
+  name: 'SC Department of Commerce: Automotive & EV industry page and automotive news'
+  url: https://www.sccommerce.com/industries/automotive-ev
+  note: plus https://www.sccommerce.com/industry/automotive and the Brose Sitech release (28 Oct 2026)
+- id: sccommerce-matchmaker-2025
+  name: 'SC Commerce: Connecting a Robust Automotive Supplier Network (2025 B2B matchmaker buyers)'
+  url: https://www.sccommerce.com/newsroom/connecting-robust-automotive-supplier-network
+  note: buyers named without towns
+- id: upstate-auto
+  name: 'Upstate SC Alliance: Automotive industry page and Major Employers (manufacturing, 500+)'
+  url: https://www.upstatescalliance.com/industries/automotive/
+  note: plus https://www.upstatescalliance.com/major-employers/; robots.txt crawl-delay 10 s honored; the .xlsx
+    company list was not downloaded (only PDFs allowed)
+- id: crda-auto
+  name: 'Charleston Regional Development Alliance: Automotive key industry page'
+  url: https://crda.org/key-industries/automotive/
+  note: Infogram key-companies directory rendered empty; one-sheet PDF names only Bosch, Cummins, Mercedes-Benz
+    Vans, Volvo Cars
+- id: edpnc-auto
+  name: 'Economic Development Partnership of North Carolina: Automotive & EV'
+  url: https://edpnc.com/industries/automotive/
+  note: brochure PDF had no extractable text
+- id: nccommerce-auto
+  name: 'NC Department of Commerce: Automotive & Heavy Equipment key industry page'
+  url: https://www.commerce.nc.gov/business/key-industries-north-carolina/automotive-heavy-equipment
+  note: logos only
+- id: nccommerce-releases
+  name: NC Department of Commerce press releases on automotive suppliers (2013-2025)
+  url: https://www.commerce.nc.gov/news/press-releases
+  note: '11 releases read: Enforge (2018), American Racing Headers (2021), Linamar Forgings Carolina (2017), HEYCO-Werk
+    USA (2024), Continental Automotive Systems Fletcher (2013), Continental Structural Plastics (2020), BorgWarner
+    Hendersonville (2025), AP Emissions (2021), TMG Haartz (2025), Judco (2025), Bailey Manufacturing (2025); DMA
+    Industries (2023) skipped as a warehouse'
+- id: wiki-auto-plants
+  name: 'Wikipedia: List of automotive assembly plants in the United States'
+  url: https://en.wikipedia.org/wiki/List_of_automotive_assembly_plants_in_the_United_States
+  note: GA, SC, NC rows; no VA rows
+- id: vagov-2026-03
+  name: Virginia Governor news release, 6 March 2026
+  url: https://www.governor.virginia.gov/newsroom/news-releases/2026/march-releases/name-1114321-en.html
+  note: Interstate Group in the same release makes trailers (excluded); older governor.virginia.gov release URLs
+    returned 404
+- id: cardinalnews-fukoku-2026
+  name: 'Cardinal News: Auto parts maker to invest $18.9 million in Henry County (5 March 2026)'
+  url: https://cardinalnews.org/2026/03/05/auto-parts-maker-to-invest-18-9-million-in-henry-county-create-60-jobs/
+- id: ttnews-sts-2023
+  name: 'Transport Topics: VTNA supplier to open North American HQ in Virginia (22 March 2023)'
+  url: https://ttnews.com/articles/VTNA-supplier-open-north-american-virginia
+- id: textileworld-iac-2020
+  name: 'Textile World: IAC Group to expand in Shenandoah County, Virginia (Dec 2020)'
+  url: https://www.textileworld.com/textile-world/nonwovens-technical-textiles/2020/12/virginia-governor-northam-announces-international-automotive-components-group-to-expand-in-shenandoah-county-creating-47-new-jobs
+- id: assemblymag-va
+  name: 'Assembly Magazine: ''Virginia manufacturing'' keyword pages 1-3 and linked articles'
+  url: https://www.assemblymag.com/articles/keyword/2945-virginia-manufacturing
+  note: articles dated 2013-2021; crawl-delay 10 s honored
+- id: fire-trade-press
+  name: 'Fire trade press: Fire Engineering (Seagrave Carolina, 2009) and Firehouse company profile (Southern Fire
+    Service)'
+  url: https://www.fireengineering.com/fire-apparatus/seagrave-carolina-relocates-to-larger-facility/
+  note: plus https://www.firehouse.com/home/company/12273569/southern-fire-service-and-sales
+- id: own-site-check
+  name: Company's own website, checked directly (no list source)
+  url: null
+  note: Club Car
+- id: al-commerce-auto
+  name: Alabama Department of Commerce (Made in Alabama) automotive industry page and automotive news category
+  url: https://www.madeinalabama.com/industries/automotive/
+  note: industry page names makers and a supplier list without cities; news category page 1 read
+- id: al-nei-2025
+  name: Alabama Department of Commerce, 2025 New & Expanding Industry Announcements Report
+  url: https://www.madeinalabama.com/resources/documents/new-expanding-industry-report-2025/
+  note: PDF read with pdftext_D.py; Mobility Automotive, Metals, Defense and Other tables. The 2024 report PDF could
+    not be decoded
+- id: al-aama-2025
+  name: 'Made in Alabama: AAMA celebrates automotive industry success (2025-11-20)'
+  url: https://www.madeinalabama.com/2025/11/aama-alabama-celebrates-automotive-industry-success-highlights-continued-growth/
+  note: added Honda's Lincoln plant and Toyota's Huntsville engine plant; the rest were consultants, venues or public
+    bodies
+- id: tnecd-auto
+  name: Tennessee Department of Economic and Community Development automotive industry page and automotive news
+    archive
+  url: https://tnecd.com/industry/automotive/
+  note: pages 1-5 hold news; pages 6-10 list only certified sites; plus https://tnecd.com/industries/automotive/
+    logo wall
+- id: autos-facilities
+  name: Alliance for Automotive Innovation facilities map (AL, KY, TN rows)
+  url: https://theautos.org/facilities
+  note: autosinnovate.org redirects to theautos.org
+- id: ky-ced-news
+  name: Kentucky Cabinet for Economic Development news releases
+  url: https://newkentuckyhome.ky.gov/Newsroom/News_Releases
+  note: pages 0-2 (about 56 releases, Mar-Nov 2026)
+- id: kca-board
+  name: Kentucky Coal Association board members (companies represented)
+  url: https://kentuckycoal.com/board-members/
+  note: no member list is published; board page gives company names only
+- id: al-mining-2025
+  name: Alabama Department of Workforce, Mining and Reclamation Division annual report, fiscal year 2025
+  url: https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf
+  note: PDF read with pdftext_D.py; coal producers and limestone, granite, clay, marble, hematite and bauxite operators;
+    individuals, small sand and dirt pits and construction firms left out
+- id: gma-board
+  name: Georgia Mining Association officers and board of directors (companies represented)
+  url: https://georgiamining.org/about/officers-board-of-directors/
+- id: ncgs-mineral-faq
+  name: North Carolina Geological Survey, Mineral Resources overview (1995 paper)
+  url: https://www.deq.nc.gov/about/divisions/energy-mineral-land-resources/north-carolina-geological-survey/mineral-resources/mineral-resources-faq
+  note: the paper dates from 1995; names checked against current knowledge where noted
+- id: gca-members
+  name: Gas Compressor Association member companies
+  url: https://www.gascompressor.org/companies/
+  note: pages 1-4; only one member in the seven states
+- id: gmrc-members
+  name: Gas Machinery Research Council member directory
+  url: https://gmrc.org/membership/directory
+  note: pages 1-9; in-region members otherwise utilities, pipelines or a research nonprofit
+- id: own-sites
+  name: Company websites read directly (found via web search for gas compressor makers in the region)
+  url: null
+companies:
+- name: 2A USA
+  website: null
+  hq: Turin, Italy
+  sources:
+  - madeinalabama-news
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: 2a-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Absolics
+  website: null
+  hq: Covington, GA
+  sources:
+  - nist-chips-states
+  registry_id: absolics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Advanced Aircraft Company
+  website: https://www.flyaac.com
+  hq: Hampton, VA
+  sources:
+  - vipc-portfolio
+  registry_id: advanced-aircraft-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Advanex Americas
+  website: https://advanex.co.jp
+  hq: White House, TN
+  sources:
+  - tnecd-auto
+  registry_id: advanex-americas
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aeon
+  website: https://aeonindustrial.com
+  hq: Cedar Park, TX
+  sources:
+  - crp-tenants
+  registry_id: aeon-industries
+  decision: registry
+  reason: null
+  ats:
+    type: lever
+    token: aeon
+  open_roles: null
+- name: AGS America
+  website: null
+  hq: Opelika, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Airbus
+  website: https://www.airbus.com
+  hq: Leiden, Netherlands
+  sources:
+  - made-in-alabama
+  - sc-commerce
+  - edpnc-aerospace
+  - fairfax-eda
+  registry_id: airbus
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: ag.wd3.myworkdayjobs.com/Airbus
+  open_roles: null
+- name: Aisin
+  website: https://aisin.com
+  hq: Kariya, Aichi, Japan
+  sources:
+  - nccommerce-auto
+  registry_id: null
+  decision: duplicate
+  reason: Already in the registry (aisin-world-corp-of-america).
+  ats: null
+  open_roles: null
+- name: AJIN USA (JOON LLC)
+  website: https://ajinusa.com
+  hq: Cusseta, AL
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: ajin-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Akoustis Technologies
+  website: https://akoustis.com
+  hq: Charlotte, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: null
+  decision: acquired
+  reason: Assets sold out of Chapter 11 to Tune Holdings (a SpaceX subsidiary), completed 2025-05-15.
+  ats: null
+  open_roles: null
+- name: Akrometrix
+  website: https://www.akrometrix.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-alumni
+  registry_id: akrometrix
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Alabama Marble
+  website: null
+  hq: Sylacauga, AL
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: No website (the domain is for sale); the Marsh quarry's operator is not confirmed.
+  ats: null
+  open_roles: null
+- name: Alabama Pigments Company
+  website: https://alabamapigments.com
+  hq: McCalla, AL
+  sources:
+  - al-mining-2025
+  registry_id: alabama-pigments-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Alabama Stone Co.
+  website: null
+  hq: Russellville, AL
+  sources:
+  - al-mining-2025
+  registry_id: alabama-stone-co
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Alaco LLC
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Alden Resources
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Allen Control Systems
+  website: https://allencontrolsystems.com/
+  hq: Austin, TX
+  sources:
+  - crp-tenants
+  registry_id: allen-control-systems
+  decision: registry
+  reason: null
+  ats:
+    type: ashby
+    token: allen-control-systems
+  open_roles: null
+- name: Alliance Coal
+  website: https://www.arlp.com
+  hq: Tulsa, OK
+  sources:
+  - kca-board
+  registry_id: alliance-coal
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: breezy
+    token: alliance-coal-and-affiliates-internship-program
+  open_roles: 1
+- name: allocortech
+  website: https://www.allocor.tech
+  hq: Waynesboro, VA
+  sources:
+  - vipc-portfolio
+  registry_id: allocortech
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: allocortech
+  open_roles: 2
+- name: Allus AI
+  website: https://allus.ai
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Industrial foundation models and software that automate factory quality inspection
+    (AllusONE, AllusFlow, AllusEdge, which runs on the customer''s hardw'
+  ats: null
+  open_roles: null
+- name: ALUKO Group
+  website: null
+  hq: South Korea
+  sources:
+  - tnecd-auto
+  registry_id: aluko-group
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Amaero
+  website: https://www.amaero.com
+  hq: Cleveland, TN
+  sources:
+  - livability-chattanooga
+  registry_id: amaero
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: American Colloid Company
+  website: https://mineralstech.com
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: duplicate
+  reason: Part of Minerals Technologies, proposed in proposals-05-new-york-new-jersey-adjacent.yml.
+  ats: null
+  open_roles: null
+- name: American Drone Motors
+  website: https://www.americandronemotors.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: american-drone-motors
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: American Racing Headers & Exhaust
+  website: https://americanracingheaders.com
+  hq: Stanfield, NC
+  sources:
+  - nccommerce-releases
+  registry_id: american-racing-headers-and-exhaust
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Anduril Industries
+  website: https://www.anduril.com
+  hq: Costa Mesa, CA
+  sources:
+  - crp-tenants
+  - georgia-org
+  registry_id: anduril-industries
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: andurilindustries
+  open_roles: null
+- name: AP Emissions Technologies
+  website: https://apemissions.com
+  hq: Goldsboro, NC
+  sources:
+  - nccommerce-releases
+  registry_id: ap-emissions-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Applied Atomics
+  website: https://appliedatomics.space
+  hq: Fairfax County, VA
+  sources:
+  - fairfax-eda
+  registry_id: applied-atomics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Applied Impact Robotics
+  website: https://www.appliedimpactrobotics.com
+  hq: Sterling, VA
+  sources:
+  - vipc-portfolio
+  registry_id: applied-impact-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Arcilla Mining & Land Company
+  website: null
+  hq: McIntyre, GA
+  sources:
+  - al-mining-2025
+  - gma-board
+  registry_id: arcilla-mining-and-land-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Arcosa Lightweight
+  website: https://arcosa.com
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: acquired
+  reason: Its parent Arcosa was acquired by CRH on 2026-10-23.
+  ats: null
+  open_roles: null
+- name: Astemo Americas
+  website: https://astemo.com
+  hq: Farmington Hills, MI
+  sources:
+  - ky-ced-news
+  registry_id: null
+  decision: duplicate
+  reason: Already in the registry (hitachi-astemo-americas, Berea, KY).
+  ats: null
+  open_roles: null
+- name: ATC Drivetrain
+  website: https://atcreman.com
+  hq: null
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: null
+  reason: Its headquarters and its Tennessee town are not stated.
+  ats:
+    type: adp
+    token: a4238dcf-5c61-4963-9b15-def8050f8004
+  open_roles: null
+- name: ATECH Inc.
+  website: https://www.atecharrestors.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: atech-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Atheraxon
+  website: https://www.atheraxon.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-active
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: Status unknown; no site read.
+  ats: null
+  open_roles: null
+- name: Atlanta Sand
+  website: https://atlantasand.com
+  hq: Macon, GA
+  sources:
+  - gma-board
+  registry_id: atlanta-sand
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aurex
+  website: https://aurexdefense.com
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: aurex
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Austal USA
+  website: https://austalusa.com
+  hq: Mobile, AL
+  sources:
+  - made-in-alabama
+  registry_id: austal-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Autocar
+  website: https://www.autocartruck.com
+  hq: Birmingham, AL
+  sources:
+  - al-commerce-auto
+  registry_id: autocar
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: jobvite
+    token: autocar
+  open_roles: null
+- name: Autonomous Flight Technologies
+  website: https://www.autonomousflight.us
+  hq: Salem, VA
+  sources:
+  - vipc-portfolio
+  registry_id: autonomous-flight-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: AV (AeroVironment)
+  website: https://www.avinc.com
+  hq: Arlington, VA
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  - edpnc-aerospace
+  registry_id: aerovironment
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: avav
+  open_roles: null
+- name: Avancez
+  website: null
+  hq: null
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (modular assembly and sequencing; its own domain is parked), not a maker
+    of its own products.'
+  ats: null
+  open_roles: null
+- name: Avilution
+  website: https://www.avilution.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: avilution
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: AXN Automotive Systems
+  website: null
+  hq: Louisville, KY
+  sources:
+  - ky-ced-news
+  registry_id: null
+  decision: not-in-scope
+  reason: Mainly axles and suspensions for trailers; trailers are not automotive (decision 26, owner ruling 2026-11-28).
+  ats: null
+  open_roles: null
+- name: Axxeum
+  website: https://www.axxeum.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Aviation services (MRO, aircraft modifications, parts supply, logistics, training,
+    flight operations) plus some manufacturing and the Axxeum Drone.'
+  ats: null
+  open_roles: null
+- name: AZ Technology
+  website: https://www.aztechnology.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: az-technology
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: B & W Resources
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: BAE Systems
+  website: https://www.baesystems.com
+  hq: Broomfield, CO
+  sources:
+  - crp-tenants
+  - edpnc-aerospace
+  - fairfax-eda
+  registry_id: bae-systems-space-and-mission-systems-formerly-ball-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Bailey Manufacturing Company
+  website: null
+  hq: New York
+  sources:
+  - edpnc-auto
+  - nccommerce-releases
+  registry_id: bailey-manufacturing-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Barrett Firearms Manufacturing
+  website: https://www.barrett.net
+  hq: Murfreesboro, TN
+  sources:
+  - tnecd-aerospace
+  registry_id: barrett-firearms-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: rippling
+    token: barrett
+  open_roles: 1
+- name: Benteler Automotive
+  website: https://www.benteler.com
+  hq: Salzburg, Austria
+  sources:
+  - upstate-auto
+  registry_id: benteler-automotive
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Bharat Forge
+  website: https://www.bharatforge.com
+  hq: Pune, India
+  sources:
+  - edpnc-auto
+  registry_id: bharat-forge
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Bintelli
+  website: https://www.bintelli.com
+  hq: Ladson, SC
+  sources:
+  - crda-auto
+  registry_id: bintelli
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Blackhawk Mining
+  website: https://www.blackhawkmining.com
+  hq: Lexington, KY
+  sources:
+  - kca-board
+  registry_id: blackhawk-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Blount Springs Materials
+  website: null
+  hq: Cullman, AL
+  sources:
+  - al-mining-2025
+  registry_id: blount-springs-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Blue Bird Corporation
+  website: https://www.blue-bird.com
+  hq: Macon, GA
+  sources:
+  - gdecd-bluebird-2026
+  registry_id: blue-bird-corporation
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Blue Origin
+  website: https://www.blueorigin.com
+  hq: Kent, WA
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  - made-in-alabama
+  - fairfax-eda
+  registry_id: blue-origin
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Blue Vigil
+  website: https://bluevigil.com
+  hq: Sterling, VA
+  sources:
+  - vipc-portfolio
+  registry_id: blue-vigil
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Bluegrass Natural Resources
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: BMW Manufacturing Co., LLC
+  website: https://www.bmwusfactory.com
+  hq: Greer, SC
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  - wiki-auto-plants
+  registry_id: bmw-manufacturing
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: BOCAR
+  website: https://bocar.com
+  hq: Mexico
+  sources:
+  - al-commerce-auto
+  registry_id: bocar
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Boeing
+  website: https://www.boeing.com
+  hq: Arlington, VA
+  sources:
+  - hsv-chamber
+  - made-in-alabama
+  - gada-members
+  - sc-commerce
+  - fairfax-eda
+  registry_id: boeing
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: boeing
+  open_roles: null
+- name: Boom Supersonic
+  website: null
+  hq: Centennial, CO
+  sources:
+  - edpnc-aerospace
+  registry_id: boom-supersonic
+  decision: registry
+  reason: null
+  ats:
+    type: rippling
+    token: boom-supersonic
+  open_roles: null
+- name: Boresight US
+  website: https://www.boresightuas.com
+  hq: Fyshwick, ACT, Australia
+  sources:
+  - hsv-chamber
+  registry_id: boresight-us
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: BorgWarner
+  website: https://www.borgwarner.com/
+  hq: Auburn Hills, MI
+  sources:
+  - upstate-auto
+  - sccommerce-matchmaker-2025
+  - nccommerce-auto
+  - nccommerce-releases
+  registry_id: borgwarner
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.borgwarner.com/careers
+  open_roles: null
+- name: Branch Technology
+  website: https://www.branchtechnology.com
+  hq: Chattanooga, TN
+  sources:
+  - tn-search-leads
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Bridgestone Americas
+  website: null
+  hq: Nashville, TN
+  sources:
+  - edpnc-auto
+  - nccommerce-auto
+  - sccommerce-matchmaker-2025
+  - tnecd-auto
+  registry_id: bridgestone-americas
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Briggs & Stratton
+  website: https://www.briggsandstratton.com
+  hq: Wauwatosa, WI
+  sources:
+  - al-nei-2025
+  registry_id: briggs-and-stratton
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Brose Sitech
+  website: null
+  hq: Poland
+  sources:
+  - sccommerce-auto
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Brumley South
+  website: https://www.brumleysouthinc.com
+  hq: Mooresville, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Burgess Pigment Company
+  website: https://burgesspigment.com
+  hq: null
+  sources:
+  - gma-board
+  registry_id: null
+  decision: null
+  reason: Its own site names no plant or mine location.
+  ats: null
+  open_roles: null
+- name: Busted Knuckle Offroad
+  website: https://bustedknuckleoffroad.com
+  hq: Cullman, AL
+  sources:
+  - al-nei-2025
+  registry_id: busted-knuckle-offroad
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: C. A. Langford Co.
+  website: https://calangford.com
+  hq: Guntersville, AL
+  sources:
+  - al-mining-2025
+  registry_id: c-a-langford-co
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cahaba Resources
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Camellia Met Mining
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: CAMotion
+  website: https://www.camotion.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-alumni
+  registry_id: null
+  decision: acquired
+  reason: Its major assets were bought by PaR Systems in December 2013.
+  ats: null
+  open_roles: null
+- name: Carbice
+  website: https://www.carbice.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-alumni
+  - gra-portfolio
+  registry_id: carbice
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: CARBO Ceramics
+  website: https://carbo.tech
+  hq: Houston, TX
+  sources:
+  - gma-board
+  registry_id: carbo-ceramics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/WIL1017/JobBoard/3c59c622-d4b1-4551-8d21-7711a4bd56c9
+  open_roles: null
+- name: Carbon Conversions
+  website: https://carbonconversions.com
+  hq: Lake City, SC
+  sources:
+  - scra-sc-launch
+  registry_id: null
+  decision: null
+  reason: Its own site says PhlexTek (Berwyn, PA) has assumed operations; whether it still operates on its own is
+    not known.
+  ats: null
+  open_roles: null
+- name: Cardington Yutaka Technologies
+  website: null
+  hq: Cardington, OH
+  sources:
+  - al-nei-2025
+  registry_id: cardington-yutaka-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Carlex Glass America
+  website: https://www.carlex.com
+  hq: Nashville, TN
+  sources:
+  - tnecd-auto
+  registry_id: carlex-glass-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Carmeuse Lime
+  website: https://carmeuse.com
+  hq: Pittsburgh, PA
+  sources:
+  - al-mining-2025
+  registry_id: carmeuse-lime
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CG Model Tek
+  website: https://www.cgmodeltek.com
+  hq: Tullahoma, TN
+  sources:
+  - tnecd-aerospace
+  registry_id: cg-model-tek
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Check-Mate Industries
+  website: https://check-mate.com
+  hq: West Babylon, NY
+  sources:
+  - georgia-org
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract stamping and machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: CIMTech.ai
+  website: https://cimtech.ai
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Clas Coal Company
+  website: null
+  hq: Carbon Hill, AL
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Club Car
+  website: https://www.clubcar.com
+  hq: Evans, GA
+  sources:
+  - own-site-check
+  registry_id: club-car
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 0b279ef4-70b5-43b5-9b1c-ebf799fd2e4c
+  open_roles: null
+- name: Cognosos
+  website: https://www.cognosos.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-alumni
+  - gra-portfolio
+  registry_id: cognosos
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: c1ccc511-b914-48db-83c4-4543183e612f
+  open_roles: null
+- name: Compressible MicroInterconnects
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Continental Automotive Systems
+  website: https://www.continental.com
+  hq: Auburn Hills, MI
+  sources:
+  - sccommerce-auto
+  - nccommerce-auto
+  - nccommerce-releases
+  registry_id: continental-automotive-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Continental Structural Plastics
+  website: null
+  hq: Auburn Hills, MI
+  sources:
+  - nccommerce-releases
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Convexity Electronics
+  website: https://convexityelectronics.com
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: convexity-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Corvid Technologies
+  website: https://www.corvidtec.com
+  hq: Mooresville, NC
+  sources:
+  - nc-commerce-releases
+  registry_id: corvid-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Counter-Drone Research Corporation
+  website: https://www.cdrc.co
+  hq: Vienna, VA
+  sources:
+  - vipc-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: CPT America
+  website: null
+  hq: Tuskegee, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: Its Tuskegee plant is under construction.
+  ats: null
+  open_roles: null
+- name: Crucible Metals
+  website: null
+  hq: Clarksville, TN
+  sources:
+  - nist-chips-states
+  registry_id: crucible-metals
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cummins Turbo Technologies
+  website: null
+  hq: Columbus, IN
+  sources:
+  - crda-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Cummins, already in the registry (cummins).
+  ats: null
+  open_roles: null
+- name: Curtiss-Wright
+  website: https://www.curtisswright.com
+  hq: Davidson, NC
+  sources:
+  - edpnc-aerospace
+  registry_id: curtiss-wright
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: curtisswright.wd1.myworkdayjobs.com/CW_External_Career_Site
+  open_roles: null
+- name: Cyberlux
+  website: https://www.cyberlux.com
+  hq: Research Triangle Park, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: cyberlux
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Daechang Seat Corp. USA
+  website: null
+  hq: Chatham County, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: daechang-seat-corp-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Daesol Ausys Georgia
+  website: null
+  hq: West Point, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Daimler Truck North America
+  website: https://northamerica.daimlertruck.com
+  hq: Portland, OR
+  sources:
+  - edpnc-auto
+  - nccommerce-auto
+  - upstate-auto
+  registry_id: daimler-truck-north-america
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: dtna
+  open_roles: null
+- name: DAS Corp.
+  website: null
+  hq: South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: DAS North America
+  website: null
+  hq: Montgomery, AL
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: das-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: DDM Systems
+  website: https://ddmsys.com
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: ddm-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Deep Robotics (Georgia Tech venture)
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Doowon Climate Control America
+  website: null
+  hq: Metter, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: doowon-climate-control-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Draxxon
+  website: null
+  hq: Huntsville, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: DRÄXLMAIER (DAA Draexlmaier Automotive of America)
+  website: https://www.draexlmaier.com
+  hq: Vilsbiburg, Germany
+  sources:
+  - upstate-auto
+  registry_id: dr-xlmaier
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Duotech Services
+  website: https://www.duotechservices.com
+  hq: Franklin, NC
+  sources:
+  - hsv-chamber
+  - made-in-alabama
+  - edpnc-aerospace
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (repair and sustainment of legacy defense systems), not a maker of its
+    own products.'
+  ats:
+    type: icims
+    token: apogeeusa
+  open_roles: null
+- name: Dynax America Corp.
+  website: null
+  hq: Roanoke, VA
+  sources:
+  - assemblymag-va
+  registry_id: dynax-america-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Dynetics
+  website: https://www.dynetics.com
+  hq: Huntsville, AL
+  sources:
+  - made-in-alabama
+  registry_id: dynetics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Eagle Summit Resources
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Eaton (aerospace)
+  website: https://www.eaton.com
+  hq: Dublin, Ireland
+  sources:
+  - sc-commerce
+  registry_id: eaton
+  decision: registry
+  reason: null
+  ats:
+    type: eightfold
+    token: eaton
+  open_roles: null
+- name: Eaton Resources
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Ecoplastic Corporation
+  website: null
+  hq: South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Eissmann
+  website: https://eissmann.com
+  hq: Bad Urach, Germany
+  sources:
+  - al-commerce-auto
+  registry_id: eissmann
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Elbit Systems of America
+  website: https://www.elbitamerica.com
+  hq: Fort Worth, TX
+  sources:
+  - crp-tenants
+  registry_id: twenty-six-defense
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Electra.aero
+  website: https://www.electra.aero
+  hq: Manassas, VA
+  sources:
+  - vipc-portfolio
+  registry_id: electra-aero
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: electraaero
+  open_roles: 28
+- name: Elevra Lithium
+  website: https://piedmontlithium.com
+  hq: Brisbane, Australia
+  sources:
+  - tnecd-auto
+  registry_id: elevra-lithium-formerly-piedmont-lithium
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ElringKlinger
+  website: https://www.elringklinger.de/en
+  hq: Dettingen/Erms, Germany
+  sources:
+  - sccommerce-auto
+  - upstate-auto
+  registry_id: elringklinger
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: EMCOOL
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Enforge (Angstrom Automotive Group)
+  website: null
+  hq: Albemarle, NC
+  sources:
+  - nccommerce-releases
+  registry_id: enforge
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: EOS Defense Systems USA
+  website: https://www.eosdsusa.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: eos-defense-systems-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ergense
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: eVAC Magnetics
+  website: https://vacuumschmelze.com
+  hq: Sumter, SC
+  sources:
+  - sccommerce-matchmaker-2025
+  registry_id: e-vac-magnetics-vacuumschmelze
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Evapinator
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Firestone Industrial Products
+  website: null
+  hq: null
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Bridgestone Americas, which is in this list.
+  ats: null
+  open_roles: null
+- name: Flock Safety
+  website: https://flocksafety.com
+  hq: Atlanta, GA
+  sources:
+  - georgia-org
+  registry_id: flock-safety
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FluxTeq
+  website: https://www.fluxteq.com
+  hq: Charlotte, NC
+  sources:
+  - vipc-portfolio
+  registry_id: fluxteq
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Flying Ship Company
+  website: https://flyingship.co
+  hq: Leesburg, VA
+  sources:
+  - vipc-portfolio
+  registry_id: flying-ship-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Flying Wire
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - atdc-active
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Fontaine Modification
+  website: https://fontainemodification.com
+  hq: Charlotte, NC
+  sources:
+  - assemblymag-va
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (truck modification and upfitting), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Forge Nano
+  website: https://www.forgenano.com
+  hq: Thornton, CO
+  sources:
+  - edpnc-news
+  registry_id: forge-nano
+  decision: registry
+  reason: null
+  ats:
+    type: breezy
+    token: forge-nano
+  open_roles: null
+- name: Fortem Technologies
+  website: https://fortemtech.com
+  hq: Lindon, UT
+  sources:
+  - crp-tenants
+  registry_id: fortem-technologies
+  decision: registry
+  reason: null
+  ats:
+    type: paylocity
+    token: fa9b835a-8112-420d-9c09-631d7b67b31c
+  open_roles: null
+- name: Freightliner Custom Chassis Corporation
+  website: https://www.freightlinerchassis.com
+  hq: Gaffney, SC
+  sources:
+  - upstate-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Daimler Truck North America, already in the registry (daimler-truck-north-america).
+  ats: null
+  open_roles: null
+- name: Fukoku America
+  website: null
+  hq: Laurens, SC
+  sources:
+  - cardinalnews-fukoku-2026
+  registry_id: fukoku-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Fukoku Korea (FKC America)
+  website: https://fukoku-rubber.co.jp
+  hq: Ansan, Gyeonggi-do, South Korea
+  sources:
+  - vagov-2026-03
+  - cardinalnews-fukoku-2026
+  registry_id: null
+  decision: duplicate
+  reason: Part of Fukoku; FUKOKU America (Laurens, SC) is in this list, and FKC America's Martinsville, VA plant
+    opens in 2027.
+  ats: null
+  open_roles: null
+- name: Fuyao Glass America
+  website: https://fuyaousa.com
+  hq: Moraine, OH
+  sources:
+  - upstate-auto
+  registry_id: fuyao-glass-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Gastops
+  website: https://gastops.com
+  hq: Ottawa, ON, Canada
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: gastops
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: GE Aerospace
+  website: https://www.geaerospace.com
+  hq: Evendale
+  sources:
+  - hsv-chamber
+  - made-in-alabama
+  - sc-commerce
+  - edpnc-aerospace
+  registry_id: ge-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: General Atomics Aeronautical Systems
+  website: https://www.ga-asi.com
+  hq: Poway, CA
+  sources:
+  - crp-tenants
+  registry_id: null
+  decision: duplicate
+  reason: Part of General Atomics, already in the registry (general-atomics).
+  ats: null
+  open_roles: null
+- name: General Atomics Electromagnetic Systems
+  website: https://www.ga.com/
+  hq: San Diego, CA
+  sources:
+  - crp-tenants
+  registry_id: general-atomics
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: General Dynamics Mission Systems
+  website: https://gdmissionsystems.com
+  hq: Fairfax, VA
+  sources:
+  - crp-tenants
+  - fairfax-eda
+  registry_id: general-dynamics-mission-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Gestamp
+  website: https://www.gestamp.com
+  hq: Troy, MI
+  sources:
+  - upstate-auto
+  - tnecd-auto
+  registry_id: gestamp-north-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: GKN Driveline
+  website: null
+  hq: Birmingham, England, UK
+  sources:
+  - edpnc-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Dauch Corporation (formerly American Axle) since February 2026, already in the registry (dauch-corporation).
+  ats: null
+  open_roles: null
+- name: Global Technical Systems
+  website: https://www.gts.us.com
+  hq: null
+  sources:
+  - hsv-chamber
+  registry_id: global-technical-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Goodyear
+  website: null
+  hq: Akron, OH
+  sources:
+  - edpnc-auto
+  - nccommerce-auto
+  registry_id: null
+  decision: duplicate
+  reason: Already in the registry (the-goodyear-tire-and-rubber-company).
+  ats: null
+  open_roles: null
+- name: Griffon Aerospace
+  website: https://www.griffonaerospace.com
+  hq: Madison, AL
+  sources:
+  - hsv-chamber
+  registry_id: griffon-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Grupo Antolin
+  website: https://antolin.com
+  hq: Burgos, Spain
+  sources:
+  - al-commerce-auto
+  registry_id: grupo-antolin
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Gulfstream Aerospace
+  website: https://www.gulfstream.com
+  hq: Savannah, GA
+  sources:
+  - georgia-org
+  - gada-members
+  registry_id: gulfstream-aerospace-appleton
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Guyoungtech USA
+  website: null
+  hq: Montgomery, AL
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Hankook Tire America
+  website: https://hankooktire.com
+  hq: Nashville, TN
+  sources:
+  - tnecd-auto
+  registry_id: hankook-tire-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hanon Systems
+  website: https://www.hanonsystems.com
+  hq: Statesboro, GA
+  sources:
+  - gdecd-hmg-suppliers
+  - tnecd-auto
+  registry_id: hanon-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hanwha (Alabama automotive operations)
+  website: null
+  hq: Opelika, AL
+  sources:
+  - al-commerce-auto
+  registry_id: null
+  decision: null
+  reason: The source names only 'Hanwha'; three Hanwha units are in Opelika, and which one makes auto parts is not
+    settled (hanwha-advanced-materials-georgia is in the registry).
+  ats: null
+  open_roles: null
+- name: Hanwha Defense USA
+  website: null
+  hq: not confirmed
+  sources:
+  - made-in-alabama
+  - madeinalabama-news
+  registry_id: hanwha-defense-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HawkEye 360
+  website: https://www.he360.com
+  hq: Fairfax County, VA
+  sources:
+  - fairfax-eda
+  registry_id: null
+  decision: null
+  reason: WebFetch refused he360.com (2026-11-30); its data is not to be reached by any route.
+  ats: null
+  open_roles: null
+- name: Hazard Coal Corporation
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: HD Hyundai Electric America
+  website: null
+  hq: Duluth, GA
+  sources:
+  - gca-members
+  registry_id: null
+  decision: null
+  reason: The Duluth, GA entity was not found; its Montgomery, AL power-transformer plant would be clean tech, not
+    adjacent.
+  ats: null
+  open_roles: null
+- name: HDI America (Hyundai Industrial Co.)
+  website: null
+  hq: Ulsan, South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: hdi-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HDT Global
+  website: https://www.hdtglobal.com
+  hq: Solon, OH
+  sources:
+  - hsv-chamber
+  registry_id: hdt-global
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/HUN1013HDTI/JobBoard/aa450e7f-3ea7-44be-bdff-40d0655e015d
+  open_roles: null
+- name: Heckler & Koch (US)
+  website: null
+  hq: Oberndorf am Neckar, Germany
+  sources:
+  - georgia-org
+  registry_id: heckler-and-koch-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HexaTech
+  website: https://www.hexatechinc.com/
+  hq: Morrisville, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: hexatech
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: HEYCO-Werk USA
+  website: https://heyco.de
+  hq: Remscheid, Germany
+  sources:
+  - nccommerce-releases
+  registry_id: heyco-werk-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Highland Energy Company
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats:
+    type: greenhouse
+    token: highland
+  open_roles: 5
+- name: HL Mando America
+  website: https://hlmando.com
+  hq: Opelika, AL
+  sources:
+  - al-nei-2025
+  registry_id: hl-mando-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Honda Aircraft Company (HondaJet)
+  website: https://www.hondajet.com
+  hq: Greensboro, NC
+  sources:
+  - sc-commerce
+  - edpnc-aerospace
+  registry_id: honda-aircraft-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Honda Manufacturing of Alabama
+  website: null
+  hq: Lincoln, AL
+  sources:
+  - al-commerce-auto
+  - al-aama-2025
+  - autos-facilities
+  registry_id: null
+  decision: duplicate
+  reason: Part of Honda's US manufacturing, already in the registry (honda-development-and-manufacturing-of-america).
+  ats: null
+  open_roles: null
+- name: Honeywell
+  website: https://www.honeywell.com
+  hq: Charlotte, NC
+  sources:
+  - edpnc-aerospace
+  - sc-commerce
+  registry_id: null
+  decision: duplicate
+  reason: Its aerospace business is now Honeywell Aerospace, already in the registry (honeywell-aerospace); no other
+    site in the region found.
+  ats: null
+  open_roles: null
+- name: Hoowaki
+  website: https://www.hoowaki.com
+  hq: Greenville, SC
+  sources:
+  - scra-sc-launch
+  registry_id: hoowaki
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Howmet Aerospace
+  website: https://www.howmet.com
+  hq: Pittsburgh, PA
+  sources:
+  - tnecd-aerospace
+  registry_id: howmet-aerospace-ohio-sites
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hwashin
+  website: null
+  hq: South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: duplicate
+  reason: Hwashin's US arm Hwashin America is in this list; its Dublin, GA plant is recorded there.
+  ats: null
+  open_roles: null
+- name: Hwashin America
+  website: null
+  hq: Greenville, AL
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: hwashin-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hyundai Mobis
+  website: https://www.mobis.com/
+  hq: Toledo, OH
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: mobis-north-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hyundai Motor Group Metaplant America
+  website: https://www.hmgma.com
+  hq: Ellabell, GA
+  sources:
+  - gdecd-hmg-suppliers
+  - gdecd-automotive
+  - wiki-auto-plants
+  registry_id: hyundai-motor-group-metaplant-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hyundai Motor Manufacturing Alabama
+  website: https://www.hmmausa.com
+  hq: Montgomery, AL
+  sources:
+  - al-commerce-auto
+  - autos-facilities
+  registry_id: hyundai-motor-manufacturing-alabama
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Integrated Biometrics
+  website: https://integratedbiometrics.com
+  hq: Spartanburg, SC
+  sources:
+  - scra-sc-launch
+  registry_id: integrated-biometrics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: InVeris Training Solutions
+  website: https://inveristraining.com
+  hq: Alpharetta, GA
+  sources:
+  - gada-members
+  registry_id: inveris-training-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: IQE
+  website: https://www.iqep.com
+  hq: Taunton, MA
+  sources:
+  - edpnc-semis
+  registry_id: iqe
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: JetZero
+  website: https://www.jetzero.aero
+  hq: Long Beach, CA
+  sources:
+  - edpnc-aerospace
+  registry_id: jetzero
+  decision: registry
+  reason: null
+  ats:
+    type: gem
+    token: jetzero
+  open_roles: null
+- name: Jigsaw Enterprises
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats:
+    type: ashby
+    token: jigsaw
+  open_roles: 3
+- name: Joon Georgia (Ajin USA)
+  website: null
+  hq: Bruce Yawn Commerce Park near Statesboro, Bulloch County, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: duplicate
+  reason: Part of AJIN USA (JOON LLC), which is in this list.
+  ats: null
+  open_roles: null
+- name: JTEKT
+  website: https://www.jtekt-na.com
+  hq: Greenville, SC
+  sources:
+  - upstate-auto
+  - sccommerce-matchmaker-2025
+  - tnecd-auto
+  registry_id: jtekt
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ju-Young Manufacturing America
+  website: null
+  hq: Montgomery, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Judco Manufacturing
+  website: null
+  hq: California
+  sources:
+  - nccommerce-releases
+  registry_id: null
+  decision: null
+  reason: Moving its headquarters from California to Snow Hill, NC; the NC plant's start is not confirmed and it
+    has no website of its own.
+  ats: null
+  open_roles: null
+- name: JW Holdings
+  website: null
+  hq: Dadeville, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: KaMin
+  website: https://kamin.com
+  hq: Macon, GA
+  sources:
+  - gma-board
+  registry_id: kamin
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/KAM1000KAMI/JobBoard/04f38dfb-a3a9-492e-be9e-82c2640de5c8
+  open_roles: null
+- name: Kamtec Auto USA
+  website: null
+  hq: Auburn, AL
+  sources:
+  - al-commerce-auto
+  registry_id: kamtec-auto-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kamtek
+  website: null
+  hq: Birmingham, AL
+  sources:
+  - al-commerce-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Magna International, already in the registry (magna-international).
+  ats: null
+  open_roles: null
+- name: Kia Georgia
+  website: https://www.kiageorgia.com
+  hq: West Point, GA
+  sources:
+  - gdecd-automotive
+  - wiki-auto-plants
+  registry_id: kia-georgia
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Kobay Enstal
+  website: null
+  hq: Oxford, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Korea Fuel Tech America
+  website: null
+  hq: Auburn, AL
+  sources:
+  - al-nei-2025
+  registry_id: korea-fuel-tech-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kratos Defense & Security Solutions
+  website: https://www.kratosdefense.com
+  hq: San Diego, CA
+  sources:
+  - crp-tenants
+  registry_id: kratos-defense-and-security-solutions
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Kyma Technologies
+  website: https://kymatech.com
+  hq: Raleigh, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: kyma-technologies
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.kymatech.com/careers
+  open_roles: null
+- name: Kyungshin America Corp.
+  website: null
+  hq: Rincon, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (a distribution operation in Rincon, GA, not a plant), not a maker of its
+    own products.'
+  ats: null
+  open_roles: null
+- name: L3Harris Technologies
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Laser Thermal
+  website: https://laserthermal.com
+  hq: Charlottesville, VA
+  sources:
+  - vipc-portfolio
+  - nist-chips-states
+  registry_id: laser-thermal
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: jazzhr
+    token: laserthermal
+  open_roles: null
+- name: Lear Corporation
+  website: https://www.lear.com/
+  hq: Southfield, MI
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: lear-corporation
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Leonardo DRS
+  website: https://www.leonardodrs.com
+  hq: Arlington, VA
+  sources:
+  - hsv-chamber
+  registry_id: leonardo-drs
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Leonardo Electronics US
+  website: https://leonardo.us
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  registry_id: leonardo-electronics-us
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Lhoist North America
+  website: https://lhoist.com
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: lhoist-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Linamar Forgings Carolina
+  website: null
+  hq: Wilson County, NC
+  sources:
+  - edpnc-auto
+  - nccommerce-releases
+  registry_id: linamar-forgings-carolina
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lockheed Martin
+  website: https://www.lockheedmartin.com
+  hq: Littleton, CO
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  - made-in-alabama
+  - georgia-org
+  - gada-members
+  - sc-commerce
+  - edpnc-aerospace
+  registry_id: lockheed-martin-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Lumentum
+  website: https://www.lumentum.com
+  hq: San Jose, CA
+  sources:
+  - edpnc-semis
+  registry_id: lumentum
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: lumentum.wd5.myworkdayjobs.com/LITE
+  open_roles: null
+- name: LUMEOVA
+  website: https://www.lumeova.com
+  hq: Raleigh, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: lumeova
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Lynk Global
+  website: https://lynk.world
+  hq: Washington, DC metro area
+  sources:
+  - vipc-portfolio
+  registry_id: null
+  decision: acquired
+  reason: Merged with Omnispace to form Elveo Mobile, closed 2026-08-14.
+  ats: null
+  open_roles: null
+- name: Macerata Wheels
+  website: null
+  hq: Danville, VA
+  sources:
+  - assemblymag-va
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Mack Trucks
+  website: https://www.macktrucks.com
+  hq: Salem, VA
+  sources:
+  - assemblymag-va
+  registry_id: mack-trucks
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: MACOM
+  website: https://www.macom.com
+  hq: Lowell, MA
+  sources:
+  - edpnc-semis
+  - nist-chips-states
+  registry_id: macom-technology-solutions
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Macro Industries (MACRO Armor)
+  website: https://www.macroindustries.com
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  registry_id: macro-industries
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: jazzhr
+    token: macroindustries
+  open_roles: null
+- name: Magna International
+  website: https://www.magna.com
+  hq: Aurora, ON, Canada
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  - autos-facilities
+  - tnecd-auto
+  registry_id: magna-international
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: MAHLE
+  website: https://us.mahle.com
+  hq: Farmington Hills, MI
+  sources:
+  - tnecd-auto
+  registry_id: mahle-industries
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Marathon Targets
+  website: https://marathon-targets.com
+  hq: null
+  sources:
+  - crp-tenants
+  registry_id: marathon-targets
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Martin Marietta
+  website: https://www.martinmarietta.com
+  hq: Raleigh, NC
+  sources:
+  - al-mining-2025
+  - ncgs-mineral-faq
+  registry_id: martin-marietta
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: martinmarietta.wd5.myworkdayjobs.com/Martin_Marietta_Careers
+  open_roles: null
+- name: MAT Innovations (Microelectronics Assembly Technologies)
+  website: https://www.microassemblytech.com
+  hq: North Carolina
+  sources:
+  - beststartup-nc-semis
+  registry_id: mat-innovations
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Maule Air
+  website: https://mauleairinc.com
+  hq: Moultrie, GA
+  sources:
+  - georgia-org
+  registry_id: maule-air
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: McNeilus Truck and Manufacturing
+  website: https://mcneilusgarbagetrucks.com
+  hq: Dodge Center, MN
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Oshkosh, already in the registry (oshkosh).
+  ats: null
+  open_roles: null
+- name: MD Carts
+  website: https://md-carts.com
+  hq: Johnson City, TN
+  sources:
+  - tnecd-auto
+  registry_id: md-carts
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mercedes-Benz U.S. International
+  website: https://mbusi.com
+  hq: Vance
+  sources:
+  - al-commerce-auto
+  - autos-facilities
+  registry_id: null
+  decision: duplicate
+  reason: Part of Mercedes-Benz, already in the registry (mercedes-benz).
+  ats: null
+  open_roles: null
+- name: Mercedes-Benz USA
+  website: https://www.mbusa.com
+  hq: Sandy Springs, GA
+  sources:
+  - gdecd-automotive
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: US sales, marketing and distribution of Mercedes-Benz vehicles, with owner services
+    and an EV charging network.'
+  ats: null
+  open_roles: null
+- name: Mercedes-Benz Vans, LLC
+  website: null
+  hq: Charleston, SC area
+  sources:
+  - crda-auto
+  - sccommerce-auto
+  - upstate-auto
+  - wiki-auto-plants
+  registry_id: null
+  decision: duplicate
+  reason: Part of Mercedes-Benz, already in the registry (mercedes-benz).
+  ats: null
+  open_roles: null
+- name: Mercury Systems
+  website: https://www.mrcy.com
+  hq: Andover, MA
+  sources:
+  - crp-tenants
+  registry_id: mercury-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Merlin TPS
+  website: https://merlintps.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-active
+  registry_id: merlin-tps
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Metallum3D
+  website: null
+  hq: Charlottesville, VA
+  sources:
+  - vipc-portfolio
+  registry_id: null
+  decision: null
+  reason: Its domain returns 404 and coverage stops in 2019; status unknown.
+  ats: null
+  open_roles: null
+- name: Methotic (formerly RIF Robotics)
+  website: https://methotic.ai
+  hq: null
+  sources:
+  - atdc-members
+  registry_id: methotic
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Michelin North America
+  website: https://www.michelinman.com
+  hq: Greenville, SC
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  registry_id: michelin-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Micro Harmonics
+  website: https://www.microharmonics.com
+  hq: Fincastle, VA
+  sources:
+  - vipc-portfolio
+  registry_id: micro-harmonics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Micron Technology
+  website: https://www.micron.com
+  hq: Boise, ID
+  sources:
+  - micron-va
+  - nist-chips-states
+  registry_id: micron-technology
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: micron
+  open_roles: null
+- name: Mining & Development Company
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Mitsubishi Motors North America
+  website: https://www.mitsubishicars.com
+  hq: Franklin, TN
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it builds nothing in the region.'
+  ats:
+    type: greenhouse
+    token: mitsubishimotorsna
+  open_roles: 10
+- name: MobileShaping
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: MOBIS Alabama
+  website: https://mobisalabamallc.com
+  hq: Montgomery, AL
+  sources:
+  - al-nei-2025
+  - al-commerce-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Hyundai Mobis, already in the registry (mobis-north-america).
+  ats: null
+  open_roles: null
+- name: Modjoul
+  website: https://www.modjoul.com
+  hq: Greenville, SC
+  sources:
+  - scra-sc-launch
+  registry_id: modjoul
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Moog Inc.
+  website: https://www.moog.com
+  hq: Elma, NY
+  sources:
+  - hsv-chamber
+  registry_id: moog
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: moog
+  open_roles: null
+- name: Nally & Hamilton Enterprises
+  website: null
+  hq: null
+  sources:
+  - kca-board
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: National Cement Company of Alabama
+  website: https://nationalcement.com
+  hq: Ragland, AL
+  sources:
+  - al-mining-2025
+  registry_id: national-cement-company-of-alabama
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NBE Technologies
+  website: https://www.nbetech.com
+  hq: Blacksburg, VA
+  sources:
+  - vipc-portfolio
+  registry_id: nbe-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Neapco (formerly IFA Group)
+  website: https://www.ifa-group.com/en/
+  hq: Farmington Hills, MI
+  sources:
+  - crda-auto
+  registry_id: neapco
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Nemak
+  website: https://nemak.com
+  hq: García, Nuevo León, Mexico
+  sources:
+  - al-commerce-auto
+  registry_id: nemak
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: New Flyer of America
+  website: https://www.newflyer.com
+  hq: Winnipeg, MB, Canada
+  sources:
+  - al-commerce-auto
+  registry_id: new-flyer-of-america
+  decision: registry
+  reason: null
+  ats:
+    type: workable
+    token: new-flyer
+  open_roles: null
+- name: New Riverside Ochre Company
+  website: null
+  hq: null
+  sources:
+  - gma-board
+  registry_id: null
+  decision: null
+  reason: No page read confirms its products or operations.
+  ats: null
+  open_roles: null
+- name: Newman Technology
+  website: https://newmantech.com
+  hq: Mansfield, OH
+  sources:
+  - al-commerce-auto
+  registry_id: newman-technology
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Niron Magnetics
+  website: https://nironmagnetics.com
+  hq: Minneapolis, MN
+  sources:
+  - madeinalabama-news
+  registry_id: niron-magnetics
+  decision: registry
+  reason: null
+  ats:
+    type: rippling
+    token: niron
+  open_roles: null
+- name: Nissan North America
+  website: https://www.nissanusa.com
+  hq: Franklin, TN
+  sources:
+  - tnecd-auto
+  - autos-facilities
+  registry_id: nissan
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: North Alabama Materials
+  website: null
+  hq: Gurley, AL
+  sources:
+  - al-mining-2025
+  registry_id: north-alabama-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: North Carolina Granite Corporation
+  website: https://polycor.com
+  hq: Mount Airy, NC
+  sources:
+  - ncgs-mineral-faq
+  registry_id: north-carolina-granite-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: North Montgomery Materials
+  website: null
+  hq: Millbrook, AL
+  sources:
+  - al-mining-2025
+  registry_id: north-montgomery-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  - made-in-alabama
+  - fairfax-eda
+  registry_id: northrop-grumman
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Nutrien (Aurora phosphate operation)
+  website: https://nutrien.com
+  hq: Saskatoon, SK, Canada
+  sources:
+  - ncgs-mineral-faq
+  registry_id: nutrien
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NVH Georgia
+  website: null
+  hq: Phenix City, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: duplicate
+  reason: NVH Korea's US operation; NVH Korea is in this list.
+  ats: null
+  open_roles: null
+- name: NVH Korea
+  website: null
+  hq: Ulsan, South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: nvh-korea
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NYX Linden
+  website: https://nyxinc.com
+  hq: Plymouth, MI
+  sources:
+  - tnecd-auto
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Oil-Dri Corporation of America
+  website: https://www.oildri.com
+  hq: Chicago, IL
+  sources:
+  - gma-board
+  registry_id: oil-dri-corporation-of-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Omya Alabama
+  website: https://omya.com
+  hq: Sylacauga, AL
+  sources:
+  - al-mining-2025
+  registry_id: omya-alabama
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: One-Off Robotics
+  website: https://www.oneoffrobotics.com
+  hq: Chattanooga, TN
+  sources:
+  - livability-chattanooga
+  - tn-search-leads
+  registry_id: one-off-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: OPmobility
+  website: https://www.opmobility.com
+  hq: France
+  sources:
+  - upstate-auto
+  - tnecd-auto
+  registry_id: opmobility
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Oshkosh Defense
+  website: https://www.oshkoshdefense.com
+  hq: Oshkosh, WI
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  registry_id: null
+  decision: duplicate
+  reason: Part of Oshkosh, already in the registry (oshkosh).
+  ats: null
+  open_roles: null
+- name: OTICS USA
+  website: https://oticsusa.com
+  hq: Morristown, TN
+  sources:
+  - tnecd-auto
+  registry_id: otics-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Outpost Technologies
+  website: https://outposttechnologies.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: outpost-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: outpost
+  open_roles: 3
+- name: Panasonic Automotive
+  website: null
+  hq: Peachtree City, GA
+  sources:
+  - gdecd-automotive
+  registry_id: panasonic-automotive
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Parry Labs
+  website: https://www.parrylabs.com
+  hq: Alexandria, VA
+  sources:
+  - hsv-chamber
+  registry_id: parry-labs
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: PBS Aerospace
+  website: https://pbsaerospace.com
+  hq: Roswell, GA
+  sources:
+  - georgia-org
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: the US sales and distribution arm of a foreign maker; it builds nothing in the region.
+    Roswell, GA is its only US branch.'
+  ats: null
+  open_roles: null
+- name: Peabody Southeastern Mining Company
+  website: https://peabodyenergy.com
+  hq: St. Louis, MO
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: duplicate
+  reason: Part of Peabody, already in the registry (peabody-twentymile-coal-co).
+  ats: null
+  open_roles: null
+- name: Peak+
+  website: https://www.peakplus.energy
+  hq: Memphis, TN
+  sources:
+  - dc-search-leads
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: PHA
+  website: null
+  hq: South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: pha
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Phase Flow Technologies
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - create-x-2025
+  registry_id: phase-flow-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Phononic
+  website: https://phononic.com
+  hq: Durham, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: phononic
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pierburg US (Rheinmetall Automotive)
+  website: null
+  hq: Fountain Inn, SC
+  sources:
+  - upstate-auto
+  registry_id: pierburg-us
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Plaid Semiconductors
+  website: https://www.plaidsemi.com
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: plaid-semiconductors
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Plasma Processes
+  website: https://www.plasmapros.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: plasma-processes
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: PMW Aero
+  website: https://www.pmwaero.com
+  hq: Liberty, SC
+  sources:
+  - hsv-chamber
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Polaris Semiconductor
+  website: https://polarissemiconductor.com
+  hq: Alexandria, VA
+  sources:
+  - vipc-portfolio
+  registry_id: polaris-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Polaris Sensor Technologies
+  website: https://www.polarissensor.com
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: polaris-sensor-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Porsche Cars North America
+  website: https://www.porsche.com/usa/
+  hq: Atlanta, GA
+  sources:
+  - gdecd-automotive
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Imports Porsche vehicles into the US and supplies parts, service, marketing and
+    training to 203 independent Porsche Centers; runs two Porsche Experien'
+  ats: null
+  open_roles: null
+- name: Pratt & Whitney
+  website: https://www.prattwhitney.com
+  hq: East Hartford, CT
+  sources:
+  - georgia-org
+  - gada-members
+  - edpnc-aerospace
+  registry_id: null
+  decision: duplicate
+  reason: Part of RTX, already in the registry (raytheon-rtx).
+  ats:
+    type: workday
+    token: globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway
+  open_roles: null
+- name: Prysmian
+  website: https://www.prysmian.com
+  hq: Milan, Italy
+  sources:
+  - edpnc-news
+  registry_id: prysmian
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: prysmiangroup.wd3.myworkdayjobs.com/Careers
+  open_roles: null
+- name: Pyongsan America
+  website: null
+  hq: Auburn, AL
+  sources:
+  - al-nei-2025
+  registry_id: pyongsan-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Quincy Compressor
+  website: https://quincycompressor.com
+  hq: Bay Minette, AL
+  sources:
+  - own-sites
+  registry_id: quincy-compressor
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: R/S-Godwin Truck Body
+  website: null
+  hq: Floyd County, KY
+  sources:
+  - ky-ced-news
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: R2 Labs
+  website: https://www.r2-labs.io
+  hq: Atlanta, GA
+  sources:
+  - atdc-members
+  - atdc-active
+  registry_id: r2-labs
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Rajant
+  website: https://rajant.com
+  hq: Malvern, PA
+  sources:
+  - defensepost-rajant
+  registry_id: rajant
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Raytheon (RTX)
+  website: https://www.rtx.com
+  hq: Arlington, VA
+  sources:
+  - crp-tenants
+  - made-in-alabama
+  - edpnc-aerospace
+  - hsv-chamber
+  registry_id: raytheon-rtx
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Resonance Systems
+  website: null
+  hq: Knoxville, TN
+  sources:
+  - gmrc-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats:
+    type: ashby
+    token: resonance
+  open_roles: 12
+- name: RESRG Automotive
+  website: null
+  hq: Cullman, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: RJR Mining
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: RMS Aerospace
+  website: null
+  hq: null
+  sources:
+  - atdc-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Robert Bosch LLC
+  website: https://www.bosch.us
+  hq: Farmington Hills, MI
+  sources:
+  - upstate-auto
+  - crda-auto
+  registry_id: robert-bosch-llc
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: RoboCosme
+  website: https://robocosme.com
+  hq: null
+  sources:
+  - atdc-members
+  registry_id: robocosme
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Rogers Group
+  website: https://rogersgroupincint.com
+  hq: Nashville, TN
+  sources:
+  - al-mining-2025
+  registry_id: rogers-group
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Rolls-Royce North America
+  website: https://www.rolls-royce.com
+  hq: Reston, VA
+  sources:
+  - gada-members
+  registry_id: rolls-royce-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Rune Aero
+  website: https://runeaero.tech
+  hq: Atlanta, GA
+  sources:
+  - atdc-members
+  registry_id: rune-aero
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sage Automotive Interiors
+  website: https://www.sageautomotiveinteriors.com
+  hq: Greenville, SC
+  sources:
+  - upstate-auto
+  registry_id: sage-automotive-interiors
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: sageai.wd503.myworkdayjobs.com/Jobs
+  open_roles: null
+- name: Samkee America
+  website: null
+  hq: Tuskegee, AL
+  sources:
+  - al-nei-2025
+  registry_id: samkee-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Samkwang
+  website: null
+  hq: Tuskegee, AL
+  sources:
+  - al-nei-2025
+  registry_id: samkwang
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Satellite Orbital Systems
+  website: null
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: SCI Technology
+  website: https://www.sci.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: null
+  decision: duplicate
+  reason: Part of Sanmina, already in the registry (sanmina).
+  ats: null
+  open_roles: null
+- name: Scout Motors
+  website: https://www.scoutmotors.com
+  hq: Charlotte, NC
+  sources:
+  - edpnc-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  - upstate-auto
+  - wiki-auto-plants
+  registry_id: scout-motors
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: scoutmotors
+  open_roles: null
+- name: Seagrave Carolina (Seagrave Fire Apparatus)
+  website: null
+  hq: Clintonville, WI
+  sources:
+  - fire-trade-press
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Seohan Auto Georgia Corporation
+  website: https://seohan.com
+  hq: Midway, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: seohan-auto-georgia-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Seohan Auto USA
+  website: https://seohan.com
+  hq: Auburn, AL
+  sources:
+  - al-nei-2025
+  registry_id: seohan-auto-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Seoyon E-HWA
+  website: https://seoyoneh.com
+  hq: Anyang, Gyeonggi-do, South Korea
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: seoyon-e-hwa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sewon America
+  website: null
+  hq: LaGrange, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: sewon-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SGB Enterprises
+  website: https://sgbent.com
+  hq: Columbia, TN
+  sources:
+  - tnecd-aerospace
+  registry_id: sgb-enterprises
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Shalotek
+  website: https://shalotek.com
+  hq: Statesboro, GA
+  sources:
+  - gada-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Shinhwa
+  website: null
+  hq: Auburn, AL
+  sources:
+  - al-commerce-auto
+  registry_id: shinhwa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sibelco
+  website: https://www.sibelco.com
+  hq: Antwerp, Belgium
+  sources:
+  - edpnc-semis
+  registry_id: sibelco
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: sibelco.wd502.myworkdayjobs.com/Sibelco-Careers
+  open_roles: null
+- name: Siemens Electrification and Automation (US)
+  website: https://www.siemens.com/
+  hq: Munich, Germany
+  sources:
+  - dc-search-leads
+  registry_id: siemens
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.siemens.com/en-us/company/jobs/
+  open_roles: null
+- name: Sinoora
+  website: null
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: SL Tennessee (SL America)
+  website: https://www.sl-america.com
+  hq: Auburn Hills, MI
+  sources:
+  - tnecd-auto
+  registry_id: sl-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Slip Robotics
+  website: https://www.sliprobotics.com
+  hq: Norcross, GA
+  sources:
+  - atdc-members
+  registry_id: slip-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: workable
+    token: slip-robotics
+  open_roles: 25
+- name: SMP
+  website: https://smp-automotive.com
+  hq: Germany
+  sources:
+  - al-commerce-auto
+  registry_id: smp
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Southern Fire Service
+  website: https://southernfireservice.com/
+  hq: Jasper, GA
+  sources:
+  - fire-trade-press
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Southland Resources
+  website: null
+  hq: null
+  sources:
+  - al-mining-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: SplashOne Robotics
+  website: https://www.splashone.ai
+  hq: null
+  sources:
+  - atdc-members
+  registry_id: splashone-robotics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: STS Group North America
+  website: https://sts.group
+  hq: Hagen, Germany
+  sources:
+  - ttnews-sts-2023
+  registry_id: sts-group-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sundown Aerospace
+  website: https://www.sundownco.com
+  hq: Arab, AL
+  sources:
+  - hsv-chamber
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (cable assembly and box build), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Swamp Optics
+  website: https://www.swampoptics.com
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: swamp-optics
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: TCPoly
+  website: https://www.tcpoly.com
+  hq: Atlanta, GA
+  sources:
+  - gra-portfolio
+  registry_id: tcpoly
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Technology Service Corporation
+  website: https://tsc.com
+  hq: Arlington, VA
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: falcata
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: tsc.wd12.myworkdayjobs.com/en-US/TSC-Careers
+  open_roles: null
+- name: Teledyne Brown Engineering
+  website: https://www.tbe.com
+  hq: Huntsville, AL
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: null
+  decision: duplicate
+  reason: Part of Teledyne, already in the registry (teledyne-flir).
+  ats: null
+  open_roles: null
+- name: Tell-i Technologies
+  website: https://www.tell-i.com
+  hq: North Carolina
+  sources:
+  - beststartup-nc-semis
+  registry_id: tell-i-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: telli
+  open_roles: 15
+- name: Terma Inc.
+  website: https://www.terma.com
+  hq: Cobb County, GA
+  sources:
+  - gada-members
+  registry_id: terma-inc
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Textron Systems
+  website: https://www.textron.com
+  hq: Hunt Valley, MD
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  registry_id: textron-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: The Quartz Corp
+  website: https://thequartzcorp.com
+  hq: Drag, Norway
+  sources:
+  - edpnc-semis
+  registry_id: the-quartz-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Theonics
+  website: https://www.theonics.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Thiele Kaolin Company
+  website: https://www.thielekaolin.com
+  hq: Sandersville, GA
+  sources:
+  - gma-board
+  registry_id: thiele-kaolin-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Thomas Built Buses
+  website: https://www.thomasbuiltbuses.com
+  hq: High Point, NC
+  sources:
+  - edpnc-auto
+  - nccommerce-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of Daimler Truck North America, already in the registry (daimler-truck-north-america).
+  ats:
+    type: workday
+    token: dtna.wd5.myworkdayjobs.com/DTNA_external
+  open_roles: null
+- name: Titomic
+  website: https://www.titomic.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: titomic
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: TMG Haartz Solutions
+  website: null
+  hq: Bostic, NC
+  sources:
+  - nccommerce-releases
+  registry_id: tmg-haartz-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Topre America
+  website: https://topreamerica.com
+  hq: Cullman, AL
+  sources:
+  - al-nei-2025
+  registry_id: topre-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Toyo Tire U.S.A. Corp.
+  website: https://www.toyotires.com
+  hq: Costa Mesa, CA
+  sources:
+  - gdecd-automotive
+  registry_id: toyo-tire-u-s-a-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Toyota Boshoku Tennessee
+  website: null
+  hq: Jackson, TN
+  sources:
+  - tnecd-auto
+  registry_id: toyota-boshoku-tennessee
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Toyota Motor Manufacturing Alabama
+  website: null
+  hq: Huntsville, AL
+  sources:
+  - al-commerce-auto
+  - al-aama-2025
+  - autos-facilities
+  registry_id: null
+  decision: duplicate
+  reason: Part of Toyota, already in the registry (toyota).
+  ats: null
+  open_roles: null
+- name: Toyota Motor Manufacturing Kentucky
+  website: null
+  hq: Georgetown, KY
+  sources:
+  - autos-facilities
+  registry_id: null
+  decision: duplicate
+  reason: Part of Toyota, already in the registry (toyota).
+  ats: null
+  open_roles: null
+- name: Toyota Motor Manufacturing Tennessee
+  website: null
+  hq: Jackson, TN
+  sources:
+  - tnecd-auto
+  - autos-facilities
+  registry_id: null
+  decision: duplicate
+  reason: Part of Toyota, already in the registry (toyota).
+  ats: null
+  open_roles: null
+- name: Toyotetsu Mid America
+  website: null
+  hq: Owensboro, KY
+  sources:
+  - ky-ced-news
+  registry_id: toyotetsu-mid-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Triad Semiconductor
+  website: https://www.triadsemi.com
+  hq: Winston-Salem, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: triad-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Trident Systems
+  website: https://www.tridsys.com
+  hq: Fairfax, VA
+  sources:
+  - fairfax-eda
+  registry_id: trident-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 3825f7a8-dec1-43e7-a9d0-eaac67e830d1
+  open_roles: null
+- name: Truck & Wheel Group
+  website: null
+  hq: Spain
+  sources:
+  - al-commerce-auto
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (wheel assembly and sequencing for assembly lines), not a maker of its
+    own products.'
+  ats: null
+  open_roles: null
+- name: TSA LLC
+  website: null
+  hq: Tuskegee, AL
+  sources:
+  - al-nei-2025
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: UDM Systems
+  website: https://www.udmsystems.com
+  hq: Raleigh, NC
+  sources:
+  - beststartup-nc-semis
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: United Launch Alliance
+  website: https://www.ulalaunch.com
+  hq: Denver, CO
+  sources:
+  - made-in-alabama
+  registry_id: united-launch-alliance
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: US Conec
+  website: https://www.usconec.com
+  hq: Hickory, NC
+  sources:
+  - nc-commerce-releases
+  registry_id: us-conec
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats:
+    type: greenhouse
+    token: usconec
+  open_roles: 88
+- name: USA Rare Earth
+  website: https://usare.com
+  hq: Stillwater, OK
+  sources:
+  - nist-chips-states
+  - sccommerce-news
+  registry_id: usa-rare-earth
+  decision: registry
+  reason: null
+  ats:
+    type: rippling
+    token: usare
+  open_roles: null
+- name: Viasat
+  website: https://www.viasat.com
+  hq: Carlsbad, CA
+  sources:
+  - crp-tenants
+  registry_id: viasat
+  decision: registry
+  reason: null
+  ats:
+    type: icims
+    token: viasat
+  open_roles: null
+- name: Viatec
+  website: https://viatec.us
+  hq: Piedmont, SC
+  sources:
+  - scra-sc-launch
+  registry_id: viatec
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: VK Integrated Systems
+  website: null
+  hq: Clarksville, TN
+  sources:
+  - tnecd-aerospace
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site or an official record.
+  ats: null
+  open_roles: null
+- name: Volkswagen Chattanooga
+  website: https://www.vw.com
+  hq: Chattanooga, TN
+  sources:
+  - tnecd-auto
+  - autos-facilities
+  registry_id: volkswagen-chattanooga
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Volvo Car USA LLC (Charleston plant)
+  website: null
+  hq: Ridgeville, SC
+  sources:
+  - crda-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  - upstate-auto
+  - wiki-auto-plants
+  registry_id: volvo-car-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Volvo Trucks North America
+  website: https://www.volvotrucks.us
+  hq: Greensboro, NC
+  sources:
+  - edpnc-auto
+  - assemblymag-va
+  registry_id: volvo-trucks-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Voyager Technologies
+  website: https://voyagertechnologies.com
+  hq: Denver, CO
+  sources:
+  - hsv-chamber
+  registry_id: voyager-technologies
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: voyagertechnologiesinc
+  open_roles: null
+- name: Vulcan Elements
+  website: https://vulcanelements.com
+  hq: Durham, NC (factory in Benson, NC)
+  sources:
+  - edpnc-semis
+  - edpnc-news
+  - nist-chips-states
+  registry_id: vulcan-elements
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: vulcanelements
+  open_roles: null
+- name: Vulcan Materials Company
+  website: https://www.vulcanmaterials.com
+  hq: Birmingham, AL
+  sources:
+  - al-mining-2025
+  - ncgs-mineral-faq
+  registry_id: vulcan-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wade Sand & Gravel Company
+  website: https://wadesandandgravel.com
+  hq: Birmingham, AL
+  sources:
+  - al-mining-2025
+  registry_id: wade-sand-and-gravel-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Wadley Crushed Stone Company
+  website: null
+  hq: Wadley, AL
+  sources:
+  - al-mining-2025
+  registry_id: wadley-crushed-stone-company
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wahsega
+  website: https://wahsega.com
+  hq: Alpharetta, GA
+  sources:
+  - atdc-alumni
+  registry_id: wahsega
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Walaris
+  website: https://walaris.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: mainly hardware-agnostic drone-detection software.'
+  ats: null
+  open_roles: null
+- name: Warrior Met Coal
+  website: https://warriormetcoal.com
+  hq: Brookwood, AL
+  sources:
+  - al-mining-2025
+  registry_id: warrior-met-coal
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: coal.wd1.myworkdayjobs.com/Warrior_Met_Coal
+  open_roles: null
+- name: Watring Technologies
+  website: https://www.watringtc.com
+  hq: Huntsville, AL
+  sources:
+  - hsv-chamber
+  registry_id: watring-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: WEAV3D
+  website: https://www.weav3d.com
+  hq: Atlanta, GA
+  sources:
+  - atdc-active
+  - gra-portfolio
+  registry_id: null
+  decision: null
+  reason: Its site returned an empty page; status unknown.
+  ats: null
+  open_roles: null
+- name: Westwater Resources
+  website: https://www.westwaterresources.net
+  hq: Kellyton / Coosa County, AL
+  sources:
+  - al-commerce-auto
+  registry_id: westwater-resources
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Whisper Aero
+  website: https://whisper.aero
+  hq: Nashville, TN
+  sources:
+  - tnecd-aerospace
+  registry_id: whisper-aero
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: whisperaero
+  open_roles: null
+- name: WiLO Networks
+  website: null
+  hq: Lexington, KY
+  sources:
+  - ky-sbir-matching
+  registry_id: wilo-networks
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Windrock
+  website: https://slb.com
+  hq: Knoxville, TN
+  sources:
+  - gmrc-members
+  registry_id: null
+  decision: acquired
+  reason: Now an SLB product line.
+  ats: null
+  open_roles: null
+- name: Wolfspeed
+  website: https://www.wolfspeed.com
+  hq: Research Triangle Park / Durham, NC
+  sources:
+  - edpnc-semis
+  - beststartup-nc-semis
+  - nist-chips-states
+  registry_id: wolfspeed
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: cree.wd108/EXT
+  open_roles: null
+- name: Woodward, Inc.
+  website: https://www.woodward.com
+  hq: Fort Collins, CO
+  sources:
+  - sc-commerce
+  registry_id: woodward
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: woodward
+  open_roles: null
+- name: Woory Industrial Co.
+  website: null
+  hq: Dublin, GA
+  sources:
+  - gdecd-hmg-suppliers
+  registry_id: woory-industrial
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Yamaha Motor (Georgia operations)
+  website: https://www.yamahamotorsports.com
+  hq: Georgia
+  sources:
+  - gdecd-automotive
+  registry_id: yamaha-motor
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Yanfeng Automotive Interiors
+  website: https://www.yanfeng.com
+  hq: Shanghai, China
+  sources:
+  - upstate-auto
+  registry_id: yanfeng
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Yorozu
+  website: https://yorozu-corp.co.jp
+  hq: Yokohama, Japan
+  sources:
+  - al-commerce-auto
+  registry_id: yorozu
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ZDC Tech
+  website: null
+  hq: Lexington, KY
+  sources:
+  - ky-sbir-matching
+  registry_id: zdc-tech
+  decision: registry
+  reason: 'Proposed in proposals-05-southeast-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ZF Chassis Systems Duncan
+  website: null
+  hq: Duncan, SC
+  sources:
+  - upstate-auto
+  registry_id: null
+  decision: duplicate
+  reason: Part of ZF, already in the registry (zf-north-america).
+  ats: null
+  open_roles: null
+- name: ZF Transmissions Gray Court
+  website: null
+  hq: Gray Court, SC
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  - sccommerce-matchmaker-2025
+  registry_id: null
+  decision: duplicate
+  reason: Part of ZF, already in the registry (zf-north-america).
+  ats: null
+  open_roles: null
+excluded:
+- name: Active Minerals International
+  sources:
+  - gma-board
+  reason: Its contact address is Sparks, MD; no site in the region confirmed.
+- name: American Titanium Metal
+  sources:
+  - edpnc-aerospace
+  reason: Its Fayetteville, NC plant was announced in 2024; construction not confirmed.
+- name: AstraQua
+  sources:
+  - ky-sbir-matching
+  reason: Based in California and relocating to Kentucky; no Kentucky town stated.
+- name: Bell Textron
+  sources:
+  - crp-tenants
+  - tnecd-aerospace
+  reason: Part of Textron (Fort Worth, TX); its Piney Flats, TN site is a helicopter service center (MRO).
+- name: Blue Ops
+  sources:
+  - gada-members
+  reason: A division of Red Cat Holdings (South Salt Lake, UT); no Georgia site confirmed.
+- name: Boysen
+  sources:
+  - al-commerce-auto
+  reason: Headquartered in Germany; no sourced, operating site in the Southeast.
+- name: Brose
+  sources:
+  - al-commerce-auto
+  reason: Headquartered in Coburg, Germany; its Alabama site has no town on any page read.
+- name: Butting USA
+  sources:
+  - al-nei-2025
+  reason: Its Loxley, AL plant is under construction; headquartered in Germany.
+- name: Daikyo Nishikawa USA
+  sources:
+  - al-nei-2025
+  reason: Headquartered in Madison; no sourced, operating site in the Southeast.
+- name: Denso
+  sources:
+  - nccommerce-auto
+  - tnecd-auto
+  reason: Headquartered in Kariya, Japan; no site in the region shown on a page read.
+- name: Domin
+  sources:
+  - nc-commerce-releases
+  reason: Headquartered in Bristol, UK; its Gastonia, NC plant was announced on 2026-11-24 and is not yet operating.
+- name: Faurecia (FORVIA), Newport News plant
+  sources:
+  - assemblymag-va
+  reason: Part of FORVIA (Nanterre, France); the Newport News, VA plant is not shown on forvia.com.
+- name: Helix Electric
+  sources:
+  - madeinalabama-news
+  reason: Headquartered in California; no sourced, operating site in the Southeast.
+- name: Huber Specialty Minerals
+  sources:
+  - gma-board
+  reason: Part of J.M. Huber; no site in the region shown on a page read.
+- name: IAC Group (International Automotive Components)
+  sources:
+  - textileworld-iac-2020
+  reason: Headquartered in Luxembourg; its own site names no Virginia site.
+- name: Imerys Performance Minerals Americas
+  sources:
+  - gma-board
+  reason: Part of Imerys (imerys.com answered 403); no site in the region confirmed.
+- name: Isuzu North America Corporation
+  sources:
+  - upstate-auto
+  - sccommerce-auto
+  reason: Its Greenville County, SC truck plant is planned, with operations from 2027.
+- name: Mazda Toyota Manufacturing, U.S.A.
+  sources:
+  - al-commerce-auto
+  - autos-facilities
+  reason: Headquartered in Madison; no sourced, operating site in the Southeast.
+- name: MBDA Inc.
+  sources:
+  - crp-tenants
+  - hsv-chamber
+  reason: No site in the region confirmed (mbdainc.com answered 403); Huntsville comes only from directory lists.
+- name: Nokian Tyres
+  sources:
+  - tnecd-auto
+  reason: Headquartered in Nokia, Finland; no sourced, operating site in the Southeast.
+- name: SODECIA AAPICO Joint Venture
+  sources:
+  - sccommerce-auto
+  reason: Its Orangeburg County, SC plant is planned, with construction to finish in 2027.
+- name: SoftWear Automation
+  sources:
+  - atdc-alumni
+  - gra-portfolio
+  reason: Headquartered in Atlanta; no sourced, operating site in the Southeast.
+- name: VinFast USA (North Carolina plant)
+  sources:
+  - nccommerce-auto
+  - wiki-auto-plants
+  reason: Its Chatham County, NC plant is planned and not built.
+- name: Vulcaflex
+  sources:
+  - al-commerce-auto
+  reason: Headquartered in Cotignola, Italy; its Auburn, AL plant was announced in June 2026 and is not yet operating.
