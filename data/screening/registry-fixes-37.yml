@@ -9,6 +9,17 @@ fixes:
   name: Mariana Minerals
   kind: offices
   offices:
+  # The first three were already in the registry (sourced earlier); a kind: offices fix replaces the whole list,
+  # so they are restated here (supervisor, 2026-11-29). The Moab site from the job board is probably the same mine.
+  - place: Houston, TX
+    kind: office
+    source: https://marianaminerals.com/
+  - place: Ann Arbor, MI
+    kind: office
+    source: https://api.ashbyhq.com/posting-api/job-board/marianaminerals
+  - place: Moab, UT
+    kind: site
+    source: https://api.ashbyhq.com/posting-api/job-board/marianaminerals
   - place: San Juan County, UT
     kind: site
     source: https://www.sltrib.com/news/2026/04/29/autonomous-copper-mine-restarts/
