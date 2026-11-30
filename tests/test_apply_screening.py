@@ -163,6 +163,8 @@ def test_an_hq_fix_needs_a_source():
     assert company["hq"] == "Japan"
     set_hq(company, {"id": "denso", "kind": "hq", "hq": "Southfield, MI", "source": "https://example.com/about"})
     assert company["hq"] == "Southfield, MI" and "HQ corrected" in company["notes"]
+    # fill_missing runs on every fix first, and must leave a kind: hq fix (plain string) alone.
+    fill_missing(company, {"id": "denso", "kind": "hq", "hq": "Southfield, MI", "source": "x"})
 
 
 def test_probe_skips_a_board_a_registry_fix_found_retired():
