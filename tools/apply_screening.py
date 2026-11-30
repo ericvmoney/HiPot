@@ -236,7 +236,10 @@ def set_offices(company: dict, fix: dict) -> None:
 def fill_missing(company: dict, fix: dict) -> None:
     """Fill hq, founded, stage and headcount where the registry has none."""
     for field in ("hq", "founded", "stage"):
-        value = (fix.get(field) or {}).get("value")
+        raw = fix.get(field)
+        value = raw.get("value") if isinstance(raw, dict) else None   # a kind: hq fix carries a plain string
+        if fix.get("kind") == "hq":
+            continue
         if company.get(field) is None and value is not None:
             company[field] = value
     newer = headcount_from_review(fix) if (fix.get("headcount") or {}).get("value") is not None else None
