@@ -1,0 +1,753 @@
+# Registry fixes 31: decision 28, step 4 for Colorado. Listed registry companies on the Colorado lists get their other
+# US sites as offices (`kind: offices`, full list), from their own pages or SEC filings read by helpers on 2026-11-29
+# (scratchpad offices_s4_co_*_out.yml). Left out: the HQ itself, places with no town, sites the page calls planned,
+# idle or closed, and distributors. Eight HQs are corrected (`kind: hq`) where the company's own page or filing gives
+# a different headquarters than the registry.
+
+fixes:
+- id: advanced-emissions-solutions-arq
+  name: Advanced Emissions Solutions (Arq)
+  kind: offices
+  offices:
+  - place: Coushatta, LA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1515156/000151515626000021/arq-20251231.htm
+  - place: Saline, LA
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1515156/000151515626000021/arq-20251231.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: advanced-energy
+  name: Advanced Energy
+  kind: offices
+  offices:
+  - place: Fort Collins, CO
+    kind: lab
+    source: https://www.sec.gov/Archives/edgar/data/927003/000110465926014731/aeis-20251231x10k.htm
+  - place: Lockport, NY
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/927003/000110465926014731/aeis-20251231x10k.htm
+  - place: Vancouver, WA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/927003/000110465926014731/aeis-20251231x10k.htm
+  - place: Milpitas, CA
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/927003/000110465926014731/aeis-20251231x10k.htm
+  - place: Wilmington, MA
+    kind: lab
+    source: https://www.sec.gov/Archives/edgar/data/927003/000110465926014731/aeis-20251231x10k.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: amp
+  name: AMP
+  kind: offices
+  offices:
+  - place: Portsmouth, VA
+    kind: site
+    source: https://job-boards.greenhouse.io/ampsortation
+  - place: Commerce City, CO
+    kind: site
+    source: https://job-boards.greenhouse.io/ampsortation
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: armada-power
+  name: Armada Power
+  kind: offices
+  offices:
+  - place: Alexandria, OH
+    kind: office
+    source: https://www.armadapower.com/contact-armada-power/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: bolder-industries
+  name: Bolder Industries
+  kind: offices
+  offices:
+  - place: Maryville, MO
+    kind: plant
+    source: https://bolderindustries.com/locations
+  - place: Terre Haute, IN
+    kind: plant
+    source: https://bolderindustries.com/locations
+  - place: Carmel, IN
+    kind: office
+    source: https://bolderindustries.com/locations
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: charm-industrial
+  name: Charm Industrial
+  kind: offices
+  offices:
+  - place: Fort Lupton, CO
+    kind: site
+    source: https://charmindustrial.com/blog/opening-our-colorado-miniforge-site
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: colorado-earth
+  name: Colorado Earth
+  kind: offices
+  offices:
+  - place: Brighton, CO
+    kind: plant
+    source: https://www.coloradoearth.com/contact-us
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: coorstek
+  name: CoorsTek
+  kind: offices
+  offices:
+  - place: Grand Junction, CO
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Benton, AR
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: East Granby, CT
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Lexington, KY
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Worcester, MA
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Milford, NH
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Hillsboro, OR
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: Oak Ridge, TN
+    kind: plant
+    source: https://www.coorstek.com/en/facility-list/
+  - place: San Jose, CA
+    kind: office
+    source: https://www.coorstek.com/en/facility-list/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: cowboy-clean-fuels
+  name: Cowboy Clean Fuels
+  kind: hq
+  hq: Greenwood Village, CO
+  source: https://www.cowboycleanfuels.com
+  reason: Its own site gives offices in Greenwood Village, CO and Gillette, WY, and none in Denver.
+- id: cowboy-clean-fuels
+  name: Cowboy Clean Fuels
+  kind: offices
+  offices:
+  - place: Gillette, WY
+    kind: office
+    source: https://www.cowboycleanfuels.com
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: cs-wind-america
+  name: CS Wind America
+  kind: offices
+  offices:
+  - place: Pueblo, CO
+    kind: plant
+    source: https://www.cswind.com/en/company_information/global_network
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: electra
+  name: Electra
+  kind: offices
+  offices:
+  - place: Broomfield, CO
+    kind: plant
+    source: https://job-boards.greenhouse.io/electrasteel/jobs/4733683005
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: encorp
+  name: Encorp
+  kind: offices
+  offices:
+  - place: New York, NY
+    kind: office
+    source: https://encorp.com/contact-us/
+  - place: McLean, VA
+    kind: office
+    source: https://encorp.com/contact-us/
+  - place: Walnut Creek, CA
+    kind: office
+    source: https://encorp.com/contact-us/
+  - place: Honolulu, HI
+    kind: office
+    source: https://encorp.com/contact-us/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: energy-fuels
+  name: Energy Fuels
+  kind: offices
+  offices:
+  - place: Blanding, UT
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1385849/000138584926000009/efr-20251231.htm
+  - place: Pinyon Plain mine, AZ
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1385849/000138584926000009/efr-20251231.htm
+  - place: La Sal, UT
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1385849/000138584926000009/efr-20251231.htm
+  - place: Nichols Ranch, WY
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1385849/000138584926000009/efr-20251231.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: etuk-usa
+  name: eTuk USA
+  kind: offices
+  offices:
+  - place: Richmond, VA
+    kind: site
+    source: https://www.etukusa.com/contactus
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: flexenergy-solutions
+  name: FlexEnergy Solutions
+  kind: offices
+  offices:
+  - place: Portsmouth, NH
+    kind: site
+    source: https://www.flexenergy.com/contact-us/
+  - place: Odessa, TX
+    kind: site
+    source: https://www.flexenergy.com/contact-us/
+  - place: Alexander, ND
+    kind: site
+    source: https://www.flexenergy.com/contact-us/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: gillig
+  name: Gillig
+  kind: offices
+  offices:
+  - place: Hayward, CA
+    kind: site
+    source: https://www.gillig.com/contact
+  - place: Loveland, CO
+    kind: office
+    source: https://www.gillig.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: gto-technologies
+  name: GTO Technologies
+  kind: offices
+  offices:
+  - place: Golden, CO
+    kind: office
+    source: https://gto-egs.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: koloma
+  name: Koloma
+  kind: offices
+  offices:
+  - place: Columbus, OH
+    kind: office
+    source: https://www.koloma.com/resources/careers/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: lightship
+  name: Lightship
+  kind: offices
+  offices:
+  - place: South San Francisco, CA
+    kind: office
+    source: https://lightshiprv.com/careers
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: living-ink-technologies
+  name: Living Ink Technologies
+  kind: hq
+  hq: Berthoud, CO
+  source: https://livingink.co/contact
+  reason: Its contact page lists a single location, in Berthoud, CO; the registry had Fort Collins.
+- id: longpath-technologies
+  name: LongPath Technologies
+  kind: offices
+  offices:
+  - place: Midland, TX
+    kind: office
+    source: https://www.longpathtech.com/about-us
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: marvel-fusion
+  name: Marvel Fusion
+  kind: offices
+  offices:
+  - place: Fort Collins, CO
+    kind: office
+    source: https://www.marvelfusion.com/careers
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: niocorp-developments
+  name: NioCorp Developments
+  kind: offices
+  offices:
+  - place: Elk Creek, NE
+    kind: site
+    source: https://www.sec.gov/Archives/edgar/data/1512228/000119312526402806/nb-20260630.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: outrider
+  name: Outrider
+  kind: hq
+  hq: Henderson, CO
+  source: https://www.outrider.ai/about/
+  reason: Its own pages give only Henderson, CO, where all its located job postings are; the registry had Golden.
+- id: peak-energy
+  name: Peak Energy
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: https://www.peakenergy.com/get-in-touch/careers
+  - place: San Francisco, CA
+    kind: office
+    source: https://www.peakenergy.com/get-in-touch/careers
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: sperra
+  name: Sperra
+  kind: hq
+  hq: Boulder, CO
+  source: https://sperra.com/about/
+  reason: 'Its about page: "Based in Boulder"; the registry had an uncertain California address.'
+- id: sperra
+  name: Sperra
+  kind: offices
+  offices:
+  - place: Los Angeles, CA
+    kind: plant
+    source: https://sperra.com/about/
+  - place: Rochester, NY
+    kind: plant
+    source: https://sperra.com/about/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: renegade-plastics
+  name: Renegade Plastics
+  kind: offices
+  offices:
+  - place: Green Bay, WI
+    kind: office
+    source: https://renegadeplastics.com/contact-us/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: sionic-energy
+  name: Sionic Energy
+  kind: offices
+  offices:
+  - place: Rochester, NY
+    kind: office
+    source: https://sionicenergy.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: skyhook-solar
+  name: Skyhook Solar
+  kind: offices
+  offices:
+  - place: Aspen, CO
+    kind: office
+    source: https://www.skyhooksolar.com/contact
+  - place: Woody Creek, CO
+    kind: lab
+    source: https://www.skyhooksolar.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: solid-power
+  name: Solid Power
+  kind: offices
+  offices:
+  - place: Thornton, CO
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/1844862/000110465926019435/sldp-20251231x10k.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: source-energy
+  name: Source Energy
+  kind: offices
+  offices:
+  - place: Niwot, CO
+    kind: plant
+    source: https://source.space/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: sphere-renewables
+  name: Sphere Renewables
+  kind: offices
+  offices:
+  - place: Fort Lupton, CO
+    kind: plant
+    source: https://sphere-renewables.com/facilities
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: travertine
+  name: Travertine
+  kind: offices
+  offices:
+  - place: Rochester, NY
+    kind: plant
+    source: https://travertinetech.com/about/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: usa-rare-earth
+  name: USA Rare Earth
+  kind: offices
+  offices:
+  - place: Wheat Ridge, CO
+    kind: lab
+    source: https://www.usare.com/operations/
+  - place: Sierra Blanca, TX
+    kind: site
+    source: https://careers.usare.com
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: vartega
+  name: Vartega
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: https://www.vartega.com
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: vestas
+  name: Vestas
+  kind: offices
+  offices:
+  - place: Portland, OR
+    kind: office
+    source: https://www.vestas.com/en/about/our-locations/sales-and-service
+  - place: Brighton, CO
+    kind: plant
+    source: https://www.vestas.com/en/about/our-locations/production
+  - place: Windsor, CO
+    kind: plant
+    source: https://www.vestas.com/en/about/our-locations/production
+  - place: Houston, TX
+    kind: office
+    source: https://us.vestas.com/en-us
+  - place: Boston, MA
+    kind: office
+    source: https://us.vestas.com/en-us
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: vieletech
+  name: Vieletech
+  kind: offices
+  offices:
+  - place: Woodland Park, CO
+    kind: office
+    source: https://www.vieletech.com/contactus
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: woodward
+  name: Woodward
+  kind: offices
+  offices:
+  - place: Loves Park, IL
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Niles, IL
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Zeeland, MI
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Santa Clarita, CA
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Deerfield Beach, FL
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Fort Lauderdale, FL
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Avon Lake, OH
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Windsor, CO
+    kind: plant
+    source: https://www.woodward.com/about/locations-and-certifications/
+  - place: Irvine, CA
+    kind: office
+    source: https://www.woodward.com/about/locations-and-certifications/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: albedo
+  name: Albedo
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: office
+    source: https://albedo.com/company
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: amp-robotics
+  name: AMP Robotics
+  kind: offices
+  offices:
+  - place: Portsmouth, VA
+    kind: plant
+    source: https://job-boards.greenhouse.io/ampsortation
+  - place: Commerce City, CO
+    kind: plant
+    source: https://job-boards.greenhouse.io/ampsortation
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: bae-systems-space-and-mission-systems-formerly-ball-aerospace
+  name: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
+  kind: offices
+  offices:
+  - place: Boulder, CO
+    kind: site
+    source: https://jobs.baesystems.com/global/en/colorado
+  - place: Westminster, CO
+    kind: site
+    source: https://jobs.baesystems.com/global/en/colorado
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: boom-supersonic
+  name: Boom Supersonic
+  kind: offices
+  offices:
+  - place: Greensboro, NC
+    kind: plant
+    source: https://boomsupersonic.com
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: climax-molybdenum-freeport-mcmoran
+  name: Climax Molybdenum (Freeport-McMoRan)
+  kind: offices
+  offices:
+  - place: Climax, CO
+    kind: site
+    source: https://www.climaxmolybdenum.com/operations/usa
+  - place: Empire, CO
+    kind: site
+    source: https://www.climaxmolybdenum.com/operations/usa
+  - place: Fort Madison, IA
+    kind: plant
+    source: https://www.climaxmolybdenum.com/operations/usa
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: gcc-energy
+  name: GCC Energy
+  kind: offices
+  offices:
+  - place: El Paso County, CO
+    kind: site
+    source: https://www.gcc.com/business-segment/energy/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: infleqtion-formerly-coldquanta
+  name: Infleqtion (formerly ColdQuanta)
+  kind: offices
+  offices:
+  - place: Boulder, CO
+    kind: plant
+    source: https://infleqtion.com/contact-us/
+  - place: Chicago, IL
+    kind: lab
+    source: https://infleqtion.com/about/
+  - place: Madison, WI
+    kind: office
+    source: https://infleqtion.com/about/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: karman
+  name: Karman+
+  kind: hq
+  hq: Broomfield, CO
+  source: https://www.karmanplus.com/about/
+  reason: 'Its about page: "We''re based in Broomfield, Colorado, where we design, build and test".'
+- id: leitner-poma-of-america
+  name: Leitner-Poma of America
+  kind: offices
+  offices:
+  - place: Stockbridge, VT
+    kind: office
+    source: https://www.leitner-poma.com/about
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: magswitch-technologies
+  name: Magswitch Technologies
+  kind: offices
+  offices:
+  - place: Wixom, MI
+    kind: office
+    source: https://www.magswitch.com/contact
+  - place: Longmont, CO
+    kind: site
+    source: https://www.magswitch.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: mesa-quantum-systems
+  name: Mesa Quantum Systems
+  kind: offices
+  offices:
+  - place: Boulder, CO
+    kind: office
+    source: https://mesaquantum.com/contact/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: peabody-twentymile-coal-co
+  name: Peabody (Twentymile Coal Co.)
+  kind: offices
+  offices:
+  - place: Gillette, WY
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Powder-River-Basin-Mining/North-Antelope-Rochelle-Mine
+  - place: Sullivan County, IN
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Illinois-Basin-Mining/Bear-Run-Mine
+  - place: Tuscaloosa County, AL
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Southeastern-Mining/Shoal-Creek-Mine
+  - place: Francisco, IN
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Illinois-Basin-Mining/Francisco-Mine
+  - place: Grants, NM
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Western-Mining/El-Segundo-Mine
+  - place: Lynnville, IN
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Illinois-Basin-Mining/Wild-Boar-Mine
+  - place: Coulterville, IL
+    kind: site
+    source: https://www.peabodyenergy.com/Operations/U-S-Mining/Illinois-Basin-Mining/Gateway-North-Mine
+  - place: St. Louis, MO
+    kind: office
+    source: https://www.peabodyenergy.com/Contact-Us
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: quantinuum
+  name: Quantinuum
+  kind: offices
+  offices:
+  - place: Brooklyn Park, MN
+    kind: office
+    source: https://www.quantinuum.com/about
+  - place: Albuquerque, NM
+    kind: office
+    source: https://www.quantinuum.com/about
+  - place: Arlington, VA
+    kind: office
+    source: https://www.quantinuum.com/about
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: scythe-robotics
+  name: Scythe Robotics
+  kind: hq
+  hq: Longmont, CO
+  source: https://www.scytherobotics.com/contact-us
+  reason: Its contact page gives a single address, in Longmont, CO; the registry had Boulder.
+- id: sierra-space
+  name: Sierra Space
+  kind: offices
+  offices:
+  - place: Centennial, CO
+    kind: plant
+    source: https://www.sierraspace.com/press-releases/sierra-space-reinforces-long-term-colorado-investment-expands-victory-works-facility/
+  - place: Madison, WI
+    kind: office
+    source: https://www.sierraspace.com/contact/
+  - place: Durham, NC
+    kind: office
+    source: https://www.sierraspace.com/contact/
+  - place: Broomfield, CO
+    kind: lab
+    source: https://www.sierraspace.com/press-releases/sierra-space-announces-opening-of-new-power-station-technology-center-in-colorado-as-defense-operations-grow/
+  - place: Arlington, VA
+    kind: office
+    source: https://www.sierraspace.com/contact/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: sodern-america
+  name: Sodern America
+  kind: offices
+  offices:
+  - place: Englewood, CO
+    kind: office
+    source: https://sodern-us.com/contact
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: ssr-mining
+  name: SSR Mining
+  kind: offices
+  offices:
+  - place: Valmy, NV
+    kind: site
+    source: https://www.ssrmining.com/operations/production/marigold/
+  - place: Victor, CO
+    kind: site
+    source: https://www.ssrmining.com/operations/production/cripple-creek-victor/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: thinkorbital
+  name: ThinkOrbital
+  kind: hq
+  hq: Boulder, CO
+  source: https://thinkorbital.com/contact/
+  reason: Its contact page gives a single address, in Boulder, CO; the registry had Lafayette.
+- id: trimble
+  name: Trimble
+  kind: offices
+  offices:
+  - place: Dayton, OH
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/864749/000086474926000015/trmb-20260102.htm
+  - place: Sunnyvale, CA
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/864749/000086474926000015/trmb-20260102.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: true-anomaly
+  name: True Anomaly
+  kind: offices
+  offices:
+  - place: Long Beach, CA
+    kind: plant
+    source: https://www.trueanomaly.space/careers
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.trueanomaly.space/careers
+  - place: Washington, DC
+    kind: office
+    source: https://www.trueanomaly.space/careers
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: united-launch-alliance
+  name: United Launch Alliance
+  kind: offices
+  offices:
+  - place: Decatur, AL
+    kind: plant
+    source: https://www.ulalaunch.com/about
+  - place: Cape Canaveral, FL
+    kind: site
+    source: https://www.ulalaunch.com/about
+  - place: Washington, DC
+    kind: office
+    source: https://www.ulalaunch.com/about
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: up-aerospace
+  name: UP Aerospace
+  kind: offices
+  offices:
+  - place: Spaceport America, NM
+    kind: site
+    source: https://www.upaerospace.com
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: ursa-major
+  name: Ursa Major
+  kind: offices
+  offices:
+  - place: Youngstown, OH
+    kind: plant
+    source: https://www.ursamajor.com
+  - place: Longmont, CO
+    kind: office
+    source: https://ursamajor.com/careers/
+  - place: Galeton, CO
+    kind: site
+    source: https://ursamajor.com/careers/
+  - place: Washington, DC
+    kind: office
+    source: https://ursamajor.com/careers/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: voyager-technologies
+  name: Voyager Technologies
+  kind: offices
+  offices:
+  - place: Washington, DC
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: western-uranium-and-vanadium
+  name: Western Uranium & Vanadium
+  kind: offices
+  offices:
+  - place: San Miguel County, CO
+    kind: site
+    source: https://western-uranium.com/projects/sunday-mine-complex/
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
+- id: york-space-systems
+  name: York Space Systems
+  kind: hq
+  hq: Greenwood Village, CO
+  source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  reason: Its FY2025 10-K (Item 2) gives its corporate headquarters as Greenwood Village, CO; Denver holds its production
+    facilities.
+- id: york-space-systems
+  name: York Space Systems
+  kind: offices
+  offices:
+  - place: Denver, CO
+    kind: plant
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  - place: Colorado Springs, CO
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  - place: Austin, TX
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  - place: Laurel, MD
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  - place: Washington, DC
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  - place: Traverse City, MI
+    kind: office
+    source: https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm
+  reason: 'Decision 28, step 4 (Colorado): its other US sites, from its own pages or SEC filing.'
