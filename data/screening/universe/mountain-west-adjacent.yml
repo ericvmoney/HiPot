@@ -1,0 +1,3964 @@
+# Reference list for the Mountain West beyond Colorado (adjacent categories): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: mountain-west-adjacent
+built: '2026-11-25'
+sources:
+- id: gpec-aero
+  name: Greater Phoenix Economic Council, aerospace and defense pages
+  url: https://www.gpec.org/industries/aerospace-and-defense/
+  note: also /industries-operations/industries-in-greater-phoenix/aerospace/ and .../autonomous-and-electric-vehicles/
+- id: biztucson-ad-2024
+  name: BizTucson, Aerospace & Defense Mega Region (2024-04-02)
+  url: https://biztucson.com/2-aerospace-defense-mega-region/
+- id: biztucson-ad-2025
+  name: BizTucson, Aerospace & Defense (2025-10-21)
+  url: https://biztucson.com/?p=18593
+- id: biztucson-space-2024
+  name: BizTucson, Space City of the Southwest (2024-04-02)
+  url: https://biztucson.com/4-space-city-of-the-southwest/
+- id: 47g-members
+  name: 47G (Utah aerospace and defense association, formerly UADA) member directory
+  url: https://www.47g.org/members
+  note: about 230 members read from the paginated list and sitemap.xml; profile pages read for unclear names
+- id: utah-goeo-ad
+  name: Utah Governor's Office of Economic Opportunity, aerospace and defense page
+  url: https://business.utah.gov/targeted-industries/aerospace-defense/
+- id: deseret-capitol-2026
+  name: Deseret News, Utah aerospace and defense showcase on Capitol Hill (2026-01-28)
+  url: https://www.deseret.com/utah/2026/01/28/aerospace-capitol-hill/
+- id: deseret-deeptech-2025
+  name: Deseret News opinion, Utah is leading in deep tech (2025-10-26)
+  url: https://www.deseret.com/opinion/2025/10/26/utah-leading-deep-technology/
+- id: asi-site
+  name: Autonomous Solutions Inc. about page (found by web search on Utah robotics)
+  url: https://asirobots.com/about/
+- id: nm-edd-releases
+  name: New Mexico Economic Development Department press releases (aerospace, space and defense)
+  url: https://edd.newmexico.gov/press-releases/
+  note: BlackVe, AV, Castelion, Jaguar Precision Machine, D2S releases; Mantis Space and Rocket Lab from release
+    titles in the project sitemap
+- id: nm-edd-nmnext
+  name: New Mexico EDD, NM Next partners
+  url: https://edd.newmexico.gov/nmnext-partners/
+- id: newspace-alliance
+  name: NewSpace Nexus (New Mexico), NewSpace Alliance member list
+  url: https://www.newspacenm.org/newspace-programs/newspace-alliance/
+  note: national membership; only companies known to be in New Mexico kept
+- id: newspace-ignitor
+  name: NewSpace Nexus, NewSpace Ignitor companies
+  url: https://www.newspacenexus.org/newspace-programs/newspace-ignitor/newspace-ignitor-companies/
+  note: 64 companies, most outside New Mexico or with no location given; only those stated as New Mexico kept
+- id: snc-site
+  name: Sierra Nevada Corporation home page (found by web search on Nevada aerospace)
+  url: https://www.sncorp.com/
+- id: droneamerica-site
+  name: Drone America about page (found by web search on Nevada drones)
+  url: https://droneamerica.com/about/
+- id: ua-techparks-clients
+  name: University of Arizona Tech Parks client pages
+  url: https://techparks.arizona.edu/wp-sitemap-posts-clients-1.xml
+  note: 82 clients listed in the sitemap; profile pages read for likely fits
+- id: inbusiness-space-2025
+  name: Greater Phoenix In Business Magazine, Arizona's Space Age (2025-04-30)
+  url: https://inbusinessphx.com/technology-innovation/arizonas-space-age
+- id: chandler-semi-brochure
+  name: City of Chandler Economic Development, Semiconductor and Electronics MFG brochure (Aug 2026)
+  url: https://www.chandleraz.gov/sites/default/files/departments/economic-development/City-of-Chandler-Semiconductor-and-Electronics-MFG-Brochure-August-2026.pdf
+- id: chandler-advmfg
+  name: City of Chandler Economic Development, Advanced Manufacturing page
+  url: https://www.chandleraz.gov/business/economic-development/key-industries-and-employers/advanced-manufacturing
+- id: gpec-semi
+  name: GPEC semiconductor industry and ecosystem pages
+  url: https://www.gpec.org/industries-operations/industries-in-greater-phoenix/semiconductors/
+  note: also /ecosystem-semiconductor/ and /semicon/
+- id: gpec-semi-2020
+  name: GPEC Greater Phoenix Semiconductor Industry Ecosystem (July 2020 PDF)
+  url: https://www.gpec.org/wp-content/uploads/2020/07/Greater-Phoenix-Semiconductor-Industry-Ecosystem.pdf
+  note: supplier logo page is images only
+- id: gpec-semi-2025
+  name: GPEC Industry Series Report, Semiconductors (2025 PDF)
+  url: https://www.gpec.org/wp-content/uploads/Industry-Series-Reports-Semiconductors.pdf
+  note: Supplier Spotlight sidebar
+- id: aztc-fab-suppliers
+  name: 'Arizona Technology Council, ''Echoes of the Boom: Arizona''''s fab explosion brings suppliers in tow'''
+  url: https://www.aztechcouncil.org/echoes-of-the-boom-arizonas-fab-explosion-brings-suppliers-in-tow/
+- id: aztc-semi
+  name: Arizona Technology Council member directory, Semiconductors category
+  url: https://tech.aztechcouncil.org/list/category/semiconductors-36
+  note: names and addresses only
+- id: aztc-optics
+  name: Arizona Technology Council member directory, Optics category
+  url: https://tech.aztechcouncil.org/list/category/optics-98
+  note: 103 listings, names and addresses only
+- id: aztc-mfg
+  name: Arizona Technology Council member directory, Manufacturing category
+  url: https://tech.aztechcouncil.org/list/category/manufacturing-44
+  note: 62 listings, names and addresses only
+- id: aztc-eng
+  name: Arizona Technology Council member directory, Engineering Design and Prototyping category
+  url: https://tech.aztechcouncil.org/list/category/engineering-design-and-prototyping-services-37
+- id: aztc-optics-valley
+  name: Arizona Technology Council, Optics Valley page
+  url: https://www.aztechcouncil.org/optics-valley-arizona/
+  note: committee members' companies
+- id: mesa-semi
+  name: Select Mesa (City of Mesa Economic Development), Semiconductors page
+  url: https://selectmesa.com/industries-operations/semiconductors/
+  note: names only
+- id: mesa-advmfg
+  name: Select Mesa, Advanced Manufacturing page
+  url: https://selectmesa.com/industries-operations/advanced-manufacturing/
+  note: names by sector only
+- id: chamber-soaz
+  name: The Chamber of Southern Arizona (formerly Sun Corridor Inc.), Top Employers by Industry
+  url: https://thechambersoaz.com/top-employers-by-industry/
+  note: suncorridorinc.com redirects here; mostly aerospace, mining and biotech
+- id: ua-tla-portfolio
+  name: University of Arizona Tech Launch Arizona startup portfolio
+  url: https://techlaunch.arizona.edu/startups/startup-portfolio
+  note: 169 startups; locations not shown
+- id: ua-tla-news
+  name: Tech Launch Arizona news, 'Startup Fringe Metrology gains momentum'
+  url: https://techlaunch.arizona.edu/news/startup-fringe-metrology-gains-momentum
+- id: nm-edd-jtip
+  name: New Mexico EDD Job Training Incentive Program award releases (2025-2026)
+  url: https://edd.newmexico.gov/press-releases/12-million-approved-to-support-more-than-440-jobs-this-quarter/
+  note: also /state-supports-510-jobs-.../, /state-approves-1-7m-in-training-funds-for-67-jobs/, /state-job-training-program-poised-to-support-up-to-252-jobs/,
+    /state-job-training-incentive-program-supports-46-high-wage-jobs-for-november/
+- id: nv-goed-abatements
+  name: Nevada GOED abated-company press releases (2022-2026)
+  url: https://goed.nv.gov/newsroom/four-abated-companies-to-invest-341-million-and-generate-84-million-in-new-tax-revenue-in-nevada
+  note: seven releases read (Dec 2022, Feb 2025, Aug 2025, Nov 2025, Feb 2026, May 2026, Aug 2026)
+- id: utah-nanofab
+  name: University of Utah Nanofab, MEMS, nano, semiconductor and microsensor companies in Utah
+  url: https://www.nanofab.utah.edu/?p=1028
+  note: undated and partly out of date
+- id: ti-lehi
+  name: Texas Instruments, Lehi Utah 300mm wafer fabs page
+  url: https://www.ti.com/about-ti/company/ti-at-a-glance/manufacturing/lehi.html
+- id: azmining-members
+  name: Arizona Mining Association members and benefits page (mining, consultant and supplier members)
+  url: https://azmining.org/members-amp-benefits/
+  note: robots.txt allows all; 20 mining-company members, 29 consultants (all skipped), 158 suppliers (mostly contractors,
+    dealers, distributors; equipment makers with a regional site kept)
+- id: datu-nm-methane-2024
+  name: EDF / Datu Research, New Mexico's Methane Mitigation Industry (2024)
+  url: https://library.edf.org/AssetLink/gea52m2fky65i5o31h72246shoj2860k.pdf
+  note: robots.txt allows /AssetLink/; manufacturing and service firm tables
+- id: datu-us-methane-2025
+  name: 'EDF / Datu Research, U.S. Methane Mitigation Industry: Growing Strong (2025)'
+  url: https://library.edf.org/AssetLink/630bm3846d50uw5yn8hxhoc1ceu1xe3t.pdf
+  note: national firm tables filtered to firms with AZ, NV, UT or NM locations
+- id: autos-alliance-facts
+  name: Alliance for Automotive Innovation state facts (Utah, Arizona, Nevada, New Mexico)
+  url: https://theautos.org/resources/insights/ut
+  note: robots.txt allows all; also /az, /nv, /nm. Proving grounds and offices of large automakers skipped
+- id: search-auto-plants
+  name: 'Web search: auto parts plants opened in AZ/NV/UT/NM 2024-2025 (Plant Services, FreightWaves, Manufacturing
+    Dive)'
+  url: https://www.manufacturingdive.com/news/magna-to-build-auto-parts-facility-in-mesa-arizona-q2-results/723974/
+  note: search results only; articles not fetched
+- id: nevada-independent-lithium
+  name: The Nevada Independent, Even as lithium prices drop, industry expansion in Nevada still underway
+  url: https://thenevadaindependent.com/article/even-as-lithium-prices-drop-industry-expansion-in-nevada-still-underway
+  note: robots.txt allows /article/ (crawl-delay 120, one fetch only)
+- id: search-nv-gold
+  name: 'Web search: Nevada gold mines and development projects 2025 (NV Division of Minerals, BLM announcements)'
+  url: https://www.blm.gov/announcement/blm-approves-nevada-gold-and-silver-mine-support-american-mineral-production
+  note: search results only
+- id: search-az-copper
+  name: 'Web search: Arizona copper projects 2025 (Hudbay, Ivanhoe Electric, Arizona Sonoran, Gunnison, Florence,
+    Resolution, New World)'
+  url: https://hudbayminerals.com/united-states/default.aspx
+  note: search results only
+- id: search-nm-mining
+  name: 'Web search: New Mexico mining companies 2025 (BLM New Mexico locatable minerals, NM legislature uranium
+    handout, NM Tech minerals pages)'
+  url: https://blm.gov/programs/energy-and-minerals/mining-and-minerals/about/new-mexico/locatable-minerals
+  note: search results only
+- id: search-nm-oilgas-equipment
+  name: 'Web search: New Mexico oil and gas equipment manufacturers (GlobalSpec, Rigzone, BBB listings)'
+  url: https://www.globalspec.com/local/1594/C_US/NM
+  note: search results only
+- id: search-methane-sensors
+  name: 'Web search: methane monitoring hardware makers in AZ/NV/UT/NM cities'
+  url: https://cfpub.epa.gov/ncer_abstracts/INDEX.cfm/fuseaction/display.abstractDetail/abstract_id/11332
+  note: search results only; the cbinsights.com result was not used (blocked site)
+- id: ksl-utah-mining
+  name: KSL, Mining is big business in Utah
+  url: https://www.ksl.com/article/51357335/mining-is-big-business-in-utah--to-the-tune-of-billions-of-dollars-per-year
+  note: robots.txt allows /article/
+- id: usu-utah-coal
+  name: Utah State University ILWA 2024 metrics, critical minerals and active mines
+  url: https://www.usu.edu/ilwa/reports/2024/metrics/land/l2-mining-operations
+  note: names 10 active coal mines but not operators; operators added from prior knowledge
+- id: prior-knowledge
+  name: Harvester's prior knowledge (not confirmed in a fetched page this pass)
+  url: null
+  note: used where the state mine lists were unreadable PDFs over the fetch size limit
+companies:
+- name: 3D Glass Solutions
+  website: https://www.3dgsinc.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: 3d-glass-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: 3dgsinc
+  open_roles: 20
+- name: 4D Technology
+  website: https://www.4dtechnology.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-optics-valley
+  registry_id: null
+  decision: duplicate
+  reason: Part of Onto Innovation, already in the registry (onto-innovation).
+  ats: null
+  open_roles: null
+- name: A&P Material Supply
+  website: null
+  hq: Chandler, AZ
+  sources:
+  - aztc-semi
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (PCB design, assembly and repair), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Accu-Tech
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Advanced Circuits
+  website: https://www.4pcb.com
+  hq: Aurora, CO
+  sources:
+  - chandler-semi-brochure
+  registry_id: null
+  decision: null
+  reason: Unified with APCT under the AdvancedPCB name in 2024 (owner not named); which company to list is not settled.
+  ats:
+    type: paylocity
+    token: a783427f-e86b-43c3-8aae-b6ff52ae5a11
+  open_roles: null
+- name: Aerospace Aluminum Processing
+  website: null
+  hq: Salt Lake City area, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: AeroVironment (AV)
+  website: https://www.avinc.com
+  hq: Arlington, VA
+  sources:
+  - nm-edd-releases
+  - nm-edd-nmnext
+  registry_id: aerovironment
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: avav.wd1.myworkdayjobs.com/AVAV
+  open_roles: null
+- name: AGM Container Controls
+  website: https://www.agmcontainer.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: agm-container-controls
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 01b28c8c-2c16-43e4-9658-3298d3077adf
+  open_roles: null
+- name: Air2O Innovative Climatic Technologies
+  website: https://www.air2o.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: air2o-innovative-climatic-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Airobotics
+  website: https://www.airoboticsdrones.com
+  hq: not confirmed
+  sources:
+  - gpec-aero
+  registry_id: null
+  decision: duplicate
+  reason: Part of Ondas Autonomous Systems, already in the registry (ondas-autonomous-systems-american-robotics).
+  ats: null
+  open_roles: null
+- name: Airy Optics
+  website: https://www.airyoptics.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - ua-tla-portfolio
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Optical design consulting focused on polarization problems, plus testing and
+    production engineering (per Arizona Technology Council listing).'
+  ats: null
+  open_roles: null
+- name: Albany Engineered Composites
+  website: https://www.albint.com
+  hq: Rochester, NH
+  sources:
+  - 47g-members
+  registry_id: albany-engineered-composites
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Albemarle (Silver Peak)
+  website: https://www.albemarle.com
+  hq: Charlotte, NC
+  sources:
+  - nevada-independent-lithium
+  registry_id: albemarle
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: albemarle
+  open_roles: null
+- name: Alphacore
+  website: https://www.alphacoreinc.com
+  hq: Tempe, AZ
+  sources:
+  - aztc-semi
+  registry_id: alphacore
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Alton Coal Development
+  website: null
+  hq: Kane County, UT
+  sources:
+  - usu-utah-coal
+  registry_id: alton-coal-development
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: American AVK
+  website: https://americanavk.com
+  hq: Minden, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: american-avk
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: American Battery Technology Company
+  website: https://americanbatterytechnology.com/
+  hq: Reno, NV
+  sources:
+  - prior-knowledge
+  registry_id: american-battery-technology-company
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: American Lithium
+  website: https://www.americanlithiumenergy.com/
+  hq: Vista, CA
+  sources:
+  - prior-knowledge
+  registry_id: american-lithium-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: American Pacific Corporation (AMPAC)
+  website: https://www.apcch.com
+  hq: Cedar City, UT
+  sources:
+  - 47g-members
+  registry_id: american-pacific-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Amerityre
+  website: https://www.amerityre.com
+  hq: Boulder City, NV
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: Deregistered from the SEC in October 2022; its site could not be read, so status is unknown.
+  ats: null
+  open_roles: null
+- name: Amkor Technology
+  website: https://amkor.com
+  hq: Tempe, AZ
+  sources:
+  - gpec-semi
+  - gpec-semi-2020
+  registry_id: amkor-technology
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Amperesand
+  website: https://amperesand.io/
+  hq: Singapore
+  sources:
+  - nv-goed-abatements
+  registry_id: amperesand
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: amperesand
+  open_roles: null
+- name: Anfield Energy
+  website: https://anfieldenergy.com
+  hq: Burnaby, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: anfield-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: AngloGold Ashanti North America
+  website: https://www.anglogoldashanti.com
+  hq: Greenwood Village, CO
+  sources:
+  - search-nv-gold
+  registry_id: anglogold-ashanti-north-america
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Anson Resources
+  website: https://www.ansonresources.com
+  hq: Brisbane, QLD, Australia
+  sources:
+  - prior-knowledge
+  registry_id: anson-resources
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: APG (Automation Products Group)
+  website: https://www.apgsensors.com
+  hq: Logan, UT
+  sources:
+  - utah-nanofab
+  registry_id: automation-products-group
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: '4640377'
+  open_roles: null
+- name: Applied Energetics
+  website: https://appliedenergetics.com
+  hq: Tucson, AZ
+  sources:
+  - ua-techparks-clients
+  - aztc-optics
+  registry_id: applied-energetics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Applied LNG
+  website: https://www.appliedlng.com
+  hq: Westlake Village, CA
+  sources:
+  - azmining-members
+  registry_id: applied-lng
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Applied Materials
+  website: https://www.appliedmaterials.com
+  hq: Santa Clara, CA
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - gpec-semi-2025
+  - aztc-fab-suppliers
+  registry_id: applied-materials
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Applied Technology Associates (ATA)
+  website: https://www.ata-plus.com
+  hq: Albuquerque, NM
+  sources:
+  - newspace-alliance
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Apre Instruments
+  website: https://www.apreinstruments.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: apre-instruments
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Argo Blue Precision
+  website: https://argoblueprecision.com
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Arizona Metals Corp
+  website: https://www.arizonametalscorp.com
+  hq: Toronto, ON
+  sources:
+  - azmining-members
+  registry_id: arizona-metals-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Arizona Optical Metrology (AOM)
+  website: https://aom.us
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-optics-valley
+  registry_id: arizona-optical-metrology
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Arizona Sonoran Copper Company
+  website: https://arizonasonoran.com
+  hq: Toronto, ON
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: null
+  decision: duplicate
+  reason: Bought by Hudbay Minerals on 2026-06-24 (Hudbay's release); Cactus is now a Hudbay project, and Hudbay
+    is listed separately.
+  ats: null
+  open_roles: null
+- name: Arizona Thin Films
+  website: https://arizonathinfilms.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: arizona-thin-films
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ARK Electronics
+  website: https://arkelectronics.com
+  hq: Murray, UT
+  sources:
+  - 47g-members
+  registry_id: ark-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ASARCO (Grupo Mexico)
+  website: https://www.asarco.com
+  hq: Tucson, AZ
+  sources:
+  - azmining-members
+  registry_id: null
+  decision: null
+  reason: asarco.com answered 403; HQ and ownership are from the harvest only.
+  ats: null
+  open_roles: null
+- name: ASM America
+  website: https://www.asm.com
+  hq: Almere, Netherlands
+  sources:
+  - gpec-semi
+  - gpec-semi-2020
+  - gpec-semi-2025
+  - aztc-semi
+  - aztc-optics
+  registry_id: asm-america
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: greenhouse
+    token: asm
+  open_roles: 540
+- name: ASML
+  website: https://www.asml.com
+  hq: Veldhoven, Netherlands
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - aztc-fab-suppliers
+  registry_id: asml
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Atolla Tech (Kytyra)
+  website: https://kytyra.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: atolla-tech
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Auer Precision
+  website: https://www.auerprecision.com
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining and die cutting), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Autoliv
+  website: https://www.autoliv.com
+  hq: Stockholm, Sweden
+  sources:
+  - autos-alliance-facts
+  registry_id: autoliv
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Automated Wellhead Compression
+  website: https://awccompressors.com
+  hq: Farmington, NM
+  sources:
+  - search-nm-oilgas-equipment
+  registry_id: automated-wellhead-compression
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Autonomous Solutions, Inc. (ASI)
+  website: https://asirobots.com
+  hq: Mendon, UT
+  sources:
+  - asi-site
+  registry_id: autonomous-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: '4664438'
+  open_roles: null
+- name: Axon Enterprise
+  website: https://www.axon.com
+  hq: Scottsdale, AZ
+  sources:
+  - aztc-mfg
+  registry_id: axon-enterprise
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: greenhouse
+    token: axon
+  open_roles: 458
+- name: AZ Industrial Lasers
+  website: https://azindustriallasers.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: az-industrial-lasers
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AZ Space Technologies
+  website: null
+  hq: Gilbert, AZ
+  sources:
+  - gpec-aero
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Bandelier Technologies
+  website: https://bandeliertech.com
+  hq: Santa Fe, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: bandelier-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: BC Automation
+  website: https://bcautomation.io
+  hq: Tucson, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Industrial automation engineering: modernising PLC, DCS and SCADA systems and
+    managed services, plus its own manufacturing-intelligence software and A'
+  ats: null
+  open_roles: null
+- name: Benchmark Electronics
+  website: https://www.bench.com
+  hq: Tempe, AZ
+  sources:
+  - gpec-semi
+  - gpec-semi-2020
+  - aztc-optics
+  - aztc-mfg
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (electronics manufacturing services), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: BF&S
+  website: https://bfsmanufacturing.org
+  hq: Douglas, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract manufacturing and Mexico shelter services), not a maker of its
+    own products.'
+  ats: null
+  open_roles: null
+- name: BioFire Defense
+  website: https://www.biofiredefense.com
+  hq: Salt Lake City, UT
+  sources:
+  - 47g-members
+  registry_id: biofire-defense
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Bitdeer Industrial
+  website: https://www.bitdeer.com
+  hq: Singapore
+  sources:
+  - nv-goed-abatements
+  registry_id: bitdeer-industrial
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: breezy
+    token: bitdeer
+  open_roles: 125
+- name: Blackrock Silver
+  website: https://blackrocksilver.com
+  hq: Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: blackrock-silver
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: BlackVe
+  website: https://www.blackve.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-releases
+  registry_id: blackve
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Boart Longyear
+  website: https://www.boartlongyear.com
+  hq: Salt Lake City, UT
+  sources:
+  - azmining-members
+  registry_id: boart-longyear
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Boeing
+  website: https://www.boeing.com
+  hq: Arlington, VA
+  sources:
+  - 47g-members
+  - gpec-aero
+  - utah-goeo-ad
+  - deseret-capitol-2026
+  - inbusiness-space-2025
+  registry_id: boeing
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: boeing
+  open_roles: null
+- name: Borealis Mining
+  website: null
+  hq: Borealis mine, Hawthorne, NV
+  sources:
+  - search-nv-gold
+  registry_id: borealis-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Brewer Science
+  website: https://www.brewerscience.com
+  hq: Rolla, MO
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  registry_id: brewer-science
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: C&J Equipment Manufacturing
+  website: https://cjemc.com
+  hq: Bloomfield, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: candj-equipment-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cactus Materials
+  website: https://www.cactusmaterials.com
+  hq: Tempe, AZ
+  sources:
+  - aztc-semi
+  - aztc-optics
+  registry_id: cactus-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Caid Industries
+  website: https://samueladvancedfabrication.com
+  hq: Tucson, AZ
+  sources:
+  - chamber-soaz
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (custom fabrication and machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Caltrode
+  website: https://caltrode.com
+  hq: Singapore
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Capstone Copper
+  website: https://capstonecopper.com
+  hq: Vancouver, BC
+  sources:
+  - azmining-members
+  registry_id: capstone-copper
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Carson Manufacturing
+  website: null
+  hq: Las Vegas, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: null
+  decision: null
+  reason: Product only 'precision metal parts'; may be a contract machining shop.
+  ats: null
+  open_roles: null
+- name: Castelion
+  website: https://www.castelion.com
+  hq: Torrance, CA
+  sources:
+  - nm-edd-releases
+  registry_id: castelion
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: castelioncorporation
+  open_roles: null
+- name: Caterpillar (Tucson mining division)
+  website: https://www.caterpillar.com
+  hq: Irving, TX
+  sources:
+  - prior-knowledge
+  registry_id: caterpillar
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: cat
+  open_roles: null
+- name: Century Lithium
+  website: https://www.centurylithium.com/
+  hq: Vancouver, BC
+  sources:
+  - prior-knowledge
+  registry_id: century-lithium-formerly-cypress-development
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Cheshir Industries
+  website: null
+  hq: not confirmed
+  sources:
+  - newspace-ignitor
+  - newspace-alliance
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Cica-Huntek Chemical Technology
+  website: null
+  hq: Taiwan
+  sources:
+  - aztc-fab-suppliers
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Cirque
+  website: https://www.cirque.com
+  hq: Sandy, UT
+  sources:
+  - utah-nanofab
+  registry_id: cirque
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cirrus Logic
+  website: https://www.cirrus.com
+  hq: Austin, TX
+  sources:
+  - chandler-semi-brochure
+  - gpec-semi-2020
+  registry_id: cirrus-logic
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: greenhouse
+    token: cirruslogic
+  open_roles: 14
+- name: CMLaser Technologies
+  website: https://cmlasertech.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: cmlaser-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Coeur Mining
+  website: https://www.coeur.com
+  hq: Chicago, IL
+  sources:
+  - prior-knowledge
+  registry_id: coeur-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Coherent Light Science
+  website: null
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Compass Minerals
+  website: https://www.compassminerals.com
+  hq: Overland Park, KS
+  sources:
+  - prior-knowledge
+  registry_id: compass-minerals
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Comtech Telecommunications
+  website: https://www.comtech.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-advmfg
+  registry_id: comtech-telecommunications
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 09a14fa2-30e8-49e6-80ed-82a5812bd326
+  open_roles: null
+- name: Concept2Scale
+  website: https://concept2scale.org
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Consulting on taking early-stage products to manufacturable scale: strategy,
+    prototyping, supplier sourcing, manufacturing readiness and DFM, and tech'
+  ats: null
+  open_roles: null
+- name: Control Vision
+  website: https://controlvisioninc.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: control-vision
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Copperhead Aeronautics
+  website: https://www.copperheadaero.com
+  hq: Tucson, AZ
+  sources:
+  - ua-techparks-clients
+  registry_id: null
+  decision: null
+  reason: Its own site names no product; status unknown.
+  ats: null
+  open_roles: null
+- name: Critical Infrastructure Technologies
+  website: https://cii-international.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Venture capital and private equity firm (Critical Infrastructure Investments,
+    Inc.) setting up US bases for allied-country tech companies and critical'
+  ats: null
+  open_roles: null
+- name: Crusader Armory Defense
+  website: https://crusaderarmorydefense.com
+  hq: Utah
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: CThru Lasers
+  website: null
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: DeUVe Photonics
+  website: https://www.deuvephotonics.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: deuve-photonics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Dicaperl Minerals
+  website: https://www.dicaperl.com
+  hq: Socorro, NM
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Discovery 2 Scale (D2S)
+  website: null
+  hq: Nambe Pueblo, NM
+  sources:
+  - nm-edd-releases
+  - nm-edd-jtip
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: DivInd Tech
+  website: https://divindtech.com
+  hq: Gilbert, AZ
+  sources:
+  - aztc-mfg
+  registry_id: divind-tech
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Doppler Systems
+  website: https://dopsys.com
+  hq: Tucson, AZ
+  sources:
+  - ua-techparks-clients
+  registry_id: doppler-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Drone America
+  website: https://droneamerica.com
+  hq: Reno, NV
+  sources:
+  - droneamerica-site
+  registry_id: drone-america
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: DSM Arizona
+  website: https://dynamicsourcemfg.com
+  hq: Calgary, AB, Canada
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract electronics manufacturing), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Durango Machining Innovations (DMI)
+  website: null
+  hq: Colorado
+  sources:
+  - nm-edd-releases
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Dynamic Manufacturing and Engineering
+  website: https://dmeaz.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Dyno Nobel
+  website: https://www.dynonobel.com
+  hq: Salt Lake City, UT
+  sources:
+  - azmining-members
+  registry_id: dyno-nobel
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: E3 Displays
+  website: https://www.e3displays.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: e3-displays
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Edwards Vacuum
+  website: https://www.edwardsvacuum.com
+  hq: Burgess Hill, UK
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - aztc-semi
+  - aztc-mfg
+  registry_id: edwards-vacuum
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ElectraFly
+  website: https://www.electrafly.com
+  hq: Utah
+  sources:
+  - 47g-members
+  - deseret-capitol-2026
+  registry_id: electrafly
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Elio Motors
+  website: https://www.eliomotors.com
+  hq: Arizona
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: Its site answered 403; status of the vehicle programme not established.
+  ats: null
+  open_roles: null
+- name: EMD Electronics
+  website: https://www.emd-electronics.com
+  hq: Darmstadt, Germany
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - gpec-semi
+  registry_id: emd-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Emisha Innovations
+  website: null
+  hq: Las Vegas, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Endurance Lift Systems
+  website: https://www.endurancelift.com
+  hq: Farmington, Artesia and Hobbs, NM
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: null
+  decision: null
+  reason: HQ and plants not stated; may be mainly service centres.
+  ats:
+    type: paylocity
+    token: 6a7c9aaf-d68f-4f4b-bd6c-9ec2d5c9d7fc
+  open_roles: null
+- name: Energy Fuels
+  website: https://www.energyfuels.com
+  hq: Lakewood, CO
+  sources:
+  - azmining-members
+  - search-nm-mining
+  registry_id: energy-fuels
+  decision: registry
+  reason: null
+  ats:
+    type: adp
+    token: e715f1d4-503d-480f-8910-9c8d566a74ed
+  open_roles: null
+- name: Engineered Concepts
+  website: https://www.engineeredconcepts.com
+  hq: Farmington, NM
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: engineered-concepts
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Entrepix
+  website: https://www.entrepix.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-semi
+  - aztc-optics
+  - gpec-semi-2020
+  registry_id: entrepix
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: EP Minerals
+  website: https://www.epminerals.com
+  hq: Reno, NV
+  sources:
+  - prior-knowledge
+  registry_id: ep-minerals
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Everspin Technologies
+  website: https://www.everspin.com
+  hq: Chandler, AZ
+  sources:
+  - inbusiness-space-2025
+  - chandler-advmfg
+  - gpec-semi-2020
+  registry_id: everspin-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 4216857b-b67f-4b35-bea7-b30f194f5496
+  open_roles: null
+- name: Exentec
+  website: https://exentec.net
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (cleanroom facility engineering and installation), not a maker of its own
+    products.'
+  ats: null
+  open_roles: null
+- name: Faraday Copper
+  website: https://faradaycopper.com
+  hq: Vancouver, BC
+  sources:
+  - azmining-members
+  registry_id: faraday-copper
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: c4357f4d-68f5-484d-8395-59e9f7670869
+  open_roles: null
+- name: Fiore Industries
+  website: https://www.fioreindustries.com
+  hq: Albuquerque, NM
+  sources:
+  - newspace-alliance
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (engineering and EMI/EMC test services), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Flexpoint Sensor Systems
+  website: https://www.flexpoint.com
+  hq: West Jordan, UT
+  sources:
+  - utah-nanofab
+  registry_id: flexpoint-sensor-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FlipChip International
+  website: https://www.flipchip.com
+  hq: Phoenix, AZ
+  sources:
+  - gpec-semi-2020
+  registry_id: null
+  decision: null
+  reason: Bought by Tianshui Huatian in 2015, flipchip.com answered 403, and no recent news was found; whether it
+    still operates is not established.
+  ats: null
+  open_roles: null
+- name: Flogistix
+  website: https://www.flogistix.com
+  hq: Oklahoma City, OK
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: null
+  decision: duplicate
+  reason: Now a brand of Flowco Holdings (flogistix.com redirects there); Flowco is in this list.
+  ats:
+    type: paycom
+    token: A3C28DBDE153F37AE36EE874CCA58355
+  open_roles: null
+- name: Florence Copper (Taseko Mines)
+  website: https://florencecopper.com
+  hq: Florence, AZ
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: florence-copper
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: jobvite
+    token: tasekomines
+  open_roles: null
+- name: Fortem Technologies
+  website: https://fortemtech.com
+  hq: Lindon, UT
+  sources:
+  - 47g-members
+  - deseret-capitol-2026
+  registry_id: fortem-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: fa9b835a-8112-420d-9c09-631d7b67b31c
+  open_roles: null
+- name: Fortitude Gold
+  website: https://www.fortitudegold.com
+  hq: Colorado Springs, CO
+  sources:
+  - prior-knowledge
+  registry_id: fortitude-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FreeFall Aerospace
+  website: https://www.freefallaero.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-ad-2024
+  - biztucson-space-2024
+  - ua-tla-portfolio
+  registry_id: freefall-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Freeport-McMoRan
+  website: https://www.fcx.com
+  hq: Phoenix, AZ
+  sources:
+  - azmining-members
+  - search-az-copper
+  - search-nm-mining
+  registry_id: freeport-mcmoran
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Fringe Metrology
+  website: https://www.fringemetrology.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - ua-tla-portfolio
+  - ua-tla-news
+  registry_id: fringe-metrology
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Frontier Manufacturing Solutions
+  website: https://frontiermfg.net
+  hq: Tucson, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract manufacturing), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: FrostByte Defense Technologies
+  website: https://frostbytedefense.com
+  hq: Salt Lake City, UT
+  sources:
+  - 47g-members
+  registry_id: frostbyte-defense-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FUJIFILM Electronic Materials
+  website: https://www.fujifilm.com
+  hq: Tokyo, Japan
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: fujifilm-electronic-materials
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Future Form Manufacturing
+  website: https://futureform.com
+  hq: Sparks, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: future-form-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GEOST
+  website: https://www.geost.com
+  hq: Tucson, AZ
+  sources:
+  - ua-techparks-clients
+  registry_id: null
+  decision: duplicate
+  reason: Part of Rocket Lab since August 2025; Rocket Lab is in the registry (rocket-lab).
+  ats: null
+  open_roles: null
+- name: Getchell Gold
+  website: https://getchellgold.com
+  hq: Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: getchell-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Global Superabrasives
+  website: https://globalsuperabrasives.com
+  hq: Tempe, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: global-superabrasives
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Goodman Technologies
+  website: https://goodmantechnologies.com
+  hq: Largo, FL
+  sources:
+  - newspace-ignitor
+  registry_id: goodman-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: goodman
+  open_roles: 37
+- name: Growvera
+  website: https://growvera.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: growvera
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GTS
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Gunnison Copper
+  website: https://gunnisoncopper.com
+  hq: Phoenix, AZ
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: gunnison-copper
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hadrian
+  website: https://www.hadrian.co
+  hq: Torrance, CA
+  sources:
+  - mesa-advmfg
+  registry_id: hadrian
+  decision: registry
+  reason: null
+  ats:
+    type: ashby
+    token: hadrian-automation
+  open_roles: null
+- name: Headwater Gold
+  website: https://headwatergold.com
+  hq: Reno, NV
+  sources:
+  - search-nv-gold
+  registry_id: headwater-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hexagon Mining
+  website: https://hexagon.com
+  hq: Stockholm, Sweden
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: mainly mine planning and fleet software; part of Hexagon AB (Stockholm).'
+  ats: null
+  open_roles: null
+- name: Hexcel
+  website: https://www.hexcel.com
+  hq: Stamford, CT
+  sources:
+  - 47g-members
+  - deseret-deeptech-2025
+  registry_id: hexcel
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: workday
+    token: hexcel.wd5.myworkdayjobs.com/HexcelCareers
+  open_roles: null
+- name: HHI Corporation
+  website: https://hhicorp.com
+  hq: Ogden, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (construction contracting and steel fabrication), not a maker of its own
+    products.'
+  ats: null
+  open_roles: null
+- name: Honeywell Aerospace
+  website: https://aerospace.honeywell.com
+  hq: Phoenix, AZ
+  sources:
+  - gpec-aero
+  - inbusiness-space-2025
+  registry_id: honeywell-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hota Industrial Manufacturing
+  website: https://www.hota.com.tw
+  hq: Taiwan
+  sources:
+  - search-auto-plants
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Hudbay Minerals
+  website: https://hudbayminerals.com
+  hq: Toronto, ON
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: hudbay-minerals
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 75035fc6-bd6d-4aae-bbc2-5ec6ab98eb64
+  open_roles: null
+- name: Hycroft Mining
+  website: https://hycroftmining.com
+  hq: Winnemucca, NV
+  sources:
+  - prior-knowledge
+  registry_id: hycroft-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hypercomp Engineering
+  website: https://www.hypercompeng.com
+  hq: Brigham City, UT
+  sources:
+  - 47g-members
+  registry_id: hypercomp-engineering
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hypercraft
+  website: https://www.hypercraft.com
+  hq: Provo, UT
+  sources:
+  - 47g-members
+  registry_id: hypercraft
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hyperion Technologies
+  website: https://hyperiontech.us
+  hq: Phoenix, AZ
+  sources:
+  - aztc-semi
+  - aztc-optics
+  registry_id: hyperion-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: i-80 Gold
+  website: https://www.i80gold.com
+  hq: Reno, NV
+  sources:
+  - search-nv-gold
+  registry_id: i-80-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: I-Pulse
+  website: https://ipulse-group.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: i-pulse
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: IBM (Tucson)
+  website: https://www.ibm.com
+  hq: Armonk, NY
+  sources:
+  - aztc-optics
+  registry_id: ibm
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: IDEAS-TEK
+  website: https://ideas-tek.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: ideas-tek
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ideum
+  website: https://ideum.com
+  hq: Corrales, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: ideum
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: IMSAR
+  website: https://www.imsar.com
+  hq: Utah Valley, UT
+  sources:
+  - 47g-members
+  registry_id: imsar
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Infineon Technologies
+  website: https://www.infineon.com
+  hq: Neubiberg, Germany
+  sources:
+  - gpec-semi-2020
+  - mesa-advmfg
+  registry_id: infineon-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Inflextech
+  website: https://inflextech.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-semi
+  registry_id: inflextech
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Inovar
+  website: null
+  hq: North Logan, UT
+  sources:
+  - utah-nanofab
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract electronics; North Logan is now a Spartronics site per Spartronics''
+    own page), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Integra Resources
+  website: https://integraresources.com
+  hq: HQ not confirmed
+  sources:
+  - search-nv-gold
+  registry_id: integra-resources
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Intel
+  website: https://www.intel.com
+  hq: Santa Clara, CA
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - gpec-semi
+  - gpec-semi-2020
+  - aztc-fab-suppliers
+  - aztc-semi
+  - nm-edd-releases
+  registry_id: intel
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: intel
+  open_roles: null
+- name: InterLnX
+  website: https://interlnx.com
+  hq: Marana, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print cable and harness assembly), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Intrepid Potash
+  website: https://www.intrepidpotash.com
+  hq: Denver, CO
+  sources:
+  - search-nm-mining
+  registry_id: intrepid-potash
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: jobvite
+    token: __assets__
+  open_roles: null
+- name: ioneer
+  website: https://www.ioneer.com/
+  hq: Sydney, Australia
+  sources:
+  - nevada-independent-lithium
+  registry_id: ioneer
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: IonQ
+  website: https://ionq.com
+  hq: College Park, MD
+  sources:
+  - nm-edd-jtip
+  registry_id: ionq
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: ionq
+  open_roles: 110
+- name: IPC Foundry Group
+  website: https://www.ipcfoundry.com
+  hq: Lindon, UT
+  sources:
+  - 47g-members
+  registry_id: ipc-foundry-group
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Iridescence (Tangiers)
+  website: null
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: IRLabs
+  website: https://www.irlabs.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: irlabs
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Isola
+  website: https://www.isola-group.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  registry_id: isola
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ivanhoe Electric
+  website: https://www.ivanhoeelectric.com
+  hq: Tempe, AZ
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: ivanhoe-electric
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: JagCo
+  website: https://jagco.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (robot and automation system integration), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Jaguar Precision Machine
+  website: https://jaguarpm.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-releases
+  - nm-edd-jtip
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Janicki Industries
+  website: https://www.janicki.com
+  hq: Sedro-Woolley, WA
+  sources:
+  - utah-goeo-ad
+  registry_id: janicki-industries
+  decision: registry
+  reason: null
+  ats:
+    type: ukg
+    token: recruiting2.ultipro.com/JAN1000JANI/JobBoard/693b35f4-c147-4487-97c3-600a31f4816b
+  open_roles: null
+- name: JX Advanced Metals (JX Nippon Mining & Metals)
+  website: https://www.jx-nmm.com
+  hq: Tokyo, Japan
+  sources:
+  - gpec-semi
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: jx-advanced-metals
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Karman Space & Defense
+  website: https://karman-sd.com
+  hq: Huntington Beach, CA
+  sources:
+  - 47g-members
+  registry_id: karman-space-and-defense-systima
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: KGHM International (Robinson Nevada Mining)
+  website: https://kghm.com
+  hq: Lubin, Poland
+  sources:
+  - azmining-members
+  registry_id: kghm-international
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: KIHOMAC
+  website: https://www.kihomac.com
+  hq: Reston, VA
+  sources:
+  - 47g-members
+  registry_id: kihomac
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: bamboohr
+    token: kihomac
+  open_roles: 0
+- name: Kinross Gold
+  website: https://www.kinross.com
+  hq: Toronto, ON, Canada
+  sources:
+  - search-nv-gold
+  registry_id: kinross-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Knightwerx
+  website: https://www.knightwerx.com
+  hq: Scottsdale, AZ
+  sources:
+  - gpec-aero
+  registry_id: knightwerx
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: lever
+    token: knightwerx
+  open_roles: 18
+- name: L3Harris Technologies
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - 47g-members
+  - gpec-aero
+  - utah-goeo-ad
+  - deseret-capitol-2026
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Lahontan Gold
+  website: https://lahontangoldcorp.com
+  hq: Toronto, ON, Canada
+  sources:
+  - search-nv-gold
+  registry_id: lahontan-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Laramide Resources
+  website: https://laramide.com
+  hq: Toronto, ON
+  sources:
+  - search-nm-mining
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: LaSen
+  website: https://www.lasen.com
+  hq: Las Cruces, NM
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (aerial lidar survey services), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Latham Industries
+  website: https://lathamindustries.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (PCB assembly), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Leonardo Electronics US
+  website: https://leonardo.us
+  hq: Huntsville, AL
+  sources:
+  - aztc-semi
+  - aztc-optics
+  - aztc-optics-valley
+  registry_id: leonardo-electronics-us
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lion Copper and Gold
+  website: https://www.lioncg.com
+  hq: Yerington, NV
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Lisbon Valley Mining Company
+  website: null
+  hq: Lisbon Valley, San Juan County, UT
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: No website found; current owner and operating status not established.
+  ats: null
+  open_roles: null
+- name: Litespar
+  website: https://litespar.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Lithium Americas
+  website: https://www.lithiumamericas.com/
+  hq: Reno, NV
+  sources:
+  - nevada-independent-lithium
+  registry_id: lithium-americas-thacker-pass
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: lithiumamericas
+  open_roles: null
+- name: LR InnovOptics
+  website: https://lrinnovoptics.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: lr-innovoptics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Lucid Motors (AMP-1)
+  website: https://lucidmotors.com
+  hq: Newark, CA
+  sources:
+  - autos-alliance-facts
+  registry_id: lucid-motors
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: null
+  open_roles: null
+- name: Lunasonde
+  website: https://www.lunasonde.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-space-2024
+  registry_id: null
+  decision: null
+  reason: Its own site does not support the harvest's product; may sell surveys rather than hardware.
+  ats: null
+  open_roles: null
+- name: Lunewave
+  website: https://www.lunewave.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: lunewave
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: M Specialties
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Magna International (Mesa)
+  website: https://www.magna.com
+  hq: Aurora, ON, Canada
+  sources:
+  - search-auto-plants
+  registry_id: magna-international
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Mantis Space
+  website: null
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-releases
+  registry_id: mantis-space
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mastek-Innerstep
+  website: https://mastek-innerstep.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract electronics manufacturing), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Materion (Spor Mountain)
+  website: https://materion.com
+  hq: Cleveland area, OH
+  sources:
+  - ksl-utah-mining
+  registry_id: materion-corporation
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: materion
+  open_roles: null
+- name: Maverick Power
+  website: https://maverickpwr.com/
+  hq: McKinney, TX
+  sources:
+  - aztc-mfg
+  registry_id: maverick-power
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: McEwen Mining
+  website: https://www.mcewenmining.com
+  hq: Toronto, ON, Canada
+  sources:
+  - search-nv-gold
+  registry_id: mcewen-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mesa Photonics
+  website: https://www.mesaphotonics.com
+  hq: Santa Fe, NM
+  sources:
+  - search-methane-sensors
+  registry_id: mesa-photonics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mesa Quantum Systems
+  website: https://mesaquantum.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  - nm-edd-releases
+  registry_id: mesa-quantum-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: MGI Automation
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Micro-Hybrid Electronics
+  website: https://microhybrid.com
+  hq: Germany
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: micro-hybrid-electronics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Microchip Technology
+  website: https://www.microchip.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - gpec-semi
+  - gpec-semi-2020
+  - gpec-semi-2025
+  registry_id: microchip-technology
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Micromex
+  website: https://micromex.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (wire harness and cable assembly), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Minera Alamos (Pan mine)
+  website: https://www.mineraalamos.com
+  hq: Toronto, ON
+  sources:
+  - prior-knowledge
+  registry_id: minera-alamos
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Minerva Warfare
+  website: https://www.minervawarfare.com
+  hq: Utah
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Mitsubishi Gas Chemical
+  website: https://www.mgc.co.jp
+  hq: Tokyo, Japan
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: mitsubishi-gas-chemical
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: MJS Designs
+  website: https://www.mjsdesigns.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  - aztc-eng
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract electronics manufacturing), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Modular Mining
+  website: https://www.modularmining.com
+  hq: Tucson, AZ
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: duplicate
+  reason: Part of Komatsu since 2003; Komatsu Mining Corp. is in the registry (komatsu-mining-corp).
+  ats: null
+  open_roles: null
+- name: Moog
+  website: https://www.moog.com
+  hq: Elma, NY
+  sources:
+  - 47g-members
+  - deseret-capitol-2026
+  registry_id: moog
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: moog.wd5.myworkdayjobs.com/MOOG_External_Career_Site
+  open_roles: null
+- name: Mosaic (Carlsbad potash)
+  website: https://www.mosaicco.com
+  hq: Tampa, FL
+  sources:
+  - search-nm-mining
+  registry_id: mosaic
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: workday
+    token: mosaic.wd5.myworkdayjobs.com/mosaic
+  open_roles: null
+- name: Moxtek
+  website: https://www.moxtek.com
+  hq: Orem, UT
+  sources:
+  - utah-nanofab
+  registry_id: moxtek
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: mtex Antenna Technology USA
+  website: https://mtex-at.com
+  hq: Wiesbaden, Germany
+  sources:
+  - nm-edd-releases
+  registry_id: mtex-antenna-technology-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Naked Optics
+  website: https://nakedoptics.com
+  hq: Marana, AZ
+  sources:
+  - aztc-optics
+  registry_id: naked-optics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nammo Defense Systems
+  website: https://www.nammo.com
+  hq: Raufoss, Norway
+  sources:
+  - 47g-members
+  registry_id: nammo-defense-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Navajo Transitional Energy Company
+  website: https://www.navajo-tec.com
+  hq: Window Rock, AZ
+  sources:
+  - azmining-members
+  registry_id: navajo-transitional-energy-company
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nevada Cement Company
+  website: https://www.nevadacement.com
+  hq: Fernley, NV
+  sources:
+  - prior-knowledge
+  registry_id: nevada-cement-company
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting2.ultipro.com/EAG1005ESCI/JobBoard/24097e03-5b75-46f8-b704-6f96104689ef
+  open_roles: null
+- name: Nevada Gold Mines
+  website: https://www.nevadagoldmines.com
+  hq: Elko, NV
+  sources:
+  - search-nv-gold
+  registry_id: nevada-gold-mines
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Nevada Lithium Resources
+  website: https://nevadalithium.com
+  hq: Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: nevada-lithium-resources
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NevadaNano
+  website: https://nevadanano.com
+  hq: Sparks, NV
+  sources:
+  - datu-us-methane-2025
+  registry_id: nevadanano
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: New Mexico Copper Corporation (Copper Flat)
+  website: https://www.themacresources.com
+  hq: Hillsboro, NM
+  sources:
+  - search-nm-mining
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: New World Resources
+  website: https://newworldres.com
+  hq: Subiaco, WA, Australia
+  sources:
+  - search-az-copper
+  registry_id: null
+  decision: null
+  reason: A 2025 takeover statement is on its site; the outcome was not found.
+  ats: null
+  open_roles: null
+- name: Nimble Precision
+  website: null
+  hq: Southern Nevada
+  sources:
+  - nv-goed-abatements
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Norcon Technologies
+  website: https://norcontech.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: norcon-technologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - 47g-members
+  - gpec-aero
+  - biztucson-ad-2025
+  - utah-goeo-ad
+  - deseret-capitol-2026
+  - inbusiness-space-2025
+  registry_id: northrop-grumman
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: NP Photonics
+  website: https://www.npphotonics.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: np-photonics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NXP Semiconductors
+  website: https://www.nxp.com
+  hq: Eindhoven, Netherlands
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  - gpec-semi
+  - gpec-semi-2020
+  registry_id: nxp-semiconductors
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: OD Infinite
+  website: null
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Omniscient
+  website: https://www.om-im.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: omniscient
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: omniscient
+  open_roles: 11
+- name: onsemi
+  website: https://www.onsemi.com/
+  hq: Princeton, NJ
+  sources:
+  - gpec-semi
+  - gpec-semi-2020
+  - gpec-semi-2025
+  registry_id: unitedsic-qorvo
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ONYX Design and Manufacturing
+  website: null
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Open Loop Energy
+  website: https://www.openloopenergy.com
+  hq: Tucson, AZ
+  sources:
+  - azmining-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Optical Perspectives Group
+  website: https://opticalperspectives.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: optical-perspectives-group
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Optilab
+  website: https://www.optilab.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: optilab
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Origin Mining Company
+  website: null
+  hq: Kingman area, AZ
+  sources:
+  - azmining-members
+  registry_id: origin-mining-company
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Orla Mining
+  website: https://orlamining.com
+  hq: Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: acquired
+  reason: Combined with Equinox Gold, completed 2026-07-31; orlamining.com redirects to equinoxgold.com.
+  ats: null
+  open_roles: null
+- name: Pacific Integrated Handling
+  website: https://pacificintegrated.com
+  hq: Tacoma, WA
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: null
+  reason: Its site refused the connection; its facts came only from search snippets.
+  ats: null
+  open_roles: null
+- name: PADT
+  website: https://www.padtinc.com
+  hq: Tempe, AZ
+  sources:
+  - aztc-optics
+  - aztc-eng
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Engineering simulation, product development and 3D printing services, plus reselling
+    Ansys software and Stratasys 3D printers and materials.'
+  ats:
+    type: paylocity
+    token: e6b26ec7-53e2-4018-b7f5-ddea3e26b012
+  open_roles: null
+- name: Palladyne AI
+  website: https://www.palladyneai.com
+  hq: Salt Lake City, UT
+  sources:
+  - 47g-members
+  registry_id: palladyne-ai
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Paradigm Manufacturing
+  website: null
+  hq: Hutto, TX
+  sources:
+  - aztc-mfg
+  registry_id: paradigm-manufacturing
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Paragon Space Development Corporation
+  website: https://www.paragonsdc.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-space-2024
+  - gpec-aero
+  - inbusiness-space-2025
+  registry_id: paragon-space-development-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: b8df2c12-e6d9-49df-b7e9-a007432620f1
+  open_roles: null
+- name: Paramium Technologies
+  website: https://www.paramium.com
+  hq: Tucson, AZ
+  sources:
+  - ua-techparks-clients
+  - aztc-mfg
+  - ua-tla-portfolio
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (ground station as a service), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Paramount Gold Nevada
+  website: https://paramountnevada.com
+  hq: Winnemucca, NV
+  sources:
+  - prior-knowledge
+  registry_id: paramount-gold-nevada
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Paramount Machine
+  website: https://www.paramount-machine.com
+  hq: Salt Lake City, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract CNC machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Parker Hannifin (Parker Aerospace, Parker Meggitt)
+  website: https://www.parker.com/
+  hq: Cleveland, OH
+  sources:
+  - 47g-members
+  - biztucson-ad-2024
+  registry_id: parker-hannifin
+  decision: registry
+  reason: null
+  ats:
+    type: ashby
+    token: parker
+  open_roles: null
+- name: Particle Labs USA
+  website: null
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: particle-labs-usa
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Phantom Space
+  website: https://www.phantomspace.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-space-2024
+  registry_id: phantom-space
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Post-Quantum Tek
+  website: https://postquantumtek.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: post-quantum-tek
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: PowerPhotonic
+  website: https://www.powerphotonic.com
+  hq: UK
+  sources:
+  - aztc-optics
+  registry_id: powerphotonic
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Hermetic Technology
+  website: https://www.precisionhermetic.com
+  hq: Ogden, UT
+  sources:
+  - 47g-members
+  registry_id: precision-hermetic-technology
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Premier American Uranium
+  website: https://premierur.com
+  hq: Toronto, ON, Canada
+  sources:
+  - search-nm-mining
+  registry_id: premier-american-uranium
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Premier Magnesia
+  website: https://www.premiermagnesia.com
+  hq: Waynesville, NC
+  sources:
+  - prior-knowledge
+  registry_id: premier-magnesia
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Profire Energy
+  website: https://www.profireenergy.com
+  hq: Lindon, UT
+  sources:
+  - prior-knowledge
+  registry_id: profire-energy
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: icims
+    token: profire-cecoenviro
+  open_roles: null
+- name: Proteum Machining
+  website: https://proteummachining.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Prototron Circuits
+  website: https://www.prototron.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-mfg
+  registry_id: prototron-circuits
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Pure-Logic Industries
+  website: null
+  hq: Chandler, AZ
+  sources:
+  - chandler-advmfg
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Qnergy
+  website: https://www.qnergy.com/
+  hq: Ogden, UT
+  sources:
+  - datu-us-methane-2025
+  registry_id: qnergy
+  decision: registry
+  reason: null
+  ats:
+    type: paylocity
+    token: c507f3f1-5e6c-45ce-8c56-1db72ce8c505
+  open_roles: null
+- name: Quantinuum
+  website: https://www.quantinuum.com
+  hq: Broomfield, CO
+  sources:
+  - nm-edd-jtip
+  - nm-edd-releases
+  registry_id: quantinuum
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Quartzdyne
+  website: https://www.quartzdyne.com
+  hq: Salt Lake City, UT
+  sources:
+  - utah-nanofab
+  registry_id: quartzdyne
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: RAM Aerospace
+  website: https://ramasd.com
+  hq: St. George, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Raytheon (RTX)
+  website: https://www.rtx.com
+  hq: Arlington, VA
+  sources:
+  - biztucson-ad-2024
+  - biztucson-ad-2025
+  - biztucson-space-2024
+  - gpec-aero
+  - 47g-members
+  - inbusiness-space-2025
+  registry_id: raytheon-rtx
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Redapt
+  website: https://www.redapt.com
+  hq: Las Vegas, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (integrator and reseller of others'' hardware, plus IT services), not a
+    maker of its own products.'
+  ats:
+    type: greenhouse
+    token: redapt
+  open_roles: 11
+- name: Redwire
+  website: https://rdw.com
+  hq: Jacksonville, FL
+  sources:
+  - nm-edd-nmnext
+  registry_id: redwire
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Renesas (formerly Integrated Device Technology)
+  website: https://www.renesas.com
+  hq: Tokyo, Japan
+  sources:
+  - gpec-semi-2020
+  registry_id: renesas
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Resolution Copper
+  website: https://resolutioncopper.com
+  hq: Superior, AZ
+  sources:
+  - azmining-members
+  - search-az-copper
+  registry_id: resolution-copper
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Responsive Manufacturing
+  website: https://responsivemfg.com
+  hq: Arizona
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Technical sales and supplier-selection service that connects Arizona OEMs with
+    manufacturers (continuation of Gleason Sales Company).'
+  ats: null
+  open_roles: null
+- name: Revival Gold
+  website: https://revival-gold.com
+  hq: Toronto, ON, Canada
+  sources:
+  - ksl-utah-mining
+  registry_id: revival-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Richard Manufacturing Company
+  website: https://richardmfg.com
+  hq: Ogden, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print cable and harness assemblies), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Ridgetop Group
+  website: https://www.ridgetopgroup.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-semi
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: mainly software, IP and engineering services, with some instruments.'
+  ats: null
+  open_roles: null
+- name: Rio Tinto Kennecott
+  website: https://www.riotinto.com
+  hq: Bessemer City, NC
+  sources:
+  - ksl-utah-mining
+  registry_id: arcadium-lithium-formerly-livent
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Rocket Lab (Albuquerque, formerly SolAero)
+  website: https://www.rocketlabcorp.com
+  hq: Long Beach, CA
+  sources:
+  - nm-edd-releases
+  registry_id: rocket-lab
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: rocketlab
+  open_roles: null
+- name: Rogers Corporation
+  website: https://www.rogerscorp.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  registry_id: rogers-corporation
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Rossell TechSys
+  website: https://www.rosselltechsys.com
+  hq: Bengaluru, India
+  sources:
+  - gpec-aero
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (build-to-print contract electronics and wiring harnesses), not a maker
+    of its own products.'
+  ats: null
+  open_roles: null
+- name: Ruda Optical
+  website: https://ruda.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  - aztc-optics-valley
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract optical design and assembly), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: San Juan Compression
+  website: null
+  hq: Farmington, NM
+  sources:
+  - search-nm-oilgas-equipment
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Saras Micro Devices
+  website: https://sarasmicro.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  registry_id: saras-micro-devices
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sargent Aerospace & Defense
+  website: https://www.sargentaerospace.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-ad-2024
+  - biztucson-ad-2025
+  registry_id: sargent-aerospace-and-defense
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/ROL1001RBCAI/JobBoard/323503a8-be53-4e45-a425-31ab5d011434
+  open_roles: null
+- name: Sceye
+  website: https://www.sceye.com
+  hq: Moriarty, NM
+  sources:
+  - datu-nm-methane-2024
+  registry_id: sceye
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 8cfedb7b-cef1-4523-bcc1-03bc1adf676c
+  open_roles: null
+- name: Scintillation Nanotechnologies
+  website: https://sntnano.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: scintillation-nanotechnologies
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Scorpio Gold
+  website: https://www.scorpiogold.com
+  hq: Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: scorpio-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Scorpion Technologies
+  website: null
+  hq: Tucson, AZ
+  sources:
+  - aztc-eng
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Scynce LED
+  website: https://scynceled.com
+  hq: Mesa, AZ
+  sources:
+  - aztc-eng
+  registry_id: scynce-led
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SensorComm Technologies
+  website: null
+  hq: Albuquerque, NM
+  sources:
+  - search-methane-sensors
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Serbin Machining
+  website: https://serbinmachining.com
+  hq: Albuquerque, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: ServerLift
+  website: https://www.serverlift.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-eng
+  registry_id: serverlift
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Shelby American
+  website: https://www.shelby.com
+  hq: Las Vegas, NV
+  sources:
+  - prior-knowledge
+  registry_id: shelby-american
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Shin-Etsu MicroSi
+  website: https://www.microsi.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-semi
+  - aztc-optics
+  - aztc-mfg
+  registry_id: shin-etsu-microsi
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sierra Nevada Corporation (SNC)
+  website: https://www.sncorp.com
+  hq: Sparks, NV
+  sources:
+  - snc-site
+  registry_id: sierra-nevada-corporation
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: snc
+  open_roles: null
+- name: Solidus Resources
+  website: null
+  hq: Spring Valley project, Pershing County, NV
+  sources:
+  - search-nv-gold
+  registry_id: solidus-resources
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: rippling
+    token: solidus-resources
+  open_roles: 36
+- name: Space Data Corp
+  website: https://www.spacedata.net
+  hq: Chandler, AZ
+  sources:
+  - gpec-aero
+  registry_id: space-data-corp
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Space Kinetic
+  website: https://spacekinetic.com
+  hq: Albuquerque, NM
+  sources:
+  - newspace-ignitor
+  - newspace-alliance
+  registry_id: space-kinetic
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: spacekinetic
+  open_roles: 45
+- name: Spectral Sensor Solutions (s3)
+  website: https://s-3llc.com
+  hq: Albuquerque, NM
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: spectral-sensor-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SSR Mining
+  website: https://www.ssrmining.com
+  hq: Denver, CO
+  sources:
+  - search-nv-gold
+  registry_id: ssr-mining
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: ssrmining
+  open_roles: null
+- name: St. Cloud Mining
+  website: https://www.stcloudmining.com
+  hq: Winston, NM
+  sources:
+  - prior-knowledge
+  registry_id: st-cloud-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Stratus Aero
+  website: https://www.stratusaero.us
+  hq: not stated
+  sources:
+  - ua-techparks-clients
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (aviation MRO, brokering and flight training), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Strike Photonics
+  website: https://www.strike-defense.com
+  hq: Allen, TX
+  sources:
+  - ua-techparks-clients
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: SUMCO Phoenix
+  website: https://www.sumcosi.com
+  hq: Tokyo, Japan
+  sources:
+  - gpec-semi-2020
+  registry_id: sumco-phoenix
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sumitomo Chemical Advanced Technologies
+  website: https://www.sumitomo-chem.com
+  hq: Phoenix, AZ
+  sources:
+  - gpec-semi-2020
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Surge Battery Metals
+  website: https://surgebatterymetals.com
+  hq: West Vancouver, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: lithium-x2-mining
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: T-Photonics
+  website: https://www.tphotonics.com
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Taurus Fabrication
+  website: null
+  hq: Carson City, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract fabrication and machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Teal Drones
+  website: https://tealdrones.com
+  hq: South Salt Lake, UT
+  sources:
+  - 47g-members
+  registry_id: teal-drones
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Teikoku Taping System
+  website: https://teikoku-taping.com
+  hq: Tokai-city, Aichi, Japan
+  sources:
+  - aztc-semi
+  registry_id: teikoku-taping-system
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TeraFlex
+  website: https://www.teraflex.com
+  hq: West Jordan, UT
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Tesec
+  website: https://tesecinc.com
+  hq: Torrance, CA
+  sources:
+  - aztc-semi
+  registry_id: tesec
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Texas Capitol Semiconductor
+  website: https://tcsemi.com
+  hq: Chandler, AZ
+  sources:
+  - aztc-semi
+  registry_id: texas-capitol-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Texas Instruments (Lehi)
+  website: https://www.ti.com
+  hq: Dallas, TX
+  sources:
+  - ti-lehi
+  - utah-nanofab
+  registry_id: texas-instruments
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: The Sensor Group
+  website: https://thesensorgroup.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Tokyo Electron
+  website: https://www.tel.com
+  hq: Tokyo, Japan
+  sources:
+  - chandler-semi-brochure
+  - gpec-semi-2025
+  registry_id: tel-manufacturing-and-engineering-of-america
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Trego Integrated Systems
+  website: https://tregointegratedsystems.com
+  hq: Tucson, AZ
+  sources:
+  - aztc-optics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Traceability and identification systems engineering: integration, marking and
+    tagging, reading and decoding, and data storage and analysis for manufac'
+  ats: null
+  open_roles: null
+- name: TSMC Arizona
+  website: https://www.tsmc.com
+  hq: Camas, WA
+  sources:
+  - gpec-semi
+  - gpec-semi-2025
+  - aztc-fab-suppliers
+  - aztc-semi
+  registry_id: wafertech
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: TXAM Pumps
+  website: https://www.txampumps.com
+  hq: Houston, TX
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  registry_id: txam-pumps
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Type III
+  website: https://typeiii.com
+  hq: Reno, NV
+  sources:
+  - nv-goed-abatements
+  registry_id: type-iii
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: UACJ Automotive Whitehall Industries
+  website: https://www.uacj-automotive.com
+  hq: Ludington, MI
+  sources:
+  - search-auto-plants
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: UbiQD
+  website: https://www.ubiqd.com/
+  hq: Los Alamos, NM
+  sources:
+  - nm-edd-jtip
+  registry_id: ubiqd
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.ubiqd.com/careers
+  open_roles: null
+- name: Ultrastratech
+  website: https://ultrastratech.com
+  hq: Arizona
+  sources:
+  - aztc-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (contract machining), not a maker of its own products.'
+  ats: null
+  open_roles: null
+- name: Universal Avionics
+  website: https://www.universalavionics.com
+  hq: Tucson, AZ
+  sources:
+  - biztucson-ad-2024
+  - biztucson-ad-2025
+  registry_id: universal-avionics
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Uplift Aerospace
+  website: https://www.upliftaerospace.com
+  hq: Park City, UT
+  sources:
+  - 47g-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Commercial astronaut training, VR-based training and space research and technology
+    commercialization programs (Starborn Academy STEM program).'
+  ats: null
+  open_roles: null
+- name: US Magnesium
+  website: https://www.usmagnesium.com
+  hq: Salt Lake City, UT
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: null
+  reason: In Chapter 11 since September 2025 and no magnesium metal since late 2021; the case outcome was not found.
+  ats:
+    type: adp
+    token: 0c8e54c4-0e5f-41dd-8abe-cb99666b758c
+  open_roles: null
+- name: Valutek
+  website: https://www.valutek.com
+  hq: Phoenix, AZ
+  sources:
+  - aztc-mfg
+  registry_id: valutek
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Vanderhall Motor Works
+  website: https://vanderhallusa.com
+  hq: Provo, UT
+  sources:
+  - prior-knowledge
+  registry_id: vanderhall-motor-works
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Venus Aerospace
+  website: https://www.venusaero.com/
+  hq: Houston, TX
+  sources:
+  - nm-edd-nmnext
+  registry_id: venus-aerospace
+  decision: registry
+  reason: null
+  ats:
+    type: lever
+    token: venusaero
+  open_roles: null
+- name: Versatek
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Viasat
+  website: https://www.viasat.com
+  hq: Carlsbad, CA
+  sources:
+  - gpec-aero
+  registry_id: viasat
+  decision: registry
+  reason: null
+  ats:
+    type: icims
+    token: viasat
+  open_roles: null
+- name: VIAVI Solutions
+  website: https://www.viavisolutions.com
+  hq: Chandler, AZ
+  sources:
+  - chandler-semi-brochure
+  - aztc-optics
+  registry_id: viavi-solutions
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Virgin Galactic
+  website: https://www.virgingalactic.com
+  hq: Tustin, CA
+  sources:
+  - newspace-alliance
+  - gpec-aero
+  - inbusiness-space-2025
+  registry_id: virgin-galactic
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Viva Gold
+  website: https://vivagoldcorp.com
+  hq: Langley, BC, Canada
+  sources:
+  - prior-knowledge
+  registry_id: viva-gold
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wavelength Unlimited Technologies
+  website: null
+  hq: Tucson, AZ
+  sources:
+  - ua-tla-portfolio
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity on its own site.
+  ats: null
+  open_roles: null
+- name: Waymo
+  website: https://waymo.com
+  hq: Mountain View, CA
+  sources:
+  - gpec-aero
+  registry_id: waymo
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: waymo
+  open_roles: null
+- name: WeatherHawk
+  website: null
+  hq: Logan, UT
+  sources:
+  - utah-nanofab
+  registry_id: null
+  decision: not-in-scope
+  reason: A brand of Campbell Scientific, not a company of its own; its domain is parked.
+  ats: null
+  open_roles: null
+- name: Western Semi Solutions
+  website: null
+  hq: Mesa, AZ
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  registry_id: null
+  decision: null
+  reason: Named by a source, but the company could not be identified.
+  ats: null
+  open_roles: null
+- name: Wolverine Fuels
+  website: https://www.wolverinefuels.com
+  hq: Sandy, UT
+  sources:
+  - usu-utah-coal
+  registry_id: wolverine-fuels
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: World View Enterprises
+  website: https://www.worldview.space
+  hq: Tucson, AZ
+  sources:
+  - biztucson-space-2024
+  - gpec-aero
+  registry_id: world-view-enterprises
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: XNRGY Climate Systems
+  website: https://www.xnrgy.com
+  hq: Montreal, QC, Canada
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  - aztc-mfg
+  registry_id: xnrgy-climate-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: xnrgy-climate-systems
+  open_roles: 33
+- name: Yield Engineering Systems (YES)
+  website: https://yieldengineering.com
+  hq: Fremont, CA
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  registry_id: yield-engineering-systems
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ZenaTech (ZenaDrone)
+  website: https://www.zenadrone.com
+  hq: Toronto, ON, Canada
+  sources:
+  - gpec-aero
+  registry_id: zenadrone
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ZERO Manufacturing
+  website: https://www.zerocases.com
+  hq: North Salt Lake, UT
+  sources:
+  - 47g-members
+  registry_id: zero-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-05-mountain-west-adjacent.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: b6ce9642-1fbf-4afe-8fff-b4ac4a57f899
+  open_roles: null
+- name: Zonge International
+  website: https://zonge.com
+  hq: Tucson, AZ
+  sources:
+  - prior-knowledge
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Out of scope: a services firm (geophysical survey services, most of its staff), not a maker of its own
+    products.'
+  ats: null
+  open_roles: null
+excluded:
+- name: Advantest
+  sources:
+  - chandler-semi-brochure
+  reason: Headquartered in Tokyo, Japan; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Aeromega Technologies
+  sources:
+  - 47g-members
+  - deseret-capitol-2026
+  reason: HQ not confirmed (the harvest said Logan, UT) and its own site names no site in the region.
+- name: Air Products
+  sources:
+  - gpec-semi
+  reason: Headquartered in Allentown, PA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Airgas
+  sources:
+  - gpec-semi
+  reason: Headquartered in Radnor, PA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: American Gypsum
+  sources:
+  - prior-knowledge
+  reason: Headquartered in Dallas, TX; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: American Rare Earths
+  sources:
+  - azmining-members
+  reason: Headquartered in Sydney, Australia; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Analog Devices
+  sources:
+  - chandler-semi-brochure
+  reason: Headquartered in Wilmington, MA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Apex Power Conversion
+  sources:
+  - mesa-advmfg
+  reason: 'Clean tech, not adjacent: utility-scale solar and storage inverters made in Mesa, AZ. For the Mountain
+    West clean-tech list.'
+- name: Arizona Lithium
+  sources:
+  - prior-knowledge
+  reason: Headquartered in Perth, Australia; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Arm
+  sources:
+  - chandler-semi-brochure
+  - gpec-semi-2020
+  reason: Headquartered in Cambridge, UK; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: CalPortland
+  sources:
+  - azmining-members
+  reason: Headquartered in Glendora, CA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Chang Chun Arizona
+  sources:
+  - gpec-semi-2025
+  reason: Headquartered in Taipei, Taiwan; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Edmund Optics (Tucson)
+  sources:
+  - aztc-optics
+  - aztc-optics-valley
+  reason: Headquartered in Barrington, NJ; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: enCore Energy
+  sources:
+  - prior-knowledge
+  reason: Headquartered in Dallas, TX; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: FANUC America (Maricopa)
+  sources:
+  - aztc-mfg
+  reason: Headquartered in Rochester Hills, MI; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Flowco Production Solutions
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  reason: Headquartered in Houston, TX; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: FLSmidth USA
+  sources:
+  - prior-knowledge
+  reason: Headquartered in Copenhagen, Denmark; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: General Dynamics Mission Systems
+  sources:
+  - gpec-aero
+  reason: Headquartered in Fairfax, VA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Graymont
+  sources:
+  - azmining-members
+  reason: Headquartered in Richmond, BC; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Hyve Solutions
+  sources:
+  - nv-goed-abatements
+  reason: Headquartered in Fremont, CA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Jindalee Lithium
+  sources:
+  - prior-knowledge
+  reason: Headquartered in West Perth, WA, Australia; no sourced, operating site in Arizona, Nevada, Utah or New
+    Mexico.
+- name: Linde (Tempe)
+  sources:
+  - aztc-optics
+  reason: Headquartered in Woking, UK; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Marvell Technology
+  sources:
+  - gpec-semi-2020
+  reason: Headquartered in Wilmington, DE; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Matheson Tri-Gas
+  sources:
+  - gpec-semi
+  reason: HQ not established and no sourced site in Arizona, Nevada, Utah or New Mexico.
+- name: Mesa Natural Gas Solutions
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  reason: HQ not established and no sourced site in Arizona, Nevada, Utah or New Mexico.
+- name: Moses Lake Industries
+  sources:
+  - mesa-semi
+  - mesa-advmfg
+  reason: Headquartered in Moses Lake, WA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Nanopartz
+  sources:
+  - utah-nanofab
+  reason: HQ not established and no sourced site in Arizona, Nevada, Utah or New Mexico.
+- name: Nikon Research Corporation of America
+  sources:
+  - aztc-optics
+  reason: Part of Nikon (Tokyo); its Oro Valley, AZ site appears only in a member listing.
+- name: Nokia
+  sources:
+  - chandler-semi-brochure
+  - chandler-advmfg
+  reason: Headquartered in Espoo, Finland; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Ophir-Spiricon
+  sources:
+  - utah-nanofab
+  reason: HQ not established and no sourced site in Arizona, Nevada, Utah or New Mexico.
+- name: Orbinox America
+  sources:
+  - nv-goed-abatements
+  reason: Headquartered in Spain; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Platinum Control Technologies
+  sources:
+  - datu-nm-methane-2024
+  - datu-us-methane-2025
+  reason: HQ not established and no sourced site in Arizona, Nevada, Utah or New Mexico.
+- name: Snap Inc. (Chandler microdisplay group)
+  sources:
+  - chandler-semi-brochure
+  reason: Headquartered in Santa Monica, CA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: South32 Hermosa
+  sources:
+  - azmining-members
+  reason: Headquartered in Perth, Australia; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: TechCore PVA
+  sources:
+  - nv-goed-abatements
+  reason: Headquartered in Rocklin, CA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Teledyne Space Imaging (Tucson)
+  sources:
+  - aztc-optics
+  reason: Headquartered in Thousand Oaks, CA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Triumph Group
+  sources:
+  - 47g-members
+  reason: Headquartered in Radnor, PA; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: US Air Tech
+  sources:
+  - ua-techparks-clients
+  reason: HQ not confirmed (the harvest said Tucson, AZ) and its own site names no site in the region.
+- name: Wavelength Opto-Electronic
+  sources:
+  - aztc-optics
+  reason: Headquartered in Singapore; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.
+- name: Zygo (Tucson)
+  sources:
+  - aztc-optics
+  - aztc-mfg
+  reason: Headquartered in Middlefield, CT; no sourced, operating site in Arizona, Nevada, Utah or New Mexico.

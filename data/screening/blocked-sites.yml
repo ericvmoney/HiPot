@@ -13,6 +13,7 @@ sites:
 - {host: dealroom.co/api/, what: permission-refusal, date: 2026-11-27, region: texas-adjacent, note: "ordinary profile pages at /companies/<slug> stay allowed; never look up an unknown slug another way"}
 - {host: sandiegobusiness.org, what: permission-refusal, date: 2026-11-27, region: southern-california-adjacent}
 - {host: herouxdevtek.com, what: permission-refusal, date: 2026-11-29, region: midwest-adjacent, note: "a curl fetch was refused after its pages came back empty to WebFetch"}
+- {host: nevadagoldmines.com, what: permission-refusal, date: 2026-11-29, region: mountain-west-adjacent, note: "a retry with a trailing-dot hostname, after a TLS certificate mismatch, was refused"}
 # Bot checks.
 - {host: greentownlabs.com, what: bot-check, date: 2026-11-24, region: boston}
 - {host: greentown.org, what: bot-check, date: 2026-11-24, region: boston}
@@ -27,6 +28,20 @@ sites:
 - {host: oesa.org, what: robots, date: 2026-11-27, region: midwest-adjacent, note: "redirects to mema.org"}
 - {host: chargedevs.com, what: robots, date: 2026-11-27, region: midwest-adjacent, note: "bars anthropic-ai"}
 - {host: autonews.com, what: robots, date: 2026-11-27, region: midwest-adjacent, note: "robots.txt answered 403"}
+- {host: members.nmoga.org, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "disallows all agents; New Mexico Oil and Gas Association member directory"}
+- {host: e-mj.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "bars anthropic-ai"}
+- {host: mining.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: spaceportamerica.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "disallows all agents"}
+- {host: northernnvnow.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "bars anthropic-ai; edawn.org redirects here"}
+- {host: edawn.org, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "redirects to northernnvnow.com"}
+- {host: nevadabusiness.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "bars Claude-User and anthropic-ai"}
+- {host: utahbusiness.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "bars anthropic-ai"}
+- {host: phoenixnewtimes.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: semi.org, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403; SEMI member directory"}
+- {host: peoriaed.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: tempe.gov, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: abq.org, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403; Albuquerque Regional Economic Alliance"}
+- {host: cdn.prod.website-files.com, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403; a shared file host for Webflow sites, so a company's own Webflow pages stay allowed but files served from this host are not fetched"}
 # 429 (too many requests).
 - {host: builtin.com, what: 429, date: 2026-11-25, region: several, note: "all Built In sites and pages, regional ones included; earlier its ?page= lists were barred by robots.txt"}
 - {host: blueorigin.com, what: 429, date: 2026-11-27, region: pacific-northwest-adjacent}
@@ -185,3 +200,43 @@ sites:
 - {host: markforged.com, what: 403, date: 2026-11-29, region: boston}
 - {host: atum.works, what: 403, date: 2026-11-29, region: bay-area}
 - {host: polarisamerica.com, what: 403, date: 2026-11-29, region: new-york-new-jersey}
+- {host: dnb.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "business directory"}
+- {host: nokia.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: airproducts.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: thomasnet.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: investor.everspin.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: defence-blog.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: crusaderarmorydefense.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: gdmissionsystems.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: investor.palladyneai.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: unmannedsystemstechnology.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: emdgroup.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "emd-electronics.com redirects here"}
+- {host: marvell.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: flipchip.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: ccp.com.tw, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: taiwannews.com.tw, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: edmundoptics.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: irlabs.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: zygo.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: airyoptics.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: nextpower.com, what: 429, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: emd-electronics.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe; robots.txt answered 403; redirects to emdgroup.com"}
+- {host: analog.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe"}
+- {host: axon.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe"}
+- {host: quartzdyne.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe; robots.txt answered 403"}
+- {host: asarco.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe; robots.txt answered 403"}
+- {host: south32.net, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe"}
+- {host: eliomotors.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent, note: "board probe; robots.txt answered 403"}
+- {host: ir.bitdeer.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: lioncg.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: hexagon.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: permits.performance.gov, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: sosnc.gov, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: laramide.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: profireenergy.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: teraflex.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: altoncoal.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: gem.wiki, what: robots, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 403"}
+- {host: miningweekly.com, what: 403, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: stgeorgeutah.com, what: 429, date: 2026-11-29, region: mountain-west-adjacent}
+- {host: austinstartups.com, what: refused, date: 2026-11-29, region: mountain-west-adjacent, note: "robots.txt answered 402 Payment Required"}
