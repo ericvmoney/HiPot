@@ -4,7 +4,7 @@
     uv run python -m tools.refresh --skip-collect   # reuse today's data/jobs.raw.json
 
 Steps, each a separate process, stopping at the first that fails:
-  1. collect   pipeline.collect (about 3 hours; network)
+  1. collect   pipeline.collect (about 8 hours awake since 2026-11-30; network)
   2. tag       pipeline.tag
   3. validate  tools.validate on the raw and tagged files
   4. publish   pipeline.publish, the local board with pay grades
@@ -28,7 +28,7 @@ set up 2026-11-27 at 08:00, moved to 05:00 on 2026-11-28 and 02:00 on 2026-11-30
     $action = New-ScheduledTaskAction -Execute $uv -Argument "run python -m tools.refresh" -WorkingDirectory "C:\\HiPot"
     $trigger = New-ScheduledTaskTrigger -Daily -At 2:00AM
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-        -ExecutionTimeLimit (New-TimeSpan -Hours 8) -MultipleInstances IgnoreNew -WakeToRun
+        -ExecutionTimeLimit (New-TimeSpan -Hours 12) -MultipleInstances IgnoreNew -WakeToRun
 
 -WakeToRun was added 2026-11-30 with the owner's yes. It wakes the PC from standby at 02:00 on
 mains power; this PC's "Allow wake timers" is on for mains and off on battery.
@@ -52,7 +52,7 @@ LOGS = STATE / "logs"
 LOCK = STATE / "refresh.lock"
 STATUS = STATE / "refresh-latest.json"
 SHARED = STATE / "shared-build"
-LOCK_STALE_HOURS = 8
+LOCK_STALE_HOURS = 12   # the task's limit; a collection takes about 8 hours awake since 2026-11-30
 
 STEPS = [
     ("collect", ["-m", "pipeline.collect"]),

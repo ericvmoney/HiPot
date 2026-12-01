@@ -35,9 +35,10 @@ Written 2026-11-27 so the owner and any AI assistant can restart without the old
 | **M5**, off artifacts | Not started. |
 
 **Paused 2026-11-30 at about 09:00 MT (internet going off). To restart:**
-- **Refresh:** the 02:00 refresh died when the PC slept (about 03:10 to 08:32). A restart was stopped on purpose before the outage. The last good collection is 2026-11-29: `data/jobs.raw.json` and `data/state/seen.json` were left untouched, and no lock is held. Start it again with `Start-ScheduledTask -TaskName "HiPot daily refresh"`, or `uv run python -m tools.refresh`. It takes about 5 hours, and the PC must not sleep. Then republish the shared board, which needs Eric's yes for a by-hand publish.
+- **Refresh:** done. The restarted run finished on 2026-12-01 at 01:47 MT with 31,896 roles at 644 companies. Most of the rise is adjacent companies collected for the first time: SpaceX 3,221, Anduril 2,601, GE Vernova 2,130. It was published by hand with Eric's yes, as artifact version 21 ("daily 2026-12-01").
+  - board.json is now 14.66 MB, close to the publish check's 15 MB limit.
 - **Sleep (owner, 2026-11-30: "the computer will always sleep around the 2 hour mark"):**
-  - The PC uses Modern Standby and sleeps after 2 hours idle on mains power. A sleep suspends a run; the run resumes on wake, but the task's 8-hour limit keeps counting.
+  - The PC uses Modern Standby and sleeps after 2 hours idle on mains power. A sleep suspends a run; the run resumes on wake, but the task's time limit keeps counting.
   - Since 2026-11-30, `tools.refresh` holds a keep-awake request while it runs (`tools/keep_awake.py`). It changes no power setting, and closing the lid still sleeps the PC.
   - Any other long job (a hand-run collection, a probe) is wrapped the same way: `uv run python -m tools.keep_awake --while-exists <file>`, or `with awake():` in code.
   - The 02:00 task wakes the PC (`WakeToRun`, set 2026-11-30 with Eric's yes). This works on mains power only: wake timers are off on battery. On battery, the run starts when the PC next wakes.
@@ -120,7 +121,7 @@ Windows and PowerShell; the same steps work elsewhere.
    ```
 
 5. **Copy `data/state/`** from the old machine if you have it, then build the board: collect, tag, check, publish, serve.
-   - **Collect:** about 3 hours, all network. It is the only slow step.
+   - **Collect:** about 8 hours awake since 2026-11-30, all network. It is the only slow step.
 
      ```powershell
      uv run python -m pipeline.collect
@@ -187,7 +188,9 @@ Declare the `downloads` capability, which the persona page and My Roles export n
 
 There are two parts, both on the owner's PC:
 
-1. **02:00, Windows Task Scheduler.** A task named "HiPot daily refresh" runs `uv run python -m tools.refresh` in `C:\HiPot`. It started at 08:00 until 2026-11-28 and at 05:00 until 2026-11-30; with about 800 companies collected a run takes 7 to 8 hours, so it starts at 02:00 to finish before 11:00.
+1. **02:00, Windows Task Scheduler.** A task named "HiPot daily refresh" runs `uv run python -m tools.refresh` in `C:\HiPot`. It started at 08:00 until 2026-11-28 and at 05:00 until 2026-11-30.
+   - **Run length:** since 2026-11-30 a run collects about 2,768 companies and takes about 8 hours awake (the 2026-11-30 run: collect 600 minutes, including about 2 hours asleep). A 02:00 start therefore finishes around 10:00 to 11:00, close to the 11:08 publish.
+   - **Settings:** the task's limit is 12 hours (raised from 8 on 2026-12-01), matching `LOCK_STALE_HOURS`. It wakes the PC (`WakeToRun`, owner's yes, 2026-11-30), and the run keeps the PC awake (`tools/keep_awake.py`).
    - It collects, tags, validates, publishes the local board, and makes the shared build in `data/state/shared-build/`.
    - Its result goes to `data/state/refresh-latest.json` and its log to `data/state/logs/`. A lock (`data/state/refresh.lock`) stops two runs overlapping.
    - The PC must be on and signed in. A missed start runs when the PC is next available.

@@ -2,7 +2,7 @@
 
 The owner's PC uses Modern Standby and sleeps after two hours idle on mains power
 (owner, 2026-11-30: "the computer will always sleep around the 2 hour mark"). A sleep
-suspends a collection for as long as the PC sleeps, and the scheduled task's 8-hour
+suspends a collection for as long as the PC sleeps, and the scheduled task's time
 limit keeps counting, so a run that sleeps can be stopped half done.
 
 `awake()` holds a "system required" request (SetThreadExecutionState with ES_CONTINUOUS
