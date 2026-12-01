@@ -121,7 +121,7 @@ Windows and PowerShell; the same steps work elsewhere.
    ```
 
 5. **Copy `data/state/`** from the old machine if you have it, then build the board: collect, tag, check, publish, serve.
-   - **Collect:** about 8 hours awake since 2026-11-30, all network. It is the only slow step.
+   - **Collect:** all network, and the only slow step. Since 2026-12-01 (decision 33) posting details are kept between runs in `data/state/details.json.gz` and up to 8 sites are read at once. Without that file (a new machine) the first run asks every description again and takes about 3 to 4 hours; later runs are expected to take well under an hour (it was about 8 hours before decision 33).
 
      ```powershell
      uv run python -m pipeline.collect
@@ -189,7 +189,7 @@ Declare the `downloads` capability, which the persona page and My Roles export n
 There are two parts, both on the owner's PC:
 
 1. **02:00, Windows Task Scheduler.** A task named "HiPot daily refresh" runs `uv run python -m tools.refresh` in `C:\HiPot`. It started at 08:00 until 2026-11-28 and at 05:00 until 2026-11-30.
-   - **Run length:** since 2026-11-30 a run collects about 2,768 companies and takes about 8 hours awake (the 2026-11-30 run: collect 600 minutes, including about 2 hours asleep). A 02:00 start therefore finishes around 10:00 to 11:00, close to the 11:08 publish.
+   - **Run length:** since 2026-11-30 a run collects about 2,768 companies. Until 2026-12-01 that took about 8 hours awake (collect 442 minutes on 2026-12-01). Decision 33 (kept details, sites in parallel) aims at a full refresh under an hour; the first run with the new code fills the details file and takes about 3 to 4 hours. Each company's line in the log ends with its read time, so the slowest sites show there.
    - **Settings:** the task's limit is 12 hours (raised from 8 on 2026-12-01), matching `LOCK_STALE_HOURS`. It wakes the PC (`WakeToRun`, owner's yes, 2026-11-30), and the run keeps the PC awake (`tools/keep_awake.py`).
    - It collects, tags, validates, publishes the local board, and makes the shared build in `data/state/shared-build/`.
    - Its result goes to `data/state/refresh-latest.json` and its log to `data/state/logs/`. A lock (`data/state/refresh.lock`) stops two runs overlapping.

@@ -115,6 +115,12 @@ class Context:
 
 # --------------------------------------------------------- page helpers
 
+def ld_blocks(page: str) -> str:
+    """Only a page's JSON-LD script blocks, all that job_posting_items reads: what a
+    posting page reader keeps for later runs instead of the whole page."""
+    return "".join(match.group(0) for match in _LD.finditer(page or ""))
+
+
 def job_posting_items(page: str) -> list[dict]:
     """The schema.org JobPosting objects in a page's JSON-LD blocks."""
     found = []

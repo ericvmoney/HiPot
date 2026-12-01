@@ -4,7 +4,7 @@
     uv run python -m tools.refresh --skip-collect   # reuse today's data/jobs.raw.json
 
 Steps, each a separate process, stopping at the first that fails:
-  1. collect   pipeline.collect (about 8 hours awake since 2026-11-30; network)
+  1. collect   pipeline.collect (network; about 8 hours awake until decision 33 of 2026-12-01, under an hour expected since)
   2. tag       pipeline.tag
   3. validate  tools.validate on the raw and tagged files
   4. publish   pipeline.publish, the local board with pay grades
@@ -52,7 +52,7 @@ LOGS = STATE / "logs"
 LOCK = STATE / "refresh.lock"
 STATUS = STATE / "refresh-latest.json"
 SHARED = STATE / "shared-build"
-LOCK_STALE_HOURS = 12   # the task's limit; a collection takes about 8 hours awake since 2026-11-30
+LOCK_STALE_HOURS = 12   # the task's limit; kept while a run without the details file can take 3 to 4 hours
 
 STEPS = [
     ("collect", ["-m", "pipeline.collect"]),

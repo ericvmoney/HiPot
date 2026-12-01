@@ -204,6 +204,10 @@ def read(board: str, fetcher: Fetcher) -> "list[dict] | normalize.ReadResult":
             raise Blocked(f"{why} on {host}")
         return text
 
+    def posting(url: str) -> dict:
+        text = page(url)
+        return (draft(url, text) if text else None) or {}
+
     robots = RobotFileParser()
     try:
         robots.parse(page(f"{site}/robots.txt").splitlines())
@@ -227,11 +231,12 @@ def read(board: str, fetcher: Fetcher) -> "list[dict] | normalize.ReadResult":
         raise FetchError(f"robots.txt on {host} disallows the posting pages")
 
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for url in allowed[:MAX_PAGES]:
         # A failed page loses only that posting: the sitemap gives nothing else to keep.
-        text = details.ask(lambda: page(url), default="")
-        made = draft(url, text) if text else None
+        # The draft made from the page is what is kept for later runs ({} for a page
+        # that makes none), not the page.
+        made = details.ask(lambda: posting(url), default=None, key=url)
         if made:
             drafts.append(made)
     result = details.result(drafts)

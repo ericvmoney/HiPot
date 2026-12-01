@@ -88,9 +88,10 @@ def test_the_client_name_is_generic():
 def test_the_real_client_has_a_timeout_and_does_not_follow_redirects():
     fetcher = Fetcher()
     try:
-        assert fetcher._client.timeout == httpx.Timeout(fetch.TIMEOUT)
-        assert fetcher._client.follow_redirects is False
-        assert fetcher._client.headers["user-agent"] == fetch.USER_AGENT
+        client = fetcher._site("api.example.com").client     # each site's own client, made the same way
+        assert client.timeout == httpx.Timeout(fetch.TIMEOUT)
+        assert client.follow_redirects is False
+        assert client.headers["user-agent"] == fetch.USER_AGENT
     finally:
         fetcher.close()
 

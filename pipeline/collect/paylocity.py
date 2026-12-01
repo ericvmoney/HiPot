@@ -66,6 +66,10 @@ def _locations(job: dict) -> list[dict]:
     return [parse_location(name)] if name and job.get("ShouldDisplayLocation", True) else []
 
 
+def _description(page: str) -> str:
+    return job_posting_description(page) if page else ""
+
+
 def _draft(job: dict, description: str) -> dict:
     posting = str(job.get("JobId") or "")
     title = job.get("JobTitle") or ""
@@ -86,11 +90,13 @@ def _draft(job: dict, description: str) -> dict:
 def read(board: str, fetcher: Fetcher) -> list[dict]:
     jobs = page_data(fetcher.get_text(BOARD.format(board=board)))["Jobs"]
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for job in jobs:
         if not isinstance(job, dict) or not job.get("JobId") or job.get("IsInternal"):
             continue
         # A failed request keeps the posting with the board's short description.
-        page = details.ask(lambda: fetcher.get_text(POSTING.format(posting=job["JobId"])), default="")
-        drafts.append(_draft(job, job_posting_description(page) if page else ""))
+        # The description is what is kept for later runs, not the whole page.
+        address = POSTING.format(posting=job["JobId"])
+        description = details.ask(lambda: _description(fetcher.get_text(address)), default="", key=address)
+        drafts.append(_draft(job, description))
     return details.result(drafts)

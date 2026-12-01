@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from pipeline.collect import normalize
-from pipeline.collect.careers import draft_from_ld, job_posting_items
+from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks
 from pipeline.collect.fetch import Blocked, Fetcher
 from pipeline.collect.locations import parse_location
 from pipeline.collect.probe_careers import refusal
@@ -111,10 +111,11 @@ def read(board: str, fetcher: Fetcher) -> "list[dict] | normalize.ReadResult":
     listed = cards(page, board)
     today = datetime.now(timezone.utc)
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for card in listed:
         # A failed request keeps the posting from the list, without its description.
-        _final, body = details.ask(lambda: fetcher.get_page(card["url"], stay), default=("", ""))
+        # Only the page's JSON-LD is read, so only that is kept for later runs.
+        body = details.ask(lambda: ld_blocks(fetcher.get_page(card["url"], stay)[1]), default="", key=card["url"])
         drafts.append(_draft(card, body, today))
     result = details.result(drafts)
     if _PAGINATION.search(page):

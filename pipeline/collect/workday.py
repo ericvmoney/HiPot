@@ -136,7 +136,7 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
     listed, total, offset = [], None, 0
     # One time budget for the list and the details: a host that answers each page
     # just inside the deadline must not hold the run either.
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     while offset < MAX_POSTINGS and not details.out_of_time():
         answer = fetcher.post_json(search, {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""})
         page = [item for item in answer.get("jobPostings") or [] if isinstance(item, dict) and item.get("externalPath")]
@@ -152,7 +152,10 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
             continue
         seen.add(item["externalPath"])
         # A failed request keeps the posting from the list without its description.
-        answer = details.ask(lambda: fetcher.get_json(f"{api_prefix}{item['externalPath']}"), default={})
+        # Only jobPostingInfo is used and kept (the answer also lists similar jobs).
+        address = f"{api_prefix}{item['externalPath']}"
+        answer = details.ask(lambda: {"jobPostingInfo": (fetcher.get_json(address) or {}).get("jobPostingInfo") or {}},
+                             default={}, key=address)
         info = (answer or {}).get("jobPostingInfo") or {}
         drafts.append(_draft(item, info, public_prefix))
     return details.result(fill_from_board(drafts))

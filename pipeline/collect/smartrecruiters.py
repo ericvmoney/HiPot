@@ -114,9 +114,10 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
         if not content or len(items) >= (answer.get("totalFound") or 0):
             break
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for item in items:
         # A failed request keeps the posting from the list without its description.
-        detail = details.ask(lambda: fetcher.get_json(f"{base}/{item['id']}"), default={})
+        address = f"{base}/{item['id']}"
+        detail = details.ask(lambda: fetcher.get_json(address), default={}, key=address)
         drafts.append(_draft(item, detail if isinstance(detail, dict) else {}, board))
     return details.result(drafts)

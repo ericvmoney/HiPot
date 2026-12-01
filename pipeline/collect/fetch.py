@@ -2,8 +2,13 @@
 
 The rules, which have no exceptions:
 
-  * one request at a time (the collector is single-threaded), and at least
-    MIN_INTERVAL seconds between two requests to the same host;
+  * one request at a time per site, and at least MIN_INTERVAL seconds between
+    two requests to it. A site is a registrable domain (site_of), so every
+    company host of one vendor (all Workday tenants, all BambooHR companies)
+    is one site and waits in one queue. Different sites may be asked at the
+    same time: the collector reads site groups in parallel since 2026-12-01
+    (owner's decision; PLAN.md decision 33). Before that the whole collector
+    asked one request at a time;
   * a timeout on every request: TIMEOUT for each read, and DEADLINE for the
     whole answer (a server that trickles bytes never trips a per-read timeout;
     one held a full run for four hours on 2026-11-25);
@@ -85,8 +90,37 @@ def is_timeout(error: BaseException) -> bool:
     return isinstance(error, FetchError) and str(error).startswith("timed out")
 
 
+# Second-level labels under which a country code's registrable domains sit (example.co.uk).
+_SECOND_LEVEL = {"co", "com", "org", "net", "ac", "gov", "edu", "ltd", "plc"}
+
+
+def site_of(host: str) -> str:
+    """The site a host belongs to, for the one-request-at-a-time rule: its registrable
+    domain. 'acme.wd5.myworkdayjobs.com' -> 'myworkdayjobs.com', 'careers.acme.co.uk' ->
+    'acme.co.uk'. An address given by number is its own site."""
+    name = host.lower().rsplit("@", 1)[-1]
+    name = name.split(":", 1)[0] if name.count(":") == 1 else name
+    labels = [label for label in name.strip(".").split(".") if label]
+    if len(labels) <= 2 or all(label.isdigit() for label in labels) or ":" in name:
+        return name
+    if len(labels[-1]) == 2 and labels[-2] in _SECOND_LEVEL:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+class _Site:
+    """One site's queue: its lock (held for the wait and the request), the end of its
+    last request, and the client its requests use."""
+
+    def __init__(self, client: httpx.Client | None) -> None:
+        self.lock = threading.Lock()
+        self.last: float | None = None
+        self.client = client
+
+
 class Fetcher:
-    """Fetches JSON, spacing requests to each host."""
+    """Fetches JSON, spacing requests to each site. Safe to share between threads:
+    each site's requests wait for each other, different sites' do not."""
 
     def __init__(
         self,
@@ -99,31 +133,49 @@ class Fetcher:
         client_factory: Callable[[], httpx.Client] | None = None,
     ) -> None:
         self._deadline = deadline
-        # A client the Fetcher makes itself can be replaced after a request
-        # misses its deadline (see _within_deadline); one passed in cannot.
+        # Clients the Fetcher makes itself, one per site, can be replaced after a
+        # request misses its deadline (see _within_deadline); one passed in is
+        # shared by every site and cannot.
         if client is None and client_factory is None:
             client_factory = default_client
         self._client_factory = client_factory if client is None else None
-        self._client = client or client_factory()
+        self._client = client
         self.clients_replaced = 0
         self._min_interval = min_interval
         self._host_intervals = HOST_INTERVALS if host_intervals is None else host_intervals
         self._clock = clock
         self._sleep = sleep
-        self._last: dict[str, float] = {}
+        self._guard = threading.Lock()                  # for the tables below and the count
+        self._sites: dict[str, _Site] = {}
+        self._using: dict[threading.Thread, _Site] = {}  # the site each thread last asked
         self._abandoned: set[threading.Thread] = set()
         self.requests = 0
 
     def close(self) -> None:
-        self._client.close()
+        with self._guard:
+            clients = [site.client for site in self._sites.values() if site.client is not None]
+        for client in clients + ([self._client] if self._client is not None else []):
+            client.close()
 
     def abandon(self, thread: threading.Thread) -> None:
         """The run has given up on the read running on this thread: its next
         request raises Abandoned, and its request in flight loses its client, so
-        it cannot overlap the next company's requests for long. (The thread
-        object, not its id: Windows reuses ids.)"""
-        self._abandoned.add(thread)
-        self._replace_client()
+        it cannot hold its site's queue for long. (The thread object, not its id:
+        Windows reuses ids.)"""
+        with self._guard:
+            self._abandoned.add(thread)
+            site = self._using.get(thread)
+        if site is not None:
+            self._replace_client(site)
+
+    def _site(self, host: str) -> _Site:
+        key = site_of(host)
+        with self._guard:
+            site = self._sites.get(key)
+            if site is None:
+                site = self._sites[key] = _Site(None if self._client_factory is None else self._client_factory())
+            self._using[threading.current_thread()] = site
+            return site
 
     def _interval_for(self, host: str) -> float:
         if host in self._host_intervals:
@@ -131,46 +183,41 @@ class Fetcher:
         return max((seconds for key, seconds in self._host_intervals.items()
                     if key.startswith(".") and host.endswith(key)), default=0.0)
 
-    def _wait_at_least(self, host: str, seconds: float) -> None:
-        last = self._last.get(host)
-        if last is not None:
-            remaining = seconds - (self._clock() - last)
-            if remaining > 0:
-                self._sleep(remaining)
-
-    def _wait_for(self, host: str) -> None:
-        last = self._last.get(host)
-        if last is not None:
-            interval = max(self._min_interval, self._interval_for(host))
-            remaining = interval - (self._clock() - last)
-            if remaining > 0:
-                self._sleep(remaining)
-
-    def _get(self, url: str, params: dict | None, headers: dict | None = None, payload=None) -> httpx.Response:
+    def _get(self, url: str, params: dict | None, headers: dict | None = None, payload=None,
+             at_least: float = 0.0) -> httpx.Response:
         host = urlsplit(url).netloc.lower()
         if threading.current_thread() in self._abandoned:
             raise Abandoned("this company's read passed its time limit; no more requests")
-        self._wait_for(host)
-        try:
-            if payload is not None:
-                return self._within_deadline(lambda: self._client.post(url, params=params, headers=headers, json=payload))
-            return self._within_deadline(lambda: self._client.get(url, params=params, headers=headers))
-        finally:
-            # Counted from the end of the request, so a slow answer still
-            # leaves a full interval before the next one.
-            self._last[host] = self._clock()
-            self.requests += 1
+        site = self._site(host)
+        # The site's lock is held for the wait and the request: one request at a time per site.
+        with site.lock:
+            if site.last is not None:
+                interval = max(self._min_interval, self._interval_for(host), at_least)
+                remaining = interval - (self._clock() - site.last)
+                if remaining > 0:
+                    self._sleep(remaining)
+            try:
+                if payload is not None:
+                    return self._within_deadline(site, lambda client: client.post(url, params=params, headers=headers, json=payload))
+                return self._within_deadline(site, lambda client: client.get(url, params=params, headers=headers))
+            finally:
+                # Counted from the end of the request, so a slow answer still
+                # leaves a full interval before the next one.
+                site.last = self._clock()
+                with self._guard:
+                    self.requests += 1
 
-    def _within_deadline(self, request: Callable[[], httpx.Response]) -> httpx.Response:
+    def _within_deadline(self, site: _Site, request: Callable[[httpx.Client], httpx.Response]) -> httpx.Response:
         """Run one request, giving up when the whole answer takes longer than
         the deadline. The request runs on a daemon thread, so a connection that
         never finishes is left behind instead of holding the run (or its exit).
-        Requests stay one at a time: the caller waits for this one."""
+        The caller waits for this one, holding its site's queue."""
         result: queue.Queue = queue.Queue(maxsize=1)
+        client = site.client if site.client is not None else self._client
 
         def run() -> None:
             try:
-                result.put((True, request()))
+                result.put((True, request(client)))
             except BaseException as error:  # handed back to the caller below
                 result.put((False, error))
 
@@ -178,22 +225,24 @@ class Fetcher:
         try:
             ok, value = result.get(timeout=self._deadline)
         except queue.Empty:
-            self._replace_client()
+            self._replace_client(site)
             raise httpx.ReadTimeout(f"no complete answer within {self._deadline:g}s") from None
         if ok:
             return value
         raise value
 
-    def _replace_client(self) -> None:
+    def _replace_client(self, site: _Site) -> None:
         """After a request misses its deadline, its abandoned thread still holds
         a connection from the client's pool. Enough of them and every later
         request waits for a free connection and times out too (a full run once
-        stalled this way). So the client is replaced, and the old one is closed
-        on a background thread: closing its pool ends the abandoned read."""
-        if self._client_factory is None:
+        stalled this way). So the site's client is replaced, and the old one is
+        closed on a background thread: closing its pool ends the abandoned read.
+        Other sites' clients are not touched."""
+        if self._client_factory is None or site.client is None:
             return
-        old, self._client = self._client, self._client_factory()
-        self.clients_replaced += 1
+        old, site.client = site.client, self._client_factory()
+        with self._guard:
+            self.clients_replaced += 1
         threading.Thread(target=old.close, daemon=True).start()
 
     def get_json(self, url: str, params: dict | None = None) -> Any:
@@ -227,8 +276,7 @@ class Fetcher:
         request under the same spacing and block rules. A page is cut at
         `max_bytes`."""
         for hop in range(max_redirects + 1):
-            self._wait_at_least(urlsplit(url).netloc.lower(), PAGE_INTERVAL)
-            response = self._answer(url, None, PAGE_HEADERS, redirects=True)
+            response = self._answer(url, None, PAGE_HEADERS, redirects=True, at_least=PAGE_INTERVAL)
             if 300 <= response.status_code < 400:
                 target = urljoin(url, response.headers.get("location", ""))
                 if hop == max_redirects or not target.startswith("https://") or not stay_within(target):
@@ -239,14 +287,15 @@ class Fetcher:
         raise FetchError("too many redirects")
 
     def _answer(self, url: str, params: dict | None, headers: dict | None = None,
-                redirects: bool = False, payload=None) -> httpx.Response:
+                redirects: bool = False, payload=None, at_least: float = 0.0) -> httpx.Response:
         """One GET with the rules applied: a block raises, one retry on 5xx or a
         transport failure, and anything but 200 is an error (a redirect is
-        returned when `redirects` is true)."""
+        returned when `redirects` is true). `at_least` widens the site's interval
+        for this request (a company's web pages: PAGE_INTERVAL)."""
         response = None
         for attempt in (1, 2):
             try:
-                response = self._get(url, params, headers, payload)
+                response = self._get(url, params, headers, payload, at_least)
             except httpx.TimeoutException as error:
                 failure = f"timed out ({type(error).__name__}: {error or f'no data for {TIMEOUT:g}s'})"
             except httpx.HTTPError as error:
