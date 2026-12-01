@@ -28,7 +28,10 @@ set up 2026-11-27 at 08:00, moved to 05:00 on 2026-11-28 and 02:00 on 2026-11-30
     $action = New-ScheduledTaskAction -Execute $uv -Argument "run python -m tools.refresh" -WorkingDirectory "C:\\HiPot"
     $trigger = New-ScheduledTaskTrigger -Daily -At 2:00AM
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-        -ExecutionTimeLimit (New-TimeSpan -Hours 8) -MultipleInstances IgnoreNew
+        -ExecutionTimeLimit (New-TimeSpan -Hours 8) -MultipleInstances IgnoreNew -WakeToRun
+
+-WakeToRun was added 2026-11-30 with the owner's yes. It wakes the PC from standby at 02:00 on
+mains power; this PC's "Allow wake timers" is on for mains and off on battery.
     Register-ScheduledTask -TaskName "HiPot daily refresh" -Action $action -Trigger $trigger -Settings $settings
 """
 from __future__ import annotations

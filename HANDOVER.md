@@ -40,7 +40,7 @@ Written 2026-11-27 so the owner and any AI assistant can restart without the old
   - The PC uses Modern Standby and sleeps after 2 hours idle on mains power. A sleep suspends a run; the run resumes on wake, but the task's 8-hour limit keeps counting.
   - Since 2026-11-30, `tools.refresh` holds a keep-awake request while it runs (`tools/keep_awake.py`). It changes no power setting, and closing the lid still sleeps the PC.
   - Any other long job (a hand-run collection, a probe) is wrapped the same way: `uv run python -m tools.keep_awake --while-exists <file>`, or `with awake():` in code.
-  - Still open for Eric: let the 02:00 task wake the PC (`-WakeToRun`). Without it, a PC asleep at 02:00 starts the run only when it wakes, and the 11:08 publish then finds no run from that day.
+  - The 02:00 task wakes the PC (`WakeToRun`, set 2026-11-30 with Eric's yes). This works on mains power only: wake timers are off on battery. On battery, the run starts when the PC next wakes.
 - **Scout (A2), on its branch:** the Southeast adjacent list (judging was interrupted by a usage limit); registry-fixes-39 (clear the two headcounts taken from minesnearme, and the "www." match in probe_boards); then the national portfolio and SBIR pass (decisions 30 and 31).
 - **Dealroom:** stopped entirely after a second permission refusal, this time on a profile page. The supervisor ruled this pending Eric, who had allowed profile pages in decision 25.
 - **Main:** d3c18f4 and later, with 2,816 companies, 2,768 listed. Everything is merged and pushed.
