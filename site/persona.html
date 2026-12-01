@@ -118,6 +118,14 @@ pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overf
   .skill .remove { grid-column: 1 / -1; justify-self: start; }
 }
 </style>
+<script id="theme">
+/* Follows the colour theme chosen on the job board (Light or Dark; Auto keeps nothing). This page only reads it. */
+(function () {
+  var kept = null;
+  try { kept = localStorage.getItem('hipot-theme'); } catch (error) { /* storage blocked: follow the browser */ }
+  if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept);
+})();
+</script>
 </head>
 <body>
 <div class="page">
