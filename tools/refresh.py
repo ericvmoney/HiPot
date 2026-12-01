@@ -15,7 +15,8 @@ log shows progress as it happens. The result, with the board's counts, is writte
 data/state/refresh-latest.json, which the 11:00 publishing task reads (HANDOVER.md
 section 4). A lock file stops two refreshes (or a refresh and a hand-run collection
 started through this script) from writing the same files at once; a lock older than
-LOCK_STALE_HOURS is taken to be left over from a run that died.
+LOCK_STALE_HOURS is taken to be left over from a run that died. While the steps run,
+the PC is kept from idle sleep (tools/keep_awake.py); closing the lid still sleeps it.
 
 Exit status: 0 when every step passed, 1 when a step failed, 2 when another refresh
 holds the lock.
@@ -41,6 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.io import ROOT
+from tools.keep_awake import awake
 
 STATE = ROOT / "data" / "state"
 LOGS = STATE / "logs"
@@ -112,7 +114,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         steps = [s for s in STEPS if not (args.skip_collect and s[0] == "collect")]
         log = LOGS / f"refresh-{datetime.now().strftime('%Y-%m-%d')}.log"
-        result = run(steps, log)
+        # The owner's PC sleeps after two hours idle; a sleep stalls the run (tools/keep_awake.py).
+        with awake():
+            result = run(steps, log)
         if result["status"] == "ok":
             result["board"] = board_counts(SHARED / "board.json")
             result["shared_build"] = str(SHARED.relative_to(ROOT))
