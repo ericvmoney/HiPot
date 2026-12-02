@@ -149,7 +149,13 @@ class Fetcher:
         self._sites: dict[str, _Site] = {}
         self._using: dict[threading.Thread, _Site] = {}  # the site each thread last asked
         self._abandoned: set[threading.Thread] = set()
+        self._here = threading.local()
         self.requests = 0
+
+    @property
+    def requests_here(self) -> int:
+        """Requests made by the calling thread: one company's read, while others run at once."""
+        return getattr(self._here, "count", 0)
 
     def close(self) -> None:
         with self._guard:
@@ -204,6 +210,7 @@ class Fetcher:
                 # Counted from the end of the request, so a slow answer still
                 # leaves a full interval before the next one.
                 site.last = self._clock()
+                self._here.count = getattr(self._here, "count", 0) + 1
                 with self._guard:
                     self.requests += 1
 

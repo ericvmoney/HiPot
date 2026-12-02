@@ -182,6 +182,24 @@ def test_one_site_is_asked_one_request_at_a_time_and_different_sites_at_once():
     assert fetcher.requests == 8
 
 
+def test_each_thread_counts_only_its_own_requests():
+    # The careers reader caps a company at 25 requests; on the first parallel run it
+    # counted other companies' requests too and stopped after 2 of 122 postings.
+    fetcher, _ = overlap_fetcher(delay=0.0)
+    counts = {}
+
+    def ask(name, n):
+        for i in range(n):
+            fetcher.get_json(f"https://{name}.example{i}.com/x")
+        counts[name] = fetcher.requests_here
+    threads = [threading.Thread(target=ask, args=(name, n)) for name, n in (("a", 3), ("b", 5), ("c", 7))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert counts == {"a": 3, "b": 5, "c": 7} and fetcher.requests == 15
+
+
 def test_the_interval_holds_between_two_threads_on_one_site():
     fetcher = Fetcher(client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={}))),
                       min_interval=0.2, host_intervals={})
