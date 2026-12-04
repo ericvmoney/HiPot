@@ -121,7 +121,7 @@ Windows and PowerShell; the same steps work elsewhere.
    ```
 
 5. **Copy `data/state/`** from the old machine if you have it, then build the board: collect, tag, check, publish, serve.
-   - **Collect:** all network, and the only slow step. Since 2026-12-01 (decision 33) posting details are kept between runs in `data/state/details.json.gz` and up to 8 sites are read at once. Without that file (a new machine) the first run asks every description again and takes about 3 to 4 hours; later runs are expected to take well under an hour (it was about 8 hours before decision 33).
+   - **Collect:** all network, and the only slow step. Since 2026-12-01 (decision 33) posting details are kept between runs in `data/state/details.json.gz` and up to 8 sites are read at once. Without that file (a new machine) the first run asks every description again and takes about 3 to 4 hours awake. With it, the 2026-12-02 collect took 17.6 minutes (1,695 requests instead of 8,616); it was about 8 hours before decision 33.
 
      ```powershell
      uv run python -m pipeline.collect
@@ -189,7 +189,9 @@ Declare the `downloads` capability, which the persona page and My Roles export n
 There are two parts, both on the owner's PC:
 
 1. **02:00, Windows Task Scheduler.** A task named "HiPot daily refresh" runs `uv run python -m tools.refresh` in `C:\HiPot`. It started at 08:00 until 2026-11-28 and at 05:00 until 2026-11-30.
-   - **Run length:** since 2026-11-30 a run collects about 2,768 companies. Until 2026-12-01 that took about 8 hours awake (collect 442 minutes on 2026-12-01). Decision 33 (kept details, sites in parallel) aims at a full refresh under an hour; the first run with the new code fills the details file and takes about 3 to 4 hours. Each company's line in the log ends with its read time, so the slowest sites show there.
+   - **Run length:** since 2026-11-30 a run collects about 2,768 companies. Until 2026-12-01 that took about 8 hours awake (collect 442 minutes on 2026-12-01). Since decision 33 (kept details, sites in parallel) the 2026-12-02 refresh took 21 minutes in all (collect 17.6, tag 2.3). About a seventh of the kept details are refreshed each day from the second day on, so expect roughly 30 to 40 minutes; GE Vernova's Workday site is the longest queue (7 minutes that day). A run without `data/state/details.json.gz` takes 3 to 4 hours awake. Each company's line in the log ends with its read time, so the slowest sites show there.
+   - **Standby:** keep-awake does not stop Modern Standby when the lid closes, and did not keep a run going through an idle standby on the evening of 2026-12-01 (a tag step took 4 hours). A run that finishes within the hour after the 02:00 wake avoids both. The PC slept from 2026-12-02 18:00 to 2026-12-04 10:28, so the 12-03 and 12-04 runs were missed.
+   - **The lock** is removed only by the run that holds it (`release_lock`): on 2026-12-02 a hand-run refresh past `LOCK_STALE_HOURS` removed the 02:00 run's lock when it ended.
    - **Settings:** the task's limit is 12 hours (raised from 8 on 2026-12-01), matching `LOCK_STALE_HOURS`. It wakes the PC (`WakeToRun`, owner's yes, 2026-11-30), and the run keeps the PC awake (`tools/keep_awake.py`).
    - It collects, tags, validates, publishes the local board, and makes the shared build in `data/state/shared-build/`.
    - Its result goes to `data/state/refresh-latest.json` and its log to `data/state/logs/`. A lock (`data/state/refresh.lock`) stops two runs overlapping.

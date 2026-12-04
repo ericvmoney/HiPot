@@ -4,7 +4,7 @@
     uv run python -m tools.refresh --skip-collect   # reuse today's data/jobs.raw.json
 
 Steps, each a separate process, stopping at the first that fails:
-  1. collect   pipeline.collect (network; about 8 hours awake until decision 33 of 2026-12-01, under an hour expected since)
+  1. collect   pipeline.collect (network; about 8 hours awake until decision 33 of 2026-12-01, 17.6 minutes on 2026-12-02)
   2. tag       pipeline.tag
   3. validate  tools.validate on the raw and tagged files
   4. publish   pipeline.publish, the local board with pay grades
@@ -114,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     if not take_lock():
         print(f"Another refresh holds {LOCK.relative_to(ROOT)} (started {LOCK.read_text(encoding='utf-8')}).", file=sys.stderr)
         return 2
+    mine = LOCK.read_text(encoding="utf-8")
     try:
         steps = [s for s in STEPS if not (args.skip_collect and s[0] == "collect")]
         log = LOGS / f"refresh-{datetime.now().strftime('%Y-%m-%d')}.log"
@@ -127,7 +128,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=1))
         return 0 if result["status"] == "ok" else 1
     finally:
-        LOCK.unlink(missing_ok=True)
+        release_lock(mine)
+
+
+def release_lock(mine: str, lock: Path = LOCK) -> None:
+    """Remove the lock only while it is still this run's. A run that outlived
+    LOCK_STALE_HOURS may have had it taken by the next one (2026-12-02: a
+    hand-run refresh ended at 02:44 and removed the 02:42 scheduled run's lock)."""
+    try:
+        if lock.read_text(encoding="utf-8") == mine:
+            lock.unlink()
+    except FileNotFoundError:
+        pass
 
 
 if __name__ == "__main__":
