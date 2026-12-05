@@ -1,0 +1,4113 @@
+# Reference list for the Mid-Atlantic (Pennsylvania, Maryland, Delaware, DC): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: mid-atlantic
+built: '2026-11-25'
+sources:
+- id: e2-pa
+  name: E2 clean economy announcements, Pennsylvania
+  url: https://e2.org/announcements/states/pennsylvania/
+  note: 2 entries in all; Vitro Architectural Glass (Cochranton) is western PA and left to the other agent
+- id: bftp-sep
+  name: Ben Franklin Technology Partners of Southeastern PA, portfolio directory
+  url: https://www.sep.benfranklin.org/portfolio-partner-directory/?search=&type=portfolio-companies
+  note: 18 pages, names only (from profile-link slugs); statewide benfranklin.org/portfolio shows logos with no
+    names
+- id: bftp-nep
+  name: Ben Franklin Technology Partners of Northeastern PA, portfolio
+  url: https://nep.benfranklin.org/portfolio/
+  note: pages 1-13 via /portfolio/page/N/; names and towns only
+- id: bftp-cnp
+  name: Ben Franklin Technology Partners of Central and Northern PA, our clients
+  url: https://cnp.benfranklin.org/about-us/our-clients/
+  note: 32 names, mostly logos; client_directory sitemap has 3 entries; TechCelerator page names no companies
+- id: pennovation-2023
+  name: Pennovation Works 2023 Year in Review (PDF)
+  url: https://pennovation.upenn.edu/sites/default/files/2024-03/Pennovation%20Works%20Year%20in%20Review%202023_Electronic.pdf
+  note: member pages name no companies; center-members page 404; 2024 PDF over WebFetch size limit; text read with
+    pdftext_A.py
+- id: psu-innovation-park
+  name: Penn State Innovation Park directory
+  url: https://innovationpark.psu.edu/directory-map/
+  note: 75 names, no descriptions
+- id: lvedc
+  name: Lehigh Valley Economic Development Corporation news and advanced-manufacturing pages
+  url: https://www.lehighvalley.org/advanced-manufacturing/
+  note: 'also /news/manufacturing/ pages on semiconductor growth (2024), five wins H1 2025, four wins H1 2026; robots.txt
+    asks crawl-delay 50 s: the 5 requests were sequential and spaced by other work, but not timed, so the delay
+    may not always have been met'
+- id: lehigh-startups
+  name: Lehigh University Office of Technology Transfer, Lehigh Startups
+  url: https://techtransfer.lehigh.edu/industry/lehigh-startups
+  note: lists one startup
+- id: lehigh-entrepreneurship
+  name: Lehigh entrepreneurship news, 'Turning heat into power' (2025)
+  url: https://entrepreneurship.lehigh.edu/news/2025-turning-heat-power-and-research-reality
+  note: EST thermal battery; CarboVolt named with no location
+- id: macentralpa
+  name: Manufacturers' Association (South Central PA), membership directory
+  url: https://macentralpa.org/membership-directory/
+  note: 26 pages (~460 members), names, towns and NAICS codes only; mascpa.org 301s here. Kept members with NAICS
+    333/334/335/3363/3364/336992 or a clear hardware name
+- id: iw-portfolio
+  name: Innovation Works portfolio
+  url: https://www.innovationworks.org/investors/portfolio/
+  note: only the first 10 entries (A) are readable; the rest load by script and robots.txt bars *paged=*
+- id: alphalab-alumni
+  name: AlphaLab featured alumni (Innovation Works)
+  url: https://www.alphalab.org/
+  note: the AlphaLab Gear track page (alphalab.org/tracks/gear/) names no portfolio companies; logos-only alumni
+    list on the home page
+- id: robotics-factory
+  name: Robotics Factory (Innovation Works) current and alumni companies
+  url: https://www.roboticsfactory.org/accelerate
+- id: robopgh-members
+  name: Pittsburgh Robotics Network member list
+  url: https://robopgh.org/about/members
+  note: pghrobotics.org does not resolve; the network's site is robopgh.org
+- id: robopgh-rdd-2026
+  name: Pittsburgh Robotics Network, 2026 Robotics & AI Discovery Day exhibitors (page 1)
+  url: https://robopgh.org/robotics-discovery-day/2026-exhibitors
+  note: page 1 only (85 rows)
+- id: robopgh-zone-defense
+  name: 'Pittsburgh Robotics Network exhibitor zone: defense'
+  url: https://robopgh.org/exhibitor-zone/defense
+- id: robopgh-zone-advmfg
+  name: 'Pittsburgh Robotics Network exhibitor zone: advanced manufacturing'
+  url: https://robopgh.org/exhibitor-zone/advanced-manufacturing
+- id: cmu-energy-startups-2025
+  name: 'Carnegie Mellon news: CMU startups bring energy innovation to market (July 2025)'
+  url: https://www.cmu.edu/news/stories/archives/2025/july/cmu-startups-bring-energy-innovation-to-market
+  note: used in place of a CMU spinout list; CTTEC publishes no company list
+- id: pitt-startups
+  name: University of Pittsburgh startups (Office of Innovation and Entrepreneurship)
+  url: https://inventions.pitt.edu/startups
+  note: page 1 of 7 only; robots.txt bars the page and filter parameters
+- id: pra-energy
+  name: Pittsburgh Regional Alliance, Energy in the Pittsburgh region
+  url: https://pittsburghregion.org/industries/energy/
+  note: replacement for a nuclear cluster list; the PRA ecosystem roster itself is not published
+- id: pghtech-mfg
+  name: Pittsburgh Technology Council, Advanced Manufacturing Coalition member companies
+  url: https://www.pghtech.org/Coalitions/manufacturing
+  note: replacement cluster source
+- id: pghtech-defense-robotics
+  name: Pittsburgh Technology Council, Defense, Robotics & Intelligent Systems coalition members
+  url: https://www.pghtech.org/Defense_Robotics/defense-robotics-intelligent-systems
+- id: pghtech-datacenter
+  name: Pittsburgh Technology Council, Data Center & AI Infrastructure community members
+  url: https://www.pghtech.org/Data_Center
+- id: pa-dli-top50
+  name: PA Department of Labor & Industry, Top 50 employers by county, 4Q 2023 (Erie, Cambria, Blair, Westmoreland)
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/workstats/top-50/Erie_County_Top_50.pdf
+  note: official record; also Cambria_County_Top_50.pdf, Blair_County_Top_50.pdf, Westmoreland_County_Top_50.pdf;
+    read with pdftext_B.py. Allegheny, Butler and Beaver files answered 404.
+- id: e2-md
+  name: E2 clean economy announcements, Maryland
+  url: https://e2.org/announcements/states/maryland/
+  note: robots.txt allows all, crawl-delay 10; the state page lists one announcement
+- id: mdeia-current
+  name: Maryland Energy Innovation Accelerator (MCEC and MEI2), participating startups
+  url: https://mdeia.org/participating-startups
+  note: 13 listed; Phase 1 and 2
+- id: mdeia-alumni
+  name: Maryland Energy Innovation Accelerator, alumni startups 2020-2025
+  url: https://mdeia.org/alumni-startups
+  note: about 55 distinct listed; one page
+- id: meii-startups
+  name: Maryland Energy Innovation Institute (UMD) start-ups page
+  url: https://energy.umd.edu/start-ups
+  note: robots.txt crawl-delay 5; first 100,000 characters read, the rest is an embedded image
+- id: tedco-ar-fy2025
+  name: TEDCO Annual Report FY2025 (company highlights)
+  url: https://www.tedcomd.com/sites/default/files/2025-12/TEDCO%20Annual%20Report%20FY%202025.pdf
+  note: tedcomd.com has no portfolio page (home page shows only logos); PDF read with pdftext_C.py
+- id: bwtech-members
+  name: bwtech@UMBC Research and Technology Park member companies
+  url: https://www.bwtechumbc.com/about/member-companies/
+  note: 119 entries, mostly cyber/IT, life science and non-companies
+- id: msbr-members
+  name: Maryland Space Business Roundtable corporate members
+  url: https://mdspace.org/msbr-corporate-members/
+  note: 62 members, mostly engineering and IT services contractors
+- id: md-commerce-ad-factsheet
+  name: Maryland Department of Commerce, Aerospace & Defense industry fact sheet
+  url: https://commerce.maryland.gov/documents/researchdocument/marylandaerospaceanddefenseindustryfactsheet.pdf
+  note: replacement for the Maryland Tech Council directory (403); employer table dated December 2022 plus new and
+    expanding businesses; PDF read with pdftext_C.py
+- id: bizmd-cleantech
+  name: Business Maryland key industries, Cleantech and Renewable Energy
+  url: https://business.maryland.gov/industries/cleantech-and-renewable-energy
+  note: several names are logos only
+- id: bizmd-aerospace
+  name: Business Maryland key industries, Aerospace and Aviation
+  url: https://business.maryland.gov/industries/aerospace-and-aviation
+  note: several names are logos only
+- id: bizmd-advmfg
+  name: Business Maryland key industries, Advanced Manufacturing
+  url: https://business.maryland.gov/key-industries/advanced-manufacturing/
+  note: several names are logos only
+- id: bizmd-defense
+  name: Business Maryland key industries, Military and Federal Defense
+  url: https://business.maryland.gov/key-industries/military-federal-defense/
+- id: bizmd-uncrewed
+  name: Business Maryland key industries, Uncrewed Systems
+  url: https://business.maryland.gov/key-industries/uncrewed-systems/
+- id: de-innovation-space
+  name: Delaware Innovation Space (The Innovation Space) portfolio companies
+  url: https://innovationspace.org/portfolio-companies/
+  note: 123 logos, names and links only, so each kept company was checked on its own site; www.deinnovationspace.org
+    did not resolve, so the current site was found by search; robots ok, crawl-delay 10
+- id: dpp-key-industries
+  name: Delaware Prosperity Partnership key-industry pages (manufacturing; science and technology)
+  url: https://www.choosedelaware.com/key-industries/delaware-manufacturing/
+  note: also https://www.choosedelaware.com/key-industries/delaware-biotech-science-technology/; DPP publishes no
+    full manufacturer list, only notable employers and success stories
+- id: ud-star-directory
+  name: University of Delaware STAR Campus resident directory
+  url: https://www.udel.edu/research-innovation/star/directory/
+  note: used alongside UD pages because UD publishes no spinout list
+- id: ud-spinouts
+  name: University of Delaware UDaily pages naming UD spinouts
+  url: https://www.udel.edu/udaily/2021/february/innovation-day-inventors-recognition-2020/
+  note: also https://www.udel.edu/udaily/2016/october/getting-great-ideas-to-market/ and https://www.udel.edu/udaily/2019/december/startup-lignolix-extrave-bioscience-win-fastpass-award/
+- id: halcyon-dmv-climate-2025
+  name: Halcyon 2025 DMV Climate Innovation Fellowship cohort
+  url: https://halcyonaccelerator.org/?p=7944
+  note: halcyonhouse.org now redirects to halcyonaccelerator.org. The founders database has 1,193 global entries
+    over 100 pages and no location filter I could read; the 2024 Climate Fellowship cohort (?p=7318) is global,
+    with no DC hardware maker; venture profile pages give only Halcyon's own DC address
+- id: arpa-e-reports
+  name: ARPA-E annual reports to Congress FY2021, FY2022 and FY2023 (Appendix I project lists) and the Vision OPEN
+    2024 project descriptions
+  url: https://arpa-e.energy.gov/sites/default/files/2025-09/ARPA-E%20FY%202023%20Annual%20Report.pdf
+  note: The project search page (arpa-e.energy.gov/technologies/projects) is drawn by script and could not be read,
+    so the yearly appendix tables were used. Also https://arpa-e.energy.gov/sites/default/files/2025-07/EXEC-2022-008205%20-%20ARPA-E%20FY%202022%20Annual%20Report_PDF.pdf,
+    https://arpa-e.energy.gov/sites/default/files/migrated/ARPA-E%20FY%202021%20Annual%20Report%20to%20Congress_FINAL.pdf
+    and the Vision OPEN 2024 descriptions. The PDFs were read with pdftext_D.py. Only companies located in PA, MD,
+    DE and DC were kept. Projects selected before FY2021 are not covered, because the FY2020 and earlier report
+    PDFs could not be located
+companies:
+- name: 4th Phase
+  website: https://4thphasetech.com
+  hq: Wilmington, DE
+  sources:
+  - de-innovation-space
+  registry_id: 4th-phase
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Abbottstown Industries
+  website: https://abbind.com
+  hq: Abbottstown, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication with custom machinery building. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: ABEC, Inc.
+  website: https://abec.com
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  registry_id: abec-inc
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Accipiter Systems
+  website: https://www.accipitersystems.com
+  hq: Cranberry Township, PA
+  sources:
+  - iw-portfolio
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  - robopgh-zone-defense
+  registry_id: accipiter-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ACTIVEcharge
+  website: https://activecharge.us
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not fetched: the input says its own host already failed a certificate
+    check. No search spent on it.'
+  ats: null
+  open_roles: null
+- name: Advanced Construction Robotics
+  website: https://www.constructionrobots.com
+  hq: Allison Park, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: advanced-construction-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Advanced Conversion Technology
+  website: https://actpower.com
+  hq: Middletown, PA
+  sources:
+  - macentralpa
+  registry_id: advanced-conversion-technology
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Advanced Cooling Technologies
+  website: https://www.1-act.com
+  hq: Lancaster, PA
+  sources:
+  - arpa-e-reports
+  registry_id: advanced-cooling-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: 698ae7dc-5433-43b7-9995-6252db90aab7
+  open_roles: null
+- name: Aerotech
+  website: https://www.aerotech.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  - robopgh-zone-advmfg
+  registry_id: aerotech
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: jazzhr
+    token: aerotech
+  open_roles: null
+- name: Aethon
+  website: https://aethon.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - iw-portfolio
+  registry_id: aethon
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: '4230770'
+  open_roles: null
+- name: Aim Electronics
+  website: https://aimelectronics.com
+  hq: Levittown, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A distributor and contract electronics maker. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Air Dynamics Industrial Systems
+  website: https://airdynamics.net
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: air-dynamics-industrial-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AirJoule Technologies
+  website: https://airjouletech.com
+  hq: Ronan, MT
+  sources:
+  - de-innovation-space
+  registry_id: airjoule-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: AirPhoton
+  website: https://www.grasp-earth.com/airphoton
+  hq: Maryland
+  sources:
+  - bwtech-members
+  registry_id: airphoton
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Alchemity
+  website: https://alchemity.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  - meii-startups
+  registry_id: alchemity
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Alcoa
+  website: https://www.alcoa.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  registry_id: alcoa
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Alencon Systems
+  website: https://www.alenconsystems.com
+  hq: Hatboro, PA
+  sources:
+  - bftp-sep
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not fetched: the input says its own site was not readable, which
+    I treated as an already-failed host. No permitted page found within the search budget.'
+  ats: null
+  open_roles: null
+- name: Ally Power
+  website: https://allypowerinc.com
+  hq: Maryland
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site reads as a station developer; that it makes equipment is not shown.
+  ats: null
+  open_roles: null
+- name: American Crane & Equipment Corporation
+  website: https://www.americancrane.com
+  hq: Douglassville, PA
+  sources:
+  - bftp-nep
+  registry_id: american-crane-and-equipment-corporation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 188ec9b6-28bc-44db-959f-e5f9ded03eff
+  open_roles: null
+- name: American Hydro Corporation
+  website: https://www.americanhydro.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: american-hydro-corporation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: American Polarizers, Inc.
+  website: https://www.apioptics.com
+  hq: Reading, PA
+  sources:
+  - bftp-nep
+  registry_id: american-polarizers-inc
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AMETEK Hamilton Precision Metals
+  website: https://www.hpmetals.com
+  hq: Lancaster, PA
+  sources:
+  - macentralpa
+  registry_id: ametek-hamilton-precision-metals
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ametek Process & Analytical Instruments
+  website: https://www.ametek.com
+  hq: Berwyn, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: ametek-process-and-analytical-instruments
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Anduril Industries
+  website: https://www.anduril.com
+  hq: Costa Mesa, CA
+  sources:
+  - bizmd-advmfg
+  - bizmd-defense
+  registry_id: anduril-industries
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: andurilindustries
+  open_roles: null
+- name: AquaLith
+  website: https://www.aqualith.net
+  hq: Maryland
+  sources:
+  - meii-startups
+  registry_id: aqualith
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Aquatonomy
+  website: https://www.aquatonomy.com
+  hq: Pittsburgh, PA
+  sources:
+  - robotics-factory
+  - pghtech-defense-robotics
+  registry_id: aquatonomy
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Archer Power Solutions
+  website: https://archerpowersolutions.com
+  hq: Beltsville, MD
+  sources:
+  - mdeia-alumni
+  registry_id: archer-power-solutions
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Arieca
+  website: https://arieca.com
+  hq: Pittsburgh, PA
+  sources:
+  - alphalab-alumni
+  registry_id: arieca
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ashland Technologies
+  website: null
+  hq: Schuylkill County, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Astrobotic Technology
+  website: https://www.astrobotic.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  - robopgh-zone-defense
+  registry_id: astrobotic-technology
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Asylon (Asylon Robotics)
+  website: https://asylonrobotics.com
+  hq: Norristown, PA
+  sources:
+  - bftp-sep
+  registry_id: asylon-asylon-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Atlas Robotics
+  website: https://atlas-robotics.com
+  hq: Oakdale, PA
+  sources:
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: atlas-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Augean Robotics (Burro)
+  website: https://burro.ai
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  registry_id: augean-robotics-burro
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aurora Innovation
+  website: https://aurora.tech
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-rdd-2026
+  registry_id: aurora-innovation
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Austere Energy
+  website: https://www.austereenergy.com
+  hq: Pittsburgh, PA
+  sources:
+  - pitt-startups
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site is a placeholder ('currently updating our website')
+    with a newsletter form and a LinkedIn link only; no product, location or dates. LinkedIn not fetched by rule.
+  ats: null
+  open_roles: null
+- name: Aviom
+  website: https://www.aviom.com
+  hq: West Chester, PA
+  sources:
+  - bftp-sep
+  registry_id: aviom
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: BAE Systems (York)
+  website: https://baesystems.com
+  hq: Falls Church, VA
+  sources:
+  - macentralpa
+  registry_id: bae-systems-york
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Baleena
+  website: https://baleena.net
+  hq: Philadelphia, PA
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Identity confirmed on its own site, but activity is not: newest
+    news item is 2023-03-28 (Penn Today), no ordering or pricing, footer (c) 2026 only. Three-person leadership
+    listed. Left still-unknown '
+  ats: null
+  open_roles: null
+- name: Ballydel Technologies
+  website: https://ballydel.com
+  hq: Wilmington, DE
+  sources:
+  - de-innovation-space
+  registry_id: ballydel-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Barrow Green
+  website: https://www.barrowgreen.com
+  hq: Bethesda, MD
+  sources:
+  - mdeia-current
+  registry_id: barrow-green
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Basilisk Robotics
+  website: https://basiliskrobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  registry_id: basilisk-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Bedrock Semiconductor
+  website: https://bedrocksemi.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-datacenter
+  registry_id: bedrock-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Belleflex Technologies
+  website: https://www.belleflex.com
+  hq: Ford City, PA
+  sources:
+  - pghtech-mfg
+  registry_id: belleflex-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Billet Industries
+  website: https://billetindustries.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://billetindustries.com answers 301 to http://billet-industries.com/
+    (https to http), which the rules forbid following. Not fetched further.
+  ats: null
+  open_roles: null
+- name: BioInterphase
+  website: https://biointerphase.com
+  hq: Pittsburgh, PA
+  sources:
+  - pitt-startups
+  - pghtech-defense-robotics
+  registry_id: biointerphase
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: BlackSea Technologies
+  website: https://blacksea.tech
+  hq: Baltimore, MD
+  sources:
+  - bizmd-uncrewed
+  registry_id: blacksea-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Blade Diagnostics
+  website: https://www.bladediagnostics.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  registry_id: blade-diagnostics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Bloom Energy
+  website: https://www.bloomenergy.com
+  hq: San Jose, CA
+  sources:
+  - ud-star-directory
+  registry_id: bloom-energy
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: bloomenergy
+  open_roles: null
+- name: Bloomfield Robotics
+  website: https://bloomfield.ai
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  registry_id: bloomfield-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: jazzhr
+    token: bloomfieldrobotics
+  open_roles: null
+- name: Blue and Green Energy Solutions
+  website: https://www.blueandgreenenergysolutions.com
+  hq: Germantown, MD
+  sources:
+  - mdeia-alumni
+  registry_id: blue-and-green-energy-solutions
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Blue Wave Semiconductors
+  website: https://www.bluewavesemi.com
+  hq: Baltimore, MD
+  sources:
+  - bwtech-members
+  registry_id: blue-wave-semiconductors
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Bradley Lifting Corp.
+  website: https://bradleylifting.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: bradley-lifting-corp
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Brady (MECCO)
+  website: https://www.mecco.com
+  hq: Cranberry Township, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: acquired
+  reason: MECCO was acquired by Brady Corporation in 2025; its site now reads 'MECCO is now Brady'.
+  ats: null
+  open_roles: null
+- name: BrightWave
+  website: https://www.brightwavellc.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site still shows only its title; no location, team, dates
+    or contact.
+  ats: null
+  open_roles: null
+- name: Butler Technologies
+  website: https://www.butlertechnologies.com
+  hq: Butler, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: butler-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: paycom
+    token: E4BB8DA42EB4688B441EE69F3E91B9AD
+  open_roles: null
+- name: Butterfly Haptics
+  website: https://www.butterflyhaptics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-rdd-2026
+  registry_id: butterfly-haptics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: C H Reed Inc.
+  website: https://chreed.com
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'An industrial distributor and service firm. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Canopy Minerals
+  website: https://canopy-minerals.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site (c) 2025 gives no HQ, projects, team or funding. An
+    exploration-services company; no physical product of its own. Region not confirmed.
+  ats: null
+  open_roles: null
+- name: Capitol Tool and Machine
+  website: https://capitoltool.com
+  hq: New Cumberland, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Capsen Robotics
+  website: https://www.capsenrobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: capsen-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Carbon Lockdown
+  website: https://carbonlockdown.net
+  hq: Silver Spring, MD
+  sources:
+  - mdeia-alumni
+  registry_id: carbon-lockdown
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Carbon Plus
+  website: null
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Two searches found no company of this name. The described technology
+    matches a 2026 University of Delaware and USDA study on methane-pyrolysis carbon fiber, but no page links it
+    to a company called C
+  ats: null
+  open_roles: null
+- name: Carbon Reform
+  website: https://carbonreform.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://carbonreform.com answers 301 to http://www.carbonreform.com/
+    (https to http); not followed under the rules.
+  ats: null
+  open_roles: null
+- name: Carbovolt
+  website: https://carbovolt.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Own site failed: TLS certificate does not match (cert is for
+    *.web-hosting.com). Not retried under another hostname.'
+  ats: null
+  open_roles: null
+- name: Carnegie Manufacturing
+  website: https://carnegie-mfg.com
+  hq: Carnegie, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract metal fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Carnegie Robotics
+  website: https://carnegierobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  - robopgh-zone-defense
+  registry_id: carnegie-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: breezy
+    token: carnegie-robotics
+  open_roles: 14
+- name: CBF Bakery Systems
+  website: null
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search points to a bakingbusiness.com buyers-guide listing (pan
+    and product handling equipment), but that page answered 403, so nothing is confirmed. No own site found.
+  ats: null
+  open_roles: null
+- name: CenTrak
+  website: https://centrak.com
+  hq: Newtown, PA
+  sources:
+  - bftp-sep
+  registry_id: centrak
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ChemDAQ
+  website: https://chemdaq.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  registry_id: chemdaq
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Chemours
+  website: https://www.chemours.com
+  hq: Wilmington, DE
+  sources:
+  - dpp-key-industries
+  - ud-star-directory
+  registry_id: null
+  decision: null
+  reason: Identified from SEC EDGAR only; its product lines were not read from a permitted page (own site blocked).
+  ats: null
+  open_roles: null
+- name: Christini Technologies
+  website: https://www.christini.com
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  registry_id: christini-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Clean Valley CIC
+  website: https://cleanvalleycic.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Own site failed: certificate has expired. Not retried. ''CIC''
+    may mean a UK Community Interest Company, which would put it outside the region, but this is not confirmed.'
+  ats: null
+  open_roles: null
+- name: Clear Align
+  website: https://www.clearalign.com
+  hq: King of Prussia, PA
+  sources:
+  - bftp-sep
+  registry_id: clear-align
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Clear Skies Hydrogen
+  website: null
+  hq: Orefield, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search results point to Breakthrough Energy Fellows pages (Clear
+    Skies H2, liquid-hydrogen refueling for heavy trucks), but both breakthroughenergy.org URLs returned only the
+    Breakthrough Energy home
+  ats: null
+  open_roles: null
+- name: Clear Solar Corporation
+  website: https://clearsolarco.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-rdd-2026
+  registry_id: clear-solar-corporation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Coherent Corp. (Palmer Township site)
+  website: https://www.coherent.com
+  hq: Saxonburg, PA
+  sources:
+  - lvedc
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - pghtech-datacenter
+  registry_id: coherent-tinsley-optics
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Compass Systems
+  website: https://compass-sys-inc.com
+  hq: Lexington Park, MD
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Largely engineering services and contract manufacturing. Out of scope: the board lists companies that
+    build their own products.'
+  ats:
+    type: paylocity
+    token: ca3794dd-0ba1-4022-a734-6b353b5ed91f
+  open_roles: null
+- name: Compunetics
+  website: https://www.compunetics.com
+  hq: Monroeville, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: compunetics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Concurrent EDA
+  website: https://www.concurrenteda.com
+  hq: Wexford, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: concurrent-eda
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Conductive Technologies
+  website: https://www.conductivetech.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract manufacturing of printed electronics. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Conspec Controls
+  website: https://www.conspec-controls.com
+  hq: Charleroi, PA
+  sources:
+  - pghtech-mfg
+  registry_id: conspec-controls
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Cooling-X
+  website: https://www.cooling-x.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Own site failed: DNS lookup for www.cooling-x.com failed (ENOTFOUND).
+    Not retried without www. Two searches found no company of this name; the described glass-based radiative cooling
+    coating matches '
+  ats: null
+  open_roles: null
+- name: CorePower Magnetics
+  website: https://www.corepowermagnetics.com
+  hq: Pittsburgh, PA
+  sources:
+  - alphalab-alumni
+  - cmu-energy-startups-2025
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - pghtech-datacenter
+  - arpa-e-reports
+  registry_id: corepower-magnetics
+  decision: registry
+  reason: Same company as 'corepower-magnetics', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Coupling Corporation of America
+  website: https://couplingcorp.com
+  hq: Jacobus, PA
+  sources:
+  - macentralpa
+  registry_id: coupling-corporation-of-america
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Crystron
+  website: https://crystrontech.com
+  hq: Wilmington, DE
+  sources:
+  - de-innovation-space
+  registry_id: crystron
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: CupTech
+  website: null
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identified (spelled CUPTech, JHU spinout co-founded by a JHU
+    associate professor and a former Covanta consultant), but the only source is from 2022-02-16 and no newer page
+    or company website was foun
+  ats: null
+  open_roles: null
+- name: Curio
+  website: https://curiosolutions.com
+  hq: Washington, DC
+  sources:
+  - arpa-e-reports
+  registry_id: curio
+  decision: registry
+  reason: Same company as 'curio', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Curtiss-Wright
+  website: https://www.curtisswright.com
+  hq: Davidson, NC
+  sources:
+  - pra-energy
+  registry_id: curtiss-wright
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: curtisswright
+  open_roles: null
+- name: D.Waste
+  website: https://www.dwaste.live
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: d-waste
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Daisy Data Displays
+  website: https://daisydata.com
+  hq: Mechanicsburg, PA
+  sources:
+  - macentralpa
+  registry_id: daisy-data-displays
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Deepwave AI (formerly Deepwave Digital)
+  website: https://deepwave.ai
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  registry_id: deepwave-ai-formerly-deepwave-digital
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: DFT Inc.
+  website: https://dft-valves.com
+  hq: Exton, PA
+  sources:
+  - macentralpa
+  registry_id: dft-inc
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: DiamondBack Covers
+  website: https://www.diamondbackcovers.com
+  hq: Philipsburg, PA
+  sources:
+  - bftp-cnp
+  registry_id: diamondback-covers
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: breezy
+    token: diamondback-automotive-accessories
+  open_roles: 4
+- name: Doucette Industries
+  website: https://www.doucetteindustries.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: doucette-industries
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: DreamVu
+  website: https://dreamvu.com
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  - robopgh-members
+  - robopgh-rdd-2026
+  registry_id: dreamvu
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: DRI Machine and Fab
+  website: null
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search found only directory listings (GlobalSpec, ZoomInfo, a
+    federal-contractor aggregator) describing a CNC machining and fabrication job shop; no own site or official
+    record fetched, so nothing re
+  ats: null
+  open_roles: null
+- name: DuPont
+  website: https://www.dupont.com
+  hq: Wilmington, DE
+  sources:
+  - dpp-key-industries
+  registry_id: dupont
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: E.H. Schwab
+  website: https://www.ehschwab.com
+  hq: Turtle Creek, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract metal spinning and fabrication. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Eagle Casting LLC
+  website: null
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: closed
+  reason: A WARN notice says the Hanover, PA brake-rotor foundry (First Brands Group, in Chapter 11) closes by 2026-03-31.
+  ats: null
+  open_roles: null
+- name: EAM-Mosca (MOSCA)
+  website: https://www.eammosca.com
+  hq: Hazle Township, PA
+  sources:
+  - bftp-nep
+  registry_id: eam-mosca-mosca
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: jazzhr
+    token: eammoscacorporation
+  open_roles: null
+- name: Ebara Elliott Energy (Elliott Group)
+  website: https://www.elliott-turbo.com
+  hq: Jeannette, PA
+  sources:
+  - pra-energy
+  - pghtech-mfg
+  - pa-dli-top50
+  registry_id: ebara-elliott-energy-elliott-group
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ecoCarbon
+  website: https://ecocarbons.org
+  hq: Bala Cynwyd, PA
+  sources:
+  - de-innovation-space
+  registry_id: ecocarbon
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: EDAC Labs
+  website: https://edaclabs.com
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: edac-labs
+  decision: registry
+  reason: Same company as 'edac-labs', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Ehst Systems and Controls
+  website: https://www.ehstsystems.com
+  hq: Lancaster, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Control-panel building and integration for equipment makers. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Electro-Tech Systems (ETS)
+  website: https://www.electrotechsystems.com
+  hq: Perkasie, PA
+  sources:
+  - bftp-sep
+  registry_id: electro-tech-systems-ets
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Electron Energy Corporation
+  website: https://www.electronenergy.com
+  hq: Lancaster County, PA
+  sources:
+  - macentralpa
+  registry_id: electron-energy-corporation
+  decision: registry
+  reason: Same company as 'electron-energy-corporation', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Electronic Manufacturing Services Group
+  website: null
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: Contract electronics assembly.
+  ats: null
+  open_roles: null
+- name: Ellwood Group
+  website: https://www.ellwoodgroup.com
+  hq: Ellwood City, PA
+  sources:
+  - pghtech-mfg
+  registry_id: ellwood-group
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/ELL1002/JobBoard/c52df457-6e46-132d-e53c-62fad57cb087
+  open_roles: null
+- name: ELTA North America
+  website: null
+  hq: Annapolis Junction, MD
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: elta-north-america
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Energy Concepts
+  website: https://www.energy-concepts.com
+  hq: Annapolis, MD
+  sources:
+  - mdeia-current
+  registry_id: energy-concepts
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Energy Driven Technologies (Editekk)
+  website: https://editekk.com
+  hq: State College, PA
+  sources:
+  - psu-innovation-park
+  registry_id: energy-driven-technologies-editekk
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Energy Storage Technologies (EST)
+  website: null
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  - lehigh-entrepreneurship
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No company of this name was found. The closest match is Lehigh
+    University's thermal battery (engineered concrete plus thermosiphons, Bethlehem, PA, DOE-funded, called market-ready);
+    the Lehigh articl
+  ats: null
+  open_roles: null
+- name: ENGEL Machinery Inc.
+  website: https://www.engelglobal.com/en/us
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: engel-machinery-inc
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Eos Energy Enterprises
+  website: https://www.eose.com
+  hq: Edison, NJ
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: eos-energy-enterprises
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: eosenergystorage.wd1/EoS
+  open_roles: null
+- name: Ephemeral Devices (Ephemeron Labs)
+  website: https://ephemeron-labs.com
+  hq: Philadelphia, PA
+  sources:
+  - de-innovation-space
+  registry_id: ephemeral-devices-ephemeron-labs
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Eriez Manufacturing
+  website: https://www.eriez.com
+  hq: Erie, PA
+  sources:
+  - pa-dli-top50
+  registry_id: eriez-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: workable
+    token: eriez
+  open_roles: 11
+- name: ESTAT Actuation
+  website: https://www.estat.tech
+  hq: Pittsburgh, PA
+  sources:
+  - alphalab-alumni
+  - robopgh-rdd-2026
+  registry_id: estat-actuation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: jazzhr
+    token: estatactuation
+  open_roles: null
+- name: EV Bots
+  website: https://www.evbots.tech
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  - robopgh-zone-defense
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site is script-rendered; no location, team, date or product text
+    readable. Pittsburgh, PA is from the input only.
+  ats: null
+  open_roles: null
+- name: EV2G
+  website: null
+  hq: null
+  sources:
+  - ud-spinouts
+  registry_id: null
+  decision: acquired
+  reason: The University of Delaware and NRG joint venture eV2g was moved into NRG's EVgo division in 2016; no longer
+    a company of its own.
+  ats: null
+  open_roles: null
+- name: EVAPCO Alcoil
+  website: https://www.evapco-alcoil.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: evapco-alcoil
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Exyn Technologies
+  website: https://www.exyn.com
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  registry_id: exyn-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Fenner, Inc.
+  website: null
+  hq: Lititz, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No readable page names 'Fenner, Inc.' or Lititz, PA. Fenner Drives
+    is a likely relative, but its location and ownership could not be read. Not resolved.
+  ats: null
+  open_roles: null
+- name: Fiberight
+  website: https://www.fiberight.com
+  hq: null
+  sources:
+  - bwtech-members
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not re-fetched: the input says its own site is empty (treated
+    as a failed host). Search budget did not reach it; no closure notice or newer evidence found this pass.'
+  ats: null
+  open_roles: null
+- name: Fischer Block
+  website: https://fischerblock.com
+  hq: West Chester, PA
+  sources:
+  - bftp-sep
+  registry_id: fischer-block
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Fischione Instruments
+  website: https://www.fischione.com
+  hq: Export, PA
+  sources:
+  - pghtech-mfg
+  registry_id: fischione-instruments
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: FlexiCharge
+  website: https://flexichargepower.com
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: flexicharge
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Flexnode
+  website: null
+  hq: Bethesda, MD
+  sources:
+  - arpa-e-reports
+  registry_id: flexnode
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Flinchbaugh Manufacturing
+  website: https://flinchbaugh.com
+  hq: Manchester, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: Contract machining, painting and assembly.
+  ats: null
+  open_roles: null
+- name: Fluid Conditioning Products
+  website: https://fcp-filters.com
+  hq: Lititz, PA
+  sources:
+  - macentralpa
+  registry_id: fluid-conditioning-products
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FLX Solutions
+  website: https://www.flxsolutions.com
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  registry_id: flx-solutions
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Forager Station
+  website: https://www.foragerstation.com
+  hq: Frederick, MD
+  sources:
+  - mdeia-alumni
+  registry_id: forager-station
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Four Growers
+  website: https://fourgrowers.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  registry_id: four-growers
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FOX IV Technologies
+  website: https://www.foxiv.com
+  hq: Export, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  - robopgh-zone-advmfg
+  registry_id: fox-iv-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Fuller Technologies (formerly FLSmidth Cement)
+  website: https://www.fuller-technologies.com
+  hq: Allentown, PA
+  sources:
+  - lvedc
+  registry_id: fuller-technologies-formerly-flsmidth-cement
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FuturHand Robotics
+  website: https://futurhandrobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: futurhand-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GaiaXus
+  website: https://gaiaxus.com
+  hq: Germantown, MD
+  sources:
+  - mdeia-alumni
+  registry_id: gaiaxus
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GaNify LLC
+  website: null
+  hq: State College, PA
+  sources:
+  - arpa-e-reports
+  registry_id: ganify
+  decision: registry
+  reason: Same company as 'ganify', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Garrod Hydraulics
+  website: https://garrod.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: Repair and remanufacture of hydraulic cylinders, and chrome plating.
+  ats: null
+  open_roles: null
+- name: Gather AI
+  website: https://www.gather.ai
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robopgh-rdd-2026
+  registry_id: gather-ai
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: gatherai
+  open_roles: 5
+- name: GEA Heating & Refrigeration Technologies (York)
+  website: https://www.gea.com
+  hq: Germany
+  sources:
+  - macentralpa
+  registry_id: gea-heating-and-refrigeration-technologies-york
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Gecko Robotics
+  website: https://www.geckorobotics.com/
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  - robopgh-zone-defense
+  registry_id: gecko-robotics
+  decision: registry
+  reason: null
+  ats:
+    type: ashby
+    token: gecko-robotics
+  open_roles: null
+- name: General Dynamics Mission Systems (Progeny Systems)
+  website: https://gdmissionsystems.com
+  hq: Fairfax, VA
+  sources:
+  - robopgh-zone-defense
+  - robopgh-rdd-2026
+  registry_id: general-dynamics-mission-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Ghost Robotics
+  website: https://www.ghostrobotics.io
+  hq: Philadelphia, PA
+  sources:
+  - bftp-sep
+  - pennovation-2023
+  registry_id: null
+  decision: null
+  reason: A web search about its ownership was refused by this session's permission check (2026-12-05); ownership
+    is unresolved and is not to be reached by any other route.
+  ats:
+    type: paylocity
+    token: 3cda40d5-c81c-47e7-943a-37b673cc4d1b
+  open_roles: null
+- name: Ghostworks Marine
+  website: https://ghostworksmarine.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  registry_id: ghostworks-marine
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Gichner Systems Group (Kratos Defense)
+  website: null
+  hq: Dallastown, PA
+  sources:
+  - macentralpa
+  registry_id: gichner-systems-group-kratos-defense
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Goodfellow Microfabrication (formerly Potomac Photonics)
+  website: https://www.potomac-laser.com
+  hq: Columbia, MD
+  sources:
+  - bwtech-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract micromachining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Graham Engineering
+  website: https://grahamengineering.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: graham-engineering
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Green Mechanics
+  website: https://greenmechanics.co
+  hq: Not stated on its site
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: H Quest
+  website: https://www.h-quest.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  registry_id: h-quest
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: H2O Degree
+  website: https://www.h2odegree.com
+  hq: Bensalem, PA
+  sources:
+  - bftp-sep
+  registry_id: h2o-degree
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: HAMR Industries
+  website: https://www.hamrindustries.com
+  hq: Clinton, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: hamr-industries
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Harrington Hoists
+  website: https://harringtonhoists.com
+  hq: Manheim, PA
+  sources:
+  - macentralpa
+  registry_id: harrington-hoists
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HEBI Robotics
+  website: https://www.hebirobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: hebi-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hellbender
+  website: https://hellbender.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: hellbender
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: hellbenderinc
+  open_roles: 10
+- name: HICO America
+  website: https://www.hicoamerica.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: hico-america
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: HighT-Tech
+  website: https://www.hight-tech.com
+  hq: Beltsville, MD
+  sources:
+  - mdeia-alumni
+  - meii-startups
+  - arpa-e-reports
+  registry_id: hight-tech
+  decision: registry
+  reason: Same company as 'hight-tech', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Humotech
+  website: https://humotech.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robotics-factory
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  registry_id: humotech
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: HX Innovations
+  website: https://hxinnovationsinc.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own domain is on the blocked list, so not fetched; no other permitted
+    page was found within the search budget.
+  ats: null
+  open_roles: null
+- name: Hydron Desal
+  website: https://hydrondesal.com
+  hq: Not stated on its site
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: Identified, but its location is not confirmed (Bethlehem, PA unconfirmed).
+  ats: null
+  open_roles: null
+- name: iDEAL Semiconductor
+  website: https://idealsemi.com
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  registry_id: ideal-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: IDV USA
+  website: null
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search results suggest it is the US arm of IDV (Iveco Defence
+    Vehicles) with a York, PA office, linked to the BAE Systems ACV program, but only from job-board snippets, which
+    are not usable. https://
+  ats: null
+  open_roles: null
+- name: ILC Dover
+  website: https://www.ilcdover.com
+  hq: Not confirmed on a permitted page
+  sources:
+  - dpp-key-industries
+  registry_id: null
+  decision: null
+  reason: An Ingersoll Rand subsidiary; its HQ was not confirmed on a readable page (own site blocked).
+  ats: null
+  open_roles: null
+- name: Incap Electronics US
+  website: https://incapcorp.com/incap-us/
+  hq: Helsinki, Finland
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing (a plant of Finland''s Incap). Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Industrial Scientific
+  website: https://www.indsci.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  registry_id: industrial-scientific
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Industrial Service & Installation Inc.
+  website: null
+  hq: Emigsville, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Installation and service of others'' equipment. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Innomotics (formerly Siemens Large Drives)
+  website: https://www.innomotics.com
+  hq: Nuremberg, Germany
+  sources:
+  - pa-dli-top50
+  registry_id: innomotics-formerly-siemens-large-drives
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: enabling, startup out.'
+  ats: null
+  open_roles: null
+- name: Innovative Electronics Corporation
+  website: https://innovelectronics.com
+  hq: Houston, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  - robopgh-rdd-2026
+  - robopgh-zone-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Integrated Industrial Technologies (I2T)
+  website: https://www.isquaredt.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - robopgh-rdd-2026
+  - robopgh-zone-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Engineering services and automation integration, with contract machining. Out of scope: the board lists
+    companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Intervala
+  website: https://www.intervala.com
+  hq: Mount Pleasant, PA
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats:
+    type: adp
+    token: 3d8b3073-aad3-400d-86dc-cfa65f8ebccd
+  open_roles: null
+- name: InventWood
+  website: https://inventwood.com
+  hq: Frederick, MD
+  sources:
+  - mdeia-alumni
+  - meii-startups
+  - arpa-e-reports
+  registry_id: inventwood
+  decision: registry
+  reason: Same company as 'inventwood', proposed in proposals-10-unrouted-refind.yml.
+  ats: null
+  open_roles: null
+- name: ION Storage Systems
+  website: https://ionstoragesystems.com
+  hq: Beltsville, MD
+  sources:
+  - meii-startups
+  - bizmd-cleantech
+  registry_id: ion-storage-systems
+  decision: registry
+  reason: Same company as 'ion-storage-systems', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Ionic Devices
+  website: https://www.ionic-devices.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Domain not fetched (input says it does not resolve). Latest evidence
+    is still the November 2023 UMD item; it says the company emerged from University of Maryland Clark School labs
+    but gives no compan
+  ats: null
+  open_roles: null
+- name: J.V. Manufacturing
+  website: https://www.jvmfgco.com
+  hq: Natrona Heights, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A contract tool-and-die and stamping shop. Out of scope: the board lists companies that build their own
+    products.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/JVM1000JVM/JobBoard/d619a9d8-2a1d-4026-99b0-eb4f7ef98d56
+  open_roles: null
+- name: Jacobs Tool & Manufacturing
+  website: null
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A guessed domain (www.jacobstool.com) failed DNS; no search budget
+    left for it. Not resolved.
+  ats: null
+  open_roles: null
+- name: Jeevan Technology (Jeevan Climate Solutions)
+  website: https://jeevantech.io
+  hq: Allentown, PA
+  sources:
+  - lehigh-startups
+  registry_id: jeevan-technology-jeevan-climate-solutions
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: JJ Innovative Materials
+  website: https://www.jjinnovativematerials.org
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  - halcyon-dmv-climate-2025
+  registry_id: jj-innovative-materials
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: JLS Automation
+  website: https://jlsautomation.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: jls-automation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Johnson Controls Navy Systems
+  website: https://www.johnsoncontrols.com
+  hq: Cork, Ireland
+  sources:
+  - macentralpa
+  registry_id: johnson-controls
+  decision: registry
+  reason: Registry entry 'johnson-controls' is the same company under its current name.
+  ats:
+    type: workday
+    token: jci
+  open_roles: null
+- name: Johnson Matthey
+  website: https://matthey.com
+  hq: London, UK
+  sources:
+  - arpa-e-reports
+  registry_id: johnson-matthey
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Joseph Machine Company
+  website: https://josephmachine.com
+  hq: Dillsburg, PA
+  sources:
+  - macentralpa
+  registry_id: joseph-machine-company
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Journey Robotics
+  website: https://www.journeyrobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - robotics-factory
+  - pghtech-defense-robotics
+  registry_id: journey-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: JWF Industries (Johnstown Welding & Fabrication)
+  website: https://www.jwfi.com
+  hq: Johnstown, PA
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: not-in-scope
+  reason: Contract metal fabrication, machining and coating for OEMs and defense.
+  ats: null
+  open_roles: null
+- name: Kaarta
+  website: https://kaartainc.godaddysites.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Placeholder site, no address; the only contact is an email at
+    proxim.aero. No page found saying Kaarta was acquired by or merged into Proxim. Not resolved.
+  ats: null
+  open_roles: null
+- name: KEF Robotics
+  website: https://www.kefrobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  registry_id: kef-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Kennametal
+  website: https://www.kennametal.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - pra-energy
+  - pa-dli-top50
+  registry_id: kennametal
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kiski Precision Industries
+  website: https://www.kiskiprecision.com
+  hq: Leechburg, PA
+  sources:
+  - pghtech-mfg
+  - robopgh-zone-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Kline Industrial Tool
+  website: https://klineindustrial.com
+  hq: Dallastown, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: Cutting-tool distribution, regrinding and calibration.
+  ats: null
+  open_roles: null
+- name: Klinge Corporation
+  website: https://klingecorp.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: acquired
+  reason: Acquired by Trane Technologies (Thermo King), completed 2024-08-01; now a Thermo King product line, and
+    its York site is not confirmed.
+  ats: null
+  open_roles: null
+- name: Kongsberg Protech Systems USA
+  website: https://www.kongsberg.com
+  hq: Kongsberg, Norway
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: null
+  reason: Headquartered in Norway; a web search about its Johnstown, PA site was refused by this session's permission
+    check (2026-12-05), so the site is unverified and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: KRB Machinery Company
+  website: https://krbmachinery.com
+  hq: Wrightsville, PA
+  sources:
+  - macentralpa
+  registry_id: krb-machinery-company
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Kurt J. Lesker Company
+  website: https://www.lesker.com
+  hq: Jefferson Hills, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - pghtech-datacenter
+  registry_id: kurt-j-lesker-company
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: L3Harris Technologies (State College site)
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - psu-innovation-park
+  - md-commerce-ad-factsheet
+  - msbr-members
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Latitude AI
+  website: https://lat.ai
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Hands-free (eyes-off highway) automated driving system for Ford vehicles, debuting
+    on the Ford Fathom in 2027, and the Ford Large Driving Model.'
+  ats: null
+  open_roles: null
+- name: Laurel Technologies
+  website: null
+  hq: Not confirmed
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: null
+  reason: A Leonardo DRS subsidiary; its HQ and products were not confirmed on a readable page.
+  ats:
+    type: ashby
+    token: laurel
+  open_roles: 7
+- name: Lectrolyst
+  website: https://lectrolyst.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: lectrolyst
+  decision: registry
+  reason: Same company as 'lectrolyst', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Legrand Starline
+  website: https://www.legrand.us/starline
+  hq: Pittsburgh area, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: legrand-starline
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: dfb968b7-8b94-4cef-bc3c-25cf9c292997
+  open_roles: null
+- name: Lehr Labs
+  website: null
+  hq: Spring Grove, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A search found nothing under this name. A guessed domain, www.lehrlabs.com,
+    failed with a TLS certificate mismatch (Squarespace certificate); not retried under any other form. Its owner
+    is unknown.
+  ats: null
+  open_roles: null
+- name: Levan Machine and Truck Equipment
+  website: https://www.levanmachine.com
+  hq: Fleetwood, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication, and truck upfitting. Out of scope: the board lists companies that
+    build their own products.'
+  ats:
+    type: paycom
+    token: 0CD50A7667F402A7424FD04EC583CFC6
+  open_roles: null
+- name: Liatris
+  website: https://www.liatris.biz
+  hq: Rockville, MD
+  sources:
+  - mdeia-current
+  - mdeia-alumni
+  - meii-startups
+  registry_id: liatris
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Lignolix
+  website: https://lignolix.com
+  hq: null
+  sources:
+  - de-innovation-space
+  - ud-spinouts
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. UD spinout; identity is clear but current status is not. Own
+    site not re-fetched (input says it showed an error). Latest evidence is the January 2022 DOE notice.
+  ats: null
+  open_roles: null
+- name: Living Canopies
+  website: https://www.livingcanopies.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Domain no longer serves its own site, which suggests it is dormant
+    or closed, but no closure notice was found.
+  ats: null
+  open_roles: null
+- name: Lockheed Martin (State College office)
+  website: https://www.lockheedmartin.com
+  hq: Littleton, CO
+  sources:
+  - psu-innovation-park
+  - msbr-members
+  - md-commerce-ad-factsheet
+  - bizmd-aerospace
+  registry_id: lockheed-martin-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Lockheed Martin Aeroparts
+  website: null
+  hq: Johnstown, PA
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The entity existed within Lockheed Martin Aeronautics as of 2019-2020;
+    no newer permitted evidence. lockheedmartin.com is blocked, so its Johnstown site and current status were not
+    confirmed.
+  ats: null
+  open_roles: null
+- name: Loop Closing
+  website: https://www.loopclosing.com
+  hq: Washington, DC
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: On-site composting service that replaces dumpsters with commercially available
+    composting machines.'
+  ats: null
+  open_roles: null
+- name: Lord Corporation
+  website: null
+  hq: Erie, PA
+  sources:
+  - pa-dli-top50
+  registry_id: null
+  decision: acquired
+  reason: 'Now a Parker Hannifin division: www.lord.com redirects to Parker''s Lord division page. Its Erie site
+    is not verified.'
+  ats: null
+  open_roles: null
+- name: LufCo
+  website: https://www.lufburrow.com
+  hq: Aberdeen, MD
+  sources:
+  - bizmd-defense
+  registry_id: null
+  decision: not-in-scope
+  reason: Defense systems engineering and IT services; manufacturing is only planned.
+  ats: null
+  open_roles: null
+- name: Lutron Electronics
+  website: https://www.lutron.com
+  hq: Lehigh Valley, PA
+  sources:
+  - lvedc
+  registry_id: lutron-electronics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: M-Mech Defense
+  website: https://mmech.com
+  hq: State College, PA
+  sources:
+  - psu-innovation-park
+  registry_id: m-mech-defense
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mack Trucks (Lehigh Valley Operations)
+  website: https://www.macktrucks.com
+  hq: Salem, VA
+  sources:
+  - lvedc
+  registry_id: mack-trucks
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Main Engineering
+  website: null
+  hq: null
+  sources:
+  - tedco-ar-fy2025
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A search found no company of this name tied to TEDCO or spacecraft
+    integrated circuits. Not resolved.
+  ats: null
+  open_roles: null
+- name: Manta Biofuel
+  website: https://mantabiofuel.com
+  hq: Owings Mills, MD
+  sources:
+  - mdeia-alumni
+  - meii-startups
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Domain not fetched (input says it no longer resolves). No newer
+    evidence found this pass; the latest known is still from 2017.
+  ats: null
+  open_roles: null
+- name: Mapless AI
+  website: https://mapless.ai
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: null
+  decision: acquired
+  reason: Acquired by FORT Robotics (Philadelphia), announced 2026-05-27; may now be a product line.
+  ats: null
+  open_roles: null
+- name: Marine Tech Wire & Cable
+  website: https://marinetechwire.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: marine-tech-wire-and-cable
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Maryland Energy & Sensor Technologies
+  website: https://www.energysensortech.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  registry_id: maryland-energy-and-sensor-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Materic
+  website: https://matericgroup.com
+  hq: Baltimore, MD
+  sources:
+  - meii-startups
+  registry_id: materic
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Matric Group (Dynamic Manufacturing)
+  website: https://www.matric.com
+  hq: Seneca, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Matthews International
+  website: https://www.matw.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  registry_id: matthews-international
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: MCET
+  website: https://mcetsensors.com
+  hq: null
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. mcetsensors.com failed DNS (ENOTFOUND); no other form tried.
+    Not resolved.
+  ats: null
+  open_roles: null
+- name: McLanahan Corporation
+  website: https://www.mclanahan.com
+  hq: Hollidaysburg, PA
+  sources:
+  - pa-dli-top50
+  registry_id: mclanahan-corporation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Media and Process Technology (MPT)
+  website: https://mediaandprocess.com
+  hq: Leechburg, PA
+  sources:
+  - arpa-e-reports
+  registry_id: media-and-process-technology-mpt
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Meeker Equipment Co.
+  website: https://meekerequipment.com
+  hq: Belleville, PA
+  sources:
+  - macentralpa
+  registry_id: meeker-equipment-co
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Melastone Energy Partners
+  website: https://melastone.com
+  hq: Baltimore, MD
+  sources:
+  - mdeia-current
+  registry_id: null
+  decision: not-in-scope
+  reason: A developer and operator of storage projects; its controller hardware is 'in build' and its maker is not
+    stated.
+  ats: null
+  open_roles: null
+- name: Mercury Electronics
+  website: null
+  hq: Seven Valleys, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Its own site was refused by this session's permission check (2026-12-05); not to be reached by any other
+    route.
+  ats: null
+  open_roles: null
+- name: Mesta Electronics
+  website: https://www.mesta.com
+  hq: North Huntingdon, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: mesta-electronics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: MetPlas
+  website: https://www.metplas.com
+  hq: Natrona Heights, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Mine Vision Systems
+  website: https://www.minevisionsystems.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: mine-vision-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: jazzhr
+    token: minevisionsystems
+  open_roles: null
+- name: Minus Filtration
+  website: https://minusfiltration.com
+  hq: Not stated on its site
+  sources:
+  - de-innovation-space
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: Mistral Group
+  website: https://mistralinc.com
+  hq: Bethesda, MD
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: mistral-group
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mitsubishi Electric Power Products (MEPPI)
+  website: https://www.meppi.com
+  hq: Warrendale, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-datacenter
+  registry_id: mitsubishi-electric-power-products-meppi
+  decision: registry
+  reason: Same company as 'mitsubishi-electric-power-products-meppi', proposed in proposals-10-unrouted-refind.yml.
+  ats: null
+  open_roles: null
+- name: Morehouse Instrument Co.
+  website: https://mhforce.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: morehouse-instrument-co
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Morgan Advanced Materials (State College site)
+  website: https://www.morganadvancedmaterials.com
+  hq: Windsor, UK
+  sources:
+  - psu-innovation-park
+  registry_id: morgan-advanced-materials-state-college-site
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: icims
+    token: morganplc
+  open_roles: null
+- name: MSA Safety
+  website: https://us.msasafety.com
+  hq: Cranberry Township, PA
+  sources:
+  - pa-dli-top50
+  registry_id: msa-safety
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: icims
+    token: msasafety
+  open_roles: null
+- name: Muse Engine
+  website: https://museengine.com
+  hq: Philadelphia, PA
+  sources:
+  - de-innovation-space
+  registry_id: muse-engine
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Myers Critical Power Solutions (Myers Emergency & Power Systems)
+  website: https://www.myerscriticalpower.com
+  hq: Bethlehem, PA
+  sources:
+  - lvedc
+  registry_id: myers-critical-power-solutions-myers-emergency-and-power-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats:
+    type: adp
+    token: b4ee6c2b-c4c0-4b4a-a3d8-afbe322270c6
+  open_roles: null
+- name: Nammo Energetics Indian Head
+  website: https://nammo.com
+  hq: Indian Head, MD
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No closure or termination found, but nothing on the plant after
+    2018 either, and Nammo's own locations page no longer lists Indian Head. Nammo's current Pennsylvania sites
+    (Moscow and Scranton) and W
+  ats: null
+  open_roles: null
+- name: Near Earth Autonomy
+  website: https://www.nearearth.aero
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  registry_id: near-earth-autonomy
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: New Enterprise Stone & Lime
+  website: https://www.nesl.com
+  hq: New Enterprise, PA
+  sources:
+  - pa-dli-top50
+  registry_id: new-enterprise-stone-and-lime
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NewCopper
+  website: https://new-copper.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  registry_id: newcopper
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NextGlass
+  website: https://www.next-glass.com
+  hq: Rockville, MD
+  sources:
+  - mdeia-alumni
+  registry_id: nextglass
+  decision: registry
+  reason: Same company as 'nextglass', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Neya Systems
+  website: https://www.neyarobotics.com
+  hq: Warrendale, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  registry_id: neya-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/APP1010ARAI/JobBoard/cbd36012-c230-4377-9531-15362cf0ddac
+  open_roles: null
+- name: Nokia (former Infinera optical semiconductor site)
+  website: https://www.bell-labs.com
+  hq: Murray Hill, NJ
+  sources:
+  - lvedc
+  registry_id: nokia-bell-labs
+  decision: registry
+  reason: Registry entry 'nokia-bell-labs' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Nokomis
+  website: https://www.nokomisinc.com
+  hq: Charleroi, PA
+  sources:
+  - pghtech-defense-robotics
+  registry_id: nokomis
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: North American Forgemasters
+  website: null
+  hq: New Castle, PA
+  sources:
+  - pra-energy
+  registry_id: north-american-forgemasters
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - msbr-members
+  - md-commerce-ad-factsheet
+  - bizmd-aerospace
+  - bizmd-defense
+  registry_id: northrop-grumman
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: NovoLINC
+  website: https://novolinc.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-datacenter
+  registry_id: novolinc
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nuvve
+  website: https://nuvve.com/
+  hq: San Diego, CA
+  sources:
+  - ud-star-directory
+  registry_id: nuvve
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://nuvve.com/careers/
+  open_roles: null
+- name: Oakwood Controls
+  website: https://oakwoodcontrols.com
+  hq: Glen Rock, PA
+  sources:
+  - macentralpa
+  registry_id: oakwood-controls
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Oceaneering International
+  website: https://www.oceaneering.com/
+  hq: Houston, TX
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: oceaneering-space-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: On The Edge Mfg.
+  website: https://www.edgefab.com
+  hq: Kittanning, PA
+  sources:
+  - pghtech-mfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract sheet-metal fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: OpenGrid
+  website: https://opengridtech.com
+  hq: Bethesda, MD
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: not-in-scope
+  reason: A developer and operator deploying others' standard battery systems.
+  ats: null
+  open_roles: null
+- name: Optimabiome
+  website: https://www.optimabiome.com
+  hq: Germantown, MD
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site is live but shows no activity after May 2024 and no commercial
+    product; the address is the one the source called residential. Activity not confirmed.
+  ats: null
+  open_roles: null
+- name: OxiCool
+  website: https://www.oxicool.com
+  hq: Malvern, PA
+  sources:
+  - bftp-sep
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed; no dated activity after CES 2020, so whether
+    it still operates remains unconfirmed.
+  ats: null
+  open_roles: null
+- name: Penn United Technologies
+  website: https://www.pennunited.com
+  hq: Cabot, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print stampings, carbides and tooling (contract manufacturing). Out of scope: the board lists
+    companies that build their own products.'
+  ats:
+    type: paycom
+    token: 7BD520CE8DE047633EBB39B5C2D2CAA8
+  open_roles: null
+- name: Pervista
+  website: https://pervista.ai
+  hq: Maryland
+  sources:
+  - tedco-ar-fy2025
+  registry_id: null
+  decision: not-in-scope
+  reason: 'An event-security firm (guards and camera analytics). Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Phlux Technologies
+  website: https://www.phlux.io
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: phlux-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: PIAD Precision Casting
+  website: https://piad.com
+  hq: Greensburg, PA
+  sources:
+  - pghtech-mfg
+  registry_id: piad-precision-casting
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Pirl
+  website: https://www.pirlcharger.com
+  hq: Not stated on its own site
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: Pittsburgh Coastal Energy
+  website: https://www.pghcoastal.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-defense-robotics
+  - robopgh-zone-defense
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its own domain does not resolve, which may mean it is inactive,
+    but no closure evidence was found.
+  ats: null
+  open_roles: null
+- name: Platform Aerospace
+  website: https://www.platformaerospace.com
+  hq: California, MD
+  sources:
+  - bizmd-defense
+  registry_id: platform-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: adp
+    token: dbbaa492-8724-484d-ac6a-d5b68368df57
+  open_roles: null
+- name: Power Down Semiconductor
+  website: https://www.powerdownsemi.com
+  hq: Mountain View, CA
+  sources:
+  - bftp-nep
+  registry_id: power-down-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Powercast
+  website: https://www.powercastco.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - pghtech-datacenter
+  registry_id: powercast
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Powerex
+  website: https://www.pwrx.com
+  hq: Youngwood, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: powerex
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: enabling, startup out.'
+  ats:
+    type: paycom
+    token: 16A1BB83B79D4FDFFD3350B3241D3068
+  open_roles: null
+- name: PPG Industries
+  website: https://www.ppg.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  registry_id: ppg-industries
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Cobotics
+  website: https://precisioncobotics.com
+  hq: Lititz, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A robot integrator. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Precision Custom Components
+  website: null
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: precision-custom-components
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Precision Cut Industries
+  website: https://pcilasercut.com
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract metal fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Precision Profiles
+  website: https://www.precisionprofilesllc.com
+  hq: Titusville, PA
+  sources:
+  - pghtech-defense-robotics
+  registry_id: precision-profiles
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Premier Automation
+  website: https://premierautomation.com
+  hq: Monroeville, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  registry_id: premier-automation
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: greenhouse
+    token: premierautomation
+  open_roles: 9
+- name: Printed Solid
+  website: https://www.printedsolid.com
+  hq: Wilmington, DE
+  sources:
+  - dpp-key-industries
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Mainly the US distributor and service center for Prusa printers. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Prysmian (Williamsport plant)
+  website: https://www.prysmian.com
+  hq: Milan, Italy
+  sources:
+  - e2-pa
+  registry_id: prysmian
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: prysmiangroup
+  open_roles: null
+- name: PtP Spanco
+  website: https://www.spanco.com
+  hq: Morgantown, PA
+  sources:
+  - bftp-nep
+  registry_id: ptp-spanco
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: PulseIQ
+  website: https://pulseiq.com
+  hq: Takoma Park, MD
+  sources:
+  - mdeia-alumni
+  - meii-startups
+  registry_id: null
+  decision: not-in-scope
+  reason: Energy audits, benchmarking and software; no hardware of its own.
+  ats: null
+  open_roles: null
+- name: R.H. Sheppard Co.
+  website: https://rhsheppard.com
+  hq: Hanover, PA
+  sources:
+  - macentralpa
+  registry_id: r-h-sheppard-co
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: RADA Technologies
+  website: null
+  hq: Germantown, MD
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: rada-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Rajant
+  website: https://rajant.com
+  hq: Malvern, PA
+  sources:
+  - bftp-sep
+  registry_id: rajant
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Rausch Electronics USA
+  website: https://rauschusa.com
+  hq: Chambersburg, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: US arm of a German maker; whether Chambersburg makes anything was not confirmed.
+  ats: null
+  open_roles: null
+- name: Raycom Electronics
+  website: https://www.raycomelectronics.com
+  hq: Dover, PA
+  sources:
+  - macentralpa
+  registry_id: raycom-electronics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: re2 Robotics
+  website: null
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: null
+  decision: acquired
+  reason: Acquired by Sarcos (announced 2022-03-28); re2robotics.com is now a domain-for-sale page.
+  ats: null
+  open_roles: null
+- name: Readco Kurimoto
+  website: https://readco.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: readco-kurimoto
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Reading Bakery Systems
+  website: https://www.readingbakery.com
+  hq: Robesonia, PA
+  sources:
+  - bftp-nep
+  registry_id: reading-bakery-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats:
+    type: paycom
+    token: 0EF8282CB3C9565E2E0A5897B9833043
+  open_roles: null
+- name: Reading Truck (Reading Truck Body)
+  website: https://www.readingtruck.com
+  hq: Reading, PA
+  sources:
+  - bftp-nep
+  registry_id: reading-truck-reading-truck-body
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Reclamation Factory
+  website: https://reclamationfactory.com
+  hq: Pittsburgh, PA
+  sources:
+  - robotics-factory
+  registry_id: reclamation-factory
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Redhelm Labs
+  website: https://www.redhelmlabs.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  - tedco-ar-fy2025
+  registry_id: redhelm-labs
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Relative Dynamics
+  website: https://relativedynamics.space
+  hq: Laurel, MD
+  sources:
+  - msbr-members
+  registry_id: relative-dynamics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Reliance Crane & Hoist
+  website: https://reliancecrane.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Crane sales, installation and service. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Repurpose Farm Plastic
+  website: null
+  hq: null
+  sources:
+  - halcyon-dmv-climate-2025
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its former domain now belongs to an unrelated business, which
+    suggests the venture lapsed, but no closure record was found. The UMD article describes a local recycling operation
+    rather than equipment
+  ats: null
+  open_roles: null
+- name: RG Group
+  website: https://rg-group.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Mainly a distributor of others'' fluid-power products. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Rocket Lab
+  website: https://www.rocketlabcorp.com
+  hq: Long Beach, CA
+  sources:
+  - md-commerce-ad-factsheet
+  - bizmd-aerospace
+  - msbr-members
+  registry_id: rocket-lab
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: rocketlab
+  open_roles: null
+- name: RTD Embedded Technologies
+  website: https://www.rtd.com
+  hq: State College, PA
+  sources:
+  - psu-innovation-park
+  registry_id: rtd-embedded-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Salient Direct Ocean Capture
+  website: null
+  hq: Fort Washington, MD
+  sources:
+  - mdeia-alumni
+  registry_id: salient-direct-ocean-capture
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Schindler Elevator (Hanover plant)
+  website: https://schindler.com
+  hq: Morristown, NJ
+  sources:
+  - macentralpa
+  registry_id: schindler-elevator-hanover-plant
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SCHOTT North America (Duryea site)
+  website: https://www.schott.com/en-us
+  hq: Rye Brook, NY
+  sources:
+  - bftp-nep
+  registry_id: schott-north-america-duryea-site
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SeaLion Energy
+  website: https://sealionenergy.com
+  hq: Pittsburgh, PA
+  sources:
+  - cmu-energy-startups-2025
+  registry_id: sealion-energy
+  decision: registry
+  reason: Same company as 'sealion-energy', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Seegrid
+  website: https://seegrid.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: seegrid
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sentinel Connector Systems
+  website: https://www.sentinelconn.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: sentinel-connector-systems
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sironix Renewables
+  website: https://sironixrenewables.com
+  hq: Seattle, WA
+  sources:
+  - de-innovation-space
+  registry_id: sironix-renewables
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: SKA Robotics
+  website: https://skarobotics.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  registry_id: ska-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Skibo Energy
+  website: https://www.skiboenergy.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-datacenter
+  registry_id: skibo-energy
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Slip Signal Technologies
+  website: https://www.slipsignal.com
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: slip-signal-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SMG Global Circuits
+  website: https://www.smg-globalcircuits.com
+  hq: Pittsburgh area, PA
+  sources:
+  - pghtech-mfg
+  registry_id: smg-global-circuits
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Solarflux Energy Technologies
+  website: https://www.solarflux.co
+  hq: Reading, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed; no activity after 2021 on its own site, so
+    current operation is unconfirmed.
+  ats: null
+  open_roles: null
+- name: SolarTech (Solar Technology)
+  website: https://www.solartechnology.com
+  hq: Allentown, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Traffic-safety equipment, mostly trailer-mounted; not clean tech and fits no adjacent category (trailers
+    are not automotive, decision 26). Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Sonijector LLC
+  website: null
+  hq: null
+  sources:
+  - ud-spinouts
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Possibly related to the University of Delaware ejector work;
+    not confirmed.
+  ats: null
+  open_roles: null
+- name: Spacecraft Automation
+  website: null
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: SpinQi
+  website: https://spinqi.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Domain exists under the name SpinQi LLC, but no product, location
+    or activity is shown.
+  ats: null
+  open_roles: null
+- name: SpringGem Weather Information
+  website: https://sg-weather.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: not-in-scope
+  reason: Mainly forecasting data and software; sensors are a side product.
+  ats: null
+  open_roles: null
+- name: Stack AV
+  website: https://stackav.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  registry_id: stack-av
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: stackav
+  open_roles: 15
+- name: Stewart Connector Systems
+  website: https://www.cinch.com/company/brands/stewart-connector
+  hq: Not confirmed
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: A Cinch brand; its Glen Rock, PA site was not confirmed.
+  ats: null
+  open_roles: null
+- name: STF Technologies
+  website: https://www.stftechnologies.com
+  hq: Newark, DE
+  sources:
+  - ud-spinouts
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Latest evidence remains the 2018 state release cited by the source.
+  ats: null
+  open_roles: null
+- name: Stryten Energy (Lancaster)
+  website: https://www.stryten.com
+  hq: Alpharetta, GA
+  sources:
+  - macentralpa
+  registry_id: stryten-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Sumitomo (SHI) Cryogenics of America
+  website: https://www.shicryogenics.com
+  hq: Allentown, PA
+  sources:
+  - bftp-nep
+  registry_id: sumitomo-shi-cryogenics-of-america
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SUN Automation Group
+  website: https://www.sunautomation.com
+  hq: Glen Arm, MD
+  sources:
+  - bizmd-advmfg
+  registry_id: sun-automation-group
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Super Powers Mobility
+  website: https://www.spm.fun
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: super-powers-mobility
+  decision: registry
+  reason: Same company as 'super-powers-mobility', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Sustainabli
+  website: https://www.gosustainabli.com
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  - tedco-ar-fy2025
+  registry_id: sustainabli
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Synteris
+  website: https://synteris.com
+  hq: Baltimore, MD
+  sources:
+  - arpa-e-reports
+  registry_id: synteris
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tate Access Floors
+  website: https://tateglobal.com
+  hq: Columbia, MD
+  sources:
+  - macentralpa
+  registry_id: tate-access-floors
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Terra Fusion Energy
+  website: https://www.tf.energy
+  hq: Baltimore, MD
+  sources:
+  - mdeia-alumni
+  registry_id: terra-fusion-energy
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Textron Systems
+  website: https://www.textron.com
+  hq: Hunt Valley, MD
+  sources:
+  - bizmd-aerospace
+  registry_id: textron-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: The Beaumont Group
+  website: https://www.beaumontinc.com
+  hq: Erie, PA
+  sources:
+  - pghtech-mfg
+  registry_id: the-beaumont-group
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Threshold Stack
+  website: https://www.thresholdstack.com
+  hq: North Bethesda, MD
+  sources:
+  - mdeia-current
+  registry_id: threshold-stack
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Titan Robotics
+  website: https://www.titanrobots.com
+  hq: Coraopolis, PA
+  sources:
+  - robopgh-members
+  - pghtech-defense-robotics
+  - robopgh-zone-defense
+  registry_id: titan-robotics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Tooling Technologies
+  website: null
+  hq: New Freedom, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Directories give an Elm Drive, New Freedom address, and one lists
+    a Shrewsbury, PA address; none is an official or own-site source.
+  ats: null
+  open_roles: null
+- name: Treeswift
+  website: https://www.treeswift.com
+  hq: Philadelphia, PA
+  sources:
+  - pennovation-2023
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site is live but its content is not readable without scripts.
+  ats:
+    type: ashby
+    token: treeswift
+  open_roles: 12
+- name: Trola Industries
+  website: https://trolaindustries.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A build-to-order control-panel builder and integrator. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Tronix3D
+  website: https://www.tronix3d.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  - robopgh-zone-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A 3D-printing service bureau. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: TruCapSol
+  website: https://trucapsol.com
+  hq: Bethlehem, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: Turanga
+  website: https://www.turanga.com
+  hq: null
+  sources:
+  - mdeia-alumni
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a company. A product-development project and blog, not shown to be a company: no entity, sales or
+    address. Revisit if an entity or product launch appears.'
+  ats: null
+  open_roles: null
+- name: Uncrewed Airscrews
+  website: null
+  hq: Duryea, PA
+  sources:
+  - bftp-nep
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: United CoolAir
+  website: https://www.unitedcoolair.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: united-coolair
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: United States Steel
+  website: https://www.ussteel.com
+  hq: Pittsburgh, PA
+  sources:
+  - pghtech-mfg
+  - pra-energy
+  registry_id: united-states-steel
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Uplift Geosystems
+  website: https://upliftgeosystems.com
+  hq: Baltimore, MD area
+  sources:
+  - mdeia-alumni
+  registry_id: uplift-geosystems
+  decision: registry
+  reason: Same company as 'uplift-geosystems', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: US Wind
+  website: https://www.uswindinc.com
+  hq: Maryland
+  sources:
+  - bizmd-cleantech
+  registry_id: null
+  decision: not-in-scope
+  reason: Offshore wind project developer, not an equipment maker.
+  ats: null
+  open_roles: null
+- name: USPlasma
+  website: https://www.usplasma.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  registry_id: usplasma
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Veeder-Root
+  website: null
+  hq: Altoona, PA
+  sources:
+  - pa-dli-top50
+  registry_id: veeder-root
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Venki Energy
+  website: https://venkienergy.com
+  hq: null
+  sources:
+  - halcyon-dmv-climate-2025
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Now sells and installs an ''Essential solar + backup power'' package for Maryland
+    homeowners built on a Jackery Explorer 5000 Plus battery with optional'
+  ats: null
+  open_roles: null
+- name: Versogen
+  website: https://versogen.com
+  hq: Newark, DE
+  sources:
+  - de-innovation-space
+  - ud-spinouts
+  registry_id: versogen
+  decision: registry
+  reason: Same company as 'versogen', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: Vertiq
+  website: https://www.vertiq.co
+  hq: Philadelphia, PA
+  sources:
+  - pennovation-2023
+  registry_id: vertiq
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Vitro Architectural Glass
+  website: https://www.vitroglazings.com
+  hq: Cheswick, PA
+  sources:
+  - e2-pa
+  registry_id: vitro-architectural-glass
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Voith Hydro (York)
+  website: https://www.voith.com/us-en/
+  hq: Heidenheim, Germany
+  sources:
+  - macentralpa
+  registry_id: voith-hydro-york
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Volvo Construction Equipment (Shippensburg)
+  website: https://volvoce.com
+  hq: Shippensburg, PA
+  sources:
+  - macentralpa
+  registry_id: volvo-construction-equipment-shippensburg
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: W. L. Gore & Associates
+  website: https://www.gore.com
+  hq: Newark, DE
+  sources:
+  - md-commerce-ad-factsheet
+  - dpp-key-industries
+  registry_id: w-l-gore-and-associates
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Wabtec
+  website: https://www.wabteccorp.com
+  hq: Pittsburgh, PA
+  sources:
+  - robopgh-members
+  - pghtech-mfg
+  - pra-energy
+  - pa-dli-top50
+  registry_id: wabtec
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Wagman Metal Products
+  website: https://wagmanmetal.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its own domain is blocked, so it can only be settled from an
+    official record or another permitted page.
+  ats: null
+  open_roles: null
+- name: WATT Fuel Cell
+  website: https://www.wattfuelcell.com
+  hq: Mount Pleasant, PA
+  sources:
+  - pghtech-mfg
+  - pghtech-defense-robotics
+  registry_id: watt-fuel-cell
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Weldon Solutions
+  website: https://www.weldonsolutions.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: weldon-solutions
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Westfalia Technologies
+  website: https://www.westfaliausa.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: westfalia-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Westinghouse Electric Company
+  website: https://westinghousenuclear.com
+  hq: Cranberry Township, PA
+  sources:
+  - pra-energy
+  - pa-dli-top50
+  registry_id: westinghouse-electric-company
+  decision: registry
+  reason: Same company as 'westinghouse-electric-company', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: WH-Power
+  website: https://www.wh-power.com
+  hq: College Park, MD
+  sources:
+  - mdeia-alumni
+  - arpa-e-reports
+  registry_id: wh-power
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Whitmer Industries
+  website: https://www.whitmerindustries.com
+  hq: Cranberry Township, PA
+  sources:
+  - robopgh-members
+  - robopgh-zone-defense
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Wilcoxon Sensing Technologies
+  website: https://www.wilcoxon.com
+  hq: Frederick, MD
+  sources:
+  - md-commerce-ad-factsheet
+  registry_id: wilcoxon-sensing-technologies
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: X-energy
+  website: https://x-energy.com
+  hq: Rockville, MD
+  sources:
+  - bizmd-cleantech
+  registry_id: x-energy
+  decision: registry
+  reason: Same company as 'x-energy', proposed in proposals-09-unrouted-sweep.yml.
+  ats: null
+  open_roles: null
+- name: X8
+  website: null
+  hq: null
+  sources:
+  - bwtech-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not in bwtech@UMBC's current client list, which may mean it left
+    or graduated; not confirmed.
+  ats: null
+  open_roles: null
+- name: Xact Metal
+  website: https://www.xactmetal.com
+  hq: State College, PA
+  sources:
+  - psu-innovation-park
+  registry_id: xact-metal
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup in.'
+  ats:
+    type: jazzhr
+    token: xactmetal
+  open_roles: null
+- name: York Precision Machining & Hydraulics
+  website: https://yorkpmh.com
+  hq: York, PA
+  sources:
+  - macentralpa
+  registry_id: york-precision-machining-and-hydraulics
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: YorkHoist (HCR Brands)
+  website: https://yorkhoist.com
+  hq: Emigsville, PA
+  sources:
+  - macentralpa
+  registry_id: yorkhoist-hcr-brands
+  decision: registry
+  reason: 'Proposed in proposals-11-mid-atlantic.yml: out, startup out.'
+  ats: null
+  open_roles: null
+excluded:
+- name: Apex Tool Group (York plant)
+  sources:
+  - macentralpa
+  reason: Headquartered in Huntersville, NC; no sourced, operating site in the Mid-Atlantic.
+- name: Bell-Mark Technologies
+  sources:
+  - macentralpa
+  reason: Headquartered in Pinebrook, NJ; no sourced, operating site in the Mid-Atlantic.
+- name: Bronkhorst USA
+  sources:
+  - lvedc
+  reason: Its Bethlehem, PA office may be only sales; not confirmed as a site that builds.
+- name: CAREL USA
+  sources:
+  - macentralpa
+  reason: Headquartered in Padova, Italy; no sourced, operating site in the Mid-Atlantic.
+- name: Elastic Energy Storage
+  sources:
+  - mdeia-current
+  - tedco-ar-fy2025
+  reason: Its own site calls it a Colombian startup; its only Maryland tie is a 2024 student award.
+- name: Envistacom
+  sources:
+  - md-commerce-ad-factsheet
+  reason: Headquartered in Atlanta, GA; its Frederick, MD R&D center went to Apothym in 2022.
+- name: GE Grid Solutions (GE Vernova)
+  sources:
+  - arpa-e-reports
+  reason: A business of GE Vernova (Cambridge, MA); its Charleroi, PA site appears only as an ARPA-E project location.
+- name: Hanel Storage Systems
+  sources:
+  - pghtech-mfg
+  reason: Its Warrendale, PA office is a sales and service office; it builds in Europe.
+- name: Nexii Building Solutions
+  sources:
+  - bftp-nep
+  reason: Headquartered in Dallas, TX; no sourced, operating site in the Mid-Atlantic.
+- name: Pratt & Whitney (Middletown)
+  sources:
+  - macentralpa
+  reason: Headquartered in East Hartford, CT; its Middletown, PA site is sourced only to an encyclopedia and what
+    it does was not found.
+- name: Saft
+  sources:
+  - bizmd-cleantech
+  - bizmd-advmfg
+  reason: Headquartered in Levallois-Perret, France; no sourced, operating site in the Mid-Atlantic.
+- name: Separation Technologies LLC
+  sources:
+  - macentralpa
+  reason: Headquartered in Roanoke, VA; no sourced, operating site in the Mid-Atlantic.
+- name: TE Connectivity (Landisville)
+  sources:
+  - macentralpa
+  reason: Headquartered in Galway, Ireland; no sourced, operating site in the Mid-Atlantic.
+- name: Verge Aero
+  sources:
+  - bftp-sep
+  reason: Headquartered in Manchaca, TX; no sourced, operating site in the Mid-Atlantic.
+- name: Z+F USA
+  sources:
+  - pghtech-mfg
+  reason: Its Bridgeville, PA office is a sales and service office.
+- name: Ørsted
+  sources:
+  - e2-md
+  - bizmd-cleantech
+  reason: Headquartered in Fredericia, Denmark; no sourced, operating site in the Mid-Atlantic.
