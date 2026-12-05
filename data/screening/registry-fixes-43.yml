@@ -1,0 +1,16 @@
+# Registry fixes 43: CSP's founding year (supervisor, 2026-12-04). Written by workstream A2.
+# CSP showed as a startup on the Companies page because no founding year was recorded, so the startup test gave it the
+# benefit of the doubt. Teijin's acquisition announcement of 2016, as republished by Textile World, states the year.
+# A fill-in (the registry has no founded value), applied by tools/apply_screening.py fill_missing.
+
+fixes:
+- id: teijin-automotive-technologies
+  name: CSP
+  founded:
+    value: 1969
+    source: 'https://www.textileworld.com/textile-world/fiber-world/2016/09/teijin-to-acquire-continental-structural-plastics/
+      (Teijin''s announcement of 2016-09-13 as republished by Textile World): "Since its establishment in 1969, CSP has
+      provided leading-edge technologies in lightweight materials"'
+  note: Teijin's own release could not be read on teijin.com (the guessed address returned 404); the year is from
+    Teijin's text as republished by the trade press.
+  checked: '2026-12-04'
