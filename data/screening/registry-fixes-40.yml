@@ -1,0 +1,45 @@
+# Registry fixes 40: four job boards that belong to other companies (workstream A2, 2026-12-04).
+# The board probe guessed these from the company name alone (found_by: guess), and the adjacent passes kept them because
+# they had open roles. A check of each board's own page on 2026-12-04 shows another company's postings, and none of
+# the four companies' own sites links to the board. Each board is cleared (replace_board with type unknown), so the
+# collector stops attributing those roles to these companies.
+
+fixes:
+- id: goodman-technologies
+  name: Goodman Technologies
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'https://job-boards.greenhouse.io/goodman redirects to ce.goodman.com (Goodman, the industrial property group); goodmantechnologies.com has no careers or jobs link (2026-12-04).'
+  note: The greenhouse board "goodman" belongs to Goodman, the property group (data-centre and asset-management roles), not to Goodman Technologies of Largo, FL.
+  checked: '2026-12-04'
+- id: omniscient
+  name: Omniscient
+  ats:
+    type: unknown
+    board: null
+  read: none
+  careers_url: https://www.om-im.com
+  source: 'https://api.ashbyhq.com/posting-api/job-board/omniscient is Omniscient Digital (beomniscient.com), a remote SEO and content agency; om-im.com lists its one opening (Tucson, AZ) with applications by email (2026-12-04).'
+  note: Omniscient Imaging takes applications by email, so there is no board to read.
+  checked: '2026-12-04'
+- id: general-aviation
+  name: General Aviation
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'https://job-boards.greenhouse.io/general shows "General Interest" with one "Optometry Medical Office Team" opening; generalaviation.com lists its roles on its own careers page with applications by email (2026-12-04).'
+  note: Its own careers page lists Mechanical Engineer, Software Engineer and Airport Partnership Manager, applied for by email; no board to read.
+  checked: '2026-12-04'
+- id: monumental-labs
+  name: Monumental Labs
+  ats:
+    type: other
+    board: https://www.monumentallabs.co/careers
+  read: manual
+  careers_url: https://www.monumentallabs.co/careers
+  source: 'https://api.ashbyhq.com/posting-api/job-board/monumental is Monumental (monumental.co), a construction-robotics company in Amsterdam; monumentallabs.co/careers redirects (308) to a Notion page, monumentaljobs.notion.site (2026-12-04).'
+  note: Its own careers page is a Notion page, read by hand.
+  checked: '2026-12-04'
