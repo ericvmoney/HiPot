@@ -362,6 +362,19 @@ def board_fixed(fixes: list[dict]) -> set[str]:
     return {f["id"] for f in fixes if isinstance(f.get("ats"), dict) and f["ats"].get("type") and f.get("source")}
 
 
+def rename(company: dict, fix: dict) -> None:
+    """A company's new name (`kind: name`, first used in registry-fixes-42: Teijin Automotive Technologies is CSP
+    again). The id never changes, since job ids and My Roles depend on it. It needs `was`, the name the registry
+    holds now, a `source` and a `note`; the name changes only while the registry still holds `was`."""
+    if fix.get("kind") != "name" or not (fix.get("name") and fix.get("was") and fix.get("source") and fix.get("note")):
+        return
+    if company["name"] == fix["was"]:
+        company["name"] = fix["name"]
+    note = f"Renamed from {fix['was']}: {fix['note']}"
+    if company["name"] == fix["name"] and note not in (company.get("notes") or ""):
+        company["notes"] = f"{company.get('notes') or ''} {note}".strip()
+
+
 CLEARABLE_NULL = ("hq", "founded", "stage", "headcount")   # kept in the registry as null
 CLEARABLE_GONE = ("last_raise", "ipo_year", "parent")      # left out of the registry when unknown
 
@@ -389,7 +402,9 @@ def clear_facts(company: dict, fix: dict) -> list[str]:
                 company[field] = None
             else:
                 company.pop(field, None)
-    note = f"Facts taken out under owner {fix['ruling']} (registry-fixes, kind clear-facts, which gives the reason)."
+    # "owner decision 29" for an owner decision; a supervisor's sourced correction is named as itself.
+    by = f"owner {fix['ruling']}" if str(fix["ruling"]).startswith("decision") else fix["ruling"]
+    note = f"Facts taken out under {by} (registry-fixes, kind clear-facts, which gives the reason)."
     first_time = note not in (company.get("notes") or "")
     notes = company.get("notes") or ""
     for text in fix.get("notes_remove") or []:
@@ -524,6 +539,7 @@ def main() -> int:
             categorize(companies[fix["id"]], fix)
             set_offices(companies[fix["id"]], fix)
             set_hq(companies[fix["id"]], fix)
+            rename(companies[fix["id"]], fix)
 
     probes = [e for path in sorted(SCREENING.glob(PROBE_FILES)) for e in load_yaml(path).get("companies", [])]
     checked = board_fixed(fixes)

@@ -281,6 +281,34 @@ def test_clear_facts_keeps_a_fact_found_later_and_needs_a_ruling_and_the_old_val
     assert untouched["headcount"] == COPIED and len(problems) == 2
 
 
+def test_a_ruling_that_is_not_an_owner_decision_is_named_as_itself():
+    company = {"id": "x", "notes": "New owner not found."}
+    clear_facts(company, clearing(clear=[], ruling="supervisor, 2026-12-04 (sourced name fix)",
+                                  notes_remove=["New owner not found."]))
+    assert company["notes"].startswith("Facts taken out under supervisor, 2026-12-04 (sourced name fix) (")
+
+
+from tools.apply_screening import rename  # noqa: E402
+
+
+def test_a_name_fix_keeps_the_id_and_needs_the_old_name_and_a_source():
+    fix = {"id": "teijin", "kind": "name", "name": "CSP", "was": "Teijin Automotive Technologies",
+           "source": "Business Wire, 2025-07-10", "note": "Renamed CSP effective 2025-07-01."}
+    company = {"id": "teijin", "name": "Teijin Automotive Technologies", "notes": None}
+    rename(company, fix)
+    assert company["id"] == "teijin" and company["name"] == "CSP"
+    assert company["notes"] == "Renamed from Teijin Automotive Technologies: Renamed CSP effective 2025-07-01."
+    again = copy.deepcopy(company)
+    rename(again, fix)
+    assert again == company                                              # repeatable
+    other = {"id": "teijin", "name": "CSP Group", "notes": None}
+    rename(other, fix)
+    assert other == {"id": "teijin", "name": "CSP Group", "notes": None}  # the name moved on: left alone
+    unsourced = {"id": "teijin", "name": "Teijin Automotive Technologies", "notes": None}
+    rename(unsourced, {**fix, "source": None})
+    assert unsourced["name"] == "Teijin Automotive Technologies"
+
+
 def test_clear_facts_runs_after_a_fix_that_would_fill_the_field_again():
     import inspect
     from tools import apply_screening
