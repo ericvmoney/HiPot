@@ -85,7 +85,15 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 .top-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
 .top-line a { font: 500 13.5px var(--sans); color: var(--soft); }
 .top-line a:hover { color: var(--ink); }
-.top-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.top-links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+/* Colour theme: Auto (the browser's setting), Light or Dark, one pill of three */
+.theme-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; align-self: center; }
+.theme-toggle button {
+  background: transparent; color: var(--soft); border: 0; border-radius: 999px;
+  min-height: 28px; padding: 2px 11px; cursor: pointer; font: 500 12.5px var(--sans);
+}
+.theme-toggle button:hover { color: var(--ink); }
+.theme-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .top h1 {
   font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700;
   margin: 10px 0 12px; text-wrap: balance;
@@ -436,13 +444,60 @@ body::before {
 .how p.mono { font-size: 11.5px; color: var(--muted); }
 @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 </style>
+<script id="theme">
+/* Colour theme: Auto, Light or Dark, from the pill at the top. Light or Dark is kept in localStorage
+   under THEME_KEY, on this device only, and holds nothing else; Auto removes it and follows the
+   browser's setting. It runs before the page draws, so the page never flashes the other theme.
+   The companies, pay and persona pages read the same key and never write it. */
+(function () {
+  var THEME_KEY = 'hipot-theme';
+  var root = document.documentElement;
+  var hosted = root.getAttribute('data-theme');   // a page hosting this one may set it; Auto keeps that
+  var current = 'auto';
+  try {
+    var kept = localStorage.getItem(THEME_KEY);
+    if (kept === 'light' || kept === 'dark') current = kept;
+  } catch (error) { /* storage blocked: follow the browser */ }
+
+  function apply() {
+    if (current !== 'auto') root.setAttribute('data-theme', current);
+    else if (hosted) root.setAttribute('data-theme', hosted);
+    else root.removeAttribute('data-theme');
+    var buttons = document.querySelectorAll('#theme-toggle button');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-choice') === current));
+    }
+  }
+
+  function choose(choice) {
+    current = choice === 'light' || choice === 'dark' ? choice : 'auto';
+    try {
+      if (current === 'auto') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, current);
+    } catch (error) { /* kept for this visit only */ }
+    apply();
+  }
+
+  apply();
+  document.addEventListener('DOMContentLoaded', function () {
+    apply();
+    var group = document.getElementById('theme-toggle');
+    if (!group) return;
+    group.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-choice]');
+      if (button) choose(button.getAttribute('data-choice'));
+    });
+  });
+})();
+</script>
 </head>
 <body>
 <div class="page">
   <header class="top">
     <div class="top-line">
       <p class="mono" id="eyebrow">United States · every metro area and remote</p>
-      <span class="top-links"><a href="companies.html">Companies</a> <a href="pay.html">Pay ranges by role and market</a> <a href="persona.html">Build your persona (draft)</a></span>
+      <span class="top-links"><a href="companies.html">Companies</a> <a href="pay.html">Pay ranges by role and market</a> <a href="persona.html">Build your persona (draft)</a>
+        <span class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-choice="auto" aria-pressed="true" title="Follow your browser's setting">Auto</button><button type="button" data-choice="light" aria-pressed="false">Light</button><button type="button" data-choice="dark" aria-pressed="false">Dark</button></span></span>
     </div>
     <h1>HiPot</h1>
     <p>Open roles at clean-technology and electrification hardware companies, startups and established ones alike: engineers, technicians, trades, production, supply chain and more. Every role is read from the hiring company's own job board, so a role that closes there leaves here.</p>
@@ -597,7 +652,7 @@ body::before {
           <dd>Electric by design and likely to displace a dirtier alternative, though cutting emissions is not its purpose.</dd>
         </dl>
         <p><strong>Pay is shown only when the employer published it.</strong> It is never estimated. Role type, level and discipline are assigned automatically from the title and posting, so read the posting before judging fit. A level marked “about” is inferred from the years of experience the posting asks for, because the title gives none; it is often one step off.</p>
-        <p>Searching needs no login. This page sets no cookies and does no tracking; its fonts load from Google Fonts.</p>
+        <p>Searching needs no login. This page sets no cookies and does no tracking; its fonts load from Google Fonts. A Light or Dark choice at the top is kept in this browser; Auto follows your browser's setting.</p>
         <p>The name comes from the hipot test, which puts a high potential across a product's insulation to prove it holds before the product ships.</p>
       </div>
     </div>
@@ -1271,13 +1326,53 @@ var MyRoles = (function () {
 })();
 </script>
 
+<script id="board-pack">
+/* board.json is packed to stay well under the 15 MB file limit (board_version 1, 2026-12-04; the
+   repository's pipeline/publish/build.py pack_board writes it). Repeated text is written once in a table:
+   a role's `i` and `u` are [index into prefixes, rest] for its id and address, `gr` is [index into
+   grade_groups, pct, v] for its pay grade, and `l` lists indexes into places for its locations.
+   unpack() gives back the board as the rest of the page reads it. Pure: it reads nothing but its argument. */
+var HiPotBoard = (function () {
+  'use strict';
+
+  function unpack(data) {
+    var prefixes = data.prefixes, groups = data.grade_groups, places = data.places;
+    if (!Array.isArray(prefixes) || !Array.isArray(groups) || !Array.isArray(places) || !Array.isArray(data.roles)) {
+      throw new Error('unexpected data format');
+    }
+    var roles = data.roles.map(function (packed) {
+      var role = {};
+      Object.keys(packed).forEach(function (key) {
+        var value = packed[key];
+        if (key === 'i') role.id = prefixes[value[0]] + value[1];
+        else if (key === 'u') role.url = prefixes[value[0]] + value[1];
+        else if (key === 'gr') {
+          var group = groups[value[0]];
+          role.grade = { v: value[2], g: group[0], m: group[1], n: group[2], med: group[3], pct: value[1] };
+        } else if (key === 'l') role.loc = value.map(function (index) { return places[index]; });
+        else role[key] = value;
+      });
+      return role;
+    });
+    var board = {};
+    Object.keys(data).forEach(function (key) {
+      if (key !== 'prefixes' && key !== 'grade_groups' && key !== 'places' && key !== 'roles') board[key] = data[key];
+    });
+    board.roles = roles;
+    return board;
+  }
+
+  return { unpack: unpack };
+})();
+</script>
+
 <script>
 (function () {
   'use strict';
 
   var DATA_URL = 'data/board.json';
   var SUMMARIES_URL = 'data/summaries.json';   // the posting summaries, loaded the first time one is opened
-  var BOARD_VERSION = 0;
+  var BOARD_VERSION = 1;   // packed (board-pack above)
   var PAGE_SIZE = 50;
   var COMPANY_ORDER = new Intl.Collator('en', { sensitivity: 'base' });
   var STATE_PREFIX = '*st-';     // location option ids for states: '*st-co'
@@ -3162,6 +3257,7 @@ var MyRoles = (function () {
       if (!data || data.board_version !== BOARD_VERSION || !Array.isArray(data.roles) || !data.companies || !data.taxonomy || !data.counts) {
         throw new Error('unexpected data format');
       }
+      data = HiPotBoard.unpack(data);
       prepare(data);
       buildFilters();
       renderStatic();

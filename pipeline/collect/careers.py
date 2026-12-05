@@ -115,6 +115,12 @@ class Context:
 
 # --------------------------------------------------------- page helpers
 
+def ld_blocks(page: str) -> str:
+    """Only a page's JSON-LD script blocks, all that job_posting_items reads: what a
+    posting page reader keeps for later runs instead of the whole page."""
+    return "".join(match.group(0) for match in _LD.finditer(page or ""))
+
+
 def job_posting_items(page: str) -> list[dict]:
     """The schema.org JobPosting objects in a page's JSON-LD blocks."""
     found = []
@@ -371,7 +377,7 @@ def read(board: str, fetcher, context: Context | None = None) -> normalize.ReadR
         if used[0] >= MAX_REQUESTS:
             raise _Cap()
         used[0] += 1
-        before = fetcher.requests
+        before = asked_here()
         try:
             return fetcher.get_page(url, within, max_redirects=2)
         except FetchError as error:
@@ -379,7 +385,14 @@ def read(board: str, fetcher, context: Context | None = None) -> normalize.ReadR
                 stopped.append("stopped after a timeout")
             raise
         finally:
-            used[0] += max(0, fetcher.requests - before - 1)     # redirect hops count too
+            used[0] += max(0, asked_here() - before - 1)     # redirect hops count too
+
+    def asked_here() -> int:
+        # This read's own requests: other companies are read at the same time since
+        # 2026-12-01, so the fetcher's total also counts theirs (it capped careers
+        # pages early on the first parallel run).
+        here = getattr(fetcher, "requests_here", None)
+        return fetcher.requests if here is None else here
 
     # robots.txt: read, but not taken at face value.
     robots = RobotFileParser()

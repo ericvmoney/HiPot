@@ -62,6 +62,8 @@ def test_us_places(text, expected, metro):
     ("Swansea GB 1", {"city": "Swansea", "country": "GB"}),
     ("CA - Toronto", {}),                                # not California
     ("San Francisco Bay Area, California, United States", us(None, "CA")),   # a region stays a region
+    ("60651", {}),                                       # a ZIP code alone keeps only its text (no country: None)
+    ("60651, USA", {"country": "US"}),
 ])
 def test_other_places(text, expected):
     assert parsed(text) == expected

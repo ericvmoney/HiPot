@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 from pipeline.collect.fetch import DEADLINE, Blocked, FetchError, is_timeout
+from pipeline.collect.reuse import MISSING
 
 TIMEOUT_STREAK = 3      # a board's detail requests stop after this many timeouts in a row
 SLOW_WINDOW = (20, 5)   # ...or when 5 of the last 20 timed out or were slow
@@ -69,7 +70,10 @@ class Details:
     is paged checks `out_of_time()` between pages."""
 
     def __init__(self, limit: int = TIMEOUT_STREAK, window: tuple[int, int] = None, slow: float = None,
-                 budget: float = None, clock: Callable[[], float] = time.monotonic) -> None:
+                 budget: float = None, clock: Callable[[], float] = time.monotonic, reuse=None) -> None:
+        # reuse: the run's DetailCache (pipeline/collect/reuse.py), or None to ask every time.
+        # A reader passes getattr(fetcher, "reuse", None) and gives each ask its address as `key`.
+        self.reuse = reuse
         self.limit = limit
         self.window = window or SLOW_WINDOW
         self.slow = SLOW_ASK if slow is None else slow
@@ -93,10 +97,23 @@ class Details:
         self.stopped = True
         self.why = self.why or why
 
-    def ask(self, call: Callable[[], Any], default: Any = None) -> Any:
+    def ask(self, call: Callable[[], Any], default: Any = None, key: str | None = None) -> Any:
+        """The answer of `call`, or `default` when it fails or the loop has stopped.
+
+        With a `key` (the address asked) and a DetailCache, an answer kept from an
+        earlier run is used instead of asking while it is fresh, and still used when
+        asking again fails; an answer that comes back is kept for later runs."""
+        reuse = self.reuse if key is not None else None
+        if reuse is not None:
+            kept = reuse.fresh(key)
+            if kept is not MISSING:
+                return kept
         if not self.stopped:
             self.out_of_time()
         if self.stopped:
+            kept = reuse.stale(key) if reuse is not None else MISSING
+            if kept is not MISSING:
+                return kept
             self.skipped += 1
             return default
         began = self.clock()
@@ -110,9 +127,12 @@ class Details:
             if self.streak >= self.limit:
                 self._stop(f"stopped after {self.limit} timeouts in a row")
             self._count(timed_out or self.clock() - began >= self.slow)
-            return default
+            kept = reuse.stale(key) if reuse is not None else MISSING
+            return default if kept is MISSING else kept
         self.streak = 0
         self._count(self.clock() - began >= self.slow)
+        if reuse is not None:
+            reuse.put(key, value)
         return value
 
     def _count(self, slow: bool) -> None:

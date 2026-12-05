@@ -8,7 +8,9 @@ from pipeline.publish import PAY_VERSION
 
 PAGE = (ROOT / "site" / "pay.html").read_text(encoding="utf-8")
 BOARD = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-SCRIPT = PAGE[PAGE.index("<script>"):PAGE.index("</script>")]
+SCRIPT = PAGE[PAGE.index("<script>"):PAGE.index("</script>", PAGE.index("<script>"))]
+# The head block that follows the board's colour theme; it only reads 'hipot-theme' (test_theme.py).
+WITHOUT_THEME = re.sub(r'<script id="theme">.*?</script>', "", PAGE, flags=re.S)
 STYLE = PAGE[PAGE.index("<style>"):PAGE.index("</style>")]
 
 
@@ -20,9 +22,9 @@ def test_title_and_links_between_the_two_pages_are_relative():
 
 def test_data_is_one_relative_fetch_and_nothing_else_leaves_the_page():
     assert "var DATA_URL = 'data/pay.json';" in SCRIPT and SCRIPT.count("fetch(") == 1
-    assert PAGE.count("<script") == 1 and "<script src" not in PAGE
+    assert PAGE.count("<script") == 2 and '<script id="theme">' in PAGE and "<script src" not in PAGE
     for needle in ("<img", "<iframe", "@import", "url(", "document.cookie", "localStorage", "sendBeacon", "XMLHttpRequest"):
-        assert needle not in PAGE, needle
+        assert needle not in WITHOUT_THEME, needle
     addresses = re.findall(r"""["'](?:https?:)?//[^"']+["']""", PAGE)
     assert all("fonts.googleapis.com" in a or "fonts.gstatic.com" in a for a in addresses)
 

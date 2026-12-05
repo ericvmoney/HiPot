@@ -32,7 +32,7 @@ import re
 from urllib.parse import urlsplit
 
 from pipeline.collect import normalize
-from pipeline.collect.careers import draft_from_ld, job_posting_items
+from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks
 from pipeline.collect.fetch import Blocked, FetchError, Fetcher
 from pipeline.collect.locations import parse_location
 from pipeline.collect.probe_careers import refusal
@@ -85,6 +85,15 @@ def cards(page: str) -> list[dict]:
     return found
 
 
+def _kept_part(page: str) -> str:
+    """The part of a posting page _draft reads, kept for later runs: its JSON-LD, or,
+    for a page without any, the job content block."""
+    if ld := ld_blocks(page):
+        return ld
+    content = _CONTENT.search(page or "")
+    return content.group(0) if content else ""
+
+
 def _draft(card: dict, page: str, today) -> dict:
     items = job_posting_items(page)
     made = draft_from_ld(items[0], card["url"], today) if items else None
@@ -130,9 +139,10 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
             break
     today = datetime.now(timezone.utc)
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for card in listed:
         # A failed request keeps the posting from its card.
-        _final, body = details.ask(lambda: fetcher.get_page(f"{card['url']}?in_iframe=1", stay), default=("", ""))
+        address = f"{card['url']}?in_iframe=1"
+        body = details.ask(lambda: _kept_part(fetcher.get_page(address, stay)[1]), default="", key=address)
         drafts.append(_draft(card, body, today))
     return details.result(drafts)

@@ -113,10 +113,11 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
             by_uuid.setdefault(str(entry["uuid"]), []).append(entry)
 
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for uuid, entries in by_uuid.items():
         # A refusal blocks the whole company; a failed request keeps what the
         # list gave: title, address, location, department.
-        detail = details.ask(lambda: fetcher.get_json(f"{API.format(board=board)}/{uuid}"), default=None)
+        address = f"{API.format(board=board)}/{uuid}"
+        detail = details.ask(lambda: fetcher.get_json(address), default=None, key=address)
         drafts.append(_draft(uuid, entries, detail if isinstance(detail, dict) else None))
     return details.result(drafts)

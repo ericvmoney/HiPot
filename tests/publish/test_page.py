@@ -28,7 +28,9 @@ YAML_LIB = "https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"
 def test_page_loads_nothing_from_another_origin_except_its_fonts_and_the_yaml_reader():
     # No external scripts, images or frames: the page's scripts and styles are inline. The one exception
     # is js-yaml, pinned on cdnjs and loaded only when a visitor opens a persona file.
-    assert PAGE.count("<script") == 5 and '<script id="hipot-rank">' in PAGE and '<script id="my-roles">' in PAGE
+    assert PAGE.count("<script") == 7 and '<script id="hipot-rank">' in PAGE and '<script id="my-roles">' in PAGE
+    assert '<script id="theme">' in PAGE   # the colour theme (test_theme.py)
+    assert '<script id="board-pack">' in PAGE   # unpacks board.json (test_board_pack.py)
     assert '<script id="favorites">' in PAGE
     assert '<script id="board-filters">' in PAGE
     assert "<script src" not in PAGE

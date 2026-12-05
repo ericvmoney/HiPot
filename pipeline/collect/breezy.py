@@ -89,6 +89,10 @@ def pay_from_text(text, country: str | None) -> dict | None:
     return normalize.pay(number(low), number(high), currency, _PERIOD[period.lower()])
 
 
+def _description(page: str) -> str:
+    return job_posting_description(page) if page else ""
+
+
 def _draft(job: dict, description: str) -> dict:
     title = job.get("name") or ""
     kind = job.get("type") or {}
@@ -115,14 +119,14 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
     if not isinstance(answer, list):
         raise FetchError("answer was not a list of positions")
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for job in answer:
         if not isinstance(job, dict) or not job.get("id"):
             continue
         description = ""
         if (job.get("url") or "").startswith("https://"):
             # A failed request keeps the posting from the list without its description.
-            page = details.ask(lambda: fetcher.get_text(job["url"]), default="")
-            description = job_posting_description(page) if page else ""
+            # The description is what is kept for later runs, not the whole page.
+            description = details.ask(lambda: _description(fetcher.get_text(job["url"])), default="", key=job["url"])
         drafts.append(_draft(job, description))
     return details.result(drafts)

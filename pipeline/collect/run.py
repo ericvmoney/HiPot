@@ -14,10 +14,13 @@ from __future__ import annotations
 
 import argparse
 import faulthandler
+import json
 import re
 import sys
 import threading
+import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -26,7 +29,9 @@ from typing import Callable
 from pipeline.collect import normalize
 from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, paylocity,
                               recruitee, rippling, smartrecruiters, successfactors, teamtailor, ukg, weekly, workable, workday)
-from pipeline.collect.fetch import Blocked, Fetcher, RecordingFetcher, ReplayFetcher
+from pipeline.collect.fetch import Blocked, Fetcher, RecordingFetcher, ReplayFetcher, site_of
+from pipeline.collect import reuse
+from pipeline.collect.reuse import DetailCache
 from pipeline.collect.locations import decide_workplace, metros_for
 from pipeline.collect.probe_careers import AGGREGATORS
 from pipeline.collect.state import DEFAULT_RUNS, DEFAULT_STATE, SeenState, record_run, write_json_atomic
@@ -39,6 +44,9 @@ DEFAULT_OUT = ROOT / "data" / "jobs.raw.json"
 # The last-resort guard on one company's read: well above GE Vernova's 75 minutes
 # and the readers' own two-hour budget (normalize.DETAIL_BUDGET).
 COMPANY_LIMIT = 3 * 3600.0
+# Site groups read at once (PLAN.md decision 33, 2026-12-01). Each site still gets one
+# request at a time (fetch.site_of); this only lets different sites overlap.
+WORKERS = 8
 
 
 class CompanyTimeout(Exception):
@@ -59,10 +67,9 @@ def _fault_file():
 def read_within(read: Callable, board: str, fetcher, name: str, limit: float = COMPANY_LIMIT):
     """Run one company's read on its own thread and wait at most `limit` seconds.
 
-    Past the limit, faulthandler writes every thread's stack to the log (it runs
-    even if the main thread itself is stuck), the read is abandoned (the fetcher
-    refuses its further requests) and CompanyTimeout is raised, so the run
-    moves on to the next company."""
+    Past the limit, faulthandler writes every thread's stack to the log, the read
+    is abandoned (the fetcher refuses its further requests) and CompanyTimeout is
+    raised, so the run moves on to the next company."""
     outcome: dict = {}
 
     def work() -> None:
@@ -72,17 +79,15 @@ def read_within(read: Callable, board: str, fetcher, name: str, limit: float = C
             outcome["error"] = error
 
     worker = threading.Thread(target=work, daemon=True, name=f"read {name}")
-    dump = _fault_file()
-    if dump is not None:
-        faulthandler.dump_traceback_later(limit, repeat=False, file=dump)
-    try:
-        worker.start()
-        # A moment past the limit, so the dump has been written when the wait ends.
-        worker.join(limit + 1.0)
-    finally:
-        if dump is not None:
-            faulthandler.cancel_dump_traceback_later()
+    worker.start()
+    worker.join(limit)
     if worker.is_alive():
+        # Written by this waiting thread, not by a timer: several companies are read
+        # at once since 2026-12-01, and faulthandler keeps only one timer per process.
+        dump = _fault_file()
+        if dump is not None:
+            faulthandler.dump_traceback(file=dump, all_threads=True)
+            dump.flush()
         if hasattr(fetcher, "abandon"):
             fetcher.abandon(worker)
         raise CompanyTimeout(f"the read passed {limit / 3600:g} hours and was abandoned "
@@ -291,6 +296,29 @@ def _entry(company: dict, status: str, postings: int = 0, error: str | None = No
     }
 
 
+def primary_host(company: dict) -> str:
+    """The host a company's read starts on: its careers site, or its system's feed host."""
+    ats, board = company["ats"]["type"], company["ats"]["board"]
+    # A careers page is on the company's own host; one site's 429 says
+    # nothing about the others.
+    return urlsplit(board).netloc.lower() if ats in OWN_SITE else HOSTS.get(ats, ats)
+
+
+def site_groups(companies: list[dict], indices: list[int], weights: dict | None = None) -> list[list[int]]:
+    """The companies to read, grouped by the site their read starts on, heaviest group first.
+
+    One group is read by one worker, in registry order, so companies on one site never
+    wait for each other's queue (fetch.site_of), and a slow site holds one worker only.
+    A group's weight is its companies' postings in the last run plus one each, so the
+    largest boards (GE Vernova's Workday site) start first and finish in time."""
+    weights = weights or {}
+    groups: dict[str, list[int]] = {}
+    for index in indices:
+        groups.setdefault(site_of(primary_host(companies[index])), []).append(index)
+    weight = lambda members: sum(1 + weights.get(companies[index]["id"], 0) for index in members)
+    return sorted(groups.values(), key=lambda members: (-weight(members), members[0]))
+
+
 def collect(
     companies: list[dict],
     fetcher: Fetcher,
@@ -300,27 +328,40 @@ def collect(
     log: Callable[[str], None] = lambda line: None,
     disabled=(),
     company_limit: float = COMPANY_LIMIT,
+    workers: int = WORKERS,
+    weights: dict | None = None,
 ) -> dict:
     """Run every reader and return the raw jobs file as a dict. Each company's
-    read gets at most `company_limit` seconds (read_within)."""
+    read gets at most `company_limit` seconds (read_within).
+
+    Up to `workers` site groups are read at once (site_groups); the fetcher keeps
+    each site to one request at a time. The run's entries and postings come out
+    in registry order whatever order the reads finished in."""
     readers = READERS if readers is None else readers
     started = now()
-    entries, jobs, seen_ids = [], [], set()
     limited_hosts: set[str] = set()
-
-    for company in companies:
+    guard = threading.Lock()           # the seen state, the log and the limited hosts
+    outcomes: list[tuple[dict, list[dict]] | None] = [None] * len(companies)
+    to_read = []
+    for index, company in enumerate(companies):
         reason = skip_reason(company, readers, disabled)
         if reason:
-            entries.append(_entry(company, "skipped", error=reason))
-            continue
+            outcomes[index] = (_entry(company, "skipped", error=reason), [])
+        else:
+            to_read.append(index)
+
+    def say(line: str) -> None:
+        with guard:
+            log(line)
+
+    def read_one(company: dict) -> tuple[dict, list[dict]]:
         ats, board = company["ats"]["type"], company["ats"]["board"]
-        # A careers page is on the company's own host; one site's 429 says
-        # nothing about the others.
-        host = urlsplit(board).netloc.lower() if ats in OWN_SITE else HOSTS.get(ats, ats)
+        host = primary_host(company)
         if host in limited_hosts:
-            entries.append(_entry(company, "blocked", error=f"not requested: {host} answered HTTP 429 earlier in this run"))
-            log(f"blocked  {company['id']}: {host} is rate limiting")
-            continue
+            say(f"blocked  {company['id']}: {host} is rate limiting")
+            return _entry(company, "blocked", error=f"not requested: {host} answered HTTP 429 earlier in this run"), []
+        began = time.monotonic()
+        took = lambda: f" ({time.monotonic() - began:.0f} s)"
         try:
             result = read_within(readers[ats], board, fetcher, company["id"], company_limit)
             if isinstance(result, normalize.ReadResult):
@@ -329,33 +370,58 @@ def collect(
             else:
                 drafts, status, note_from_reader = result, "ok", None
                 stamp = now()
-            kept, dropped = [], Counter()
-            for made in drafts:
-                try:
-                    job = finish(made, company, state, stamp)
-                except ValueError as error:
-                    dropped[str(error)[:80]] += 1
-                    continue
-                if job["id"] in seen_ids:
-                    dropped["duplicate id"] += 1
-                    continue
-                seen_ids.add(job["id"])
-                kept.append(job)
+            kept, dropped, ids = [], Counter(), set()
+            with guard:                # the seen state is shared
+                for made in drafts:
+                    try:
+                        job = finish(made, company, state, stamp)
+                    except ValueError as error:
+                        dropped[str(error)[:80]] += 1
+                        continue
+                    if job["id"] in ids:
+                        dropped["duplicate id"] += 1
+                        continue
+                    ids.add(job["id"])
+                    kept.append(job)
         except Blocked as error:
             if "429" in str(error):
-                limited_hosts.add(host)
-            entries.append(_entry(company, "blocked", error=str(error)))
-            log(f"blocked  {company['id']}: {error}")
-            continue
+                with guard:
+                    limited_hosts.add(host)
+            say(f"blocked  {company['id']}: {error}{took()}")
+            return _entry(company, "blocked", error=str(error)), []
         except Exception as error:  # one company failing must not stop the run
-            entries.append(_entry(company, "error", error=f"{type(error).__name__}: {error}"))
-            log(f"error    {company['id']}: {type(error).__name__}: {error}")
-            continue
-        jobs += kept
-        entries.append(_entry(company, status, postings=len(kept), error=note_from_reader))
+            say(f"error    {company['id']}: {type(error).__name__}: {error}{took()}")
+            return _entry(company, "error", error=f"{type(error).__name__}: {error}"), []
         note = "".join(f"; dropped {n} ({why})" for why, n in dropped.items())
         extra = f" [{note_from_reader}]" if note_from_reader else ""
-        log(f"{status:<8} {company['id']}: {len(kept)} postings from {ats}{note}{extra}")
+        say(f"{status:<8} {company['id']}: {len(kept)} postings from {ats}{note}{extra}{took()}")
+        return _entry(company, status, postings=len(kept), error=note_from_reader), kept
+
+    def read_group(members: list[int]) -> None:
+        for index in members:
+            outcomes[index] = read_one(companies[index])
+
+    groups = site_groups(companies, to_read, weights)
+    if workers <= 1 or len(groups) <= 1:
+        for members in groups:
+            read_group(members)
+    else:
+        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="site") as pool:
+            for future in [pool.submit(read_group, members) for members in groups]:
+                future.result()
+
+    # Registry order from here on: a posting two companies both list stays with the first.
+    entries, jobs, seen_ids = [], [], set()
+    for company, (entry, kept) in zip(companies, outcomes):
+        doubles = [job for job in kept if job["id"] in seen_ids]
+        if doubles:
+            entry["postings"] -= len(doubles)
+            note = f"dropped {len(doubles)} (duplicate id of another company's posting)"
+            entry["error"] = "; ".join(part for part in (entry["error"], note) if part)[:500]
+            log(f"shared   {company['id']}: {note}")
+        jobs += [job for job in kept if job["id"] not in seen_ids]
+        seen_ids.update(job["id"] for job in kept)
+        entries.append(entry)
 
     jobs = shared_workday_postings(jobs, entries, [company["id"] for company in companies], log)
     finished = now()
@@ -366,6 +432,16 @@ def collect(
         "run": {"started_at": started, "finished_at": finished, "companies": entries},
         "jobs": jobs,
     }
+
+
+def last_postings(path: Path) -> dict[str, int]:
+    """Postings per company in the last run's raw file, for ordering the site groups."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            raw = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    return dict(Counter(job.get("company_id") for job in raw.get("jobs", [])))
 
 
 def summary(raw: dict) -> str:
@@ -401,6 +477,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="also save every raw feed answer here (data/fixtures-live is ignored by git)")
     parser.add_argument("--replay", type=Path, metavar="DIR",
                         help="read saved answers from here instead of the network")
+    parser.add_argument("--workers", type=int, default=WORKERS,
+                        help=f"site groups read at once (default {WORKERS}); each site still gets one request at a time")
+    parser.add_argument("--details", type=Path, default=reuse.PATH,
+                        help="posting details kept from earlier runs (pipeline/collect/reuse.py)")
+    parser.add_argument("--no-reuse", action="store_true",
+                        help="ask every posting's details again (the kept ones are refreshed and saved)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")   # an error message may hold text the console cannot show
@@ -435,17 +517,27 @@ def main(argv: list[str] | None = None) -> int:
     state = SeenState.load(args.state)
     if state.primed_from_seed:
         print(f"No state file yet: took first-seen dates for {state.primed_from_seed} postings from the seed data")
+    details = None
     if args.replay:
         fetcher = ReplayFetcher(args.replay)
     elif args.record:
-        fetcher = RecordingFetcher(args.record)
+        fetcher = RecordingFetcher(args.record)       # records every answer, so nothing is reused
     else:
         fetcher = Fetcher()
+        details = DetailCache.load(args.details)
+        if args.no_reuse:
+            details.refresh_days = 0                  # every kept answer is due
+        fetcher.reuse = details
+    weights = last_postings(args.out)
     try:
-        raw = collect(companies, fetcher, state, readers=readers, log=print, disabled=set(args.disable_reader))
+        raw = collect(companies, fetcher, state, readers=readers, log=print, disabled=set(args.disable_reader),
+                      workers=args.workers, weights=weights)
     finally:
         fetcher.close()
     careers_context.save()
+    if details is not None:
+        details.save()
+        print(details.summary())
     state.forget_old(raw["generated_at"])
     write_json_atomic(raw, args.out)
     state.save(args.state)

@@ -78,12 +78,13 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
     base = BASE.format(board=board)
     answer = fetcher.get_json(f"{base}/list")
     drafts = []
-    details = normalize.Details()
+    details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
     for item in answer.get("result") or []:
         if not isinstance(item, dict) or not item.get("id"):
             continue
         # A failed request keeps the posting from the list without its description.
-        detail = details.ask(lambda: fetcher.get_json(f"{base}/{item['id']}/detail"), default={})
+        address = f"{base}/{item['id']}/detail"
+        detail = details.ask(lambda: fetcher.get_json(address), default={}, key=address)
         opening = ((detail or {}).get("result") or {}).get("jobOpening") or {}
         drafts.append(_draft(item, opening, board))
     return details.result(drafts)

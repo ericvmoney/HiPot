@@ -4,7 +4,7 @@
     uv run python -m tools.refresh --skip-collect   # reuse today's data/jobs.raw.json
 
 Steps, each a separate process, stopping at the first that fails:
-  1. collect   pipeline.collect (about 3 hours; network)
+  1. collect   pipeline.collect (network; about 8 hours awake until decision 33 of 2026-12-01, 17.6 minutes on 2026-12-02)
   2. tag       pipeline.tag
   3. validate  tools.validate on the raw and tagged files
   4. publish   pipeline.publish, the local board with pay grades
@@ -15,7 +15,8 @@ log shows progress as it happens. The result, with the board's counts, is writte
 data/state/refresh-latest.json, which the 11:00 publishing task reads (HANDOVER.md
 section 4). A lock file stops two refreshes (or a refresh and a hand-run collection
 started through this script) from writing the same files at once; a lock older than
-LOCK_STALE_HOURS is taken to be left over from a run that died.
+LOCK_STALE_HOURS is taken to be left over from a run that died. While the steps run,
+the PC is kept from idle sleep (tools/keep_awake.py); closing the lid still sleeps it.
 
 Exit status: 0 when every step passed, 1 when a step failed, 2 when another refresh
 holds the lock.
@@ -27,7 +28,10 @@ set up 2026-11-27 at 08:00, moved to 05:00 on 2026-11-28 and 02:00 on 2026-11-30
     $action = New-ScheduledTaskAction -Execute $uv -Argument "run python -m tools.refresh" -WorkingDirectory "C:\\HiPot"
     $trigger = New-ScheduledTaskTrigger -Daily -At 2:00AM
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-        -ExecutionTimeLimit (New-TimeSpan -Hours 8) -MultipleInstances IgnoreNew
+        -ExecutionTimeLimit (New-TimeSpan -Hours 12) -MultipleInstances IgnoreNew -WakeToRun
+
+-WakeToRun was added 2026-11-30 with the owner's yes. It wakes the PC from standby at 02:00 on
+mains power; this PC's "Allow wake timers" is on for mains and off on battery.
     Register-ScheduledTask -TaskName "HiPot daily refresh" -Action $action -Trigger $trigger -Settings $settings
 """
 from __future__ import annotations
@@ -41,13 +45,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.io import ROOT
+from tools.keep_awake import awake
 
 STATE = ROOT / "data" / "state"
 LOGS = STATE / "logs"
 LOCK = STATE / "refresh.lock"
 STATUS = STATE / "refresh-latest.json"
 SHARED = STATE / "shared-build"
-LOCK_STALE_HOURS = 8
+LOCK_STALE_HOURS = 12   # the task's limit; kept while a run without the details file can take 3 to 4 hours
 
 STEPS = [
     ("collect", ["-m", "pipeline.collect"]),
@@ -109,10 +114,13 @@ def main(argv: list[str] | None = None) -> int:
     if not take_lock():
         print(f"Another refresh holds {LOCK.relative_to(ROOT)} (started {LOCK.read_text(encoding='utf-8')}).", file=sys.stderr)
         return 2
+    mine = LOCK.read_text(encoding="utf-8")
     try:
         steps = [s for s in STEPS if not (args.skip_collect and s[0] == "collect")]
         log = LOGS / f"refresh-{datetime.now().strftime('%Y-%m-%d')}.log"
-        result = run(steps, log)
+        # The owner's PC sleeps after two hours idle; a sleep stalls the run (tools/keep_awake.py).
+        with awake():
+            result = run(steps, log)
         if result["status"] == "ok":
             result["board"] = board_counts(SHARED / "board.json")
             result["shared_build"] = str(SHARED.relative_to(ROOT))
@@ -120,7 +128,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=1))
         return 0 if result["status"] == "ok" else 1
     finally:
-        LOCK.unlink(missing_ok=True)
+        release_lock(mine)
+
+
+def release_lock(mine: str, lock: Path = LOCK) -> None:
+    """Remove the lock only while it is still this run's. A run that outlived
+    LOCK_STALE_HOURS may have had it taken by the next one (2026-12-02: a
+    hand-run refresh ended at 02:44 and removed the 02:42 scheduled run's lock)."""
+    try:
+        if lock.read_text(encoding="utf-8") == mine:
+            lock.unlink()
+    except FileNotFoundError:
+        pass
 
 
 if __name__ == "__main__":

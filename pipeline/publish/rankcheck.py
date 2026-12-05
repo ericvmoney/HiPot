@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.io import ROOT, load_json, load_yaml
-from pipeline.publish.build import build_taxonomy_file
+from pipeline.publish.build import build_taxonomy_file, read_board
 from pipeline.publish.pagejs import PageScripts
 
 # What the board does before ranking: labels from the taxonomy, company ids, newest first, then match and rank.
@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--board", type=Path, default=ROOT / "site" / "data" / "board.json")
     parser.add_argument("sources", nargs="+", help="resume .txt or persona .yml, with optional :N")
     args = parser.parse_args(argv)
-    board = load_json(args.board)
+    board = read_board(args.board)
     taxonomy = build_taxonomy_file(load_yaml(ROOT / "taxonomy.yml"))
     out = [f"Board: {args.board.name}, generated {board['generated_at']}, {len(board['roles'])} roles.\n"]
     with PageScripts("hipot-rank", "persona-rules") as js:

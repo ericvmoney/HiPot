@@ -46,9 +46,11 @@ def test_nothing_leaves_the_page_and_only_the_ranking_fields_reach_the_board():
     assert "skills" not in hand and "notes" not in hand and "evidence" not in hand and "standards" not in hand
     assert "window.location.href = 'index.html';" in hand and "?" not in hand.split("window.location.href")[1].split(";")[0]
     assert 'id="see-roles">See matching roles<' in PAGE
+    # The head block that follows the board's colour theme only reads 'hipot-theme' (test_theme.py).
+    without_theme = re.sub(r'<script id="theme">.*?</script>', "", PAGE, flags=re.S)
     for needle in ("XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "localStorage",
                    "indexedDB", "document.cookie", "method: 'POST'", "innerHTML", "outerHTML", "insertAdjacentHTML", "eval("):
-        assert needle not in PAGE, needle
+        assert needle not in without_theme, needle
     assert "Your resume stays on this page." in PAGE
 
 

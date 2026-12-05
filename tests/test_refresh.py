@@ -41,6 +41,17 @@ def test_the_lock_keeps_a_second_refresh_out_until_it_goes_stale(tmp_path):
     assert refresh.take_lock(lock) is True       # left over from a run that died
 
 
+def test_a_run_whose_lock_was_taken_over_leaves_the_new_one(tmp_path):
+    lock = tmp_path / "refresh.lock"
+    lock.write_text("2026-12-01T20:11:21+00:00", encoding="utf-8")       # the old run's
+    lock.write_text("2026-12-02T09:42:23+00:00", encoding="utf-8")       # taken over when stale
+    refresh.release_lock("2026-12-01T20:11:21+00:00", lock)
+    assert lock.read_text(encoding="utf-8") == "2026-12-02T09:42:23+00:00"
+    refresh.release_lock("2026-12-02T09:42:23+00:00", lock)
+    assert not lock.exists()
+    refresh.release_lock("2026-12-02T09:42:23+00:00", lock)                # already gone: no error
+
+
 def test_everything_it_writes_is_ignored_by_git():
     # data/state/ is git-ignored: the log, the lock, the status and the shared build never get committed.
     for path in (refresh.LOGS, refresh.LOCK, refresh.STATUS, refresh.SHARED):
