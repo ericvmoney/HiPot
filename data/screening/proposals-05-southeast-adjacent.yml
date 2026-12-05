@@ -6,7 +6,7 @@
 # read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards.
 
 registry_version: 0
-status: draft
+status: final
 companies:
 - id: 2a-usa
   name: 2A USA
@@ -140,6 +140,34 @@ companies:
     Confidence: high. Unresolved: Founding year of the US subsidiary and its headcount not found.'
   categories:
   - automotive
+- id: ags-america
+  name: AGS America
+  website: null
+  careers_url: null
+  hq: Opelika, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Manufacturing and assembly of automotive components (specific parts not stated). Adjacent (Automotive),
+      not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: Operating plant in Opelika, expanded 2025. Parent company
+    and exact parts not stated in the pages read; not to be confused with AGS Automotive Systems (Michigan/Canada).
+    No website found.. Evidence: h t t p s : Region sources: al-nei-2025. Confidence: low.'
+  categories:
+  - automotive
 - id: airbus
   name: Airbus
   website: https://www.airbus.com
@@ -258,6 +286,35 @@ companies:
   categories:
   - advanced-manufacturing
   - semis-electronics
+- id: alabama-marble
+  name: Alabama Marble
+  website: null
+  careers_url: null
+  hq: Sylacauga, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Marble quarrying (Marsh quarry, Talladega County). Adjacent (Mining and exploration), not clean tech
+      under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: The official state report names Alabama Marble, Inc.
+    of Sylacauga as the operator of the Marsh marble quarry in Talladega County (production shown as ***). No company
+    website found; employees not given in that row.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence:
+    low.'
+  categories:
+  - mining
 - id: alabama-pigments-company
   name: Alabama Pigments Company
   website: https://alabamapigments.com
@@ -323,6 +380,37 @@ companies:
     (limestone); no website confirmed (alabamastone.com gave a self-signed certificate; not retried). Evidence:
     https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf Region sources: al-mining-2025. Confidence:
     medium. Unresolved: Own website, founding year.'
+  categories:
+  - mining
+- id: alaco-llc
+  name: Alaco LLC
+  website: null
+  careers_url: null
+  hq: Tuscaloosa County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 20
+    as_of: '2025-01-01'
+    source: Alabama Department of Labor mining annual report (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: Underground coal mining (Kellerman mine). Adjacent (Mining and exploration), not clean tech under the
+      rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 20 people (Alabama Department of Labor mining annual report, 2025-01-01); founding year and funding
+      not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025'' in the source; year only,
+    so as_of is its first day. Flags: Official state record confirms Alaco LLC as an active underground coal operator
+    in FY2025. No company website found.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence: low.'
   categories:
   - mining
 - id: alliance-coal
@@ -668,6 +756,44 @@ companies:
     own website.'
   categories:
   - mining
+- id: atc-drivetrain
+  name: ATC Drivetrain
+  website: https://atcreman.com
+  careers_url: null
+  hq: Farmington Hills, MI
+  ats:
+    type: adp
+    board: a4238dcf-5c61-4963-9b15-def8050f8004
+  read: manual
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 2100
+    as_of: '2026-11-30'
+    source: company site (https://atcreman.com)
+  climate:
+    tier: out
+    reason: Remanufactured transmissions, engines and drivelines for ICE, hybrid and electric vehicles. Adjacent
+      (Automotive), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 2,100 people (company site, 2026-11-30); founding year and funding not found, so included as a missing
+      figure (owner rule B3).
+  notes: 'Board adp:a4238dcf-5c61-4963-9b15-def8050f8004 seen 2026-11-30, linked from the company''s own site: role
+    count not read (no public feed). Headcount note: Source gives ''2,100+''; lower bound used. Stage: Site copyright
+    names ATCDT Corp; no funding or ownership stated. Flags: Region site: Knoxville, TN, 3015 E. Governor John Sevier
+    Hwy, remanufacturing light-duty and off-highway transmissions and EV batteries (https://atcreman.com/locations-tennessee-usa/).
+    Site says ''85-plus years'' of service but gives no founding year.; regional site recorded as an office (decision
+    28). Evidence: h t t p s : Region sources: tnecd-auto. Confidence: low.'
+  categories:
+  - automotive
+  offices:
+  - place: Knoxville, TN
+    kind: plant
+    source: https://atcreman.com/locations-tennessee-usa/
 - id: atech-inc
   name: ATECH Inc.
   website: https://www.atecharrestors.com
@@ -922,6 +1048,34 @@ companies:
   categories:
   - aerospace-space
   - defense
+- id: b-and-w-resources
+  name: B & W Resources
+  website: null
+  careers_url: null
+  hq: London, KY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Surface coal mining (Aces Branch #9 in Perry County, Alum Cave 17 in Knott County, Big Branch 34 in
+      Pike County, KY, and others). Adjacent (Mining and exploration), not clean tech under the rubric (decision
+      23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: Official KY record confirms an active licensed coal
+    operator in 2024. No company website found.. Evidence: h t t p s : Region sources: kca-board. Confidence: low.'
+  categories:
+  - mining
 - id: bailey-manufacturing-company
   name: Bailey Manufacturing Company
   website: null
@@ -1165,6 +1319,34 @@ companies:
     Region sources: vipc-portfolio. Confidence: high. Unresolved: Headcount, funding.'
   categories:
   - autonomy-robotics
+- id: bluegrass-natural-resources
+  name: Bluegrass Natural Resources
+  website: null
+  careers_url: null
+  hq: Harlan, KY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Underground and surface coal mining in Harlan County, KY (Huff Creek, Darby, Panther, Tyree and Orchard
+      Branch Owl mines). Adjacent (Mining and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: Official KY records show five licensed mines in 2024
+    and a permit renewal issued in April 2026, so it is active. No company website found.. Evidence: h t t p s :
+    Region sources: kca-board. Confidence: low.'
+  categories:
+  - mining
 - id: bocar
   name: BOCAR
   website: https://bocar.com
@@ -1240,6 +1422,33 @@ companies:
   - place: Huntsville, AL
     kind: office
     source: https://www.boresightuas.com/team
+- id: branch-technology
+  name: Branch Technology
+  website: https://www.branchtechnology.com
+  careers_url: null
+  hq: Chattanooga, TN
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 2014
+  headcount: null
+  climate:
+    tier: out
+    reason: 'Robotically 3D-printed building components: BranchClad facade and interior panels, BranchMatrix structures.
+      Adjacent (Advanced manufacturing), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2014.
+  notes: 'No job board found on the company''s site. Stage: No equity round on its site; news of 2026-02-16 reports
+    a $2M USAF AFWERX TACFI award on a prior SBIR Phase II contract (a government contract, not equity). Flags:
+    Active in 2026 per its own news page.. Evidence: h t t p s : Region sources: tn-search-leads. Confidence: low.'
+  categories:
+  - advanced-manufacturing
 - id: bridgestone-americas
   name: Bridgestone Americas
   website: null
@@ -1275,6 +1484,33 @@ companies:
     Americas unit; its headcount; NC plant locations.'
   categories:
   - automotive
+- id: burgess-pigment-company
+  name: Burgess Pigment Company
+  website: https://burgesspigment.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1948
+  headcount: null
+  climate:
+    tier: out
+    reason: Calcined and water-washed kaolin pigments (aluminum silicates) for coatings, polymers, adhesives, cement,
+      inks. Adjacent (Mining and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1948 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Stage: Its careers page calls it ''a small, privately held
+    firm''. Flags: Its own pages name no city, plant or mine location; only ''central Georgia''. Contact page phone
+    (478) 552-2544. Site footer copyright 2026.. Evidence: h t t p s : Region sources: gma-board. Confidence: low.'
+  categories:
+  - mining
 - id: busted-knuckle-offroad
   name: Busted Knuckle Offroad
   website: https://bustedknuckleoffroad.com
@@ -1336,6 +1572,70 @@ companies:
     lists C. A. Langford Co., Inc., Guntersville, AL, Langford quarry, Marshall County (limestone). Evidence: https://www.calangford.com/
     https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf Region sources: al-mining-2025. Confidence:
     high.'
+  categories:
+  - mining
+- id: cahaba-resources
+  name: Cahaba Resources
+  website: null
+  careers_url: null
+  hq: Tuscaloosa County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 15
+    as_of: '2025-01-01'
+    source: Alabama Department of Labor mining annual report (Rock Castle mine, the only producing one) (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: Surface coal mining (Rock Castle, Carter, Davis Creek, Deerlick West and Weller mines). Adjacent (Mining
+      and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 15 people (Alabama Department of Labor mining annual report (Rock Castle mine, the only producing one),
+      2025-01-01); founding year and funding not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025'' in the source; year only,
+    so as_of is its first day. Flags: Official state record confirms Cahaba Resources, LLC as an active coal operator
+    in FY2025, with one producing mine (Rock Castle). No company website found.. Evidence: h t t p s : Region sources:
+    al-mining-2025. Confidence: low.'
+  categories:
+  - mining
+- id: camellia-met-mining
+  name: Camellia Met Mining
+  website: null
+  careers_url: null
+  hq: Shelby County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 11
+    as_of: '2025-01-01'
+    source: Alabama Department of Labor mining annual report (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: 'Underground metallurgical coal mine (Lolley Mine), in development: no production in FY2025. Adjacent
+      (Mining and exploration), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 11 people (Alabama Department of Labor mining annual report, 2025-01-01); founding year and funding
+      not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025'' in the source; year only,
+    so as_of is its first day. Flags: Listed in the official FY2025 report with 11 employees but no coal produced,
+    so it is a mine in development or idle rather than producing. No company website found.. Evidence: h t t p s
+    : Region sources: al-mining-2025. Confidence: low.'
   categories:
   - mining
 - id: carbice
@@ -1553,6 +1853,38 @@ companies:
     customers; /about returned 404.'
   categories:
   - aerospace-space
+- id: clas-coal-company
+  name: Clas Coal Company
+  website: null
+  careers_url: null
+  hq: Walker County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 30
+    as_of: '2025-01-01'
+    source: Alabama Department of Labor mining annual report (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: Underground coal mining (Carbon Hill mine). Adjacent (Mining and exploration), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 30 people (Alabama Department of Labor mining annual report, 2025-01-01); founding year and funding
+      not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025'' in the source; year only,
+    so as_of is its first day. Flags: Official state record confirms the operator and mine. The report gives the
+    mine name and county, not an office address. No company website found.. Evidence: h t t p s : Region sources:
+    al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: club-car
   name: Club Car
   website: https://www.clubcar.com
@@ -1716,6 +2048,47 @@ companies:
     website, HQ of the US company.'
   categories:
   - mining
+- id: csp
+  name: CSP
+  website: https://thecsp.com
+  careers_url: null
+  hq: Auburn Hills, MI
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: late
+  founded: null
+  headcount:
+    value: 4000
+    as_of: '2025-07-10'
+    source: CSP press release (https://www.financialcontent.com/article/bizwire-2025-7-10-csp-is-back)
+  climate:
+    tier: out
+    reason: 'Composite and multi-material components: Class A body closures, roof systems, pickup boxes, EV battery
+      carriers, heavy truck and HVAC parts. Adjacent (Automotive), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 4,000 people (CSP press release, 2025-07-10); funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Headcount note: Source gives ''4,000+''; lower bound used.
+    Stage: Standalone, privately held business from 2025-07-01 (formerly Teijin Automotive Technologies, owned by
+    Teijin). Flags: History: Continental Structural Plastics was folded into Teijin Automotive Technologies in 2021,
+    which became the standalone CSP in 2025. Region sites: Lenoir, NC and Salisbury, NC (named in the 2025 press
+    release). www.teijinautomotive.com did not resolve. Stage ''late'' is a guess for a private stan; regional site
+    recorded as an office (decision 28). Evidence: h t t p s : Region sources: nccommerce-releases. Confidence:
+    low.'
+  categories:
+  - automotive
+  offices:
+  - place: Lenoir, NC
+    kind: plant
+    source: https://www.financialcontent.com/article/bizwire-2025-7-10-csp-is-back
+  - place: Salisbury, NC
+    kind: plant
+    source: https://www.financialcontent.com/article/bizwire-2025-7-10-csp-is-back
 - id: curtiss-wright
   name: Curtiss-Wright
   website: https://www.curtisswright.com
@@ -1983,6 +2356,37 @@ companies:
   categories:
   - aerospace-space
   - defense
+- id: eaton-resources
+  name: Eaton Resources
+  website: null
+  careers_url: null
+  hq: Tuscaloosa County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 24
+    as_of: '2025-01-01'
+    source: Alabama Department of Labor mining annual report (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: 'Surface coal mining (Eaton Mine #1). Adjacent (Mining and exploration), not clean tech under the rubric
+      (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 24 people (Alabama Department of Labor mining annual report, 2025-01-01); founding year and funding
+      not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025'' in the source; year only,
+    so as_of is its first day. Flags: Official state record confirms the operator. No company website found.. Evidence:
+    h t t p s : Region sources: al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: eissmann
   name: Eissmann
   website: https://eissmann.com
@@ -2724,6 +3128,40 @@ companies:
   - place: Emporia, VA
     kind: plant
     source: https://heyco.de/heyco-gruppe/standorte/
+- id: highland-energy-company
+  name: Highland Energy Company
+  website: null
+  careers_url: null
+  hq: Jefferson County, AL
+  ats:
+    type: greenhouse
+    board: highland
+  read: auto
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 24
+    as_of: '2025-01-01'
+    source: 'Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement FY2025
+      (employees per mine: Fishtrap 4, Cordova Mine #5 20) (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)'
+  climate:
+    tier: out
+    reason: 'Surface coal mining (Fishtrap mine, Jefferson County; Cordova Mine #5, Walker County). Adjacent (Mining
+      and exploration), not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: '24 people (Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement
+      FY2025 (employees per mine: Fishtrap 4, Cordova Mine #5 20), 2025-01-01); founding year and funding not found,
+      so included as a missing figure (owner rule B3).'
+  notes: 'Board greenhouse:highland seen 2026-11-30, token matched by name; board page checked: 5 open roles. Headcount
+    note: Dated ''FY2025 (Oct 2024 to Sep 2025)'' in the source; year only, so as_of is its first day. Flags: Official
+    state record; no company website found. Mine type is listed in the surface coal section of the table as read
+    from the extracted PDF text.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: hl-mando-america
   name: HL Mando America
   website: https://hlmando.com
@@ -2917,6 +3355,40 @@ companies:
     Founding year (site cites 98 years of technical evolution), headcount and ownership not found.'
   categories:
   - defense
+- id: jigsaw-enterprises
+  name: Jigsaw Enterprises
+  website: null
+  careers_url: null
+  hq: Martin County, KY
+  ats:
+    type: ashby
+    board: jigsaw
+  read: auto
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 20
+    as_of: '2025-01-01'
+    source: Kentucky Energy and Environment Cabinet, Department for Natural Resources, 2025 Annual Report of Mines,
+      Table 1 (https://eec.ky.gov/Natural-Resources/Mining/Mine-Safety/safety-inspections-and-licensing/Annual_Reports/2025%20Annual%20report%20-%20Operation%20of%20Mines.pdf)
+  climate:
+    tier: out
+    reason: Surface coal mining (MBM 1 mine, Martin County). Adjacent (Mining and exploration), not clean tech under
+      the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 20 people (Kentucky Energy and Environment Cabinet, Department for Natural Resources, 2025 Annual Report
+      of Mines, Table 1, 2025-01-01); founding year and funding not found, so included as a missing figure (owner
+      rule B3).
+  notes: 'Board ashby:jigsaw seen 2026-11-30, token matched by name; board page checked: 3 open roles, 1 US-remote.
+    Headcount note: Dated ''2025 Annual Report of Mines (data for the previous calendar year as reported by the
+    company)'' in the source; year only, so as_of is its first day. Flags: Legal name in the record: Jigsaw Enterprises
+    LLC. No company website found.. Evidence: h t t p s : Region sources: kca-board. Confidence: low.'
+  categories:
+  - mining
 - id: jtekt
   name: JTEKT
   website: https://www.jtekt-na.com
@@ -3020,6 +3492,38 @@ companies:
     Korea); Auburn is Kamtec''s first US plant (new, June 2026); automotive: parts supplier; distinct from Kamtek
     (Magna, Birmingham). Evidence: https://www.madeinalabama.com/2026/06/kamtec-auto-usa-to-bring-9-2-million-investment-50-jobs-to-auburn/
     Region sources: al-commerce-auto. Confidence: high. Unresolved: Own website, headcount.'
+  categories:
+  - automotive
+- id: kobay-south
+  name: Kobay South
+  website: null
+  careers_url: null
+  hq: Oxford, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 2016
+  headcount:
+    value: 90
+    as_of: '2026-04-30'
+    source: City of Oxford, AL (https://www.oxfordal.gov/posts/2026/04/30/kobay-south-breaks-ground-on-oxford-plant-expansion)
+  climate:
+    tier: out
+    reason: Stamped metal auto parts such as seat parts. Adjacent (Automotive), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: 90 people (City of Oxford, AL, 2026-04-30). Owned by a larger company; not independent.
+  notes: 'No job board found on the company''s site. Stage: Alabama plant of the Canadian supplier Kobay Enstel.
+    Flags: The input spelling ''Enstal'' is a typo: the company is Kobay Enstel (Canadian), and the Oxford plant
+    now operates as Kobay South. Founded 2016 is the Oxford plant''s opening year, not the parent''s. Headcount
+    is ''the 90-plus associates'' as quoted by the plant president. No website found (www.kobayensta. Evidence:
+    h t t p s : Region sources: al-nei-2025. Confidence: low.'
   categories:
   - automotive
 - id: korea-fuel-tech-america
@@ -3576,6 +4080,40 @@ companies:
     Region sources: vipc-portfolio. Confidence: high. Unresolved: Headcount.'
   categories:
   - semis-electronics
+- id: mining-and-development-company
+  name: Mining & Development Company
+  website: null
+  careers_url: null
+  hq: Jefferson County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 49
+    as_of: '2025-01-01'
+    source: Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement FY2025
+      (Maxine Pratt 28, Carbon Hill prep plant 9, Corinth prep plant 12) (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)
+  climate:
+    tier: out
+    reason: Underground coal mining (Maxine Pratt mine, Jefferson County) and coal preparation plants (Carbon Hill
+      and Corinth, Walker County). Adjacent (Mining and exploration), not clean tech under the rubric (decision
+      23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 49 people (Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement
+      FY2025 (Maxine Pratt 28, Carbon Hill prep plant 9, Corinth prep plant 12), 2025-01-01); founding year and
+      funding not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025 (Oct 2024 to Sep 2025)'' in
+    the source; year only, so as_of is its first day. Flags: Legal name in the record: Mining & Development Company
+    LLC. No company website found.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: modjoul
   name: Modjoul
   website: https://www.modjoul.com
@@ -3605,6 +4143,41 @@ companies:
     Unresolved: Founding year, headcount, round size.'
   categories:
   - semis-electronics
+- id: nally-and-hamilton-enterprises
+  name: Nally & Hamilton Enterprises
+  website: null
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 179
+    as_of: '2025-01-01'
+    source: Kentucky Energy and Environment Cabinet, Department for Natural Resources, 2025 Annual Report of Mines,
+      Table 1 persons employed summed over the company's mine rows (13+19+31+31+1+20+37+27) (https://eec.ky.gov/Natural-Resources/Mining/Mine-Safety/safety-inspections-and-licensing/Annual_Reports/2025%20Annual%20report%20-%20Operation%20of%20Mines.pdf)
+  climate:
+    tier: out
+    reason: Surface and underground coal mining (Colmar, Fourmile, Kelly Branch, Cranks Creek, Cawood 1, Meadow
+      Branch, Defeated Creek). Adjacent (Mining and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 179 people (Kentucky Energy and Environment Cabinet, Department for Natural Resources, 2025 Annual Report
+      of Mines, Table 1 persons employed summed over the company's mine rows (13+19+31+31+1+20+37+27), 2025-01-01);
+      founding year and funding not found, so included as a missing figure (owner rule B3).
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''2025 Annual Report of Mines (data for
+    the previous calendar year as reported by the company)'' in the source; year only, so as_of is its first day.
+    Flags: Legal name in the record: Nally & Hamilton Enterprises, Inc. nallyhamilton.com does not resolve; no company
+    website found. Headcount is a sum of per-mine rows read from extracted PDF text.. Evidence: h t t p s : Region
+    sources: kca-board. Confidence: low.'
+  categories:
+  - mining
 - id: national-cement-company-of-alabama
   name: National Cement Company of Alabama
   website: https://nationalcement.com
@@ -3714,6 +4287,32 @@ companies:
   - place: Dickson, TN
     kind: plant
     source: https://www.nemak.com/about-us/
+- id: new-riverside-ochre-company
+  name: New Riverside Ochre Company
+  website: https://www.nrochre.com
+  careers_url: null
+  hq: Cartersville, GA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: 1905
+  headcount: null
+  climate:
+    tier: out
+    reason: Mines and processes natural iron oxide pigments (ochre, umber, spray-dried granular pigments) and barite.
+      Adjacent (Mining and exploration), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 1905 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Stage: Family owned and operated. Evidence: h t t p s : Region
+    sources: gma-board. Confidence: low.'
+  categories:
+  - mining
 - id: north-alabama-materials
   name: North Alabama Materials
   website: null
@@ -4173,6 +4772,35 @@ companies:
   categories:
   - defense
   - semis-electronics
+- id: peak
+  name: Peak+
+  website: https://www.peakplus.energy
+  careers_url: null
+  hq: Memphis, TN
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: null
+  founded: 2005
+  headcount: null
+  climate:
+    tier: out
+    reason: Adiabatic precooling systems (Peak+ Halo, Peak+ Core) for air-cooled chillers and condensers, mainly
+      at data centers. Data-center equipment and computing are out (owner decision 13).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found; founded 2005 and no equity raise in the last 5 years found, so no growth sign.
+  notes: 'No job board found on the company''s site. Stage: Kemmons Wilson Companies joined as an equity partner
+    in 2014 (own About page); no round or date beyond that. Flags: Former name Evaporcool. Not the registry company
+    it was matched to before: own site gives its own Memphis address.. Evidence: h t t p s : Region sources: dc-search-leads.
+    Confidence: low.'
+  categories:
+  - data-centers
 - id: pha
   name: PHA
   website: null
@@ -4538,6 +5166,34 @@ companies:
     Region sources: own-sites. Confidence: high. Unresolved: Headcount.'
   categories:
   - oil-gas
+- id: r-s-godwin-truck-body
+  name: R/S-Godwin Truck Body
+  website: https://www.rstruckbody.com
+  careers_url: null
+  hq: Floyd County, KY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 1968
+  headcount: null
+  climate:
+    tier: out
+    reason: Dump truck bodies (trailers dropped to focus on dump bodies). Adjacent (Automotive), not clean tech
+      under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by a larger company; not independent.
+  notes: 'No job board found on the company''s site. Stage: ''part of the Godwin Group of companies'' (Kentucky
+    release). Flags: Own site gave only its title (''RS Godwin | Truck Body Manufacturer''). The plant town (Ivel,
+    KY) appears only in search results, not on a page read. The Godwin Group''s own domain godwingroup.com redirects
+    to an unrelated http site; not followed.. Evidence: h t t p s : Region sources: ky-ced-news. Confidence: low.'
+  categories:
+  - automotive
 - id: r2-labs
   name: R2 Labs
   website: https://www.r2-labs.io
@@ -4609,6 +5265,39 @@ companies:
   - place: Morehead, KY
     kind: plant
     source: https://rajant.com/about/history/
+- id: rjr-mining
+  name: RJR Mining
+  website: null
+  careers_url: null
+  hq: Jefferson County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 33
+    as_of: '2025-01-01'
+    source: 'Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement FY2025
+      (Shannon #3 20, Shannon #4 13) (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)'
+  climate:
+    tier: out
+    reason: 'Surface coal mining (Shannon #3 and Shannon #4, Jefferson County). Adjacent (Mining and exploration),
+      not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: '33 people (Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement
+      FY2025 (Shannon #3 20, Shannon #4 13), 2025-01-01); founding year and funding not found, so included as a
+      missing figure (owner rule B3).'
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025 (Oct 2024 to Sep 2025)'' in
+    the source; year only, so as_of is its first day. Flags: Legal name in the record: RJR Mining, Inc. No company
+    website found.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: robocosme
   name: RoboCosme
   website: https://robocosme.com
@@ -5217,6 +5906,39 @@ companies:
   - place: Cottondale, AL
     kind: plant
     source: https://www.smp-automotive.com/
+- id: southland-resources
+  name: Southland Resources
+  website: null
+  careers_url: null
+  hq: Tuscaloosa County, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount:
+    value: 83
+    as_of: '2025-01-01'
+    source: 'Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement FY2025
+      (Rocky Branch 6, Swanns #11 77) (https://labor.alabama.gov/Inspections/Mining/docs/2025_annual.pdf)'
+  climate:
+    tier: out
+    reason: 'Surface coal mining (Rocky Branch and Swanns #11, Tuscaloosa County). Adjacent (Mining and exploration),
+      not clean tech under the rubric (decision 23).'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: '83 people (Alabama Department of Workforce, Mine Safety and Inspection, Annual Report Statistical Supplement
+      FY2025 (Rocky Branch 6, Swanns #11 77), 2025-01-01); founding year and funding not found, so included as a
+      missing figure (owner rule B3).'
+  notes: 'No job board found on the company''s site. Headcount note: Dated ''FY2025 (Oct 2024 to Sep 2025)'' in
+    the source; year only, so as_of is its first day. Flags: Legal name in the record: Southland Resources, Inc.
+    No company website found.. Evidence: h t t p s : Region sources: al-mining-2025. Confidence: low.'
+  categories:
+  - mining
 - id: splashone-robotics
   name: SplashOne Robotics
   website: https://www.splashone.ai
@@ -5798,6 +6520,35 @@ companies:
   - place: Roanoke, VA
     kind: site
     source: https://www.26defense.com/
+- id: udm-systems
+  name: UDM Systems
+  website: https://www.udmsystems.com
+  careers_url: null
+  hq: Raleigh, NC
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Water-based wafer dicing and slicing fluids, cleaners and coatings for semiconductor and solar wafers,
+      plus fluid dispensing systems. Adjacent (Semiconductors and electronics), not clean tech under the rubric
+      (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: Mainly a consumables (chemicals) maker, plus dispensing
+    equipment; the site does not say whether that equipment is made in-house. Copyright ''2014 - 2026'' is not a
+    founding date.. Evidence: h t t p s : Region sources: beststartup-nc-semis. Confidence: low.'
+  categories:
+  - semis-electronics
 - id: us-conec
   name: US Conec
   website: https://www.usconec.com
@@ -5858,6 +6609,34 @@ companies:
     funding.'
   categories:
   - automotive
+- id: vk-integrated-systems
+  name: VK Integrated Systems
+  website: null
+  careers_url: null
+  hq: Clarksville, TN
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: subsidiary
+  founded: 2014
+  headcount: null
+  climate:
+    tier: out
+    reason: Weapon-mounted sensors and electronics, battlefield networking (ATAK plugins, TAK Server as a Service)
+      and edge-computing systems. Adjacent (Defense), not clean tech under the rubric (decision 23).
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by a larger company; not independent.
+  notes: 'No job board found on the company''s site. Stage: Acquired by EOTECH (Military Embedded Systems, 2025-08-06).
+    Flags: Has made the input''s ''relocating from California'' move: the 2025 article calls Clarksville its headquarters.
+    Own website not found. asdnews.com answered 403.. Evidence: h t t p s : Region sources: tnecd-aerospace. Confidence:
+    low.'
+  categories:
+  - defense
 - id: volvo-car-usa
   name: Volvo Car USA
   website: null
