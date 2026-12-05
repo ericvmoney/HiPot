@@ -1,0 +1,34 @@
+# Registry fixes 42: Teijin Automotive Technologies is now CSP (supervisor, 2026-12-04). Written by workstream A2.
+# The Southeast adjacent pass proposed CSP as new; the supervisor matched it to this registry entry and asked for a
+# sourced name, notes and stage fix, keeping the id (job ids and My Roles depend on it). Read on 2026-12-04: the
+# Business Wire release of 2025-07-10 and the company's own site.
+#   kind: name          a NEW kind for the supervisor's apply tool: set `name` to the new value while the registry
+#                       still holds `was`, keep the id, and add `note` to the notes.
+#   kind: clear-facts   (on main since 0c82760) removes the earlier sentence that rested on a search result.
+# Stage stays null (long-established, privately held, no venture rounds); the release names no owner.
+
+fixes:
+- id: teijin-automotive-technologies
+  name: CSP
+  kind: name
+  was: Teijin Automotive Technologies
+  source: 'https://www.financialcontent.com/article/bizwire-2025-7-10-csp-is-back (Business Wire, 2025-07-10): "Teijin
+    Automotive Technologies is proud to announce its new name: CSP. This rebranding, effective July 1, 2025, marks the
+    company''s transition to a standalone, privately held business"'
+  note: 'Renamed CSP effective 2025-07-01, "a standalone, privately held business" now "operating independently"; the
+    European operations stayed with Teijin ("not part of this transition and remain separate"). No owner is named
+    (Business Wire, 2025-07-10, https://www.financialcontent.com/article/bizwire-2025-7-10-csp-is-back). Own site:
+    "World Headquarters 255 Rex Boulevard, Auburn Hills, MI 48326" and 4,000 employees (https://www.thecsp.com/about);
+    15 facilities in the US and Mexico (release).'
+  checked: '2026-12-04'
+- id: teijin-automotive-technologies
+  name: Teijin Automotive Technologies
+  kind: clear-facts
+  ruling: supervisor, 2026-12-04 (sourced name fix)
+  notes_remove:
+  - Rebranded CSP (Composites Solution Partner) as a standalone, privately held business effective 2025-07-01; European
+    operations stayed separate (SpecialChem, via search; page itself answered 403).
+  - New owner not found.
+  reason: The rename was recorded from a search result; the fix of kind name above replaces it with the release's own
+    words.
+  checked: '2026-12-04'
