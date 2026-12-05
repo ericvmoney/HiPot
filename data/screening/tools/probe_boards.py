@@ -146,14 +146,16 @@ def load_blocked(path: Path = BLOCKED_FILE) -> list[str]:
 def blocked_entry(url: str, blocked: list[str]) -> str | None:
     """The blocked-sites entry that covers this URL, if any."""
     parts = urlsplit(url)
-    host = parts.netloc.lower().split(":")[0]
+    # A leading "www." is dropped from both sides, so "www.example.com" and "example.com" block each other.
+    host = parts.netloc.lower().split(":")[0].removeprefix("www.")
     host_path = host + parts.path.lower()
     for entry in blocked:
-        entry_host = entry.split("/")[0]
-        if "/" in entry:
-            if host_path.startswith(entry) or host_path.removeprefix("www.").startswith(entry):
+        bare = entry.removeprefix("www.")
+        bare_host = bare.split("/")[0]
+        if "/" in bare:
+            if host_path.startswith(bare):
                 return entry
-        elif host == entry_host or host.endswith("." + entry_host):
+        elif host == bare_host or host.endswith("." + bare_host):
             return entry
     return None
 
