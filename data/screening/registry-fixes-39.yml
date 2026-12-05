@@ -1,0 +1,103 @@
+# Registry fixes 39: decision 29 applied to facts (supervisor, 2026-11-30). Written by workstream A2.
+# Decision 29 covers facts as well as existence. In the NY metro and New Jersey adjacent companies on main, two
+# headcounts and several note sentences rest only on third-party copies of MSHA data (minesnearme.com,
+# stonequarries.net). Every other mention of those sites in the registry is the region-source id
+# ('minesnearme-ny', 'minesnearme-nj') or a copy URL already marked secondary.
+#   kind: clear-facts   a NEW kind for the supervisor's apply tool: set each field in `clear` to null (the
+#                       startup reason is then recomputed), and delete each sentence in `notes_remove`, given
+#                       verbatim, from the company's notes. `was` records the cleared value.
+
+fixes:
+- id: asbury-advanced-materials
+  name: Asbury Advanced Materials
+  kind: clear-facts
+  ruling: decision 29
+  notes_remove:
+  - MSHA lists the Asbury Plant (operator Asbury Graphite Mills Inc, Hunterdon County) with 53 employees.
+  - MSHA lists its Asbury, NJ plant under graphite;
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: braen-stone
+  name: Braen Stone
+  kind: clear-facts
+  ruling: decision 29
+  notes_remove:
+  - 'MSHA mine employment: Braen Stone of Sparta (operator Braen Royalties, LLC) 31.'
+  - Sparta, NJ quarry on MSHA);
+  - MSHA operator Braen Aggregates LLC (from input) not checked.
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: brick-wall-corp
+  name: Brick-Wall Corp
+  kind: clear-facts
+  ruling: decision 29
+  clear:
+  - headcount
+  was:
+    headcount:
+      value: 10
+      as_of: '2026-01-01'
+      source: MSHA via minesnearme.com (https://minesnearme.com/mine/msha/2800480)
+  notes_remove:
+  - 'Headcount note: MSHA-reported employment at Plant #2 (Forked River) only;'
+  - 'mining operator: runs an operating sand and gravel pit (Plant #2, Forked River, MSHA 2800480, active);'
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: clayton-companies
+  name: Clayton Companies
+  kind: clear-facts
+  ruling: decision 29
+  notes_remove:
+  - 'MSHA mine employment: Jackson Plant (operator Clayton Sand Company) 14.'
+  - 'Flags: mining operator: runs three dredge sand mines (MSHA: Jackson Plant and Clayton Sand-Lacey Plant, Ocean
+    County;'
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: seashore-asphalt-corporation
+  name: Seashore Asphalt Corporation
+  kind: clear-facts
+  ruling: decision 29
+  clear:
+  - headcount
+  was:
+    headcount:
+      value: 6
+      as_of: '2026-01-01'
+      source: MSHA via minesnearme.com (https://minesnearme.com/mine/msha/2800961)
+  notes_remove:
+  - 'Headcount note: MSHA-reported employment at its sand and gravel pit only;'
+  - also runs an operating sand and gravel pit (MSHA 2800961, active);
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: weldon-materials
+  name: Weldon Materials
+  kind: clear-facts
+  ruling: decision 29
+  notes_remove:
+  - 'MSHA mine employment: Lake Hopatcong Quarry (operator Weldon Quarry Company LLC) 23;'
+  - Fanwood Mine and Mill, Watchung (operator Fanwood Crushed Stone, controlled by the Weldon family per MSHA) 30
+    on minesnearme, 26 on stonequarries.net.
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
+- id: whibco
+  name: Whibco
+  kind: clear-facts
+  ruling: decision 29
+  notes_remove:
+  - 'MSHA mine employment: Port Elizabeth Plant 30, Dorchester Plant 1 (operator Whibco of New Jersey, Inc.).'
+  reason: 'Decision 29 (owner, 2026-11-30) covers facts as well as existence: these facts were read only from a
+    third-party copy of MSHA data (minesnearme.com or stonequarries.net), not from the company''s own site or the
+    official MSHA record. The copy URLs stay in the evidence, marked secondary.'
+  checked: '2026-12-04'
