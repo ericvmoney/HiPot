@@ -1,0 +1,228 @@
+# Registry fixes 41: job boards matched by name only that belong to other companies (workstream A2, 2026-12-04).
+# Audit of the 145 registry boards whose notes say 'token matched by name; board page checked': each board's own
+# page and the company's own site were read (scratchpad board_audit_gh.yml and board_audit_lr.yml). Greenhouse
+# (57) and Lever and Rippling (37) are done; the Ashby boards (51) are not yet audited. Boards judged to belong to
+# another company are replaced by the board the company's own site links, or cleared (type unknown). The four
+# already cleared in registry-fixes-40 are not repeated.
+
+fixes:
+- id: allied-technology
+  name: Allied Technology
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: greenhouse:allied is Allied Mechanical (https://alliedmechanicalutah.com/careers), not Allied Technology;
+    checked on the board's own page on 2026-12-04.
+  note: The probe matched greenhouse:allied by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: arco-technologies-inc
+  name: Arco Technologies Inc
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:arco is ARCO Companies (https://www.thearcoway.com), not Arco Technologies Inc (roles: Accounts
+    Payable Specialist; AI Solutions Analyst; Applications Analyst, Construction Applications); checked on the board''s
+    own page on 2026-12-04.'
+  note: The probe matched greenhouse:arco by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: blip-energy
+  name: blip energy
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:blip is Blip (https://blipclub.co/), not blip energy (roles: Social + Community Specialist;
+    Blip General Interest Form); checked on the board''s own page on 2026-12-04.'
+  note: The probe matched greenhouse:blip by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: comstock-metals
+  name: Comstock Metals
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:comstock is Comstock, not Comstock Metals (roles: Director, Pre- Construction (Data Centers);
+    Associate- Asset Management (Hospitality); Senior Talent Acquisition Manager); checked on the board''s own page
+    on 2026-12-04.'
+  note: 'The probe matched greenhouse:comstock by name only; the company''s own site does not link it. Own site
+    links: not readable.'
+  checked: '2026-12-04'
+- id: figure-ai
+  name: Figure AI
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:figure is Figure Lending (http://www.figure.com), not Figure AI (roles: Manager, Capital Markets;
+    Credit Risk Manager; Head of Investor Relations); checked on the board''s own page on 2026-12-04.'
+  note: The probe matched greenhouse:figure by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: freestar-power
+  name: FreeStar Power
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: greenhouse:freestar is Freestar (https://freestar.io/careers/), not FreeStar Power; checked on the board's
+    own page on 2026-12-04.
+  note: The probe matched greenhouse:freestar by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: general-motors
+  name: General Motors
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:general is General Interest, not General Motors (roles: Optometry Medical Office Team); checked
+    on the board''s own page on 2026-12-04.'
+  note: 'The probe matched greenhouse:general by name only; the company''s own site does not link it. Own site links:
+    not readable.'
+  checked: '2026-12-04'
+- id: honda-development-and-manufacturing-of-america
+  name: Honda Development & Manufacturing of America
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:ohio is OH.io, not Honda Development & Manufacturing of America (roles: Account Executive;
+    Controller; Financial Analyst); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched greenhouse:ohio by name only; the company''s own site does not link it. Own site links:
+    not readable.'
+  checked: '2026-12-04'
+- id: maxwell-labs
+  name: Maxwell Labs
+  ats:
+    type: other
+    board: https://jobs.gusto.com/boards/maxwell-labs-inc-8973ec13-a465-433a-9a6e-9989f1f9682d
+  read: manual
+  source: 'greenhouse:maxwell is Maxwell, not Maxwell Labs (roles: Contract Due Diligence Compliance Analyst; Contract
+    Due Diligence Underwriter; Executive Director of Maxwell''s Diligence); checked on the board''s own page on
+    2026-12-04.'
+  note: 'The probe matched greenhouse:maxwell by name only; the company''s own site does not link it. Own site links:
+    other: Gusto (jobs.gusto.com/boards/maxwell-labs-inc-8973ec13-a465-433a-9a6e-9989f1f9682d).'
+  checked: '2026-12-04'
+  careers_url: https://jobs.gusto.com/boards/maxwell-labs-inc-8973ec13-a465-433a-9a6e-9989f1f9682d
+- id: mithril-technologies
+  name: Mithril Technologies
+  ats:
+    type: other
+    board: https://jobs.gusto.com/boards/mithril-technologies-b3e1e833-d77b-45f0-89ed-9f6c3d2fbc7c
+  read: manual
+  source: 'greenhouse:mithril is Mithril, not Mithril Technologies (roles: Software Engineer - Member of Technical
+    Staff (Platform); Site Reliability Engineer (SRE); Software Engineer - Member of Technical Staff (Consumption
+    Team)); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched greenhouse:mithril by name only; the company''s own site does not link it. Own site links:
+    other: Gusto (jobs.gusto.com/boards/mithril-technologies-b3e1e833-d77b-45f0-89ed-9f6c3d2fbc7c).'
+  checked: '2026-12-04'
+  careers_url: https://jobs.gusto.com/boards/mithril-technologies-b3e1e833-d77b-45f0-89ed-9f6c3d2fbc7c
+- id: nve-corporation
+  name: NVE Corporation
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:nve is NVE Experience Agency (http://www.experiencenve.com), not NVE Corporation (roles: Director,
+    Business Development; Account Director; Creative Director); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched greenhouse:nve by name only; the company''s own site does not link it. Own site links:
+    not readable.'
+  checked: '2026-12-04'
+- id: proof-energy
+  name: Proof Energy
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: greenhouse:proof is Proof (https://www.proofserve.com/careers), not Proof Energy; checked on the board's
+    own page on 2026-12-04.
+  note: The probe matched greenhouse:proof by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: sensei
+  name: Sensei
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'greenhouse:sensei is Sensei Wellness Holdings Inc., not Sensei (roles: Kitchen Lead; Host/Hostess - PM
+    shift; Greenskeeper); checked on the board''s own page on 2026-12-04.'
+  note: The probe matched greenhouse:sensei by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: tau-systems
+  name: TAU Systems
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: greenhouse:tau is Tau (https://www.taumotors.com/careers), not TAU Systems; checked on the board's own
+    page on 2026-12-04.
+  note: 'The probe matched greenhouse:tau by name only; the company''s own site does not link it. Its own careers
+    page posts PDF job descriptions with applications to careers@tausystems.com. Own site links: other: own careers
+    page with PDF job descriptions and careers@tausystems.com.'
+  checked: '2026-12-04'
+- id: branch-energy
+  name: Branch Energy
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'rippling:branch is Branch Metrics, Inc., not Branch Energy (roles: Strategic Customer Success Manager;
+    Field Marketing Manager, US; Sales Development Representative); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched rippling:branch by name only; the company''s own site does not link it. Own site links:
+    not readable.'
+  checked: '2026-12-04'
+- id: mimic-systems
+  name: MIMiC Systems
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'lever:mimic is Mimic, not MIMiC Systems (roles: Product Engineer); checked on the board''s own page on
+    2026-12-04.'
+  note: The probe matched lever:mimic by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: momentum-technologies
+  name: Momentum Technologies
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'rippling:momentum is Momentum Indoor Climbing, not Momentum Technologies (roles: Head Route Setter; Mat
+    Pilates Instructor; Program Manager - Naperville, IL); checked on the board''s own page on 2026-12-04.'
+  note: The probe matched rippling:momentum by name only; the company's own site does not link it.
+  checked: '2026-12-04'
+- id: pattern-labs
+  name: Pattern Labs
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'lever:pattern is Pattern, not Pattern Labs (roles: Product Marketing Manager; Sales Manager; Sr. Financial
+    Analyst); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched lever:pattern by name only; the company''s own site does not link it. Its own site points
+    to a Wellfound company page, which is not read (aggregator rule). Own site links: other: Wellfound (wellfound.com/company/pattern-labs-2).'
+  checked: '2026-12-04'
+- id: source-global-formerly-zero-mass-water
+  name: SOURCE Global (formerly Zero Mass Water)
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'rippling:source is Source, not SOURCE Global (formerly Zero Mass Water) (roles: Business Development
+    Manager - Hospitality; Senior Product Designer; Purchasing Project Manager); checked on the board''s own page
+    on 2026-12-04.'
+  note: 'The probe matched rippling:source by name only; the company''s own site does not link it. Own site links:
+    not readable.'
+  checked: '2026-12-04'
+- id: zeta-energy
+  name: Zeta Energy
+  ats:
+    type: unknown
+    board: null
+  read: none
+  source: 'lever:zeta is Zeta (http://zeta.tech), not Zeta Energy (roles: Associate Director - Legal; Senior Site
+    Reliability Engineer; Product Manager II); checked on the board''s own page on 2026-12-04.'
+  note: 'The probe matched lever:zeta by name only; the company''s own site does not link it. Its own site takes
+    applications by email only (careers@zetaenergy.com). Own site links: other: email only (careers@zetaenergy.com,
+    jobs@zetaenergy.com).'
+  checked: '2026-12-04'
