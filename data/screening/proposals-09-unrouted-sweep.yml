@@ -6,7 +6,7 @@
 # read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards.
 
 registry_version: 0
-status: draft
+status: final
 companies:
 - id: advanced-magnet-lab
   name: Advanced Magnet Lab
@@ -616,6 +616,36 @@ companies:
     DISA Tech site does not mention it; no street address or other US site on own site. Evidence: https://disatech.com/
     https://disatech.com/company Region sources: galvanize, halliburton-labs. Confidence: medium. Unresolved: exact
     HQ city, round stage, facility locations'
+- id: disa-uranium
+  name: DISA Uranium
+  website: https://disauranium.com
+  careers_url: null
+  hq: Casper, WY
+  ats:
+    type: workable
+    board: disa-uranium-corporation
+  read: manual
+  sectors:
+  - fission
+  stage: late
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Uranium recovery from abandoned-mine waste with its patented HPSA high-pressure slurry ablation process,
+      plus planned uranium processing facility (Lisbon Valley, UT).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2026.
+  notes: 'Board workable:disa-uranium-corporation seen 2026-12-04, linked from the company''s own site: 6 open roles.
+    Stage: DISA Technologies closed a $30M Series A2 (2025-08-06) and a $33M financing (2026-04-30); DISA Uranium
+    Corporation formed 2026-08-19 with IsoEnergy (about 33%) and closed commitments for a US$105M private placement
+    (PR Newswire, 2026-08-19). Flags: Formerly DISA Technologies; DISA Uranium Corporation was formed 2026-08-19
+    by a transaction with IsoEnergy, which owns about 33% fully diluted. Listing status not stated in the release.
+    NRC license for abandoned-mine remediation and recovery (2025). Founding year not found.. Evidence: h t t p
+    s : Region sources: halliburton-labs. Confidence: low.'
 - id: dynami-battery
   name: Dynami Battery
   website: https://dynami-battery.com
@@ -912,6 +942,35 @@ companies:
     plans an AI data center power testbed at its Connecticut manufacturing facility (https://investor.fce.com);
     data centers not the main stated customers. Evidence: https://www.fuelcellenergy.com https://investor.fce.com
     Region sources: arpa-e. Confidence: high. Unresolved: founded; headcount; listing year; other US sites'
+- id: ganify
+  name: GaNify
+  website: https://sites.google.com/ganifyllc.com/home/home
+  careers_url: null
+  hq: State College, PA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: pre-seed
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Medium-voltage (10 kV / 10 A) GaN super-heterojunction power diodes and a medium-voltage optoelectronic
+      power IC (OEPIC) building block.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Stage: Federal R&D awards only: ARPA-E funding for medium-voltage
+    power diodes (DOE NEPA CX-026563, 2022-08-19) and an ARPA-E ULTRAFAST project (annual review 2025-02-20/21).
+    No equity round found. Flags: The input''s ''Pittsburgh, PA'' is not supported: the DOE form puts the work in
+    State College, PA. The company''s Google Sites page (ganifyllc.com) says only ''high-voltage and harsh-environment
+    semiconductor technologies''. A separate ''Ganify, Inc.'' registered in Santa Barbara, CA appears in a third-part.
+    Evidence: h t t p s : Region sources: arpa-e. Confidence: low.'
 - id: graphyte
   name: Graphyte
   website: https://graphyte.com
@@ -999,6 +1058,35 @@ companies:
     M'' raised capital, no currency or round. Flags: not Hydrogenics (the Cummins fuel-cell unit); small Wix site
     with no address; founded 2023 read from an unlabeled ''Year Established'' figure. Evidence: https://hidrogenics.com
     Region sources: cri. Confidence: low. Unresolved: HQ and US sites (contact page 404), headcount, investors.'
+- id: high-temperature-superconductors
+  name: High Temperature Superconductors
+  website: https://hitsuperconductors.com
+  careers_url: null
+  hq: Santa Barbara, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - fusion
+  - components
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: 2G HTS (REBCO) coated-conductor tape made by pulsed laser deposition, aimed at fusion magnets and power
+      applications; also owns PVD Products (thin-film deposition and reel-to-reel coating equipment).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Only non-dilutive funding found on its own site: a $5M
+    ARPA-E award (2023-12-12). No equity round found on a readable page. Flags: Known as HTSI. Its site gives no
+    street address or founding year. A 2025 IEEE CSC abstract gives the hitsuperconductors.com email domain.. Evidence:
+    h t t p s : Region sources: arpa-e. Confidence: low.'
 - id: hight-tech
   name: HighT-Tech
   website: https://hight-tech.com
@@ -1120,6 +1208,37 @@ companies:
     Flags: press releases datelined Holland, MI; pilot completion by end of 2025 not confirmed. Evidence: https://jolt-energy.com/
     https://battery-tech.net/company/jolt-energy-storage-technologies/ https://www.openaccessgovernment.org/article/an-organic-battery-to-power-the-future/193796/
     Region sources: cri, shell-gamechanger. Confidence: medium. Unresolved: Headcount; lab or pilot site address.'
+- id: lectrolyst
+  name: Lectrolyst
+  website: https://lectrolyst.com
+  careers_url: null
+  hq: Newark, DE
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - hydrogen
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: CO2 electrolyzers that turn CO2 and water into acetate and other products (CO2-to-protein, electro-agriculture);
+      reports a 10 kW CO2 electrolyzer.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: No funding round on its site; it names itself a key
+    player in a $28M Acetate Consortium funded by the Gates Foundation and the Novo Nordisk Foundation, and shows
+    ARPA-E and UD logos. Flags: Website found (the input said none). No location, team or dated news on its pages.
+    A WashU article (newswise.com) about the co-founder was refused with HTTP 403, so the founders'' current university
+    base is not confirmed; a search snippet alone says the founder co-founded it, which is not recorded as; HQ not
+    stated on its own site; the input said Wilmington, DE (not confirmed).. Evidence: h t t p s : Region sources:
+    arpa-e. Confidence: low.'
 - id: leeta-materials
   name: Leeta Materials
   website: https://leeta.co
@@ -1354,6 +1473,37 @@ companies:
     alongside its own Smart Splitter. Evidence: https://getneocharge.com https://getneocharge.com/pages/about https://getneocharge.com/pages/our-story
     https://getneocharge.com/pages/contact Region sources: third-derivative, laci. Confidence: medium. Unresolved:
     HQ city; founded year (Smart Splitter conceived 2018); headcount; funding'
+- id: next-machina
+  name: Next-Machina
+  website: https://www.next-machina.com
+  careers_url: null
+  hq: Palm Springs, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - ev
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: enabling
+    reason: Small electric vehicles built in its own Palm Springs factory (Dragonfli, Dragon Wheel; per a 2026 article
+      also the Carvon 1 Class 4 electric work truck) and Bastion basalt-fiber modular building panels.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: next-machina.com/about: founder-funded, no outside venture
+    capital. LACI Incubation Cohort 8 (2024-06-18) as Carvajal Motorsports. Flags: Next-Machina is described as
+    the evolution of Carvajal Motorsports into full-scale manufacturing rather than a formal rename; the founder
+    is the same. The about page does not mention basalt or housing. Its homepage teased a ''November 11'' lineup
+    unveiling (year not shown). Third-party business-direct. Evidence: h t t p s : Region sources: laci. Confidence:
+    low.'
 - id: nextglass
   name: NextGlass
   website: https://next-glass.com
@@ -1673,6 +1823,37 @@ companies:
     line due Q4 2025 (company release 2025-08-13 copied at https://venturebeat.com/business/stratus-materials-releases-and-begins-shipping-lxmo-2-its-2nd-generation-lmr-cam-to-customers-and-partners);
     HQ from Pittsburgh dateline. Evidence: https://stratusmaterials.com/ https://venturebeat.com/business/stratus-materials-releases-and-begins-shipping-lxmo-2-its-2nd-generation-lmr-cam-to-customers-and-partners
     Region sources: bev. Confidence: medium. Unresolved: founded, funding stage, headcount'
+- id: sundensity
+  name: SunDensity
+  website: https://sundensity.com
+  careers_url: null
+  hq: Rochester, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Photonic smart coatings (perovskite-based) for solar glass that raise module output, plus low-emissivity
+      solar-control glass coatings.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (error: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: Hostname mismatch, certificate is not valid for ''sundensity.com''. (_ssl.c:1035)). Stage: SEC
+    Form D/A filed 2022-01-26 (CIK 0001817128): equity offering of $17,000,000, $15,500,000 sold, first sale 2021-10-15,
+    no revenues; round name not stated. Flags: The site moved from sundensity.com (certificate fails) to sundensity.us,
+    which the 2024 release links. Delaware corporation; the 2022 Form D says incorporated over five years earlier,
+    so founded before 2017. Canadian subsidiary SunDensity Canada in Toronto. Latest dated news is 2024-11-30, so
+    2025-2. Evidence: h t t p s : Region sources: cev. Confidence: low.'
 - id: super-powers-mobility
   name: Super Powers Mobility
   website: https://spm.us

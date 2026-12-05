@@ -1,0 +1,913 @@
+# Proposals 02 (the United States outside the regional passes (re-find of held candidates)): new companies for the registry, from workstream A2.
+# Same shape as companies.yml. Every entry is a proposal: climate.basis 'agent', approved false.
+# Startup test (agreed 2026-11-24): independent of any company at or over 4,000 people; under
+# 4,000 people (up to 5,000 with tolerance; included when no figure exists); and at least one
+# growth sign (founded within 15 years, an equity raise within 5 years, or public under 5 years).
+# read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards.
+
+registry_version: 0
+status: final
+companies:
+- id: aluminum-technologies
+  name: Aluminum Technologies
+  website: https://aluminumtechnologies.us
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  - industrial-heat
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: CCR (carbo-chloride reduction) process to produce primary aluminum and extract critical minerals (gallium,
+      niobium, rare earths) from domestic aluminosilicate feedstocks, with a pozzolanic building material as by-product
+      instead of red mud.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: early-stage process developer; no company-operated facility
+    named on own site; own site images reference the Gramercy (LA) refinery and red mud lakes, but the page does
+    not say these are company sites; works with unnamed national labs on separations. Evidence: https://aluminumtechnologies.us
+    Region sources: refind-2026-12-05. Confidence: medium. Unresolved: HQ city (not stated on own site), founding,
+    headcount, funding; /about and /contact returned 404.'
+- id: blueshift-carbon
+  name: BlueShift Carbon
+  website: https://buildblueshift.com
+  careers_url: null
+  hq: Boston, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: pre-seed
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Modular electrochemical, membrane-free processing units that recover critical minerals and rare earths
+      from industrial waste, coal waste and seawater, and remove CO2 from seawater as limestone.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Stage: $2.1M pre-seed from ConocoPhillips, Ridgeline and MassCEC,
+    announced 2025-03 (Carbon Herald, 2025-03-20: https://carbonherald.com/blueshift-raises-2-1m-pre-seed-funding-to-advance-its-electrochemical-tech/);
+    own site also cites the pre-seed headline. Flags: company now presents itself as ''BlueShift'', a mineral processor
+    (domestic rare-earth refining first), not mainly CO2 removal; site: Boston Harbor, MA pilot installation (https://carbonherald.com/blueshift-raises-2-1m-pre-seed-funding-to-advance-its-electrochemical-tech/);
+    not a mine operator: processes secondary feedstocks; defense not main business. Evidence: https://buildblueshift.com/
+    https://carbonherald.com/blueshift-raises-2-1m-pre-seed-funding-to-advance-its-electrochemical-tech/ Region
+    sources: refind-2026-12-05. Confidence: medium. Unresolved: Founded year, headcount; latest dated item is the
+    March 2025 launch; /about 404.'
+- id: centrus-energy
+  name: Centrus Energy
+  website: https://centrusenergy.com
+  careers_url: null
+  hq: Bethesda, MD
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - fission
+  stage: public
+  founded: null
+  headcount:
+    value: 467
+    as_of: '2025-12-31'
+    source: Centrus Energy 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm)
+  climate:
+    tier: core
+    reason: Enriched uranium fuel components (LEU, SWU) for nuclear utilities, HALEU production for DOE, and centrifuge
+      manufacturing and technical services.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 467 people (Centrus Energy 10-K for 2025, 2025-12-31); public, with a listing or offering reported in
+      2025.
+  notes: 'No job board found on the company''s site. Headcount note: 467 employees: Piketon, OH 250; Oak Ridge,
+    TN 165; Bethesda, MD 52. Stage: NYSE: LEU (2025 10-K). Formerly USEC Inc.; the 10-K says the predecessor government
+    corporation was privatized in July 1998 (listing year taken as 1998 privatization). Flags: formerly USEC Inc.
+    (renamed 2014 per SEC former names); main customers are nuclear utilities and the US DOE; site: Piketon, OH
+    (https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm) - American Centrifuge
+    Plant, HALEU production, leased from DOE; site: Oak Ridge, TN (same 10-K) - Technology and Manufacturing Center,
+    centrifuge manufacturing; investors.centrusenergy.com answered 403. Evidence: https://www.centrusenergy.com
+    https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=centrus+energy&type=10-K&dateb=&owner=include&count=10
+    https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm Region sources: refind-2026-12-05.
+    Confidence: high. Unresolved: Exact listing year not stated in the parts of the 10-K read; formation year.'
+- id: clean-energy-systems
+  name: Clean Energy Systems
+  website: https://cleanenergysystems.com
+  careers_url: null
+  hq: Rancho Cordova, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - carbon-removal
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Oxy-fuel combustion systems (direct steam generators derived from rocket technology) for power and carbon-negative
+      bioenergy plants with carbon capture and storage. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (error: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate
+    verify failed: unable to get local issuer certificate (_ssl.c:1035)). Stage: Bakersfield Californian via Yahoo,
+    2021-12-05: ''privately held company'', talking to financial partners. Series A not confirmed from a fetched
+    page. Flags: own site not readable (www.cleanenergysystems.com: certificate expired); DOE CDR Purchase Pilot
+    Prize semifinalist, 2024-05-28 (energy.gov); projects: Mendota, CA BECCS plant (with Chevron, Schlumberger New
+    Energy, Microsoft) and former Covanta Delano biomass plant, Delano, CA (2021 news). Evidence: https://www.yahoo.com/now/idle-biomass-plant-near-delano-020100448.html
+    https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2021/04/companies-join-forces-to-develop-carbon-negative-bioenergy-facility
+    https://www.energy.gov/fecm/carbon-dioxide-removal-purchase-pilot-prize Region sources: refind-2026-12-05. Confidence:
+    medium. Unresolved: Founding year, headcount, funding stage; status after May 2024 not confirmed from a fetched
+    page.'
+- id: dugu-systems
+  name: Dugu Systems
+  website: https://dugusystems.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Simplified, low-pressure oxy-fueled gas turbines for onsite power, combined heat and power and data
+      centers, capturing high-purity CO2 for sale.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site lists backers Carnrite Ventures, CARAT Venture
+    Partners, New York Angels, HBS Alumni Angels Greater New York and Alliance of Angels; no round or amount. Flags:
+    data centers are one of three named markets (onsite power, CHP, data centers), not the only one; R&D partner
+    Brayton Energy (no location given on page); runs on fossil and other fuels with carbon capture; pre-commercial;
+    no sites listed. Evidence: https://dugusystems.com/ Region sources: refind-2026-12-05. Confidence: medium. Unresolved:
+    HQ (no address; /contact 404), founded, headcount, round.'
+- id: durion
+  name: Durion
+  website: https://durion.com
+  careers_url: null
+  hq: White River Junction, VT
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - industrial-heat
+  stage: null
+  founded: 2023
+  headcount: null
+  climate:
+    tier: core
+    reason: HeatTrap long-duration thermal storage (pressurized hot water up to 300 C in line-pipe vessels) that
+      it designs, builds, owns and operates to deliver process heat and power to industrial plants.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2023.
+  notes: 'No job board found on the company''s site. Founded: https://durion.com/about-us/. Stage: Seed round under
+    way as of March 2026, with DOE award support (Green Energy Times, 2026-03: https://greenenergytimes.org/2026/03/durion-appoints-paul-lesure-as-ceo-to-lead-commercialization-of-breakthrough-thermal-energy-storage-technology/);
+    amount not stated. Flags: input domain durion.energy does not resolve; the company site is durion.com; incorporated
+    2023, founded out of Norwich Technologies; the 2026 release calls Norwich Technologies its ''parent company''
+    (relationship unclear); site: Crowley, LA demonstration at UL Lafayette START facility (https://durion.com/about-us/);
+    site: unnamed Vermont commercial deployment in Green Mountain Power pilot (https://greenenergytimes.org/2026/03/durion-appoints-paul-lesure-as-ceo-to-lead-commercialization-of-breakthrough-thermal-energy-storage-technology/).
+    Evidence: https://durion.com/about-us/ https://greenenergytimes.org/2026/03/durion-appoints-paul-lesure-as-ceo-to-lead-commercialization-of-breakthrough-thermal-energy-storage-technology/
+    Region sources: refind-2026-12-05. Confidence: high. Unresolved: Headcount, seed amount.'
+- id: east-penn-manufacturing
+  name: East Penn Manufacturing
+  website: https://eastpennmanufacturing.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Lead and other batteries (Deka brand) for motive power, transportation, reserve power and energy storage,
+      plus wire, cable and battery accessories.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site: private and family-owned (no venture rounds
+    stated). Flags: private, family-owned; own site: ''largest single-site, lead battery manufacturing facility
+    in the world'' (location not named on the page read); career-site locations on own site (use not stated): Pennsylvania;
+    Corydon, IA; Oelwein, IA; Lancaster, PA (Lancaster Mold); Temple, TX; Salt Lake City, UT; Winston-Salem, NC;
+    Navitas (Michigan). Evidence: https://www.eastpennmanufacturing.com Region sources: refind-2026-12-05. Confidence:
+    medium. Unresolved: HQ address (not on the home page; /about-us/ and /contact-us/ returned 404), founding year,
+    headcount, which sites manufacture.'
+- id: encore-co2
+  name: Encore CO2
+  website: https://encoreco2.com
+  careers_url: null
+  hq: Baton Rouge, LA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - biofuels
+  - industrial-heat
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Electrochemical systems that convert captured CO2, on site where it is produced, into acetate, ethanol,
+      methanol and ethylene.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Own site shows LA.IO, Fuel and NSF SBIR/STTR logos without
+    describing funding. Flags: no manufacturing or pilot site named on own site. Evidence: https://encoreco2.com
+    Region sources: refind-2026-12-05. Confidence: medium. Unresolved: Founding year, headcount, funding; /about
+    returned 404. Site has no dates, so activity is inferred from the live site only.'
+- id: gamechange-energy
+  name: GameChange Energy
+  website: https://gamechangeenergy.com
+  careers_url: null
+  hq: Norwalk, CT
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  - grid
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Solar trackers and racking, plus transformers, eBOS and a robotic inspection platform.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Ownership and funding not readable on own site (pages
+    are script-rendered). Flags: renamed GameChange Energy: gamechangesolar.com 301-redirects to gamechangeenergy.com;
+    site: Brimfield, MA R&D center (https://www.gamechangeenergy.com/contact); site: Lakeland, FL training and service
+    center (https://www.gamechangeenergy.com/contact); site: Mesa, AZ training and service center (https://www.gamechangeenergy.com/contact);
+    site: El Paso, TX (listed location, role not stated) (https://www.gamechangeenergy.com/contact); no factories
+    named on contact page; many sites abroad; not defense; not software or services. Evidence: https://www.gamechangeenergy.com/
+    https://www.gamechangeenergy.com/contact Region sources: refind-2026-12-05. Confidence: medium. Unresolved:
+    Founded year, headcount, ownership, US manufacturing plants.'
+- id: gdi
+  name: GDI
+  website: https://gdinrg.com
+  careers_url: null
+  hq: Rochester, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - battery-materials
+  - energy-storage
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: 100% silicon anodes for lithium-ion batteries, made with roll-to-roll production (Graphenix Development
+      Inc.).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Environment+Energy Leader, 2026-04-08: $15M round (type
+    not stated) from W. L. Gore & Associates, InnoEnergy, Impact NY, Helios Climate Ventures and SIA/NOM, to install
+    roll-to-roll lines in Germany and New York State. Flags: full name Graphenix Development Inc.; site: Rochester,
+    NY (https://gdinrg.com) - HQ, 66 Eastman Ave, Building 82B; European office Eindhoven, Netherlands (pilot manufacturing
+    implementation); production lines planned in Germany and New York State (2026). Evidence: https://gdinrg.com
+    https://environmentenergyleader.com/stories/gdi-advances-silicon-anodes-with-15m-funding-boost,121767 https://eepower.com/news/gdi-rolls-out-faster-silicon-anode-production/
+    Region sources: refind-2026-12-05. Confidence: high. Unresolved: Founding year, headcount, round type.'
+- id: gemini-energy
+  name: Gemini Energy
+  website: https://gemini.energy
+  careers_url: null
+  hq: Los Angeles, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: G70 high-temperature PEM fuel cell units (70 kW DC, 1 MW per 40-foot container block) running on pipeline
+      natural gas for behind-the-meter power at AI data centers. Runs mainly on natural gas (owner ruling A2).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: No funding stated on own site. Flags: main customers
+    are data centers; runs mainly on natural gas; legal name Gemini Energy Technology Inc. (site footer); no manufacturing
+    or test sites listed. Evidence: https://gemini.energy/ Region sources: refind-2026-12-05. Confidence: medium.
+    Unresolved: Founded (only a PitchBook snippet, not used), headcount, funding.'
+- id: h2-clipper
+  name: H2 Clipper
+  website: https://h2clipper.com
+  careers_url: null
+  hq: Santa Barbara, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - hydrogen
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: 'Hydrogen delivery: a last-mile hydrogen pipe technology, liquid and gaseous hydrogen depots, and the
+      Clipper airship for long-haul liquid hydrogen and freight.'
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: pre-commercial; no facilities described on own site;
+    address 1101 Anacapa St, Santa Barbara, CA 93101 (own contact page); latest dated news item on own site 2026-09-08.
+    Evidence: https://www.h2clipper.com https://www.h2clipper.com/contact Region sources: refind-2026-12-05. Confidence:
+    medium. Unresolved: Founding year, headcount, funding; /about returned 404.'
+- id: inventwood
+  name: InventWood
+  website: https://inventwood.com
+  careers_url: null
+  hq: Frederick, MD
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  - industrial-heat
+  stage: series-a
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Superwood, a chemically modified, densified wood structural building material with a Class A fire rating.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; funding round reported in 2025.
+  notes: 'No job board found on the company''s site. Stage: Own about page: ''Raised Series A funding round'' (2025,
+    amount not given); ARPA-E SCALEUP award $20M (2022); ARPA-E OPEN (2018); DARPA grant (2023-2024). Flags: University
+    of Maryland spin-out (research began 2013); own site: started building a manufacturing facility in Maryland
+    (2023-2024; city not stated). Evidence: https://inventwood.com https://inventwood.com/about Region sources:
+    refind-2026-12-05. Confidence: high. Unresolved: Founding year, headcount, factory city, Series A amount.'
+- id: ivys-energy-solutions
+  name: Ivys Energy Solutions
+  website: https://ivysinc.com
+  careers_url: null
+  hq: Waltham, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - hydrogen
+  - charging
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Modular hydrogen refueling stations (SimpleFuel, Modular ReFueler) for fuel cell vehicle fleets; also
+      EV chargers.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Legal entity Ivys, Inc.; 2023 acquisition of Xebec Adsorption
+    assets with strategic investor Enbridge; 2024 DOE-funded program (https://www.ivysinc.com/ivys-energy-solutions).
+    No round named. Flags: site: Somerville, MA (second listed location) (https://www.ivysinc.com/locations); Canadian
+    operations via Ivys Adsorption Inc.: Blainville, QC and two Ontario sites (https://www.ivysinc.com/ivys-energy-solutions);
+    own site says chargers and dispensers are ''Manufactured in America'' but names no US plant; about 28 stations
+    installed on 4 continents (own site). Evidence: https://www.ivysinc.com/ https://www.ivysinc.com/ivys-energy-solutions
+    https://www.ivysinc.com/locations Region sources: refind-2026-12-05. Confidence: high. Unresolved: Founded,
+    headcount, US manufacturing site.'
+- id: liphera
+  name: LiPhera
+  website: https://liphera.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - geothermal
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Selective electrodialysis membrane systems that purify and concentrate lithium-bearing brines (geothermal
+      and salt-lake brines, metals extraction, battery recycling).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: Two co-founders named on its site. Stage: No
+    funding stated; partners listed as FedTech and MV Founders School. Evidence: https://liphera.com Region sources:
+    refind-2026-12-05. Confidence: medium. Unresolved: HQ location, founded year, headcount, funding. Footer 2026
+    and November 2026 image uploads show activity.'
+- id: loop-chemicals
+  name: Loop Chemicals
+  website: https://loopchemicals.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - hydrogen
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Chemical looping ammonia synthesis (a recyclable carrier material in a looping cycle) for small, modular,
+      local ammonia production for fertilizer.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: Four people named on its site (founder and
+    three founding scientists or engineers). Stage: No funding stated; partners listed as FedTech, Sandia National
+    Laboratories, Arizona State University and the Massachusetts Clean Energy Center. Evidence: https://loopchemicals.com
+    Region sources: refind-2026-12-05. Confidence: medium. Unresolved: HQ location, founded year, funding. Footer
+    2026 and January 2026 images show activity.'
+- id: mitsubishi-electric-power-products-meppi
+  name: Mitsubishi Electric Power Products (MEPPI)
+  website: https://meppi.com
+  careers_url: null
+  hq: Warrendale, PA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  - grid
+  stage: subsidiary
+  founded: 1985
+  headcount: null
+  climate:
+    tier: core
+    reason: Power generation, transmission and distribution equipment (incl. switchgear), rail propulsion and onboard
+      power, large LED displays, and DERMS software.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Mitsubishi Electric Corporation; not independent.
+  notes: 'No job board found on the company''s site. Headcount note: Own site gives about 4,000 employees for the
+    Mitsubishi Electric US group companies (38 locations), not for MEPPI alone. Founded: https://www.meppi.com.
+    Stage: Own about page: US affiliate of Mitsubishi Electric Corporation (Japan); a 1985 joint venture with Westinghouse,
+    100% Mitsubishi Electric subsidiary since 1989. Flags: subsidiary of Mitsubishi Electric Corporation; Warrendale
+    is MEPPI''s own HQ (530 Keystone Dr.); site: New Galilee, PA (https://www.meppi.com/about-us) - Advanced Switchgear
+    Factory, 1000 Electric Ave.; also North American manufacturing and test facilities for rail propulsion, onboard
+    power and HVAC (cities not named). Evidence: https://www.meppi.com https://www.meppi.com/about-us Region sources:
+    refind-2026-12-05. Confidence: high. Unresolved: MEPPI''s own headcount; cities of rail equipment plants.'
+- id: nimbus-power-systems
+  name: Nimbus Power Systems
+  website: https://nimbuspowersystems.com
+  careers_url: null
+  hq: Groton, CT
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Heavy-duty PEM fuel cell engines (e.g. NIMBUS300 for heavy-duty trucks).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Flags: own site describes heavy-duty fuel cell engines, not
+    marine propulsion as in the input; address 250 Leonard Dr., Unit #27, Groton, CT 06340. Evidence: https://www.nimbuspowersystems.com
+    Region sources: refind-2026-12-05. Confidence: medium. Unresolved: Founding year, headcount, funding.'
+- id: pennsylvania-transformer-technology
+  name: Pennsylvania Transformer Technology
+  website: https://patransformer.com
+  careers_url: null
+  hq: Canonsburg, PA
+  ats:
+    type: paylocity
+    board: '4194868'
+  read: manual
+  sectors:
+  - fission
+  - buildings
+  stage: subsidiary
+  founded: 1929
+  headcount: null
+  climate:
+    tier: core
+    reason: Oil-filled power and specialty transformers (500 kVA to 750 MVA, up to 765 kV), pad-mount transformers
+      up to 7,500 kVA and EHV shunt reactors.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by Quanta Services; not independent.
+  notes: 'Board paylocity:4194868 seen 2026-12-05, linked from the company''s own site: role count not read (no
+    public feed). Founded: https://patransformer.com. Stage: Own site: ''a Quanta Services company''. Flags: subsidiary
+    of Quanta Services; Canonsburg is its own HQ and a plant; site: Canonsburg, PA (https://patransformer.com) -
+    HQ and manufacturing, 30 Curry Avenue; site: Raeford, NC (https://patransformer.com) - manufacturing. Evidence:
+    https://patransformer.com Region sources: refind-2026-12-05. Confidence: high. Unresolved: Headcount; date of
+    Quanta acquisition.'
+- id: polymer-x
+  name: Polymer-X
+  website: https://polymer-x.com
+  careers_url: null
+  hq: Somerville, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - fission
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Electrified, catalyst-free reactor that upcycles waste plastic into fuels (jet fuel, diesel, gasoline,
+      kerosene, hydrogen) and commodity chemicals.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: Seven people profiled on its about page. Stage:
+    No funding stated. Spinoff of the University of Maryland and Princeton University. Evidence: https://polymer-x.com
+    https://polymer-x.com/about Region sources: refind-2026-12-05. Confidence: medium. Unresolved: Founded year,
+    funding, headcount. Site is live but its only date is a 2024 footer; no dated news.'
+- id: revolution-turbine-technologies
+  name: REVOLUTION Turbine Technologies
+  website: https://revolutionturbines.com
+  careers_url: null
+  hq: Houston, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Micro expansion turbine system (mETS) that makes power from excess gas pressure, with nothing burned
+      or vented, for remote equipment such as SCADA, telemetry, valve control and injection pumps.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: robots.txt asks automated clients to stay out; site not read. Headcount note: Two co-founders
+    named; the site says the team is distributed and growing. Stage: Early-stage startup with prototype turbines,
+    preparing pilot tests; no funding amounts on its site (Eunike Ventures logo). Flags: works off pressurized gas
+    lines; the uses listed (injection pumps, SCADA, valve control) suggest oil and gas but its site does not name
+    the market; HQ address is the Greentown Labs Houston building. Evidence: https://www.revolutionturbines.com/
+    https://www.revolutionturbines.com/team/ Region sources: refind-2026-12-05. Confidence: medium. Unresolved:
+    Founded year, funding, headcount. Latest dated news item 2023-06-27; footer 2026.'
+- id: revora-materials
+  name: Revora Materials
+  website: https://revoramaterials.com
+  careers_url: null
+  hq: Tappan, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - industrial-heat
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Mineralizes CO2 with alkaline industrial residues into solid carbonates used as a limestone substitute
+      in construction materials (LithoLock), and recovers metals and silica from ores, slag and residues (IonMet).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: Five team members and two advisors shown on
+    the home page. Stage: Carbontech Development Initiative Round 3 grant (Columbia University Lab-to-Market, NYSERDA
+    support), December 2025; no amount given. Flags: formerly named Carbon To Stone; Tappan address is given as
+    a mailing address; lab location not stated; mobile pilot ready; first commercial plant planned 2027. Evidence:
+    https://revoramaterials.com https://revoramaterials.com/greentown-go-build-2026/ https://revoramaterials.com/carbontech-development-initiative-grant/
+    Region sources: refind-2026-12-05. Confidence: high. Unresolved: Founded year, headcount, funding rounds.'
+- id: southwest-electric-co
+  name: Southwest Electric Co.
+  website: https://swelectric.com
+  careers_url: null
+  hq: Louisville, OH
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - buildings
+  - grid
+  stage: subsidiary
+  founded: 1946
+  headcount: null
+  climate:
+    tier: core
+    reason: Designs and manufactures new oil-filled power and distribution transformers, switchgear and industrial
+      motors, with repair, remanufacturing and field service.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by SGB-SMIT Group in 2025; not independent.
+  notes: 'No job board found on the company''s site. Founded: https://www.swelectric.com/about/. Stage: Own about
+    page: in 2025 Southwest Electric ''became part of the SGB-SMIT Group'' and now operates as SGB-SMIT USA. Flags:
+    acquired by SGB-SMIT Group in 2025 (per own about page); subsidiary of SGB-SMIT Group; own about page lists
+    1776 Constitution Ave, Louisville, OH 44641 as the address; founded in Oklahoma City in 1946; site: Oklahoma
+    City, OK (https://www.sgb-smit.com/sgb-smit-group/locations/usa-oklahoma-city-southwest-electric-co) - 6501
+    SE 74th St, new oil-filled transformers, transformer and motor repair; site: Nashville, TN (https://www.sgb-smit.com/sgb-smit-group/locations/usa-oklahoma-city-southwest-electric-co)
+    - listed as a Southwest Electric Co. location in SGB-SMIT''s site navigation; use not stated; voltage regulators
+    not confirmed as a product; also repair/field-service business (not only manufacturing). Evidence: https://www.swelectric.com/about/
+    https://www.sgb-smit.com/sgb-smit-group/locations/usa-oklahoma-city-southwest-electric-co Region sources: refind-2026-12-05.
+    Confidence: high. Unresolved: Headcount; acquisition month; whether Louisville, OH is the legal HQ or SGB-USA''s
+    address.'
+- id: springcycle-energy
+  name: SpringCycle Energy
+  website: https://springcycleenergy.com
+  careers_url: null
+  hq: San Francisco Bay Area, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - solar
+  stage: null
+  founded: 2025
+  headcount: null
+  climate:
+    tier: core
+    reason: Energy storage that holds electricity chemically in iron ore (rechargeable iron fuel), turning solar
+      and wind into dispatchable power.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founded 2025.
+  notes: 'No job board found on the company''s site. Headcount note: Three team members and three advisors shown.
+    Founded: https://springcycleenergy.com. Stage: Calls itself early venture-backed; partners listed include Entropy
+    Industrial Capital and Moxxie Ventures; no round or amount given. Flags: HQ city not stated (only San Francisco
+    Bay Area). Evidence: https://springcycleenergy.com Region sources: refind-2026-12-05. Confidence: medium. Unresolved:
+    HQ city, headcount, round. Footer 2026.'
+- id: ultralife
+  name: Ultralife
+  website: https://ultralifecorporation.com
+  careers_url: null
+  hq: Newark, NY
+  ats:
+    type: adp
+    board: 97ffe3f9-c46a-4663-a60c-582c752e8bd1
+  read: manual
+  sectors:
+  - energy-storage
+  stage: public
+  founded: 1990
+  headcount:
+    value: 678
+    as_of: '2025-12-31'
+    source: Ultralife 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/875657/000143774926009385/ulbi20251231_10k.htm)
+  climate:
+    tier: core
+    reason: Rechargeable and non-rechargeable batteries, power systems and communications systems for government,
+      defense and commercial customers.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: 678 people (Ultralife 10-K for 2025, 2025-12-31); public, with a listing or offering reported in 2025.
+  notes: 'Board adp:97ffe3f9-c46a-4663-a60c-582c752e8bd1 seen 2026-12-05, linked from the company''s own site: role
+    count not read (no public feed). Headcount note: 678 permanent and temporary employees (525 production, 92 sales
+    and administration, 61 R&D). Founded: https://www.sec.gov/Archives/edgar/data/875657/000143774926009385/ulbi20251231_10k.htm.
+    Stage: NASDAQ: ULBI; formed as a Delaware corporation in December 1990, IPO December 1992 (2025 10-K). Flags:
+    34% of 2025 revenue from sales to US and foreign militaries; L3Harris 27% of revenue; defense is a large share
+    but not stated as the majority; site: Newark, NY (https://www.sec.gov/Archives/edgar/data/875657/000143774926009385/ulbi20251231_10k.htm)
+    - HQ, manufacturing and R&D, 2000 Technology Parkway; site: Virginia Beach, VA (same 10-K) - communications
+    products manufacturing and R&D; site: Missouri City, TX (same 10-K) - manufacturing and R&D; site: Raynham,
+    MA (same 10-K) - manufacturing and R&D; site: Tallahassee, FL (same 10-K) - R&D; foreign sites: Calgary and
+    Surrey (Canada), Shenzhen (China), Newcastle-under-Lyme (UK), India JV; own site https redirects to http, so
+    not read. Evidence: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=ultralife&type=10-K&dateb=&owner=include&count=10
+    https://www.sec.gov/Archives/edgar/data/875657/000143774926009385/ulbi20251231_10k.htm Region sources: refind-2026-12-05.
+    Confidence: high. Unresolved: Item 2 Properties not read (site list compiled from Item 1).'
+- id: verde-technologies
+  name: Verde Technologies
+  website: https://verdetechnologies.com
+  careers_url: null
+  hq: null
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: out
+    reason: Ultra-thin, lightweight, flexible perovskite solar cells and panels, aimed first at space and defense
+      and later at terrestrial uses. Space is out by decision.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No board found: home page not readable (error: ConnectError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert
+    internal error (_ssl.c:1035)). Stage: Own site: DOE Perovskite Startup Prize grand prize winner; backing from
+    NSF, DOD and DOE; ''investment from industry veterans'' (no round or amount given). Flags: space and defense
+    are the stated first markets (not stated as the main business long term); HQ city not stated; site mentions
+    Vermont in a news item and ''U.S.-based manufacturing''; roll-to-roll coating trials with manufacturing partner
+    Verico Technology (per testimonial on own site). Evidence: https://www.verdetechnologies.com https://www.verdetechnologies.com/about
+    Region sources: refind-2026-12-05. Confidence: medium. Unresolved: HQ city, founding year, headcount, funding
+    round; /contact returned 404.'
+- id: voltify
+  name: Voltify
+  website: https://voltify.com
+  careers_url: null
+  hq: Cerritos, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - energy-storage
+  - charging
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Battery locomotives (diesel locomotives retrofitted to battery-electric during overhaul), on-route overhead
+      charging and microgrids for freight rail.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Headcount note: Own site says it is recruiting engineering,
+    energy and operations roles; no count. Stage: Own site links a WSJ headline dated 2026-03-31: ''Voltify Raises
+    $30 Million to Change Way Railroads Are Powered'' (round type and investors not given on the page). Flags: rail
+    equipment, not automotive; contact address 10637 Midway Ave, Cerritos, CA 90703 (not labelled HQ); job postings
+    on own site list Los Angeles, CA; Jacksonville, FL; Cerritos, CA (use of sites not stated). Evidence: https://voltify.com
+    https://www.voltify.com/about Region sources: refind-2026-12-05. Confidence: medium. Unresolved: Founding year,
+    headcount, round type; no factory or shop identified.'
+- id: weg-transformers-usa
+  name: WEG Transformers USA
+  website: null
+  careers_url: null
+  hq: Washington, MO
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - grid
+  stage: subsidiary
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Power, distribution and specialty transformers for utility and clean-energy customers.
+    basis: agent
+    approved: false
+  startup:
+    status: out
+    reason: no headcount found. Owned by WEG; not independent.
+  notes: 'No job board found on the company''s site. Stage: Missouri DED release 2025-09-23: WEG Transformers USA
+    expanding in Washington with $77M and 50 new jobs; WEG founded 1961 in Jaraguá do Sul, Brazil. Flags: subsidiary
+    of WEG (Brazil); Washington, MO is the US transformer unit''s base and plants; site: Washington, MO (https://ded.mo.gov/press-room/weg-expand-washington-investing-77-million-and-creating-50-new-jobs)
+    - transformer manufacturing, $77M expansion (2025); site: Washington, MO (https://missouripartnership.com/advanced-manufacturer-finds-success-in-missouri-expands-with-third-facility-in-the-state/)
+    - third factory, 147,000 sq ft, distribution transformers (2020); weg.net answered 403, so WEG''s own pages
+    were not read. Evidence: https://ded.mo.gov/press-room/weg-expand-washington-investing-77-million-and-creating-50-new-jobs
+    https://missouripartnership.com/advanced-manufacturer-finds-success-in-missouri-expands-with-third-facility-in-the-state/
+    Region sources: refind-2026-12-05. Confidence: high. Unresolved: Headcount at Washington (not on fetched pages);
+    founding of the US unit.'
+- id: zs2-technologies
+  name: ZS2 Technologies
+  website: https://zs2technologies.com
+  careers_url: null
+  hq: Calgary, AB, Canada
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - carbon-removal
+  - buildings
+  stage: null
+  founded: null
+  headcount: null
+  climate:
+    tier: core
+    reason: Magnesium-oxide (MgO) cement building products (TechBoard sheathing, TechPanel structural assembly,
+      TechClad), with CO2 capture for carbon-negative cement.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: no headcount found; founding year and funding not found, so included as a missing figure (owner rule
+      B3).
+  notes: 'No job board found on the company''s site. Stage: Not stated on own site (logos of SDTC and NGen shown
+    without describing funding). Flags: HQ outside US (Calgary, 9128 52nd St SE; 48,000 sq ft facility with materials
+    lab); site: Mobile, AL (https://zs2technologies.com/about) - ''ZS2 Manufacturing | U.S.'', 1501 Telegraph Rd.;
+    regional site recorded as an office (decision 28). Evidence: https://zs2technologies.com https://zs2technologies.com/about
+    Region sources: refind-2026-12-05. Confidence: high. Unresolved: Founding year (site says ''25+ Years Experience''),
+    headcount, funding.'
+  offices:
+  - place: Mobile, AL
+    kind: plant
+    source: https://zs2technologies.com/about
