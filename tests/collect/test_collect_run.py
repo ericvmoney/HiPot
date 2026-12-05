@@ -112,6 +112,9 @@ def test_output_validates_against_the_raw_jobs_contract():
     assert schema_errors(raw, SCHEMAS["raw-jobs-file.schema.json"], REGISTRY) == []
     assert check_raw_jobs(raw, TAXONOMY, {c["id"] for c in COMPANIES}) == []
     job = next(job for job in raw["jobs"] if job["title"] == "Supplier Quality Engineer")
+    # Which tick of the fake clock a company gets depends on the order sites are read in
+    # (in parallel, thread order), so the time is checked against the run, not pinned.
+    assert raw["run"]["started_at"] < job["first_seen"] == job["last_seen"] < raw["run"]["finished_at"]
     assert job == {
         "id": "ashby:formenergy:7392f4dd-b1a0-4bde-bc45-4aab274c3bfc",
         "company_id": "form-energy",
@@ -129,8 +132,8 @@ def test_output_validates_against_the_raw_jobs_contract():
         "employment": "full-time",
         "pay": {"min": 97240, "max": 167728, "currency": "USD", "period": "year", "basis": "feed"},
         "posted_date": "2026-10-05",
-        "first_seen": "2026-11-24T16:04:00Z",
-        "last_seen": "2026-11-24T16:04:00Z",
+        "first_seen": job["first_seen"],
+        "last_seen": job["last_seen"],
         "department": "Quality",
         "description_text": job["description_text"],
     }
