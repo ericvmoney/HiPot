@@ -36,7 +36,7 @@ from pipeline.publish.states import US_STATES, elsewhere_states, metro_states, p
 from tools.validate import (check_companies, check_jobs, company_categories, company_type, is_listed, listed_functions,
                             schema_errors, schema_registry)
 
-BOARD_VERSION = 0
+BOARD_VERSION = 1   # 1 (2026-12-04): the file is packed (pack_board); the page unpacks it to the shape in board.schema.json
 COMPANY_TYPES = ("startup", "established", "unchecked")
 COMPANY_TYPE_LABELS = {"startup": "Startup", "established": "Established", "unchecked": "Not yet checked"}
 PAY_VERSION = 0
@@ -403,17 +403,114 @@ def _compact(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def _split(text: str, separator: str) -> tuple[str, str]:
+    """A role's id or address as (shared beginning, its own end): cut after the last separator, a
+    trailing one not counted, so "https://x.com/jobs/123" and "https://x.com/vacancy/estimator/" share
+    "https://x.com/jobs/" and "https://x.com/vacancy/" with their neighbours."""
+    cut = text.rstrip(separator).rfind(separator) + 1
+    return text[:cut], text[cut:]
+
+
+def pack_board(board: dict) -> dict:
+    """The board as the file carries it (board_version 1; board.json neared the 15 MB file limit on
+    2026-12-04 at 14.81 MB). Three role fields repeat a lot, so they are written once in a table:
+      - `id` becomes `i` and `url` becomes `u`, each [index into `prefixes`, the rest of the text];
+      - `grade` becomes `gr`, [index into `grade_groups`, pct, v], with each group's [g, m, n, med] once;
+      - `loc` becomes `l`, indexes into `places`, each place text once.
+    Every other field is written as it is. unpack_board(), and HiPotBoard.unpack in the page's
+    `<script id="board-pack">`, give back exactly the board this was made from."""
+    prefixes: list[str] = []
+    prefix_at: dict[str, int] = {}
+    groups: list[list] = []
+    group_at: dict[tuple, int] = {}
+    places: list[str] = []
+    place_at: dict[str, int] = {}
+
+    def place(text: str) -> int:
+        if text not in place_at:
+            place_at[text] = len(places)
+            places.append(text)
+        return place_at[text]
+
+    def prefix(text: str, separator: str) -> list:
+        start, rest = _split(text, separator)
+        if start not in prefix_at:
+            prefix_at[start] = len(prefixes)
+            prefixes.append(start)
+        return [prefix_at[start], rest]
+
+    roles = []
+    for role in board["roles"]:
+        packed: dict[str, Any] = {}
+        for key, value in role.items():
+            if key == "id":
+                packed["i"] = prefix(value, ":")
+            elif key == "url":
+                packed["u"] = prefix(value, "/")
+            elif key == "grade":
+                group = (value["g"], value["m"], value["n"], value["med"])
+                if group not in group_at:
+                    group_at[group] = len(groups)
+                    groups.append(list(group))
+                packed["gr"] = [group_at[group], value["pct"], value["v"]]
+            elif key == "loc":
+                packed["l"] = [place(text) for text in value]
+            else:
+                packed[key] = value
+        roles.append(packed)
+    return {**{key: value for key, value in board.items() if key != "roles"},
+            "prefixes": prefixes, "grade_groups": groups, "places": places, "roles": roles}
+
+
+def unpack_board(data: dict) -> dict:
+    """The board pack_board() was given, from the file's shape."""
+    prefixes, groups, places = data["prefixes"], data["grade_groups"], data["places"]
+    roles = []
+    for packed in data["roles"]:
+        role: dict[str, Any] = {}
+        for key, value in packed.items():
+            if key == "i":
+                role["id"] = prefixes[value[0]] + value[1]
+            elif key == "u":
+                role["url"] = prefixes[value[0]] + value[1]
+            elif key == "gr":
+                g, m, n, med = groups[value[0]]
+                role["grade"] = {"v": value[2], "g": g, "m": m, "n": n, "med": med, "pct": value[1]}
+            elif key == "l":
+                role["loc"] = [places[index] for index in value]
+            else:
+                role[key] = value
+        roles.append(role)
+    return {**{key: value for key, value in data.items() if key not in ("prefixes", "grade_groups", "places", "roles")},
+            "roles": roles}
+
+
+def loads_board(text: str) -> dict:
+    """A board file's text, unpacked."""
+    return unpack_board(json.loads(text))
+
+
+def read_board(path: Path | str) -> dict:
+    return loads_board(Path(path).read_text(encoding="utf-8"))
+
+
 def dumps_board(board: dict) -> str:
-    """Serialize with one company and one role per line: small, stable, and readable in a diff."""
+    """Serialize, packed (pack_board), with one company and one role per line: small, stable, and readable in a diff."""
+    packed = pack_board(board)
     lines = ["{"]
     for key in ("board_version", "generated_at", "source", "scope", "grades", "counts", "taxonomy"):
-        lines.append(f"{_compact(key)}:{_compact(board[key])},")
+        lines.append(f"{_compact(key)}:{_compact(packed[key])},")
     lines.append('"companies":{')
-    entries = [f"{_compact(cid)}:{_compact(record)}" for cid, record in board["companies"].items()]
+    entries = [f"{_compact(cid)}:{_compact(record)}" for cid, record in packed["companies"].items()]
     lines.append(",\n".join(entries))
     lines.append("},")
+    lines.append('"prefixes":[')
+    lines.append(",\n".join(_compact(text) for text in packed["prefixes"]))
+    lines.append("],")
+    lines.append(f'"grade_groups":{_compact(packed["grade_groups"])},')
+    lines.append(f'"places":{_compact(packed["places"])},')
     lines.append('"roles":[')
-    lines.append(",\n".join(_compact(role) for role in board["roles"]))
+    lines.append(",\n".join(_compact(role) for role in packed["roles"]))
     lines.append("]")
     lines.append("}")
     return "\n".join(lines) + "\n"

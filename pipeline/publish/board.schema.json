@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["board_version", "generated_at", "source", "scope", "grades", "counts", "taxonomy", "companies", "roles"],
   "properties": {
-    "board_version": {"const": 0},
+    "board_version": {"const": 1},
     "generated_at": {"type": "string", "format": "date-time", "description": "Copied from the jobs file: when the role data was generated."},
     "source": {"type": "string"},
     "grades": {"type": "boolean", "description": "True when roles carry pay-vs-market grades (publish --grades, the default)."},

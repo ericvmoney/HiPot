@@ -1326,13 +1326,53 @@ var MyRoles = (function () {
 })();
 </script>
 
+<script id="board-pack">
+/* board.json is packed to stay well under the 15 MB file limit (board_version 1, 2026-12-04; the
+   repository's pipeline/publish/build.py pack_board writes it). Repeated text is written once in a table:
+   a role's `i` and `u` are [index into prefixes, rest] for its id and address, `gr` is [index into
+   grade_groups, pct, v] for its pay grade, and `l` lists indexes into places for its locations.
+   unpack() gives back the board as the rest of the page reads it. Pure: it reads nothing but its argument. */
+var HiPotBoard = (function () {
+  'use strict';
+
+  function unpack(data) {
+    var prefixes = data.prefixes, groups = data.grade_groups, places = data.places;
+    if (!Array.isArray(prefixes) || !Array.isArray(groups) || !Array.isArray(places) || !Array.isArray(data.roles)) {
+      throw new Error('unexpected data format');
+    }
+    var roles = data.roles.map(function (packed) {
+      var role = {};
+      Object.keys(packed).forEach(function (key) {
+        var value = packed[key];
+        if (key === 'i') role.id = prefixes[value[0]] + value[1];
+        else if (key === 'u') role.url = prefixes[value[0]] + value[1];
+        else if (key === 'gr') {
+          var group = groups[value[0]];
+          role.grade = { v: value[2], g: group[0], m: group[1], n: group[2], med: group[3], pct: value[1] };
+        } else if (key === 'l') role.loc = value.map(function (index) { return places[index]; });
+        else role[key] = value;
+      });
+      return role;
+    });
+    var board = {};
+    Object.keys(data).forEach(function (key) {
+      if (key !== 'prefixes' && key !== 'grade_groups' && key !== 'places' && key !== 'roles') board[key] = data[key];
+    });
+    board.roles = roles;
+    return board;
+  }
+
+  return { unpack: unpack };
+})();
+</script>
+
 <script>
 (function () {
   'use strict';
 
   var DATA_URL = 'data/board.json';
   var SUMMARIES_URL = 'data/summaries.json';   // the posting summaries, loaded the first time one is opened
-  var BOARD_VERSION = 0;
+  var BOARD_VERSION = 1;   // packed (board-pack above)
   var PAGE_SIZE = 50;
   var COMPANY_ORDER = new Intl.Collator('en', { sensitivity: 'base' });
   var STATE_PREFIX = '*st-';     // location option ids for states: '*st-co'
@@ -3217,6 +3257,7 @@ var MyRoles = (function () {
       if (!data || data.board_version !== BOARD_VERSION || !Array.isArray(data.roles) || !data.companies || !data.taxonomy || !data.counts) {
         throw new Error('unexpected data format');
       }
+      data = HiPotBoard.unpack(data);
       prepare(data);
       buildFilters();
       renderStatic();

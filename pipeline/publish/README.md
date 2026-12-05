@@ -17,7 +17,7 @@ The command first prints which jobs file it read, for example `Input: C:\HiPot\d
 - `counts.functions` gives the number of roles per function in the file; `counts.left_out_company` and `counts.left_out_function` say why the rest were left out (a role at an unlisted company counts there, whatever its function).
 - Location: the taxonomy block holds only the metros roles use (taxonomy.yml has 274), with their labels, and a `states` list of the US states roles name. Each role carries `st`, lower-case state codes from the structured `state` of its US locations or, failing that, from the location text (`pipeline/publish/states.py`: a two-letter upper-case code or a full state name after the first comma, or a text that is only a state name). A role outside every metro is still found by its state.
 - The output depends only on the input. `generated_at` is copied from the jobs file, so the same input gives the same bytes.
-- The shape of the file is in [board.schema.json](board.schema.json). Null, empty and `unknown` values are left out; the page reads a missing field as "not stated". Pay is copied as published.
+- The shape of the board is in [board.schema.json](board.schema.json). Since board_version 1 (2026-12-04) the file is packed to stay under the 15 MB file limit: role ids, addresses, pay-grade groups and place texts are written once in tables (`pack_board` in build.py). The page's `<script id="board-pack">` and `read_board()` unpack it to that shape. Null, empty and `unknown` values are left out; the page reads a missing field as "not stated". Pay is copied as published.
 - `site/data/board.json` is ignored by git. Rebuild it before serving or publishing.
 
 ## See the page
