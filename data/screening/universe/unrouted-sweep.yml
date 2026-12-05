@@ -1,0 +1,1178 @@
+# Reference list for the United States outside the regional passes (unrouted sweep): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: unrouted-sweep
+built: '2026-11-25'
+sources:
+- id: activate
+  name: 'Activate companies index (all communities: Berkeley, Boston, Houston, New York, Anywhere)'
+  url: https://activate-companies-index.softr.app/
+  note: 263 companies read from the page's own records request; Singapore community and life-science, computing
+    and agriculture companies skipped. No HQ field; community city used as inferred HQ where nothing better was
+    found.
+- id: arpa-e
+  name: ARPA-E project awardees (private companies)
+  url: https://arpa-e.energy.gov/jsonapi/custom/index/project
+  note: All 1,762 projects (36 pages of 50); 488 distinct private-company awardees plus 74 untyped organizations
+    reviewed. HQ is the project location ARPA-E gives unless noted.
+- id: azolla
+  name: Azolla Ventures portfolio (incl. Prime Impact Fund)
+  url: https://azollaventures.com/our-portfolio/
+  note: 36 companies.
+- id: bev
+  name: Breakthrough Energy Ventures portfolio
+  url: https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures/bev-portfolio/
+  note: Read from the data embedded in the page (103 unique companies).
+- id: cev
+  name: Clean Energy Ventures portfolio
+  url: https://cleanenergyventures.com/portfolio
+  note: 32 current plus 16 legacy/pre-fund companies.
+- id: climatetechlist-remote
+  name: Climate Tech List, 'Remote companies' search
+  url: https://www.climatetechlist.com/search/text/Remote
+  note: 391 matches; only 49 list 'Remote' as a location (the rest matched 'remote sensing' etc.); nearly all 49
+    are software, finance or non-US
+- id: congruent
+  name: Congruent Ventures portfolio
+  url: https://www.congruentvc.com/portfolio
+  note: 62 companies listed.
+- id: cri
+  name: Chain Reaction Innovations (Argonne) cohorts 2017-2026
+  url: https://chainreaction.anl.gov/innovators/
+  note: 10 cohort pages, ~50 companies; quantum, bio and medical companies skipped.
+- id: cyclotron-road
+  name: Cyclotron Road (Berkeley Lab) fellows by year, 2015-2026
+  url: https://cyclotronroad.lbl.gov/fellows/fellows-by-year/
+  note: ~100 companies; almost all overlap the Activate Berkeley community; Cuberg (closed) and Mosaic Materials
+    (acquired) skipped.
+- id: dcvc
+  name: DCVC companies (energy-climate and industrial-transformation sectors)
+  url: https://www.dcvc.com/companies
+  note: 60 of 301 companies are tagged energy-climate or industrial-transformation; only those were reviewed.
+- id: doe-edf
+  name: DOE Energy Dominance Financing (LPO) project list
+  url: https://lpoapps.loanprograms.energy.gov/
+  note: Project map embedded in energy.gov/lpo/portfolio-projects; it lists 19 active or conditional projects, mostly
+    utilities. Kept only the clean-tech hardware makers.
+- id: doe-oced
+  name: DOE Office of Clean Energy Demonstrations award posts
+  url: https://www.energy.gov/cmei/oced/listings/oced-news
+  note: Award Wednesday posts and other OCED news (59 articles). Most awards went to utilities, co-ops, tribes and
+    large incumbents, which were skipped. The OCED selections pages now return 404.
+- id: eip
+  name: Energy Impact Partners portfolio
+  url: https://www.energyimpactpartners.com/_portfolio/
+  note: 151 cards (current and exits); cards give description and site URL but no names, so names come from descriptions
+    and domains.
+- id: elemental
+  name: Elemental Impact portfolio
+  url: https://elementalimpact.com/portfolio/
+  note: 141 companies with HQ city (113 US).
+- id: engine
+  name: Engine Ventures companies
+  url: https://engineventures.com/companies
+  note: 61 companies.
+- id: evergreen
+  name: Evergreen Climate Innovations (formerly Clean Energy Trust) portfolio
+  url: https://evergreeninno.org/portfolio
+  note: ~45 companies; names inferred from logos and links; no HQ field.
+- id: galvanize
+  name: Galvanize Climate Solutions venture and growth portfolio
+  url: https://galvanizeclimate.com/venture-and-growth
+  note: 25 venture/growth companies; seed page (45, mostly food and ag via Ponderosa) reviewed, none taken.
+- id: halliburton-labs
+  name: Halliburton Labs portfolio
+  url: https://halliburtonlabs.com/companies
+  note: 49 companies with HQ city.
+- id: ic
+  name: Innovation Crossroads (Oak Ridge) cohorts 2017-2026 and alumni
+  url: https://innovationcrossroads.ornl.gov/people/?alumni=true
+  note: 58 innovator profiles read.
+- id: laci
+  name: LACI (Los Angeles Cleantech Incubator) portfolio
+  url: https://laincubator.org/portfolio/
+  note: 140 startups from the page's own JSON endpoint (/wp-json/endpoints/startups/); no HQ field.
+- id: lc
+  name: Lowercarbon Capital companies
+  url: https://lowercarbon.com/companies/
+  note: 102 companies; HQ read from the site's own company records (wp-json).
+- id: own-careers
+  name: Companies' own careers pages, read directly
+  url: null
+  note: About 223 sites checked with a remote-wording scan (plus a few by hand); 12 refused (401/403/429), 1 timed
+    out; quote in each company's note
+- id: prelude
+  name: Prelude Ventures portfolio
+  url: https://www.preludeventures.com/portfolio
+  note: 61 companies including exits.
+- id: shell-gamechanger
+  name: Shell GameChanger start-ups (graduates since 2021 and current projects)
+  url: https://www.shell.com/what-we-do/technology-and-innovation/innovate-with-shell/shell-gamechanger/portfolio.html
+  note: ~110 names, client-rendered (read in a browser after rejecting optional cookies). No HQ shown; many non-US.
+- id: slc
+  name: Spring Lane Capital investments
+  url: https://www.springlanecapital.com/investments
+  note: 13 companies listed by name only.
+- id: third-derivative
+  name: Third Derivative (RMI) startup portfolio
+  url: https://www.third-derivative.org/portfolio
+  note: 322 profile pages (read earlier today, cached in scratchpad); HQ field on each profile; 161 non-US skipped.
+- id: voyager
+  name: Voyager Ventures portfolio
+  url: https://www.voyagervc.com/portfolio
+  note: 41 companies over 5 pages.
+- id: west-gate
+  name: NLR (formerly NREL) West Gate lab-embedded entrepreneurship, cohorts 1-5
+  url: https://www.nlr.gov/west-gate/alumni
+  note: Alumni page names companies; current-innovator company names and HQs reused from this session's Colorado
+    harvest of the innovator detail pages (https://www.nlr.gov/west-gate/innovators).
+- id: yc
+  name: Y Combinator company directory (yc-oss public JSON mirror)
+  url: https://yc-oss.github.io/api/companies/all.json
+  note: Mirror of YC's directory (6,408 companies). Filtered to active/public US companies in industrials, energy,
+    climate, aviation, automotive or manufacturing, or with matching tags (913), then read by hand.
+companies:
+- name: Advanced Magnet Lab
+  website: https://amlsuperconductivity.com
+  hq: Melbourne, FL
+  sources:
+  - arpa-e
+  registry_id: advanced-magnet-lab
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: enabling, startup out.'
+  ats: null
+  open_roles: null
+- name: Advano
+  website: https://advano.io
+  hq: New Orleans, LA
+  sources:
+  - dcvc
+  - yc
+  registry_id: advano
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Airloom Energy
+  website: https://airloom.energy
+  hq: Laramie, WY
+  sources:
+  - bev
+  - lc
+  registry_id: airloom-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: rippling
+    token: airloom-open-roles
+  open_roles: 2
+- name: Alchemr
+  website: https://alchemr.com
+  hq: null
+  sources:
+  - shell-gamechanger
+  registry_id: alchemr
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: American Nanotechnologies
+  website: null
+  hq: null
+  sources:
+  - ic
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Andros Innovations
+  website: https://androsinnovations.com
+  hq: Cambridge, MA
+  sources:
+  - activate
+  - third-derivative
+  registry_id: andros-innovations
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Aquantis
+  website: null
+  hq: Santa Barbara, CA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: This session's permission check refused a search about it (2026-12-04); its data is not to be reached
+    by any route.
+  ats: null
+  open_roles: null
+- name: Ardent Process Technologies
+  website: https://ardenttechnologies.com
+  hq: New Castle, DE
+  sources:
+  - third-derivative
+  registry_id: ardent-process-technologies
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Arrakis Materials
+  website: https://arrakismaterials.com
+  hq: null
+  sources:
+  - activate
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Beacon Power
+  website: https://beaconpower.com
+  hq: Tyngsboro, MA
+  sources:
+  - arpa-e
+  registry_id: beacon-power
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Blue Frontier
+  website: https://bluefrontierac.com
+  hq: Parkland, FL
+  sources:
+  - bev
+  - third-derivative
+  registry_id: blue-frontier
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Blue Planet Energy Systems
+  website: https://blueplanetenergy.com
+  hq: Honolulu, HI
+  sources:
+  - elemental
+  registry_id: blue-planet-energy-systems
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: C-Zero
+  website: null
+  hq: Santa Barbara, CA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: No own site found (czero.com is another company); latest evidence is its 2021 Series A.
+  ats: null
+  open_roles: null
+- name: Cadenza Innovation
+  website: https://cadenzainnovation.com
+  hq: Danbury, CT
+  sources:
+  - arpa-e
+  registry_id: cadenza-innovation
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: California Lithium Battery
+  website: https://clbattery.com
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Capacitech Energy
+  website: https://capacitechenergy.com
+  hq: Orlando, FL
+  sources:
+  - third-derivative
+  registry_id: capacitech-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Carvajal Motorsports
+  website: null
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Chemergy
+  website: https://chemergy.co
+  hq: Miami, FL
+  sources:
+  - halliburton-labs
+  registry_id: chemergy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: CleanFiber
+  website: https://cleanfiber.com
+  hq: Buffalo, NY
+  sources:
+  - cev
+  - slc
+  - third-derivative
+  registry_id: cleanfiber
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: CoFlow Jet Wind Turbines
+  website: null
+  hq: Miami, FL
+  sources:
+  - third-derivative
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: CorePower Magnetics
+  website: https://corepowermagnetics.com
+  hq: Pittsburgh, PA
+  sources:
+  - engine
+  - evergreen
+  - arpa-e
+  registry_id: corepower-magnetics
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Curio
+  website: null
+  hq: Washington, DC
+  sources:
+  - arpa-e
+  registry_id: curio
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: DayLyte Batteries
+  website: null
+  hq: null
+  sources:
+  - ic
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Determinant Materials
+  website: https://determinantmaterials.com
+  hq: Pensacola, FL
+  sources:
+  - third-derivative
+  registry_id: determinant-materials
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Dig Energy
+  website: https://dig.energy
+  hq: null
+  sources:
+  - azolla
+  registry_id: dig-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Dimensional Energy
+  website: https://dimensionalenergy.com
+  hq: Ithaca, NY
+  sources:
+  - third-derivative
+  - elemental
+  - arpa-e
+  registry_id: dimensional-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Dioxide Materials
+  website: https://dioxidematerials.com
+  hq: Boca Raton, FL
+  sources:
+  - arpa-e
+  registry_id: dioxide-materials
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: DISA Technologies
+  website: https://disausa.com
+  hq: Casper, WY
+  sources:
+  - galvanize
+  - halliburton-labs
+  registry_id: disa-technologies
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: workable
+    token: disa-technologies
+  open_roles: 7
+- name: DISA Uranium
+  website: https://disauranium.com
+  hq: Casper, WY
+  sources:
+  - halliburton-labs
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats:
+    type: workable
+    token: disa-uranium-corporation
+  open_roles: 6
+- name: Dynami Battery
+  website: https://dynami-battery.com
+  hq: Binghamton, NY
+  sources:
+  - third-derivative
+  registry_id: dynami-battery
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: EaglePicher Technologies
+  website: https://eaglepicher.com
+  hq: Joplin, MO
+  sources:
+  - arpa-e
+  registry_id: eaglepicher-technologies
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: out, startup in.'
+  ats:
+    type: icims
+    token: eaglepicher
+  open_roles: null
+- name: Ecolectro
+  website: https://ecolectro.com
+  hq: Ithaca, NY
+  sources:
+  - arpa-e
+  registry_id: ecolectro
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: EDAC Labs
+  website: https://edaclabs.com
+  hq: Baltimore, MD
+  sources:
+  - third-derivative
+  registry_id: edac-labs
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Electron Energy Corporation
+  website: https://electronenergy.com
+  hq: Landisville, PA
+  sources:
+  - arpa-e
+  registry_id: electron-energy-corporation
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: enabling, startup out.'
+  ats: null
+  open_roles: null
+- name: Elementl Power
+  website: https://elementlpower.io
+  hq: Washington, DC
+  sources:
+  - prelude
+  - eip
+  registry_id: elementl-power
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: workable
+    token: elementlpower
+  open_roles: 0
+- name: Elmworks
+  website: https://elm.works
+  hq: null
+  sources:
+  - cyclotron-road
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Evari
+  website: https://evarithermal.com
+  hq: null
+  sources:
+  - cev
+  registry_id: evari
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: florrent
+  website: https://florrent.com
+  hq: South Deerfield, MA
+  sources:
+  - activate
+  registry_id: florrent
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Fluxnium
+  website: https://fluxnium.com
+  hq: Los Angeles, CA
+  sources:
+  - congruent
+  registry_id: fluxnium
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: FuelCell Energy
+  website: https://fuelcellenergy.com
+  hq: Danbury, CT
+  sources:
+  - arpa-e
+  registry_id: fuelcell-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: GaNify
+  website: null
+  hq: Pittsburgh, PA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Graphyte
+  website: https://graphyte.com
+  hq: Pine Bluff, AR
+  sources:
+  - bev
+  - prelude
+  registry_id: graphyte
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Heat Inverse
+  website: https://heatinverse.com
+  hq: Ithaca, NY
+  sources:
+  - third-derivative
+  registry_id: heat-inverse
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: HidrogeniCs
+  website: https://hidrogenics.com
+  hq: null
+  sources:
+  - cri
+  registry_id: hidrogenics
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: High Temperature Superconductors
+  website: null
+  hq: Santa Barbara, CA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: HighT-Tech
+  website: https://hight-tech.com
+  hq: Beltsville, MD
+  sources:
+  - arpa-e
+  registry_id: hight-tech
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Ion Storage Systems
+  website: https://ionstoragesystems.com
+  hq: Beltsville, MD
+  sources:
+  - arpa-e
+  registry_id: ion-storage-systems
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Jetson Home
+  website: https://jetsonhome.com
+  hq: unclear
+  sources:
+  - climatetechlist-remote
+  - own-careers
+  registry_id: jetson-home
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: greenhouse
+    token: jetsonhome
+  open_roles: 48
+- name: Jolt Energy Storage Technologies
+  website: https://jolt-energy.com
+  hq: Holland, MI
+  sources:
+  - cri
+  - shell-gamechanger
+  registry_id: jolt-energy-storage-technologies
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: JUMPWatts
+  website: https://jumpwatts.com
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Kunin
+  website: https://kunin.com
+  hq: null
+  sources:
+  - ic
+  registry_id: null
+  decision: null
+  reason: 'The facts step could not confirm the company''s identity or that it still operates. Lead: the Ashby board
+    ''kunin'' lists hydrometallurgy and process roles in Chattanooga, TN, which fits the product, but the company''s
+    own site does not link it.'
+  ats:
+    type: ashby
+    token: kunin
+  open_roles: 20
+- name: Leap Photovoltaics
+  website: https://leap-pv.com
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Lectrolyst
+  website: null
+  hq: Wilmington, DE
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: No website; latest readable source is from 2021.
+  ats: null
+  open_roles: null
+- name: Leeta Materials
+  website: https://leeta.co
+  hq: Goleta, CA
+  sources:
+  - voyager
+  registry_id: leeta-materials
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Lex Products
+  website: https://lexproducts.com
+  hq: Trumbull, CT
+  sources:
+  - third-derivative
+  registry_id: lex-products
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: M2X Energy
+  website: https://m2x.energy
+  hq: Rockledge, FL
+  sources:
+  - bev
+  registry_id: m2x-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: greenhouse
+    token: m2xenergyinc
+  open_roles: 0
+- name: Mesodyne
+  website: https://mesodyne.com
+  hq: null
+  sources:
+  - cri
+  registry_id: mesodyne
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: MicroEra Power
+  website: https://microerapower.com
+  hq: Rochester, NY
+  sources:
+  - third-derivative
+  registry_id: microera-power
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: NanoChill Technologies
+  website: https://nanochilltechnologies.com
+  hq: null
+  sources:
+  - cri
+  registry_id: nanochill-technologies
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Nel Hydrogen (US)
+  website: https://nelhydrogen.com
+  hq: Wallingford, CT
+  sources:
+  - arpa-e
+  registry_id: nel-hydrogen-us
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: NeoCharge
+  website: https://getneocharge.com
+  hq: San Luis Obispo, CA
+  sources:
+  - third-derivative
+  - laci
+  registry_id: neocharge
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: NextGlass
+  website: https://next-glass.com
+  hq: Rockville, MD
+  sources:
+  - activate
+  - arpa-e
+  registry_id: nextglass
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Nitrofix
+  website: https://nitrofix.com
+  hq: null
+  sources:
+  - cev
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Ocean Renewable Power Company (ORPC)
+  website: https://orpc.co
+  hq: Portland, ME
+  sources:
+  - arpa-e
+  registry_id: ocean-renewable-power-company-orpc
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: OMC H2
+  website: https://omcthermo.com
+  hq: Louisville, CO
+  sources:
+  - third-derivative
+  registry_id: omc-h2
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Oxylus Energy
+  website: https://oxylusenergy.com
+  hq: New Haven, CT
+  sources:
+  - azolla
+  - third-derivative
+  - arpa-e
+  registry_id: oxylus-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Piersica
+  website: https://piersica.com
+  hq: null
+  sources:
+  - cri
+  - shell-gamechanger
+  registry_id: piersica
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Plug Motors
+  website: https://plugmotors.com
+  hq: null
+  sources:
+  - galvanize
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Plug: a used-EV buying and resale marketplace (cash offers to owners, wholesale
+    to dealers, bulk inventory moves).'
+  ats:
+    type: ashby
+    token: plugmotors
+  open_roles: 16
+- name: Portable Solar
+  website: null
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: QM Power
+  website: https://qmpower.com
+  hq: Kansas City, MO
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: Its site looks stale (2021 copyright, latest events 2022-23); whether it still operates is not confirmed.
+  ats: null
+  open_roles: null
+- name: Rechargify
+  website: null
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Redox Power Systems
+  website: https://redoxpowersystems.com
+  hq: Fulton, MD
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: Its site fails a certificate check; latest evidence is from 2014.
+  ats: null
+  open_roles: null
+- name: REEgen
+  website: https://reegen.tech
+  hq: Ithaca, NY
+  sources:
+  - activate
+  registry_id: reegen
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: ReMo Energy
+  website: https://remo.energy
+  hq: null
+  sources:
+  - bev
+  registry_id: null
+  decision: closed
+  reason: 'Closed: status ''closed'' rests only on its website remo.energy no longer resolving (2026-12-04) and
+    no news after 2022; not confirmed by any announcement site: Meredosia, IL (planned ~16,000 short ton/yr green'
+  ats: null
+  open_roles: null
+- name: Renewell Energy
+  website: https://renewellenergy.com
+  hq: Bakersfield, CA
+  sources:
+  - third-derivative
+  - west-gate
+  registry_id: renewell-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Resonant Link
+  website: https://resonant-link.com
+  hq: South Burlington, VT
+  sources:
+  - engine
+  - activate
+  - cyclotron-road
+  - shell-gamechanger
+  registry_id: null
+  decision: closed
+  reason: 'Closed: own site: ''Resonant Link Inc. is no longer operating as an active business'' (https://resonant-link.com/)
+    legacy continues as IP licensing and as Resonant Link Medical (implantable medical device wirel'
+  ats:
+    type: workable
+    token: resonant-link
+  open_roles: 0
+- name: Rivalia Chemical
+  website: https://rivaliachemical.com
+  hq: null
+  sources:
+  - cri
+  registry_id: rivalia-chemical
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: SeaLion Energy
+  website: null
+  hq: Pittsburgh, PA
+  sources:
+  - arpa-e
+  registry_id: sealion-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Silicon Power
+  website: null
+  hq: Malvern, PA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: acquired
+  reason: 'Its products were taken over by Southern States LLC (Hampton, GA): siliconpower.com redirects there and
+    says so.'
+  ats: null
+  open_roles: null
+- name: SilisiumTech
+  website: null
+  hq: Pittsburgh, PA
+  sources:
+  - third-derivative
+  registry_id: null
+  decision: null
+  reason: Its domain shows 'This domain is for sale'; possibly closed.
+  ats: null
+  open_roles: null
+- name: SiMat EnerTech
+  website: null
+  hq: null
+  sources:
+  - cri
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: SixPoint Materials
+  website: https://sixpointmaterials.com
+  hq: Buellton, CA
+  sources:
+  - arpa-e
+  registry_id: null
+  decision: null
+  reason: Its domain does not resolve; latest evidence is from 2019.
+  ats: null
+  open_roles: null
+- name: Skyre
+  website: https://skyre-inc.com
+  hq: East Hartford, CT
+  sources:
+  - shell-gamechanger
+  registry_id: skyre
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: SparkMeter
+  website: https://sparkmeter.io
+  hq: Washington, DC
+  sources:
+  - bev
+  - cev
+  - elemental
+  registry_id: sparkmeter
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Stratus Materials
+  website: https://stratusmaterials.com
+  hq: Pittsburgh, PA
+  sources:
+  - bev
+  registry_id: stratus-materials
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Substance Power & Mobility
+  website: https://substancepowerandmobility.com
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: Its site is a blog whose last post is from 2020.
+  ats: null
+  open_roles: null
+- name: SunDensity
+  website: https://sundensity.com
+  hq: Rochester, NY
+  sources:
+  - cev
+  registry_id: null
+  decision: null
+  reason: Its site fails a certificate check; latest readable source is from 2020.
+  ats: null
+  open_roles: null
+- name: Super Powers Mobility
+  website: https://spm.us
+  hq: Pittsburgh, PA
+  sources:
+  - yc
+  registry_id: super-powers-mobility
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Terragia Biofuel
+  website: https://terragiabiofuel.com
+  hq: Lebanon, NH
+  sources:
+  - eip
+  - engine
+  registry_id: terragia-biofuel
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: TESCO
+  website: https://tescometering.com
+  hq: Bristol, PA
+  sources:
+  - eip
+  registry_id: tesco
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Tesserol
+  website: https://tesserol.com
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: Uplift Geosystems
+  website: https://upliftgeosystems.com
+  hq: Baltimore, MD
+  sources:
+  - cri
+  registry_id: uplift-geosystems
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Versogen
+  website: https://versogen.com
+  hq: Newark, DE
+  sources:
+  - third-derivative
+  - shell-gamechanger
+  registry_id: versogen
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Westinghouse Electric Company
+  website: https://westinghousenuclear.com
+  hq: Cranberry Township, PA
+  sources:
+  - arpa-e
+  - doe-oced
+  - doe-edf
+  registry_id: westinghouse-electric-company
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Wild Technologies
+  website: null
+  hq: null
+  sources:
+  - laci
+  registry_id: null
+  decision: null
+  reason: The facts step could not confirm the company's identity or that it still operates.
+  ats: null
+  open_roles: null
+- name: X-energy
+  website: https://x-energy.com
+  hq: Rockville, MD
+  sources:
+  - galvanize
+  - arpa-e
+  registry_id: x-energy
+  decision: registry
+  reason: 'Proposed in proposals-09-unrouted-sweep.yml: core, startup in.'
+  ats:
+    type: workday
+    token: xenergy.wd5.myworkdayjobs.com/X-energyUS
+  open_roles: null
+excluded:
+- name: Andion
+  sources:
+  - slc
+  reason: Headquartered in Milan, Italy (offices in Italy, Sweden, Switzerland and Luxembourg); no US site found.
+- name: EQON
+  sources:
+  - azolla
+  reason: Headquartered in Stavanger, Norway; no US site found.
+- name: I-ROX
+  sources:
+  - bev
+  reason: Headquartered in Toulouse, France; no US site found.
+- name: Linde
+  sources:
+  - arpa-e
+  reason: Linde plc, an industrial-gas group headquartered abroad; the only US place on the page read is a customer
+    site (Kennedy Space Center), not a Linde plant.
+- name: Nium
+  sources:
+  - dcvc
+  reason: Based in Cambridge, UK (2023); no US site found (nium.com is an unrelated payments company).
