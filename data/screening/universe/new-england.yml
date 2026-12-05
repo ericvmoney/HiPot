@@ -1,0 +1,3673 @@
+# Reference list for New England beyond Boston (CT, ME, NH, VT, RI, Massachusetts outside Greater Boston): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: new-england
+built: '2026-11-25'
+sources:
+- id: ci-portfolio
+  name: Connecticut Innovations venture portfolio
+  url: https://ctinnovations.com/investors/venture-portfolio/
+  note: robots.txt allows (only /wp-admin/ disallowed). Read the map view (https://ctinnovations.com/?p=11539) for
+    sector groups and the list view for links. ClimateTech and Technology sectors read; Healthcare, Consumer and
+    Venture Funds skipped.
+- id: uconn-tip
+  name: UConn Technology Incubation Program companies
+  url: https://innovation.uconn.edu/technology-incubation-program/companies/
+  note: robots.txt allows. Biotech, diagnostics and medical devices skipped.
+- id: uconn-startups
+  name: 'UConn Technology Commercialization: our startups'
+  url: https://innovation.uconn.edu/startups/our-startups/
+  note: five startups shown
+- id: yale-spinouts
+  name: Yale Ventures spinouts directory
+  url: https://ventures.yale.edu/yale-technologies/spinouts
+  note: robots.txt allows. Pages 0-10 read; the pages overlap, so some names may be missed. Mostly therapeutics
+    (skipped). InGanTec is in Wauwatosa, WI (skipped).
+- id: acm-members
+  name: Aerospace Components Manufacturers (ACM) membership list and member profiles
+  url: https://aerospacecomponents.org/member-profiles/
+  note: robots.txt bars only /event and /events. Towns from https://aerospacecomponents.org/wp-content/uploads/ACM-Membership-List-as-of-October-28-2026.pdf
+    (read with pdftext_A.py); websites and products from member-profiles pages 1-3. Multi-site members merged into
+    one entry.
+- id: ct-h2hub-release
+  name: CT Governor press release on regional clean hydrogen hub partners (2022-03)
+  url: https://portal.ct.gov/governor/news/press-releases/2022/03-2022/governor-lamont-announces-connecticut-partners-to-develop-regional-clean-hydrogen-hub-proposal
+  note: Used in place of the blocked CHFCC member list. Only HyAxiom is a maker; others are agencies, utility, university.
+- id: ct-h2-leads
+  name: Connecticut hydrogen and fuel cell makers found by search, each checked on its own site
+  url: null
+  note: Replacement for the blocked CHFCC list. Names came from search result lists only; every fact recorded is
+    from the company's own site.
+- id: ccat-partners
+  name: CCAT (Connecticut Center for Advanced Technology) home page and partners page
+  url: https://www.ccat.us/partners
+  note: robots.txt has no rules. Partner logos are mostly vendors, institutes and large primes; home page names
+    CT manufacturer clients. Out-of-region or software partners skipped.
+- id: advancect
+  name: AdvanceCT aerospace & defense page and business directory
+  url: https://www.advancect.org/site-map/business-directory
+  note: robots.txt allows; Crawl-delay 30 kept with timed waits. Also https://advancect.org/our-economy/key-industries/aerospace-and-defense
+    (the DECD aerospace page redirects there). Directory gives town only; insurers, banks, funds, pharma, offshore
+    wind developers and services skipped.
+- id: climatehaven
+  name: ClimateHaven startups (New Haven climate-tech incubator)
+  url: https://www.climatehaven.tech/about/startups
+  note: robots.txt has no rules. 21 startups listed; profiles read one at a time. Software, finance, carbon-credit,
+    agri and consumer startups skipped.
+- id: uconn-tip-grads
+  name: UConn Technology Incubation Program graduates
+  url: https://innovation.uconn.edu/graduates/
+  note: Names and years only; most are software, biotech or out of region.
+- id: uconn-ehub
+  name: UConn School of Engineering eHub startups (all, greentech, advanced materials)
+  url: https://ehub.engr.uconn.edu/engage/startups
+  note: robots.txt allows. Medical, software and food startups skipped.
+- id: uconn-climate-studio
+  name: UConn Future Climate Venture Studio cohorts
+  url: https://techpark.uconn.edu/category/climate-venture-studio
+  note: Cohort 1 from techpark.uconn.edu; cohort 2 from https://today.uconn.edu/2023/09/future-climate-venture-studio-launches-second-cohort/
+    (no locations given). Out-of-region, software, insurance and agri companies skipped.
+- id: umass-portfolio
+  name: UMass Amherst Innovation portfolio (companies born at UMass Amherst)
+  url: https://www.umass.edu/innovation/launch-your-venture/portfolio
+  note: 4 sections, 34 companies; the TTO start-up list on the same host then answered 403, so umass.edu was not
+    fetched again
+- id: wpi-startups
+  name: WPI Start-Ups (Technology, Innovation and Entrepreneurship)
+  url: https://www.wpi.edu/offices/vice-provost-research/technology-innovation-entrepreneurship/startups
+  note: page 1 only (24 of a 2-page list); page 2 is ?page=1, which robots.txt disallows for all agents (query strings);
+    profile pages give no websites or towns
+- id: bic-members
+  name: Berkshire Innovation Center member directory (Pittsfield)
+  url: https://www.berkshireinnovationcenter.com/members
+  note: 53 members
+- id: brown-showcase-2026
+  name: Brown Division of Research, 2026 Innovation@Brown Showcase article
+  url: https://division-research.brown.edu/news/2026-10-23/2026-showcase
+- id: slater-portfolio
+  name: Slater Technology Fund (Rhode Island seed fund) portfolio
+  url: https://www.slaterfund.com/
+  note: 46 companies in the home page's Our Portfolio section; crawl-delay 3 kept
+- id: commerceri-vouchers
+  name: Rhode Island Commerce Innovation Voucher announcements (2024-03-28, 2024-11-26, 2026-01-14, 2026-09-28)
+  url: https://commerceri.com/articles/post/mckee-administration-announces-investments-in-innovation-for-small-businesses-and-high-growth-start/
+  note: also https://commerceri.com/articles/post/rhode-island-commerce-awards-more-than-850000-in-innovation-initiatives/,
+    .../rhode-island-commerce-awards-three-new-innovation-vouchers/, .../governor-mckee-announces-investments-in-innovation/;
+    crawl-delay 2 kept
+- id: ocean-tech-hub
+  name: Ocean Tech Hub (RI Commerce-led consortium) partners page
+  url: https://www.oceantechnologyhub.com/partners
+  note: 13 industry partners; Coastal Measures (Kittery, ME, software) skipped
+- id: quonset-tenants-2021
+  name: Quonset Business Park tenant list (QDC tenant list PDF hosted by RI Realtors, created 2021-04-07)
+  url: https://www.rirealtors.org/clientuploads/documents/riar/MIPIM/QBP_Tenant_List.pdf
+  note: read with pdftext_B.py; 2021 list, so some tenants may have moved; quonset.com itself has no tenant directory
+- id: whoi-press-2018
+  name: WHOI press release, WHOI spins off local technology start-up (2018-02-05)
+  url: https://www.whoi.edu/press-room/news-release/whoi-spins-off-technology-start-up/
+  note: replacement for the WHOI tech-transfer startup list, whose host did not resolve
+- id: capecodlife-2017
+  name: Cape Cod Life, Blue Economy wave hits Cape Cod (July 2017)
+  url: https://capecodlife.com/the-blue-economy/
+  note: Cape Cod blue-economy source; old (2017)
+- id: massventures-start
+  name: MassVentures START grant awardees 2026 and 2025
+  url: https://www.mass-ventures.com/news-releases/massventures-announces-2026-start-grant-awardees
+  note: also .../massventures-announces-2025-start-grant-awardees; 52 awards, almost all Greater Boston
+- id: masstech-m2i2
+  name: MassTech Center for Advanced Manufacturing, M2I2 grant awards and project details
+  url: https://cam.masstech.org/grant-awards-and-project-details
+  note: '108 grantees, few with a town outside Greater Boston (Kopin, Westborough, is I-495: skipped)'
+- id: masstech-mmap
+  name: MassTech Center for Advanced Manufacturing, MMAP grants awarded (rounds 1-8)
+  url: https://cam.masstech.org/mmap-grants-awarded
+  note: 147 grantees with towns; most regional ones are contract job shops (skipped). South Coast entries kept with
+    a note, since the South Coast is outside Greater Boston but not named in part B
+- id: recorder-2026-09
+  name: Greenfield Recorder, State makes crucial investments in local climate technology (2026-09-26)
+  url: https://recorder.com/2026/09/26/masscec-funds-florrent-xflow-energy/
+  note: used in place of the MassCEC award pages, which answered 403
+- id: westernmassedc-2026-09
+  name: Western Mass EDC, Western Mass Is Building the Next Economy (2026-09-08)
+  url: https://www.westernmassedc.com/western-mass-is-building-the-next-economy-now-we-need-to-connect-it/
+- id: search-lead
+  name: Company found through a search result; facts from its own site only
+  url: null
+- id: dartmouth-eng-startups
+  name: Dartmouth Engineering faculty startups
+  url: https://engineering.dartmouth.edu/entrepreneurship/startups/
+  note: 25 companies listed; most medical, biotech or software, or defunct; Resonant Link no longer operating
+- id: vcet-portfolio
+  name: Vermont Center for Emerging Technologies portfolio
+  url: https://www.vcet.co/portfolio/
+  note: robots.txt allows all, crawl-delay 10. Its 2026 legislative slides (legislature.vermont.gov PDF) name no
+    companies.
+- id: uvm-startups
+  name: UVM Innovations, UVM startups
+  url: https://www.uvm.edu/uvminnovations/uvm-startups
+  note: 23 listed, mostly medical and software
+- id: rev-members
+  name: Renewable Energy Vermont member directory
+  url: https://www.revermont.org/w2dc_listing-sitemap.xml
+  note: 105 listings read from the directory sitemap; 12 listing pages opened (crawl-delay 10 kept, one request
+    per turn). Almost all are installers, developers, hydro owners, law firms, utilities or nonprofits.
+- id: vmec-case-studies
+  name: Vermont Manufacturing Extension Center case studies
+  url: https://vmec.org/case_study-sitemap.xml
+  note: 9 case studies; the rest food, consumer goods or saws
+- id: vtpublic-aerospace
+  name: Vermont Public, 'Uptick in defense spending could mean big business for Vermont's $2B aerospace industry'
+  url: https://www.vermontpublic.org/post/uptick-defense-spending-could-mean-big-business-vermonts-2b-aerospace-industry
+  note: substitute for the Vermont Chamber's aerospace member directory, whose page showed only 'Loading secure
+    content...'
+- id: sevendays-vt-tech
+  name: Seven Days, 'Seven Vermont tech businesses that are redefining their industries'
+  url: https://www.sevendaysvt.com/news/seven-vermont-tech-businesses-that-are-redefining-their-industries-28696913/
+- id: sevendays-vt-batteries
+  name: Seven Days, 'Battery innovators make Vermont a hub in a surging industry'
+  url: https://www.sevendaysvt.com/news/battery-innovators-make-vermont-a-hub-in-a-surging-industry-34067436/
+- id: vt-chamber-mfg-council
+  name: Vermont Chamber of Commerce, State of Manufacturing presentation to House Commerce (2024)
+  url: https://legislature.vermont.gov/Documents/2024/WorkGroups/House%20Commerce/Economic%20Development/Manufacturing%20Industry%20Day/W~Chris%20Carrigan~State%20of%20Manufacturing%20in%20Vermont%20-%20Industry%20Day%20Presentation~2-23-2024.pdf
+  note: Manufacturing Industry Council members; PDF read with pdftext_C.py. legislature.vermont.gov crawl-delay
+    30 kept.
+- id: freshtracks-portfolio
+  name: FreshTracks Capital portfolio
+  url: https://www.freshtrackscap.com/portfolio/
+  note: substitute for the Vermont Technology Alliance, which has no public member list (vtta.org now redirects
+    to a VCET page)
+- id: unh-companies
+  name: UNH news, 'For a Growing Number of Companies, UNH Is Home'
+  url: https://www.unh.edu/news/growing-number-companies-unh-home
+  note: substitute for a UNH Innovation spinout list, which was not found; UNH Venture Studio lists only UNH-owned
+    software ventures
+- id: nhta-poy
+  name: NH Tech Alliance Product of the Year finalists and past winners, as reported by NH Business Review and Business
+    NH Magazine
+  url: https://www.nhbr.com/nh-tech-alliance-names-five-finalists-for-product-of-the-year-award/
+  note: also https://www.nhbr.com/?p=149598 (2023), https://www.nhbr.com/stretching-the-limits/ (2024), https://www.businessnhmagazine.com/article/product-of-the-year-finalists-named
+    (2021 and past winners). The NH Tech Alliance's own site was not readable (https www redirected to plain http).
+- id: nist-mep-nh
+  name: NIST MEP success stories, New Hampshire
+  url: https://www.nist.gov/states/mep/New%20Hampshire
+  note: 13 stories, 2 pages; most names are job shops whose products the list does not give (not kept, see reply)
+- id: industrytoday-nh-space
+  name: Industry Today, 'Meet the Emerging N.H. Space Cluster'
+  url: https://industrytoday.com/meet-the-emerging-n-h-space-cluster
+  note: substitute for the NH Aerospace and Defense Export Consortium, whose member list was not found
+- id: arpae-fy2023
+  name: ARPA-E FY2023 Annual Report to Congress, Appendix I
+  url: https://arpa-e.energy.gov/sites/default/files/2025-09/ARPA-E%20FY%202023%20Annual%20Report.pdf
+  note: PDF read with pdftext_D.py; only region awardee outside Greater Boston is RTX Technology Research Center,
+    East Hartford, CT (two projects); MA awardees all Greater Boston (Cambridge, Boston, Woburn, Watertown, Littleton)
+- id: arpae-fy2022
+  name: ARPA-E FY2022 Annual Report to Congress, Appendix I
+  url: https://arpa-e.energy.gov/sites/default/files/2025-07/EXEC-2022-008205%20-%20ARPA-E%20FY%202022%20Annual%20Report_PDF.pdf
+  note: 'PDF read with pdftext_D.py; region awardees: Pratt & Whitney (East Hartford, CT), Precision Combustion
+    (North Haven, CT, two projects), University of Connecticut (skipped, university); MA awardees all Greater Boston
+    (incl. Marlborough)'
+- id: mti-awards
+  name: Maine Technology Institute, MTI Awards list (Business Innovation Funding since 2020)
+  url: https://www.mainetechnology.org/impact/mti-awards/
+  note: about 640 award rows (2020-2026), mostly software, biotech, food and aquaculture; list gives name, amount,
+    county and sector only
+- id: mti-spotlight
+  name: Maine Technology Institute, Innovator Spotlight
+  url: https://www.mainetechnology.org/impact/innovator-spotlight/
+- id: roux-climatetech
+  name: Roux Institute (Northeastern) ClimateTech Incubator members
+  url: https://roux.northeastern.edu/entrepreneurship/climatetech-incubator
+  note: robots.txt crawl-delay 10 kept; the Roux portfolio page (/portfolio/) rendered 'No Results' (JS)
+- id: innovate-for-maine
+  name: UMaine Innovate for Maine Fellows, Where Fellows Work (host companies)
+  url: https://umaine.edu/innovateformaine/home/where-fellows-work/
+  note: used as the UMaine spinout/partner source; the SPIRE spinoff page names only Compotech
+- id: umaine-spire
+  name: UMaine SPIRE 2023 annual report, UMaine Spinoff page
+  url: https://umaine.edu/inspire/2023-annual-report/umaine-spinoff/
+- id: umaine-ascc
+  name: UMaine Advanced Structures and Composites Center, DeepCWind brochure (PDF)
+  url: https://composites.umaine.edu/wp-content/uploads/sites/600/2024/06/DeepCWind.pdf
+  note: the ASCC site has no partner or spinout roster; spinouts found via MTI, MITC and Innovate for Maine instead
+- id: e2tech-members
+  name: E2Tech (Environmental & Energy Technology Council of Maine) sustaining partners and institutional members
+  url: https://www.e2tech.org/institutional-members
+  note: also https://www.e2tech.org/sustaining-partners; mostly law, consulting, utilities and government
+- id: mitc-osw
+  name: Maine International Trade Center, Maine Offshore Wind Supply Chain Partners
+  url: https://mitc.com/business-support/industries/renewables/maine-offshore-wind-supply-chain-partners
+  note: substitute for MOWII, whose member list could not be found (mainewindindustry.com does not resolve)
+- id: mitc-composites
+  name: Maine International Trade Center, Advanced Materials & Composites industry page
+  url: https://www.mitc.com/business-support/industries/advanced-materials-composites/
+  note: substitute for the Manufacturers Association of Maine member list (mainemfg.tradewing.com answers 404 to
+    every page)
+- id: mca-members
+  name: Maine Composites Alliance members
+  url: https://www.mainecompositesalliance.org/members/
+  note: logos with links only; names from each member's own site
+- id: umaine-fbri
+  name: UMaine Forest Bioproducts Research Institute news item on Biofine
+  url: https://forestbioproducts.umaine.edu/?p=4386
+companies:
+- name: A&M Tool & Design
+  website: null
+  hq: Southbridge, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No company website found. Search pointed only to directories
+    (photonics.com buyers guide, which is blocked and was not fetched; BBB; Superpages, which also lists an 'A &
+    M Tool & Die Co' at Southbrid
+  ats: null
+  open_roles: null
+- name: A-1 Machining Company
+  website: https://www.a1machining.com
+  hq: New Britain, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: null
+  reason: A directory page about it was refused by this session's permission check (2026-12-05); its identity is
+    unresolved and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: ABTech
+  website: https://www.abtechmfg.com/
+  hq: Fitzwilliam, NH
+  sources:
+  - nist-mep-nh
+  registry_id: abtech
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: bamboohr
+    token: abtechinc
+  open_roles: 3
+- name: Accu-Rite Tool & Mfg Co.
+  website: https://www.accuritetool.com
+  hq: Tolland, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Accuturn Mfg. Co.
+  website: https://www.accuturnmfg.com
+  hq: South Windsor, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Job-shop machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: ACMT, Inc.
+  website: https://www.acmt.aero/
+  hq: Manchester, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract sheet-metal and composites fabrication, and MRO. Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Advance Welding
+  website: https://www.theperfectweld.com/
+  hq: Springfield, MA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract welding and fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Advanced Illumination
+  website: https://www.advancedillumination.com/
+  hq: Rochester, VT
+  sources:
+  - vmec-case-studies
+  registry_id: advanced-illumination
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aero Gear Inc.
+  website: https://www.aerogear.com/
+  hq: Windsor, CT
+  sources:
+  - acm-members
+  registry_id: aero-gear-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aerocor, Inc.
+  website: https://aerocorinc.com/
+  hq: East Windsor, CT
+  sources:
+  - acm-members
+  registry_id: aerocor-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aerospace Alloys Inc.
+  website: https://www.aalloys.com/
+  hq: Bloomfield, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Metal service center and contract machining. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Aerospace Techniques Inc.
+  website: https://www.aerospacetechniques.com/
+  hq: Middletown, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Aeroswiss LLC
+  website: https://www.aeroswissusa.com/
+  hq: Meriden, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://www.aeroswissusa.com/ failed with 'certificate has expired';
+    host not retried in any other form. No search spent on it.
+  ats: null
+  open_roles: null
+- name: AGC Incorporated
+  website: https://www.agcincorporated.com/
+  hq: Meriden, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract manufacturer of aerospace components. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Aion Grid
+  website: https://www.aiongrid.com/
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://www.aiongrid.com/ failed with 'unable to verify the first
+    certificate'; not retried. A web search for "Aion Grid" found no matching company (only an unrelated Indian
+    AI firm called AION).
+  ats: null
+  open_roles: null
+- name: Airtho
+  website: https://www.airtho.com/
+  hq: Durham, NH
+  sources:
+  - unh-companies
+  registry_id: airtho
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Albert Bros., Inc.
+  website: https://albertbros.com/
+  hq: Waterbury, CT
+  sources:
+  - acm-members
+  registry_id: albert-bros-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: AllEarth Renewables
+  website: https://www.allearthrenewables.com/
+  hq: Bristol, VT
+  sources:
+  - rev-members
+  registry_id: allearth-renewables
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Allegro MicroSystems
+  website: https://www.allegromicro.com/
+  hq: Manchester, NH
+  sources:
+  - nhta-poy
+  registry_id: allegro-microsystems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: workday
+    token: allegromicro.wd5.myworkdayjobs.com/AllegroCareers
+  open_roles: null
+- name: Alpha Q Inc.
+  website: https://www.alphaqinc.com/
+  hq: Colchester, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its own site alphaqinc.com is on the blocked list and was not
+    fetched. No other permitted page was found within the search budget.
+  ats: null
+  open_roles: null
+- name: AM Batteries
+  website: https://www.ambatteries.com
+  hq: Billerica, MA
+  sources:
+  - wpi-startups
+  registry_id: am-batteries
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Ambilabs
+  website: https://www.ambilabs.com/
+  hq: Warren, RI
+  sources:
+  - commerceri-vouchers
+  registry_id: ambilabs
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Amel Energy
+  website: https://www.amelenergy.com/
+  hq: Amherst, MA
+  sources:
+  - umass-portfolio
+  - westernmassedc-2026-09
+  registry_id: amel-energy
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: AMK Welding (Meyer Tool)
+  website: https://www.meyertool.com/amk-welding/
+  hq: Cincinnati, OH
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining, joining and MRO (a plant of Meyer Tool). Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Andros Innovations
+  website: https://androsinnovations.com
+  hq: Cambridge, MA
+  sources:
+  - uconn-tip
+  registry_id: andros-innovations
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Aperture
+  website: https://www.aperture.earth/
+  hq: near Boston, MA
+  sources:
+  - roux-climatetech
+  registry_id: null
+  decision: null
+  reason: Identified, but no city is named (its own page says only 'just outside of Boston').
+  ats: null
+  open_roles: null
+- name: Apiary Robotics
+  website: https://www.apiaryrobotics.com/
+  hq: unknown, ME
+  sources:
+  - roux-climatetech
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Applied Radar Inc.
+  website: https://appliedradar.com
+  hq: North Kingstown, RI
+  sources:
+  - quonset-tenants-2021
+  registry_id: applied-radar-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aqualumos
+  website: https://www.geyser-remediation.com/home
+  hq: Hartford, CT
+  sources:
+  - uconn-startups
+  - uconn-ehub
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Arctura
+  website: https://www.arcturawind.com/
+  hq: South Kingstown, RI
+  sources:
+  - slater-portfolio
+  registry_id: arctura
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: ASML (Wilton)
+  website: https://www.asml.com
+  hq: Veldhoven, Netherlands
+  sources:
+  - advancect
+  registry_id: asml
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ATLAS Building Composites
+  website: https://atlsinc.com/
+  hq: Maine
+  sources:
+  - mti-awards
+  - roux-climatetech
+  registry_id: atlas-building-composites
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: B&A Precision
+  website: null
+  hq: Milford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining (acquired by Talon Precision, 2026). Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Barnes Aerospace
+  website: https://barnesaero.com
+  hq: Windsor, CT
+  sources:
+  - acm-members
+  registry_id: barnes-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Bauer, Inc.
+  website: https://www.bauerct.com/
+  hq: Bristol, CT
+  sources:
+  - acm-members
+  registry_id: bauer-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Belt Technologies
+  website: https://www.belttechnologies.com/
+  hq: Agawam, MA
+  sources:
+  - masstech-mmap
+  registry_id: belt-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Benchmark Space Systems
+  website: https://www.benchmarkspacesystems.com/
+  hq: Burlington, VT
+  sources:
+  - vcet-portfolio
+  - uvm-startups
+  - freshtracks-portfolio
+  - sevendays-vt-tech
+  registry_id: benchmark-space-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: BETA Technologies
+  website: https://www.beta.team/
+  hq: South Burlington, VT
+  sources:
+  - search-lead
+  - sevendays-vt-tech
+  - sevendays-vt-batteries
+  registry_id: beta-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Beyond The Dome
+  website: https://www.beyondthedome.com/
+  hq: unknown, US
+  sources:
+  - roux-climatetech
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location (a lead points to Petaluma, CA).
+  ats: null
+  open_roles: null
+- name: Biofine Developments Northeast Inc.
+  website: null
+  hq: Lincoln, ME
+  sources:
+  - mti-awards
+  - umaine-fbri
+  registry_id: biofine-developments-northeast-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Birk Manufacturing, Inc.
+  website: https://www.birkmfg.com
+  hq: East Lyme, CT
+  sources:
+  - acm-members
+  registry_id: birk-manufacturing-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Bluesonde Technologies
+  website: https://www.bluesonde.com/
+  hq: Portland, ME
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - roux-climatetech
+  registry_id: bluesonde-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: bluShift Aerospace
+  website: https://blushiftaerospace.com/
+  hq: Brunswick, ME
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - innovate-for-maine
+  registry_id: blushift-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: BMS Aerospace
+  website: https://www.bmsaerospace.com/
+  hq: Southington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract fabrication and MRO. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Boulevard Machine & Gear
+  website: https://www.boulevardmachine.com/
+  hq: Westfield, MA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Bright Feeds
+  website: https://brightfeeds.com/
+  hq: Berlin, CT
+  sources:
+  - ci-portfolio
+  registry_id: bright-feeds
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Broomfield Laboratories
+  website: https://broomfieldusa.com
+  hq: Leominster, MA
+  sources:
+  - masstech-mmap
+  registry_id: broomfield-laboratories
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Budney Aerospace, Inc.
+  website: https://www.budneyaerospace.com/
+  hq: Berlin, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and MRO. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Burke Aerospace
+  website: https://turbineamerica.com/
+  hq: Farmington, CT
+  sources:
+  - acm-members
+  - ccat-partners
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. https://turbineamerica.com/ failed: its TLS certificate is for
+    unrelated fertility-clinic domains, so the listed website may no longer be the company''s. A Paylocity job posting
+    found by search (recru'
+  ats: null
+  open_roles: null
+- name: Cad Cam Machine Corporation
+  website: https://www.cadcammachine.net/
+  hq: Plainville, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://www.cadcammachine.net/ returned HTTP 500; not retried.
+    No search spent on it.
+  ats: null
+  open_roles: null
+- name: Cadence CT (Cadence Inc.)
+  website: https://www.cadenceinc.com/
+  hq: Staunton, VA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Medical-device contract manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Cadenza Innovation
+  website: https://cadenzainnovation.com
+  hq: Danbury, CT
+  sources:
+  - advancect
+  registry_id: cadenza-innovation
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Cambridge Specialty Company, Inc.
+  website: https://www.cambridgespecialty.com/
+  hq: Berlin, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Capewell
+  website: https://www.capewell.com/
+  hq: South Windsor, CT
+  sources:
+  - acm-members
+  registry_id: capewell
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CarbonBuilt
+  website: https://carbonbuilt.com/
+  hq: Danielson, CT
+  sources:
+  - ci-portfolio
+  registry_id: carbonbuilt
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: CarbonPoint
+  website: https://www.carbonpoint.com/
+  hq: null
+  sources:
+  - slater-portfolio
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. https://www.carbonpoint.com/ returned HTTP 404 at the home page;
+    not retried. A web search for CarbonPoint with co-generation and CO2 found no such company (only NET Power,
+    CarbonQuest and others).
+  ats: null
+  open_roles: null
+- name: Caron Engineering, Inc.
+  website: https://www.caroneng.com/
+  hq: Wells, ME
+  sources:
+  - mti-awards
+  registry_id: caron-engineering-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CBS Manufacturing Co.
+  website: https://www.cbsmfg.com
+  hq: East Granby, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: CemCycle
+  website: https://cemcycle.com
+  hq: Cambridge, MA
+  sources:
+  - wpi-startups
+  registry_id: cemcycle
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Chromalloy Connecticut
+  website: https://www.chromalloy.com/
+  hq: Windsor, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Engine component repair (MRO). Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: CiDRA Concrete Systems
+  website: https://www.cidraconcrete.com/
+  hq: Wallingford, CT
+  sources:
+  - ci-portfolio
+  registry_id: cidra-concrete-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: CiDRA Minerals Processing
+  website: https://cidra.com/
+  hq: Wallingford, CT
+  sources:
+  - ci-portfolio
+  registry_id: cidra-minerals-processing
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Circular Composite Technologies, Inc.
+  website: https://circularcompositetech.com/
+  hq: Orono, ME
+  sources:
+  - innovate-for-maine
+  registry_id: circular-composite-technologies-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Classic Coil Company Inc.
+  website: https://www.classic-coil.com
+  hq: Bristol, CT
+  sources:
+  - acm-members
+  registry_id: classic-coil-company-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Clean Flame Thermal Solutions
+  website: https://cleanflameus.com/
+  hq: unknown, ME
+  sources:
+  - innovate-for-maine
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Clean Maine Carbon
+  website: https://www.cleanmainecarbon.com/
+  hq: Greenville, ME
+  sources:
+  - mti-awards
+  registry_id: clean-maine-carbon
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Clear Waterways Group
+  website: null
+  hq: null
+  sources:
+  - bic-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A web search for "Clear Waterways Group" found no such company
+    (only unrelated aquarium algae scrubbers). No website known.
+  ats: null
+  open_roles: null
+- name: CLR Technologies
+  website: https://clrtechnologies.co
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: null
+  reason: No page read gives its location, and its own pages show no hardware product.
+  ats: null
+  open_roles: null
+- name: Cobham Exeter
+  website: https://frontgrade.com
+  hq: Colorado Springs, CO
+  sources:
+  - industrytoday-nh-space
+  registry_id: frontgrade-technologies-exeter
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Collins Aerospace (Windsor Locks)
+  website: https://www.collinsaerospace.com
+  hq: Charlotte, NC
+  sources:
+  - advancect
+  - vtpublic-aerospace
+  registry_id: collins-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Columbia Manufacturing
+  website: https://www.columbiamanufacturing.net
+  hq: Columbia, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Make-to-print fabrication and MRO. Out of scope: the board lists companies that build their own products.'
+  ats:
+    type: adp
+    token: 2b88854d-16b4-4806-81ec-de3c2059d804
+  open_roles: null
+- name: Compotech Inc.
+  website: https://compotechinc.com/
+  hq: Maine
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - innovate-for-maine
+  - umaine-spire
+  - mitc-composites
+  - mca-members
+  registry_id: compotech-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: 306d662d-409b-472b-b2e9-d3e02c1932b8
+  open_roles: null
+- name: Consolidated Industries
+  website: https://www.consolindustries.com
+  hq: Cheshire, CT
+  sources:
+  - acm-members
+  registry_id: consolidated-industries
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Convergent Photonics
+  website: null
+  hq: Chicopee, MA
+  sources:
+  - masstech-m2i2
+  registry_id: null
+  decision: acquired
+  reason: Acquired by the Lumibird Group (2023-08-31); its US assets went to Lumibird Photonics USA, and the Chicopee
+    site is not confirmed.
+  ats: null
+  open_roles: null
+- name: Cool Amps
+  website: https://coolamps.tech/
+  hq: New Haven, CT
+  sources:
+  - uconn-climate-studio
+  registry_id: cool-amps
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Coto Technology
+  website: https://www.cotorelay.com/
+  hq: North Kingstown, RI
+  sources:
+  - quonset-tenants-2021
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. cotorelay.com is blocked and was not fetched. Its other domain
+    cototechnology.com (https://cototechnology.com/about-coto-technology/) answered HTTP 403, so it was stopped
+    there. Search results were L
+  ats: null
+  open_roles: null
+- name: Crew Carbon
+  website: https://www.crewcarbon.com/
+  hq: Brooklyn, NY
+  sources:
+  - ci-portfolio
+  - yale-spinouts
+  - climatehaven
+  registry_id: crew-carbon
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats:
+    type: ashby
+    token: crewcarbon
+  open_roles: 6
+- name: CT Hone Inc.
+  website: https://www.cthone.com/
+  hq: Plainville, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract honing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Custom Composite Technologies, Inc.
+  website: https://www.customcomposite.com/
+  hq: Bath, ME
+  sources:
+  - mti-awards
+  - mitc-osw
+  - mitc-composites
+  - mca-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract composite parts and tooling. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: CV Industries
+  website: https://cv-ind.com/
+  hq: Southington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: D-2 Incorporated
+  website: https://d-2.com
+  hq: Bourne, MA
+  sources:
+  - masstech-mmap
+  registry_id: d-2-incorporated
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: DaedaMorph Robotics
+  website: null
+  hq: null
+  sources:
+  - wpi-startups
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A web search for DaedaMorph with robotics and humanoid found
+    nothing about it. No website known.
+  ats: null
+  open_roles: null
+- name: Davico
+  website: null
+  hq: New Bedford, MA
+  sources:
+  - masstech-mmap
+  registry_id: davico
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Decarb Energy Partners
+  website: https://www.decarbenergypartners.com/
+  hq: New Haven, CT
+  sources:
+  - climatehaven
+  registry_id: decarb-energy-partners
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Deep Blue Composites
+  website: https://www.deepbluecomposites.com/
+  hq: Bristol, RI
+  sources:
+  - ocean-tech-hub
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract composites parts and tooling. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: DeepWater Buoyancy, Inc.
+  website: https://deepwaterbuoyancy.com/
+  hq: Biddeford, ME
+  sources:
+  - mitc-osw
+  - mitc-composites
+  - mca-members
+  registry_id: deepwater-buoyancy-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Dexmet (PPG)
+  website: https://www.ppg.com/aerospace/en-US/products/engineered-materials/dexmet
+  hq: Wallingford, CT
+  sources:
+  - advancect
+  registry_id: null
+  decision: acquired
+  reason: Now part of PPG Aerospace; its own domain redirects to a PPG page.
+  ats: null
+  open_roles: null
+- name: Diel Technologies
+  website: https://dieltechnologies.com/
+  hq: null
+  sources:
+  - bic-members
+  registry_id: null
+  decision: null
+  reason: Identified (now 'Diel Motion'), but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Direct Color Systems
+  website: https://www.directcolorsystems.com/
+  hq: Rocky Hill, CT
+  sources:
+  - ci-portfolio
+  registry_id: direct-color-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: DRT Aerospace, LLC
+  website: https://www.drtaerospace.com
+  hq: West Chester, OH
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Dynapower
+  website: https://dynapower.com
+  hq: South Burlington, VT
+  sources:
+  - rev-members
+  - sevendays-vt-batteries
+  registry_id: dynapower
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: sensata.wd1/Sensata-Careers
+  open_roles: null
+- name: EBL Products
+  website: https://www.eblproducts.com/
+  hq: East Hartford, CT
+  sources:
+  - ccat-partners
+  registry_id: ebl-products
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Edco Engineering Inc.
+  website: https://www.edcoengineering.com
+  hq: Newington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract tube fabrication and machining. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Elateq
+  website: https://www.elateq.com/
+  hq: Northampton, MA
+  sources:
+  - umass-portfolio
+  - masstech-mmap
+  registry_id: elateq
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Electro-Methods
+  website: null
+  hq: South Windsor, CT
+  sources:
+  - acm-members
+  registry_id: electro-methods
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ElementLoop
+  website: null
+  hq: Worcester, MA
+  sources:
+  - wpi-startups
+  registry_id: elementloop
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Elimentra Technologies
+  website: null
+  hq: null
+  sources:
+  - bic-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Two web searches ('Elimentra Technologies biomass carbon capture
+    startup' and '"Elimentra"') returned nothing about this company, only unrelated similarly named firms. No page
+    fetched.
+  ats: null
+  open_roles: null
+- name: Enjet Aero
+  website: https://www.enjetaero.com
+  hq: Overland Park, KS
+  sources:
+  - acm-members
+  registry_id: enjet-aero
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 2a2fdc0b-ef2a-4740-a410-3fa4e4aa3452
+  open_roles: null
+- name: Ensign-Bickford Aerospace & Defense
+  website: https://ebad.com/
+  hq: Simsbury, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: ensign-bickford-aerospace-and-defense
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: workday
+    token: ebi.wd5.myworkdayjobs.com/ebadcareers
+  open_roles: null
+- name: Enviro Power
+  website: https://www.enviropowertec.com/
+  hq: South Windsor, CT
+  sources:
+  - uconn-ehub
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Identity and location confirmed. Activity after March 2023 not
+    confirmed: no page read is dated later, and the site footer still says 2021. One search for 2025 news found
+    only 2022-2023 coverage.'
+  ats: null
+  open_roles: null
+- name: Environmental Energy Services (EES Corp)
+  website: https://www.eescorp.com/
+  hq: Sandy Hook, CT
+  sources:
+  - ci-portfolio
+  registry_id: environmental-energy-services-ees-corp
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: EOM Offshore
+  website: https://www.eomoffshore.com/
+  hq: Pocasset, MA
+  sources:
+  - whoi-press-2018
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Epec Engineered Technologies
+  website: https://www.epectec.com/
+  hq: New Bedford, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print supplier with offshore sourcing. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: ePropelled
+  website: https://www.epropelled.com/
+  hq: Laconia, NH
+  sources:
+  - search-lead
+  registry_id: epropelled
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Evergreen Additive Inc.
+  website: https://www.evergreenadditive.com/
+  hq: Brunswick, ME
+  sources:
+  - mti-awards
+  - mitc-composites
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Prints parts to customer designs. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Exail
+  website: https://www.exail.com/
+  hq: France
+  sources:
+  - unh-companies
+  registry_id: exail
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Exentec (formerly Critical Process Systems Group and NEHP)
+  website: https://www.exentec.net/
+  hq: Colchester, VT
+  sources:
+  - freshtracks-portfolio
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Engineering, installation and facility services. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Fable Forestry
+  website: https://fableforestry.com/
+  hq: Freeport, ME
+  sources:
+  - mti-awards
+  - roux-climatetech
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Robotic invasive-species removal service; no hardware for sale. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Farmhand Automation, Inc.
+  website: null
+  hq: Biddeford, ME
+  sources:
+  - mti-awards
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The latest evidence is still 2021; nothing read after that. The
+    company's own site was not fetched (the input says it was not readable). Current status unknown.
+  ats: null
+  open_roles: null
+- name: FarSounder
+  website: https://www.farsounder.com/
+  hq: Warwick, RI
+  sources:
+  - slater-portfolio
+  registry_id: farsounder
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: FAST Metals
+  website: https://fastmetalsinc.com
+  hq: New York
+  sources:
+  - ci-portfolio
+  - wpi-startups
+  registry_id: fast-metals
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Filabot
+  website: https://www.filabot.com/
+  hq: Vermont
+  sources:
+  - freshtracks-portfolio
+  registry_id: filabot
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Flagsuit LLC
+  website: https://flagsuit.com/
+  hq: Southwest Harbor, ME
+  sources:
+  - innovate-for-maine
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site has nothing dated after 2012. No later evidence of activity
+    found; the Maine business registry is on maine.gov (blocked), so not checked. Likely dormant, but not confirmed
+    closed.
+  ats: null
+  open_roles: null
+- name: florrent
+  website: https://florrent.com
+  hq: South Deerfield, MA
+  sources:
+  - umass-portfolio
+  - recorder-2026-09
+  - westernmassedc-2026-09
+  registry_id: florrent
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Fluid Imaging Technologies
+  website: https://fluidimaging.com/
+  hq: Scarborough, ME
+  sources:
+  - innovate-for-maine
+  registry_id: fluid-imaging-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Flux Marine
+  website: https://www.fluxmarine.com/
+  hq: Bristol, RI
+  sources:
+  - slater-portfolio
+  - ocean-tech-hub
+  registry_id: flux-marine
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats:
+    type: teamtailor
+    token: fluxmarine
+  open_roles: null
+- name: FMI Chemical (Novaria)
+  website: https://www.fmichemical.com/
+  hq: Bloomfield, CT
+  sources:
+  - acm-members
+  registry_id: fmi-chemical-novaria
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Forrest Machine Inc.
+  website: https://www.forrestmachine.com
+  hq: Rocky Hill, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: FuelCell Energy
+  website: https://fuelcellenergy.com
+  hq: Danbury, CT
+  sources:
+  - ct-h2-leads
+  - advancect
+  registry_id: fuelcell-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Fujifilm Electronic Materials U.S.A.
+  website: https://www.fujifilm.com
+  hq: Tokyo, Japan
+  sources:
+  - quonset-tenants-2021
+  registry_id: fujifilm-electronic-materials
+  decision: registry
+  reason: Registry entry 'fujifilm-electronic-materials' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: G.S. Precision
+  website: https://www.gsprecision.com/
+  hq: Brattleboro, VT
+  sources:
+  - vt-chamber-mfg-council
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print precision components (renamed Global Precision, 2026). Out of scope: the board lists companies
+    that build their own products.'
+  ats:
+    type: paylocity
+    token: 0f81e467-2225-4403-b209-c835c41d23c2
+  open_roles: null
+- name: GE Aerospace (Rutland plant)
+  website: https://www.geaerospace.com
+  hq: Evendale
+  sources:
+  - vtpublic-aerospace
+  registry_id: ge-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Gen-El-Mec Associates
+  website: null
+  hq: Oxford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: acquired
+  reason: Combined into BTX Precision by L Squared Capital Partners (2024).
+  ats: null
+  open_roles: null
+- name: Generac (clean energy unit, ex-Pika Energy)
+  website: https://www.generac.com/
+  hq: Waukesha, WI
+  sources:
+  - e2tech-members
+  - innovate-for-maine
+  - mti-spotlight
+  registry_id: generac
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: General Dynamics Electric Boat
+  website: https://www.gdeb.com/
+  hq: Groton, CT
+  sources:
+  - ccat-partners
+  - advancect
+  - quonset-tenants-2021
+  registry_id: general-dynamics-electric-boat
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: General Dynamics Mission Systems
+  website: https://gdmissionsystems.com
+  hq: Fairfax, VA
+  sources:
+  - bic-members
+  registry_id: general-dynamics-mission-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: General Machine
+  website: https://ctgeneralmachine.com/
+  hq: Bristol, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Geophysical Survey Systems (GSSI)
+  website: https://www.geophysical.com/
+  hq: Nashua, NH
+  sources:
+  - nhta-poy
+  registry_id: geophysical-survey-systems-gssi
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: bamboohr
+    token: gssi
+  open_roles: 2
+- name: Glavel
+  website: https://www.glavel.com/
+  hq: Burlington, VT
+  sources:
+  - freshtracks-portfolio
+  registry_id: glavel
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Global Secure Shipping
+  website: https://globalsecureshipping.com/
+  hq: Old Town, ME
+  sources:
+  - mitc-composites
+  registry_id: global-secure-shipping
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: GlobalFoundries (Vermont fab)
+  website: https://gf.com
+  hq: Malta, NY
+  sources:
+  - sevendays-vt-tech
+  - vt-chamber-mfg-council
+  registry_id: globalfoundries
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Globe Grown
+  website: null
+  hq: null
+  sources:
+  - bic-members
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. One search ('"Globe Grown" autonomous farm robot herbicide')
+    found nothing naming this company. No page fetched.
+  ats: null
+  open_roles: null
+- name: Governors America Corp
+  website: https://www.governors-america.com/
+  hq: Agawam, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site is blocked (not fetched). A search pointed to trade
+    directories (Thomasnet, energy-xprt, tdworld) giving 720 Silver Street, Agawam, MA; none were used as evidence.
+    The one regional news page
+  ats: null
+  open_roles: null
+- name: GPMS International
+  website: https://www.gpms-vt.com/
+  hq: Waterbury, VT
+  sources:
+  - vcet-portfolio
+  - vmec-case-studies
+  registry_id: gpms-international
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Greene Rubber Company, Inc.
+  website: https://www.greenerubber.com
+  hq: Woburn, MA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Custom molder and fabricator, partly a distributor. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Greensea IQ
+  website: https://greenseaiq.com/
+  hq: Richmond, VT
+  sources:
+  - freshtracks-portfolio
+  registry_id: greensea-iq
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Guardair Corp
+  website: https://www.guardair.com/
+  hq: Chicopee, MA
+  sources:
+  - masstech-mmap
+  registry_id: guardair-corp
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Guill Tool & Engineering
+  website: https://www.guill.com/
+  hq: West Warwick, RI
+  sources:
+  - ccat-partners
+  registry_id: guill-tool-and-engineering
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Habco Industries LLC
+  website: https://www.habco.biz
+  hq: Glastonbury, CT
+  sources:
+  - acm-members
+  registry_id: habco-industries-llc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HALO Maritime Defense Systems
+  website: https://www.halodefense.com/
+  hq: Newton, NH
+  sources:
+  - search-lead
+  registry_id: halo-maritime-defense-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hanwha Aerospace USA
+  website: https://www.hanwhaaerospaceusa.com
+  hq: Cheshire, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: hanwha-aerospace-usa
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: adp
+    token: b0154d29-83d9-46ef-a8dc-cf55a3170849
+  open_roles: null
+- name: HKG Energy
+  website: https://hkgenergy.com
+  hq: Somerville, MA
+  sources:
+  - bic-members
+  registry_id: hkg-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Home Grown Fuels, Inc.
+  website: https://homegrownfuels.net/
+  hq: Millinocket, ME
+  sources:
+  - mti-awards
+  - roux-climatetech
+  registry_id: home-grown-fuels-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Horberg Industries, Inc.
+  website: https://horberg.com
+  hq: Bridgeport, CT
+  sources:
+  - acm-members
+  registry_id: horberg-industries-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Horst Engineering
+  website: https://www.horstengineering.com
+  hq: East Hartford, CT
+  sources:
+  - acm-members
+  - ccat-partners
+  registry_id: horst-engineering
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: adp
+    token: ebe3805a-de61-4212-8905-68c4ef269ae4
+  open_roles: null
+- name: Howell Laboratories
+  website: https://www.howelllabs.com/
+  hq: Bridgton, ME
+  sources:
+  - mitc-osw
+  registry_id: howell-laboratories
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: howelllaboratoriesinc
+  open_roles: 2
+- name: Hubbell
+  website: https://www.hubbell.com/aclara/en
+  hq: St. Louis, MO
+  sources:
+  - advancect
+  registry_id: aclara
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: HyAxiom
+  website: https://www.hyaxiom.com/
+  hq: South Windsor, CT
+  sources:
+  - ct-h2hub-release
+  - advancect
+  registry_id: hyaxiom
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Hydroid (Kongsberg)
+  website: null
+  hq: Pocasset, MA
+  sources:
+  - capecodlife-2017
+  registry_id: null
+  decision: acquired
+  reason: Acquired by HII from Kongsberg (2020); now HII's unmanned systems unit.
+  ats: null
+  open_roles: null
+- name: HydroPhos Solutions
+  website: https://www.hydrophossolutions.com/
+  hq: Portland, ME
+  sources:
+  - roux-climatetech
+  registry_id: hydrophos-solutions
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Hygrade Precision Technologies
+  website: https://www.hygrade.com
+  hq: Plainville, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract grinding, lapping and machining. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Hypertherm Associates
+  website: https://www.hypertherm.com/
+  hq: Hanover, NH
+  sources:
+  - nhta-poy
+  registry_id: hypertherm-associates
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: workday
+    token: hypertherm.wd5.myworkdayjobs.com/hypertherm-careers
+  open_roles: null
+- name: Incom, Inc.
+  website: https://www.incomusa.com/
+  hq: Charlton, MA
+  sources:
+  - masstech-mmap
+  registry_id: incom-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Infinity Fuel Cell and Hydrogen
+  website: https://www.infinityfuel.com/
+  hq: Windsor, CT
+  sources:
+  - ct-h2-leads
+  - advancect
+  registry_id: infinity-fuel-cell-and-hydrogen
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Innofiber
+  website: https://innofiber.com
+  hq: Sterling, MA
+  sources:
+  - masstech-mmap
+  registry_id: innofiber
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Interstate Manufacturing Co. Inc.
+  website: https://www.interstatecorps.com
+  hq: Agawam, MA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and tooling. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Iradion Laser
+  website: https://www.iradion.com/
+  hq: Uxbridge, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: acquired
+  reason: Absorbed into Luxinar; its own domain redirects there ('One brand').
+  ats: null
+  open_roles: null
+- name: ITT Inc.
+  website: https://www.itt.com/
+  hq: Stamford, CT
+  sources:
+  - advancect
+  registry_id: itt-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: icims
+    token: careerhub-itt-inc
+  open_roles: null
+- name: Jackson Bond Enterprises
+  website: null
+  hq: Dover, NH
+  sources:
+  - industrytoday-nh-space
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. One search found only a naicslist.com directory entry (blocked
+    site, not used) listing Jackson Bond Enterprises LLC in Dover, NH as management consulting. No own website or
+    permitted page found.
+  ats: null
+  open_roles: null
+- name: JAIA Robotics
+  website: https://www.jaia.tech/
+  hq: Bristol, RI
+  sources:
+  - ocean-tech-hub
+  registry_id: jaia-robotics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Jarvis Airfoil Inc.
+  website: https://www.jarvisairfoil.com
+  hq: Portland, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print airfoil machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Joining Technologies
+  website: https://www.joiningtech.com
+  hq: East Granby, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract welding and joining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Jonal Laboratories Inc.
+  website: https://www.jonal.com
+  hq: Meriden, CT
+  sources:
+  - acm-members
+  registry_id: jonal-laboratories-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Joseph Freedman Co., Inc.
+  website: https://www.jfrecycle.com/
+  hq: Springfield, MA
+  sources:
+  - acm-members
+  registry_id: joseph-freedman-co-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: JT Automation
+  website: https://jtautomation.com/
+  hq: Windsor, CT
+  sources:
+  - acm-members
+  registry_id: jt-automation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Juice Robotics
+  website: https://www.juicerobotics.com/
+  hq: Narragansett, RI
+  sources:
+  - commerceri-vouchers
+  - ocean-tech-hub
+  registry_id: juice-robotics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: JV Precision Machine Co.
+  website: https://www.jvprecision.net/
+  hq: Seymour, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Kaman (incl. Kamatics)
+  website: https://www.kaman.com/
+  hq: Bloomfield, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: kaman-incl-kamatics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 6362b6c7-9592-452e-9fa3-97848679358e
+  open_roles: null
+- name: Kenway Composites (Creative Composites Group)
+  website: https://www.creativecompositesgroup.com/
+  hq: Augusta, ME
+  sources:
+  - mca-members
+  registry_id: kenway-composites-creative-composites-group
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: jazzhr
+    token: compositeadvantage
+  open_roles: null
+- name: Kinefac Corporation
+  website: https://www.kinefac.com/
+  hq: Worcester, MA
+  sources:
+  - masstech-mmap
+  registry_id: kinefac-corporation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Kinetic Engine Systems
+  website: https://kineticenginesystems.com
+  hq: Not stated on its site. Sites in Massachusetts, Connecticut, Arizona and Sonora
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Makes engine parts to customers'' designs (B&E Tool, Southwick and Westfield, MA); no product line of
+    its own. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Klein Marine Systems
+  website: https://klein.com/
+  hq: Newburyport, MA
+  sources:
+  - unh-companies
+  registry_id: klein-marine-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Land Maverick
+  website: https://land-maverick.com/
+  hq: New Haven, CT
+  sources:
+  - uconn-ehub
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. land-maverick.com failed with a TLS certificate mismatch (cert
+    for *.j.aivencloud.com); not retried under any other form. No other page found.
+  ats: null
+  open_roles: null
+- name: LASE-X
+  website: https://www.lase-x.com/
+  hq: New Hampshire
+  sources:
+  - nhta-poy
+  registry_id: lase-x
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Latis Materials
+  website: https://latismaterials.com/
+  hq: Portland, ME
+  sources:
+  - roux-climatetech
+  registry_id: latis-materials
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Leggett & Platt Aerospace Middletown (Pegasus Manufacturing)
+  website: https://aeroflowtechnologies.com/pegasus/
+  hq: Middletown, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: acquired
+  reason: Sold with Leggett & Platt's aerospace group to Tinicum (2025); now AeroFlow Technologies, and the Middletown
+    site is not shown.
+  ats:
+    type: adp
+    token: a84f7373-2a50-4fee-885e-c1573501e3d9
+  open_roles: null
+- name: Lenco Armored Vehicles
+  website: https://www.lencoarmor.com/
+  hq: Pittsfield, MA
+  sources:
+  - bic-members
+  - masstech-mmap
+  registry_id: lenco-armored-vehicles
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Liquid Measurement Systems
+  website: null
+  hq: Georgia, VT
+  sources:
+  - vtpublic-aerospace
+  registry_id: liquid-measurement-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Low Light Innovations
+  website: https://lowlightinnovations.com
+  hq: East Greenwich, RI
+  sources:
+  - commerceri-vouchers
+  registry_id: low-light-innovations
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Lynn Welding Co. Inc.
+  website: https://www.aerospacewelding.com/
+  hq: Newington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract welding, machining and fabrication. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: MADCO3D
+  website: https://www.madco3d.com/
+  hq: Rochester, NH
+  sources:
+  - unh-companies
+  registry_id: null
+  decision: not-in-scope
+  reason: '3D-printed construction services, not a machine seller. Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Maine Energy Systems
+  website: https://www.maineenergysystems.com/
+  hq: Bethel, ME
+  sources:
+  - e2tech-members
+  registry_id: maine-energy-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Manufacturing Solutions Inc
+  website: https://msivt.com
+  hq: Morrisville, VT
+  sources:
+  - vtpublic-aerospace
+  - sevendays-vt-batteries
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Marc-Antoni Racing
+  website: https://marc-antoni.io
+  hq: CT
+  sources:
+  - uconn-tip
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. marc-antoni.io returned a page with only the title 'Marc-Antoni'
+    and no other text; not readable, not retried.
+  ats: null
+  open_roles: null
+- name: Marine Solar Technologies
+  website: null
+  hq: Biddeford, ME
+  sources:
+  - e2tech-members
+  registry_id: marine-solar-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Marmon Utility
+  website: https://www.marmonutility.com/
+  hq: Milford, NH
+  sources:
+  - advancect
+  registry_id: marmon-utility
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats:
+    type: workday
+    token: marmon.wd501.myworkdayjobs.com/Marmon_Careers
+  open_roles: null
+- name: Massive Dimension
+  website: https://www.massivedimension.com/
+  hq: Barre, VT
+  sources:
+  - freshtracks-portfolio
+  registry_id: massive-dimension
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: McLane Research Laboratories
+  website: https://mclanelabs.com/
+  hq: East Falmouth, MA
+  sources:
+  - search-lead
+  registry_id: mclane-research-laboratories
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: MembraneX
+  website: https://membranex.net
+  hq: Storrs, CT
+  sources:
+  - uconn-tip
+  - climatehaven
+  registry_id: membranex
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: MicroStrain (HBK)
+  website: null
+  hq: Williston, VT
+  sources:
+  - sevendays-vt-tech
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. microstrain.com answered HTTP 522 (Retry-After 120) to https://microstrain.com/parameters/orientation;
+    not retried. hbkworld.com is on the blocked list. Search results show datasheets and manuals nam
+  ats: null
+  open_roles: null
+- name: Mikros Technologies
+  website: https://www.mikrostechnologies.com/
+  hq: Claremont, NH
+  sources:
+  - search-lead
+  registry_id: null
+  decision: acquired
+  reason: Acquired by Jabil (news item on its own site, 2024-10-03).
+  ats: null
+  open_roles: null
+- name: Mobile Virtual Player
+  website: https://mvprobotics.com
+  hq: Bradford, VT
+  sources:
+  - sevendays-vt-tech
+  registry_id: mobile-virtual-player
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Modelcraft Company Inc.
+  website: https://www.modelcraft.net/
+  hq: Plymouth, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Montalvo Corporation
+  website: https://www.montalvo.com/
+  hq: Gorham, ME
+  sources:
+  - mti-spotlight
+  - mitc-composites
+  - mca-members
+  registry_id: montalvo-corporation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mott Corporation
+  website: https://www.mottcorp.com/
+  hq: Farmington, CT
+  sources:
+  - ccat-partners
+  registry_id: mott-corporation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Multiscale Systems
+  website: https://multiscalesystems.com/
+  hq: Worcester, MA
+  sources:
+  - masstech-m2i2
+  - masstech-mmap
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site renders without readable text to WebFetch; Worcester location
+    and M2I2 grant not confirmed. No search spent on it.
+  ats: null
+  open_roles: null
+- name: Myrias Optics
+  website: https://www.myriasoptics.com/
+  hq: Amherst, MA
+  sources:
+  - umass-portfolio
+  - massventures-start
+  - westernmassedc-2026-09
+  registry_id: myrias-optics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nanoionix
+  website: https://www.nanoionix.com/
+  hq: Farmington, CT
+  sources:
+  - ci-portfolio
+  - uconn-tip
+  registry_id: nanoionix
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NE-XT Technologies
+  website: https://ne-xtusa.com
+  hq: Windsor, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and assembly. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Nel Hydrogen
+  website: https://nelhydrogen.com
+  hq: Wallingford, CT
+  sources:
+  - ct-h2-leads
+  - advancect
+  registry_id: nel-hydrogen-us
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Nereus Systems
+  website: https://www.nereus.systems/
+  hq: Providence, RI
+  sources:
+  - brown-showcase-2026
+  registry_id: nereus-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: New England Airfoil Products
+  website: https://www.newenglandairfoilproductsinc.com
+  hq: Farmington, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: new-england-airfoil-products
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Nichols Portland, Inc.
+  website: https://nicholsportlandinc.com/
+  hq: St. Marys, PA
+  sources:
+  - mti-awards
+  registry_id: nichols-portland-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nimbus Power Systems
+  website: https://nimbuspowersystems.com
+  hq: Groton, CT
+  sources:
+  - ci-portfolio
+  registry_id: nimbus-power-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Noble Carbon
+  website: https://noblecarbon.io/
+  hq: Pittsfield, MA
+  sources:
+  - bic-members
+  registry_id: noble-carbon
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: NOMAD Power
+  website: https://nomadpower.com/
+  hq: Waterbury, VT
+  sources:
+  - vcet-portfolio
+  - sevendays-vt-batteries
+  registry_id: nomad-power
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Noteworthy AI
+  website: https://www.noteworthy.ai/
+  hq: New Haven, CT
+  sources:
+  - ci-portfolio
+  - uconn-tip-grads
+  registry_id: noteworthy-ai
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: rippling
+    token: noteworthy-ai-inc
+  open_roles: 1
+- name: Novel Aerospace Inc.
+  website: https://www.novelaero.com/
+  hq: Wallingford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print gaskets and seals. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Nyle Systems
+  website: https://nyle.com/
+  hq: Brewer, ME
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - innovate-for-maine
+  registry_id: nyle-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Ocean State Sensing
+  website: https://www.oceanstatesensing.com/
+  hq: null
+  sources:
+  - commerceri-vouchers
+  - ocean-tech-hub
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Site has no readable text for WebFetch; product and location
+    not confirmed.
+  ats: null
+  open_roles: null
+- name: Optical Solutions Inc
+  website: null
+  hq: Charlestown, NH
+  sources:
+  - industrytoday-nh-space
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. A search pointed only to a GlobalSpec directory listing (26 Bull
+    Run, Charlestown, NH 03603); globalspec.com answered HTTP 403, so it was not read and the address is unconfirmed.
+    No company website f
+  ats: null
+  open_roles: null
+- name: Optical Waters
+  website: https://www.opticalwaters.com/
+  hq: Amherst, MA
+  sources:
+  - umass-portfolio
+  - massventures-start
+  registry_id: optical-waters
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ORPC
+  website: https://orpc.co
+  hq: Portland, ME
+  sources:
+  - e2tech-members
+  - mca-members
+  registry_id: ocean-renewable-power-company-orpc
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Oxley, Inc.
+  website: https://www.oxleygroup.com
+  hq: Ulverston, Cumbria, UK
+  sources:
+  - acm-members
+  registry_id: oxley-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Oxylus Energy
+  website: https://oxylusenergy.com
+  hq: New Haven, CT
+  sources:
+  - ci-portfolio
+  - climatehaven
+  registry_id: oxylus-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: P2 Science
+  website: https://www.p2science.com/
+  hq: Woodbridge, CT
+  sources:
+  - ci-portfolio
+  registry_id: p2-science
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Paramount Machine Co.
+  website: https://paramountmachineco.com/
+  hq: Manchester, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Paramount Planet Product (3rd Planet Innovation)
+  website: https://paramountplanetproduct.com/
+  hq: Orono, ME
+  sources:
+  - mti-awards
+  - roux-climatetech
+  registry_id: paramount-planet-product-3rd-planet-innovation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Patriot Armored Systems
+  website: https://pasarmor.com
+  hq: Lee, MA
+  sources:
+  - bic-members
+  - masstech-mmap
+  registry_id: patriot-armored-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Peening Technologies of Connecticut
+  website: https://www.peentech.com
+  hq: East Hartford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Peening, NDT and MRO services. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Peerless Tool & Machine Co. Inc.
+  website: https://www.peerlesstool.com
+  hq: Enfield, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Custom tooling and contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Peregrine Turbine Technologies
+  website: https://www.peregrineturbine.com/
+  hq: Wiscasset, ME
+  sources:
+  - mti-spotlight
+  registry_id: peregrine-turbine-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Perry Technology Corp.
+  website: https://www.perrygear.com
+  hq: New Hartford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract gear cutting. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Phoenix Manufacturing Inc.
+  website: https://www.phoenix-mfg-inc.com
+  hq: Enfield, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats:
+    type: paylocity
+    token: 4afcc5f0-5bf1-491d-9600-7fab92987270
+  open_roles: null
+- name: Phoenix Tailings
+  website: https://phoenixtailings.com
+  hq: Woburn, MA (per Built In; job board lists Burlington, MA)
+  sources:
+  - nhta-poy
+  registry_id: phoenix-tailings
+  decision: registry
+  reason: null
+  ats:
+    type: lever
+    token: PhoenixTailings
+  open_roles: null
+- name: Polamer Precision, Inc.
+  website: https://www.polamer.us
+  hq: New Britain, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print machining for engine makers. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Polar Corporation
+  website: https://www.polarcorporation.com
+  hq: Farmington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Precision CNC machining, EDM and grinding of customer components for aerospace,
+    military and industrial sectors.'
+  ats: null
+  open_roles: null
+- name: Powders On Demand
+  website: https://www.powdersondemand.com/
+  hq: Leominster, MA
+  sources:
+  - masstech-mmap
+  registry_id: powders-on-demand
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pratt & Whitney
+  website: null
+  hq: East Hartford, CT
+  sources:
+  - ccat-partners
+  - advancect
+  - arpae-fy2022
+  registry_id: pratt-and-whitney
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Precision Combustion, Inc. (PCI)
+  website: https://pci.energy/
+  hq: North Haven, CT
+  sources:
+  - ct-h2-leads
+  - advancect
+  - arpae-fy2022
+  registry_id: precision-combustion-inc-pci
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Threaded Products, Inc.
+  website: https://www.ptp-inc.com
+  hq: Bristol, CT
+  sources:
+  - acm-members
+  registry_id: precision-threaded-products-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Tsugami
+  website: null
+  hq: Windsor, CT
+  sources:
+  - advancect
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Sales and service arm of a Japanese machine-tool maker. Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Projects Inc.
+  website: https://www.projectsinc.com
+  hq: Glastonbury, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract manufacturing and MRO. Out of scope: the board lists companies that build their own products.'
+  ats:
+    type: paylocity
+    token: 1b7624a0-dcdb-4ddb-a221-fc04aba56a34
+  open_roles: null
+- name: PTA Plastics
+  website: https://www.ptaplastics.com/
+  hq: Oxford, CT
+  sources:
+  - ccat-partners
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract injection molding. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Pursuit Aerospace
+  website: https://pursuitaero.com/
+  hq: Manchester, CT
+  sources:
+  - acm-members
+  registry_id: pursuit-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 3f003dc7-1976-44db-b5e0-0c1851def895
+  open_roles: null
+- name: Quality Engineering Services, Inc.
+  website: https://qes1.com/
+  hq: Wallingford, CT
+  sources:
+  - acm-members
+  registry_id: quality-engineering-services-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Quantum Circuits
+  website: https://quantumcircuits.com/
+  hq: null
+  sources:
+  - yale-spinouts
+  registry_id: null
+  decision: acquired
+  reason: Acquired by D-Wave Quantum (completed 2026-01-20, per D-Wave's release).
+  ats: null
+  open_roles: null
+- name: Radial Bearing
+  website: https://radialbearing.com/
+  hq: Bethel, CT
+  sources:
+  - acm-members
+  registry_id: radial-bearing
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Radial Dynamics
+  website: https://radial-dynamics.com
+  hq: Greenfield, MA
+  sources:
+  - masstech-mmap
+  registry_id: radial-dynamics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ramar-Hall, Inc.
+  website: https://ramarhall.com/
+  hq: Middlefield, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and assembly. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: RdF Corporation
+  website: https://www.rdfcorp.com/
+  hq: Hudson, NH
+  sources:
+  - industrytoday-nh-space
+  registry_id: rdf-corporation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ReForm Composites
+  website: https://reformcomposites.com/
+  hq: Maine
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - innovate-for-maine
+  - mitc-composites
+  registry_id: reform-composites
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: REGENT Craft
+  website: https://regentcraft.com
+  hq: North Kingstown, RI
+  sources:
+  - ocean-tech-hub
+  registry_id: regent
+  decision: registry
+  reason: null
+  ats:
+    type: ashby
+    token: REGENT
+  open_roles: null
+- name: Reno Machine Company, Inc.
+  website: https://reno-machine.com/
+  hq: Newington, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and engineering services. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Revert Technologies
+  website: https://revert-tech.com
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Software built on IoT adapters, not hardware of its own. Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Revision Military
+  website: https://www.revisionmilitary.com/
+  hq: Essex Junction, VT
+  sources:
+  - sevendays-vt-tech
+  - vt-chamber-mfg-council
+  registry_id: revision-military
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Revvit, Inc.
+  website: https://www.revvit.net/
+  hq: Somerville, MA
+  sources:
+  - bic-members
+  registry_id: revvit-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Rigorous Technology
+  website: https://www.rigorous.co/
+  hq: Williston, VT
+  sources:
+  - vcet-portfolio
+  registry_id: rigorous-technology
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Rocheleau Tool & Die
+  website: null
+  hq: Fitchburg, MA
+  sources:
+  - masstech-mmap
+  registry_id: rocheleau-tool-and-die
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Rotor Technologies
+  website: https://www.rotor.ai/
+  hq: Nashua, NH
+  sources:
+  - search-lead
+  registry_id: rotor-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: RTX Technology Research Center
+  website: https://www.rtx.com
+  hq: Arlington, VA
+  sources:
+  - arpae-fy2023
+  registry_id: raytheon-rtx
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Savant Systems
+  website: https://www.savant.com/
+  hq: Hyannis, MA
+  sources:
+  - ci-portfolio
+  registry_id: savant-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Scalable Robotics
+  website: https://scalablerobotics.ai/
+  hq: Boston, MA
+  sources:
+  - ci-portfolio
+  - ccat-partners
+  registry_id: scalable-robotics
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Scaled Carbon, PBC
+  website: https://scaledcarbon.com/
+  hq: unknown, ME
+  sources:
+  - mti-awards
+  - roux-climatetech
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed from its own site, but no page read gives
+    a location (scaledcarbon.com/contact returned 404; one search found nothing). Maine not confirmed. Physical
+    in the sense of deploying grou
+  ats: null
+  open_roles: null
+- name: SemiProbe
+  website: https://semiprobe.com/
+  hq: Winooski, VT
+  sources:
+  - vcet-portfolio
+  registry_id: semiprobe
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sensing Systems Corp.
+  website: null
+  hq: Dartmouth, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: null
+  reason: Identified only from a supplier directory; no own site found.
+  ats: null
+  open_roles: null
+- name: Serec Corporation
+  website: null
+  hq: North Kingstown, RI
+  sources:
+  - quonset-tenants-2021
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The redirect suggests the Serec product line now sits with Baron
+    Blakeslee, but nothing read confirms an acquisition, rename or closure. North Kingstown, RI address (342 Compass
+    Circle) appeared only
+  ats: null
+  open_roles: null
+- name: Shred Electric
+  website: https://www.shredelectric.com/
+  hq: New Gloucester, ME
+  sources:
+  - roux-climatetech
+  registry_id: shred-electric
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Sikorsky
+  website: null
+  hq: Stratford, CT
+  sources:
+  - ccat-partners
+  - advancect
+  registry_id: sikorsky
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Skillcraft Machine Tool Company
+  website: https://skillcraftmachine.com/
+  hq: South Windsor, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Skyre
+  website: https://skyre-inc.com
+  hq: East Hartford, CT
+  sources:
+  - advancect
+  registry_id: skyre
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: SolaBlock
+  website: https://www.solablock.com/
+  hq: Pittsfield, MA
+  sources:
+  - bic-members
+  registry_id: solablock
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Solaflect Energy
+  website: https://www.solaflect.com/
+  hq: Norwich, VT
+  sources:
+  - rev-members
+  registry_id: solaflect-energy
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: SPEE3D
+  website: https://www.spee3d.com/
+  hq: Melbourne, Australia
+  sources:
+  - unh-companies
+  registry_id: spee3d
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Standard Biocarbon Corporation
+  website: https://www.standardbiocarbon.com/
+  hq: Enfield, ME
+  sources:
+  - mti-awards
+  - mti-spotlight
+  registry_id: standard-biocarbon-corporation
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Stanley Black & Decker
+  website: https://stanleyblackanddecker.com
+  hq: New Britain, CT
+  sources:
+  - advancect
+  registry_id: stanley-black-and-decker
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Step Function
+  website: https://www.step-function.com/
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed from its own site, but no page read gives
+    a location. Search results pointed to a Breakthrough Energy fellow profile listing Fairfield, CT, but www.breakthroughenergy.org
+    served it
+  ats: null
+  open_roles: null
+- name: Stephens Precision
+  website: https://www.stephensprecision.com/
+  hq: Bradford, VT
+  sources:
+  - vtpublic-aerospace
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Sterling Engineering Corporation
+  website: https://www.airindustriesgroup.com
+  hq: Bay Shore, NY
+  sources:
+  - acm-members
+  registry_id: air-industries-group
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Straton Industries
+  website: https://www.straton.com
+  hq: Stratford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and MRO. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Supfina Machine Company
+  website: https://www.supfina.com/
+  hq: Wolfach, Germany
+  sources:
+  - quonset-tenants-2021
+  registry_id: supfina-machine-company
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tanbark Molded Fiber Products, Inc.
+  website: https://tanbarkmfp.com/
+  hq: Portland, ME
+  sources:
+  - mti-awards
+  - mti-spotlight
+  - e2tech-members
+  - innovate-for-maine
+  registry_id: tanbark-molded-fiber-products-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Teledyne Benthos
+  website: https://www.teledynemarine.com/brands/benthos
+  hq: North Falmouth, MA
+  sources:
+  - capecodlife-2017
+  registry_id: teledyne-benthos
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Terex
+  website: https://www.terex.com/
+  hq: Norwalk, CT
+  sources:
+  - advancect
+  registry_id: terex
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: workday
+    token: terex.wd1.myworkdayjobs.com/terexcareers
+  open_roles: null
+- name: Terragia Biofuel
+  website: https://terragiabiofuel.com
+  hq: Lebanon, NH
+  sources:
+  - dartmouth-eng-startups
+  registry_id: terragia-biofuel
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Tex Tech Industries
+  website: https://textechindustries.com/
+  hq: Kernersville, NC
+  sources:
+  - mitc-composites
+  - mca-members
+  registry_id: tex-tech-industries
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 0a93f7a0-706c-425d-9e61-9d29a5d212ef
+  open_roles: null
+- name: Texas Instruments (MFAB)
+  website: https://www.ti.com
+  hq: Dallas, TX
+  sources:
+  - e2tech-members
+  registry_id: texas-instruments
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ThayerMahan
+  website: https://www.thayermahan.com/
+  hq: Groton, CT
+  sources:
+  - ci-portfolio
+  - advancect
+  registry_id: thayermahan
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: thayermahan
+  open_roles: 5
+- name: The Croft Group, Inc.
+  website: null
+  hq: Midcoast Maine
+  sources:
+  - mti-awards
+  - mti-spotlight
+  registry_id: null
+  decision: null
+  reason: Identified, but its city is not confirmed ('Midcoast Maine').
+  ats: null
+  open_roles: null
+- name: The DeepCwind Company
+  website: https://deepcwindco.com/
+  hq: Orono, ME
+  sources:
+  - mti-awards
+  - umaine-ascc
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Floating offshore wind design and licensing services. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: The Lee Company
+  website: https://www.theLEEco.com
+  hq: Westbrook, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: the-lee-company
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TIGHITCO Aerostructures Division
+  website: https://tighitco.com
+  hq: Berlin, CT
+  sources:
+  - acm-members
+  registry_id: tighitco-aerostructures-division
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TimberHP
+  website: https://www.timberhp.com/
+  hq: Madison, ME
+  sources:
+  - innovate-for-maine
+  registry_id: timberhp
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats:
+    type: paylocity
+    token: 1c860a33-9e0a-4d54-986a-15c52bb2bc17
+  open_roles: null
+- name: TM Industries
+  website: https://reno-tm.com
+  hq: East Berlin, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Triumph (Systems, Electronics & Controls)
+  website: https://www.triumphgroup.com
+  hq: Radnor, PA
+  sources:
+  - acm-members
+  registry_id: triumph-systems-electronics-and-controls
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TRUMPF Inc.
+  website: https://www.trumpf.com
+  hq: Farmington, CT
+  sources:
+  - acm-members
+  - advancect
+  registry_id: trumpf-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Turbine Kinetics, Inc. (HEICO)
+  website: https://www.heico.com/
+  hq: Glastonbury, CT
+  sources:
+  - acm-members
+  registry_id: turbine-kinetics-inc-heico
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TURBOCAM
+  website: https://www.turbocam.com/
+  hq: Barrington, NH
+  sources:
+  - search-lead
+  registry_id: turbocam
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ulbrich Stainless Steels & Special Metals
+  website: https://www.ulbrich.com
+  hq: North Haven, CT
+  sources:
+  - acm-members
+  registry_id: ulbrich-stainless-steels-and-special-metals
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: United Gear & Machine Company, Inc.
+  website: https://www.unitedgearct.com/
+  hq: Suffield, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract gear and spline manufacturing. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: US Extruders, Inc.
+  website: https://us-extruders.com
+  hq: Westerly, RI
+  sources:
+  - commerceri-vouchers
+  registry_id: us-extruders-inc
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: UTD Precision Manufacturing (United Tool & Die)
+  website: https://www.utdco.com
+  hq: West Hartford, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract fabrication and machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Valpaks Engineering
+  website: https://www.valpaks.com/
+  hq: Cheshire, CT
+  sources:
+  - acm-members
+  registry_id: valpaks-engineering
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Vatn Systems
+  website: https://www.vatnsystems.com/
+  hq: Bristol, RI
+  sources:
+  - ocean-tech-hub
+  registry_id: vatn-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: vatnsystems
+  open_roles: 16
+- name: Vault Kinetics
+  website: https://www.vaultkinetics.com/
+  hq: New Haven, CT
+  sources:
+  - yale-spinouts
+  registry_id: vault-kinetics
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Verde Technologies
+  website: https://verdetechnologies.com
+  hq: Vermont
+  sources:
+  - vcet-portfolio
+  - uvm-startups
+  - freshtracks-portfolio
+  registry_id: verde-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Vermont Composites
+  website: https://www.vermontcomposites.com/
+  hq: Bennington, VT
+  sources:
+  - vtpublic-aerospace
+  registry_id: vermont-composites
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Vermont Natural Coatings
+  website: https://vermontnaturalcoatings.com
+  hq: Hardwick, VT
+  sources:
+  - uvm-startups
+  registry_id: vermont-natural-coatings
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: VESMA Electric
+  website: https://www.vesmaelectric.com
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site not readable; product and location unconfirmed from
+    a page read. Search snippets of its Squarespace site mention VALENCE light-EV platform and California markets,
+    not recorded as fact.
+  ats: null
+  open_roles: null
+- name: Vibrant Building Technologies
+  website: https://vibrantbt.com
+  hq: New Haven, CT
+  sources:
+  - climatehaven
+  registry_id: vibrant-building-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: VIRV
+  website: https://virv.io
+  hq: null
+  sources:
+  - climatehaven
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No page read confirms the company, its product or location.
+  ats: null
+  open_roles: null
+- name: Vitae Industries
+  website: https://www.vitaeindustries.com/
+  hq: null
+  sources:
+  - slater-portfolio
+  registry_id: null
+  decision: acquired
+  reason: Its technology was acquired by BetteRx, whose site says 'formerly Vitae Industries'.
+  ats: null
+  open_roles: null
+- name: VoltServer
+  website: https://voltserver.com
+  hq: Warwick, RI
+  sources:
+  - slater-portfolio
+  registry_id: voltserver
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: VoltXon
+  website: https://voltxon.com/
+  hq: Storrs Mansfield, CT
+  sources:
+  - uconn-ehub
+  - uconn-tip-grads
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-05); its location is unresolved
+    and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: Vortex Systems
+  website: https://www.vortexsystemsct.com/
+  hq: Enfield, CT
+  sources:
+  - acm-members
+  registry_id: vortex-systems
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: WEG Electric (Barre site)
+  website: null
+  hq: Brazil
+  sources:
+  - sevendays-vt-batteries
+  registry_id: weg-electric-barre-site
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: WGI, Inc.
+  website: https://www.wgi.us
+  hq: Southwick, MA
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and engine component MRO. Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Wilcox Industries
+  website: https://www.wilcoxind.com/
+  hq: Newington, NH
+  sources:
+  - nhta-poy
+  registry_id: wilcox-industries
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Winslow Automatics Inc.
+  website: https://www.winslowautomatics.com
+  hq: New Britain, CT
+  sources:
+  - acm-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining (a job shop, in its own words). Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Worthington Assembly
+  website: https://www.worthingtonassembly.com/
+  hq: South Deerfield, MA
+  sources:
+  - masstech-mmap
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics assembly. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: XFlow Energy
+  website: https://xflowenergy.com
+  hq: Colorado
+  sources:
+  - recorder-2026-09
+  - westernmassedc-2026-09
+  registry_id: xflow-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Yale Cordage
+  website: https://www.yalecordage.com/
+  hq: Saco, ME
+  sources:
+  - mitc-osw
+  - mitc-composites
+  registry_id: yale-cordage
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ZoneFlow Reactor Technologies
+  website: https://zoneflowtech.com/
+  hq: Windsor, CT
+  sources:
+  - ci-portfolio
+  registry_id: zoneflow-reactor-technologies
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Zulu Pods
+  website: https://www.zulupods.com/
+  hq: Coral Springs, FL
+  sources:
+  - bic-members
+  - masstech-mmap
+  registry_id: zulu-pods
+  decision: registry
+  reason: 'Proposed in proposals-12-new-england.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ZymoChem
+  website: https://zymochem.com
+  hq: San Leandro, CA
+  sources:
+  - vcet-portfolio
+  - freshtracks-portfolio
+  registry_id: zymochem
+  decision: registry
+  reason: null
+  ats:
+    type: jazzhr
+    token: zymochem
+  open_roles: null
+excluded:
+- name: Elgiloy Specialty Metals
+  sources:
+  - acm-members
+  reason: Its own location pages list only Illinois plants; no Connecticut site is shown.
+- name: Enzymatic
+  sources:
+  - wpi-startups
+  reason: Headquartered in Las Vegas, NV; its only tie to the region is a WPI spinout listing.
+- name: GKN Aerospace (Newington and Cromwell)
+  sources:
+  - acm-members
+  - advancect
+  reason: Headquartered in Parent GKN Aerospace is headquartered outside the region; no sourced, operating site
+    in New England beyond Boston.
+- name: Hexagon Metrology (Hexagon Manufacturing Intelligence)
+  sources:
+  - quonset-tenants-2021
+  reason: Headquartered in Parent Hexagon is headquartered outside the region; no sourced, operating site in New
+    England beyond Boston.
+- name: Nexus Dynamix
+  sources:
+  - uconn-tip
+  reason: Its own site names only Vilnius and Toronto; no US site.
+- name: RainWise Inc.
+  sources:
+  - innovate-for-maine
+  reason: Now in Boothwyn, PA; no Maine site found.
+- name: Rousselet Robatel
+  sources:
+  - bic-members
+  reason: Headquartered in Annonay, France; its Pittsfield, MA page gives only sales contacts.
+- name: Verustruct
+  sources:
+  - climatehaven
+  reason: Its own site points to New Jersey and a planned Southern California HQ; no site in the region.
