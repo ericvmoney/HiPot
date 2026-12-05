@@ -241,3 +241,45 @@ def test_website_fix_sets_the_current_site_or_notes_its_absence():
     gone = {"website": "https://old.example", "notes": None}
     new_website(gone, {"kind": "website", "website": {"was": "https://old.example", "now": None}})
     assert gone["website"] == "https://old.example" and "No current website" in gone["notes"]
+
+
+from tools.apply_screening import clear_facts  # noqa: E402
+
+COPIED = {"value": 10, "as_of": "2026-01-01", "source": "MSHA via a third-party copy"}
+
+
+def clearing(**extra):
+    fix = {"id": "x", "kind": "clear-facts", "ruling": "decision 29", "reason": "Read only from a copy.",
+           "clear": ["headcount"], "was": {"headcount": dict(COPIED)},
+           "notes_remove": ["MSHA lists 10 employees.", "runs a pit (MSHA 123);"]}
+    fix.update(extra)
+    return fix
+
+
+def test_clear_facts_empties_the_field_and_removes_the_sentences_once():
+    company = {"id": "x", "headcount": dict(COPIED), "founded": 1990, "stage": None,
+               "notes": "Gravel supplier. MSHA lists 10 employees. Flags: runs a pit (MSHA 123); sells sand."}
+    assert clear_facts(company, clearing()) == []
+    assert company["headcount"] is None
+    assert company["notes"].startswith("Gravel supplier. Flags: sells sand. Facts taken out under owner decision 29 (")
+    again = copy.deepcopy(company)
+    assert clear_facts(again, clearing()) == [] and again == company      # repeatable, and silent the second time
+
+
+def test_clear_facts_keeps_a_fact_found_later_and_needs_a_ruling_and_the_old_value():
+    better = {"value": 12, "as_of": "2026-06-01", "source": "Company site"}
+    company = {"id": "x", "headcount": dict(better), "notes": "MSHA lists 10 employees."}
+    clear_facts(company, clearing(notes_remove=[]))
+    assert company["headcount"] == better                                 # no longer the copied value: kept
+    untouched = {"id": "x", "headcount": dict(COPIED), "notes": None}
+    clear_facts(untouched, clearing(ruling=None))
+    assert untouched["headcount"] == COPIED                               # no ruling: nothing happens
+    problems = clear_facts(untouched, clearing(was={}, notes_remove=["Not in the notes."]))
+    assert untouched["headcount"] == COPIED and len(problems) == 2
+
+
+def test_clear_facts_runs_after_a_fix_that_would_fill_the_field_again():
+    import inspect
+    from tools import apply_screening
+    source = inspect.getsource(apply_screening.main)
+    assert source.index("fill_missing(") < source.index("clear_facts(") < source.index("startup_test(company)")

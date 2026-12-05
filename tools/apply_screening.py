@@ -4,7 +4,9 @@ Inputs
   companies.yml                          the registry as it stands
   data/screening/seed-review.yml         the scout's checks of the seed companies
   data/screening/proposals-*.yml         the scout's new companies, every file
-  data/screening/registry-fixes-*.yml    facts the registry lacks (filled, never overwritten)
+  data/screening/registry-fixes-*.yml    facts the registry lacks (filled, never overwritten), and
+                                         `kind: clear-facts` fixes that take out facts an owner decision
+                                         rules out (applied after every other fix; see clear_facts)
   data/screening/careers-probe-*.yml     careers addresses and job boards found by the collector
   OWNER_RULINGS below                    the owner's answers to decisions-needed.md
 
@@ -360,6 +362,46 @@ def board_fixed(fixes: list[dict]) -> set[str]:
     return {f["id"] for f in fixes if isinstance(f.get("ats"), dict) and f["ats"].get("type") and f.get("source")}
 
 
+CLEARABLE_NULL = ("hq", "founded", "stage", "headcount")   # kept in the registry as null
+CLEARABLE_GONE = ("last_raise", "ipo_year", "parent")      # left out of the registry when unknown
+
+
+def clear_facts(company: dict, fix: dict) -> list[str]:
+    """Take out facts an owner decision rules out (`kind: clear-facts`, first used for decision 29 in
+    registry-fixes-39). It needs a `ruling` and a `reason`, and holds:
+      - `clear`: fields to empty. `was` must give each one's current value: a field is cleared only
+        while it still holds that value, so a fact found later from a good source stays;
+      - `notes_remove`: sentences or parts of the notes, given verbatim, to delete.
+    Fixes are applied again on every run, and an earlier fix or the seed review can fill a cleared
+    field again, so main() runs this after every other fix; the startup reason is then recomputed.
+    Returns what it could not do (a field without its `was`, a sentence not found), for the log."""
+    if fix.get("kind") != "clear-facts" or not fix.get("ruling") or not fix.get("reason"):
+        return []
+    problems: list[str] = []
+    was = fix.get("was") or {}
+    for field in fix.get("clear") or []:
+        if field not in CLEARABLE_NULL + CLEARABLE_GONE:
+            problems.append(f"{company['id']}: {field} is not a field clear-facts empties")
+        elif field not in was:
+            problems.append(f"{company['id']}: clear {field} needs its value under `was`")
+        elif company.get(field) == was[field]:
+            if field in CLEARABLE_NULL:
+                company[field] = None
+            else:
+                company.pop(field, None)
+    note = f"Facts taken out under owner {fix['ruling']} (registry-fixes, kind clear-facts, which gives the reason)."
+    first_time = note not in (company.get("notes") or "")
+    notes = company.get("notes") or ""
+    for text in fix.get("notes_remove") or []:
+        if text in notes:
+            notes = notes.replace(text, " ")
+        elif first_time:
+            problems.append(f"{company['id']}: note text not found: {text[:60]}")
+    notes = re.sub(r"\s{2,}", " ", notes).strip()
+    company["notes"] = f"{notes} {note}".strip() if first_time else (notes or None)
+    return problems
+
+
 def retier(company: dict, fix: dict) -> None:
     """A tier change the scout proposes under an owner decision. Allowed only
     when the fix names the decision (`ruling`), so the scout cannot re-tier a
@@ -484,6 +526,11 @@ def main() -> int:
     for entry in probes:
         if entry.get("company_id") in companies and entry["company_id"] not in checked:
             apply_probe(companies[entry["company_id"]], entry)
+
+    # Facts an owner decision rules out, after everything that could fill them again.
+    cleared = [problem for fix in fixes if fix["id"] in companies for problem in clear_facts(companies[fix["id"]], fix)]
+    if cleared:
+        print("clear-facts left undone:\n  " + "\n  ".join(cleared))
 
     # The agreed startup definition, for every company that has been looked at.
     # An owner ruling that names a company (OWNER_RULINGS) still wins, below.
