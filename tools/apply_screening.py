@@ -393,11 +393,15 @@ def clear_facts(company: dict, fix: dict) -> list[str]:
     first_time = note not in (company.get("notes") or "")
     notes = company.get("notes") or ""
     for text in fix.get("notes_remove") or []:
-        if text in notes:
-            notes = notes.replace(text, " ")
-        elif first_time:
-            problems.append(f"{company['id']}: note text not found: {text[:60]}")
-    notes = re.sub(r"\s{2,}", " ", notes).strip()
+        if text not in notes:
+            if first_time:
+                problems.append(f"{company['id']}: note text not found: {text[:60]}")
+            continue
+        while text in notes:
+            at = notes.index(text)
+            before, after = notes[:at].rstrip(), notes[at + len(text):].lstrip()
+            # No space is left before closing punctuation: "('FOB at five quarries'; Sparta ...);" -> "(...');".
+            notes = before + ("" if not before or after[:1] in ("", ")", "]", ",", ";", ".", ":") else " ") + after
     company["notes"] = f"{notes} {note}".strip() if first_time else (notes or None)
     return problems
 

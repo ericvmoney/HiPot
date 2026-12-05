@@ -264,6 +264,9 @@ def test_clear_facts_empties_the_field_and_removes_the_sentences_once():
     assert company["notes"].startswith("Gravel supplier. Flags: sells sand. Facts taken out under owner decision 29 (")
     again = copy.deepcopy(company)
     assert clear_facts(again, clearing()) == [] and again == company      # repeatable, and silent the second time
+    quarry = {"id": "x", "notes": "Runs quarries ('FOB at five quarries'; Sparta, NJ quarry on MSHA); HQ inferred."}
+    clear_facts(quarry, clearing(clear=[], notes_remove=["; Sparta, NJ quarry on MSHA"]))
+    assert quarry["notes"].startswith("Runs quarries ('FOB at five quarries'); HQ inferred. Facts taken out")
 
 
 def test_clear_facts_keeps_a_fact_found_later_and_needs_a_ruling_and_the_old_value():
