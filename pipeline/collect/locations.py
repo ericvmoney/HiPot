@@ -346,8 +346,8 @@ def parse_location(text: str) -> dict:
         country = COUNTRIES.get(parts[-1].lower())
         if country:
             parts = parts[:-1]
-    if not parts:
-        return {**location, "country": country}
+    if not parts:                                       # "60651" (Numat, 2026-12-04): a ZIP alone keeps only its text
+        return {**location, "country": country} if country else location
     if len(parts) == 3 and parts[1].upper() == parts[2].upper():          # "Riverside, ca, CA"
         parts = [parts[0], parts[2]]
 
