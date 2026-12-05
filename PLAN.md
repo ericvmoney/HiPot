@@ -315,6 +315,12 @@ Decided by Eric on 2026-11-24:
     - **Kept details** (`pipeline/collect/reuse.py`): a posting's description request is reused for up to 7 days. Boards' lists are still read every run, so new postings are asked at once and gone ones leave the same day. About a seventh of the kept postings are refreshed each run. An employer's edit to a posting's text or pay can show up to 7 days late. `--no-reuse` asks everything again.
     - **Sites in parallel** (`pipeline/collect/fetch.py`, `run.py`): up to 8 site groups are read at once. The rule becomes one request at a time per site, where a site is a registrable domain, so every company host of one vendor (all Workday tenants, all BambooHR companies) counts as one site. Spacing, timeouts, block and 429 rules are unchanged.
     - Each company's line in the collect log now ends with its read time in seconds.
+34. **Filling the registry's gaps** (Eric, 2026-12-05, given in A2's session and relayed by A2; his words: "94 held candidates: Re-find through other sources & then add / 28 unconfirmed names: Run identity check / Yes run those new regional passes"):
+    - Reason: BoxPower, a core company, was missing until Eric named it (2026-12-04), and the unrouted sweep left candidates held or unconfirmed.
+    - **94 held candidates:** A2 re-finds each through other sources (the company's own site, filings, press) and adds those that check out, through `data/screening/proposals-*.yml` as usual.
+    - **28 unconfirmed names:** each goes through the usual identity check before it can be proposed.
+    - **New regional passes:** Mid-Atlantic (PA, MD, DE, DC), New England beyond Boston, Florida and upstate New York.
+    - Robots.txt (decision 17), blocked sites and the stop-on-refusal rule apply as everywhere. Added companies are collected with `--changed-since`; republishing still needs Eric's yes.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.
