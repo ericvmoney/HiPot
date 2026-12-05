@@ -354,13 +354,94 @@ def test_command_line_offline_end_to_end(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "13 postings; companies: error 1, ok 4" in printed and "error    no-such-board" in printed
 
+    # One company read again: merged into the file, every other company kept as it was.
     assert main(arguments + ["--company", "lightship"]) == 0
+    merged = load_json(out)
+    assert schema_errors(merged, SCHEMAS["raw-jobs-file.schema.json"], REGISTRY) == []
+    assert merged["run"]["companies"] == raw["run"]["companies"]
+    assert sorted(job["id"] for job in merged["jobs"]) == sorted(job["id"] for job in raw["jobs"])
+    assert "merged 1 companies read now into jobs.raw.json: 5 companies, 13 postings" in capsys.readouterr().out
+
+    assert main(arguments + ["--company", "lightship", "--no-merge"]) == 0
     only = load_json(out)
     assert [entry["company_id"] for entry in only["run"]["companies"]] == ["lightship"]
     first = {job["id"]: job["first_seen"] for job in raw["jobs"]}
     assert all(job["first_seen"] == first[job["id"]] for job in only["jobs"])      # the state file carried over
 
     assert main(arguments + ["--company", "not-a-company"]) == 2
+
+
+# ------------------------------------------- a run of some companies, merged
+
+def raw_file(entries, jobs, when="2026-12-01T00:00:00Z"):
+    return {"schema_version": 0, "generated_at": when, "run": {"started_at": when, "finished_at": when, "companies": entries},
+            "jobs": jobs}
+
+
+def raw_entry(cid, ats, postings, status="ok"):
+    return {"company_id": cid, "ats": ats, "status": status, "postings": postings, "error": None}
+
+
+def raw_job(cid, ats, n):
+    return {"id": f"{ats}:{cid}:{n}", "company_id": cid, "title": f"Role {n}", "source": {"ats": ats, "board": cid}}
+
+
+def test_a_run_of_some_companies_replaces_only_their_postings():
+    registry = [company("kept", "greenhouse", "kept"), company("reboarded", "ashby", "reboarded"),
+                company("moved", "other", "https://moved.example/careers"),
+                company("cleared", "unknown", None), company("new", "lever", "new")]
+    previous = raw_file(
+        [raw_entry("kept", "greenhouse", 2), raw_entry("reboarded", "greenhouse", 2), raw_entry("moved", "ashby", 1),
+         raw_entry("cleared", "greenhouse", 1), raw_entry("gone", "lever", 1)],
+        [raw_job("kept", "greenhouse", 1), raw_job("kept", "greenhouse", 2), raw_job("reboarded", "greenhouse", 1),
+         raw_job("reboarded", "greenhouse", 2), raw_job("moved", "ashby", 1), raw_job("cleared", "greenhouse", 1),
+         raw_job("gone", "lever", 1)])
+    fresh = raw_file([raw_entry("reboarded", "ashby", 1), raw_entry("new", "lever", 0, status="none-open")],
+                     [raw_job("reboarded", "ashby", 9)], when="2026-12-04T00:00:00Z")
+    lines: list[str] = []
+    merged = run_module.merge_runs(previous, fresh, registry, log=lines.append)
+
+    entries = {entry["company_id"]: entry for entry in merged["run"]["companies"]}
+    assert list(entries) == ["kept", "reboarded", "cleared", "new"]          # registry order; 'gone' left out
+    assert entries["kept"] == raw_entry("kept", "greenhouse", 2)                # carried as it was
+    assert entries["reboarded"] == raw_entry("reboarded", "ashby", 1)           # read now, on its new board
+    assert entries["cleared"]["status"] == "skipped"                             # no board any more
+    assert entries["new"]["status"] == "none-open"
+    # The old board's postings are gone, including the company not read now whose system changed.
+    assert sorted(job["id"] for job in merged["jobs"]) == ["ashby:reboarded:9", "greenhouse:kept:1", "greenhouse:kept:2"]
+    assert merged["run"]["started_at"] == "2026-12-04T00:00:00Z"
+    assert any(line.startswith("dropped  moved: 1 earlier postings from ashby") for line in lines)
+    assert any(line.startswith("dropped  cleared: 1 earlier postings (no reader for unknown)") for line in lines)
+
+
+def test_changed_since_finds_new_and_reboarded_companies():
+    before = [company("same", "greenhouse", "same"), company("token", "greenhouse", "old"),
+              company("system", "ashby", "x"), company("now-listed", "lever", "now", tier="out"),
+              company("read", "lever", "read")]
+    after = [company("same", "greenhouse", "same"), company("token", "greenhouse", "new"),
+             company("system", "other", "https://x.example/careers"), company("now-listed", "lever", "now"),
+             {**company("read", "lever", "read"), "read": "none"}, company("added", "ashby", "added")]
+    assert run_module.changed_since(before, after) == ["token", "system", "now-listed", "read", "added"]
+
+
+def test_changed_since_reads_the_registry_at_a_commit(tmp_path, capsys):
+    import subprocess
+    git = lambda *args: subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+    registry = tmp_path / "companies.yml"
+    git("init", "-q")
+    write_registry(registry, COMPANIES[:2])
+    git("add", "companies.yml")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-q", "-m", "before")
+    write_registry(registry, COMPANIES)
+    assert [c["id"] for c in run_module.registry_at("HEAD", registry)] == ["antora-energy", "lightship"]
+
+    out = tmp_path / "jobs.raw.json"
+    arguments = ["--companies", str(registry), "--out", str(out), "--state", str(tmp_path / "seen.json"),
+                 "--replay", str(replay_dir(tmp_path)), "--changed-since", "HEAD"]
+    assert main(arguments) == 0
+    assert [entry["company_id"] for entry in load_json(out)["run"]["companies"]] == ["also", "form-energy"]
+    assert "2 companies new or with a changed board since HEAD" in capsys.readouterr().out
+    assert main(arguments[:-1] + ["no-such-commit"]) == 2
 
 
 def test_report_lists_unmapped_us_locations():
