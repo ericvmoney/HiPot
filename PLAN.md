@@ -321,6 +321,10 @@ Decided by Eric on 2026-11-24:
     - **28 unconfirmed names:** each goes through the usual identity check before it can be proposed.
     - **New regional passes:** Mid-Atlantic (PA, MD, DE, DC), New England beyond Boston, Florida and upstate New York.
     - Robots.txt (decision 17), blocked sites and the stop-on-refusal rule apply as everywhere. Added companies are collected with `--changed-since`; republishing still needs Eric's yes.
+35. **Autonomy gives way to Aerospace and Defense** (Eric, 2026-12-05: "Quite a lot of space & defense companies are showing up under the autonomy filter. This is wrong."; he chose "Aerospace and Defense win"):
+    - A company tagged Aerospace and space or Defense is not also tagged Autonomy and robotics. Autonomy keeps self-driving road vehicles and ground, industrial, warehouse, field, marine and humanoid robots; drones, aircraft and space robots go under Aerospace and space.
+    - Why: 30 companies with both tags supplied 4,732 of Autonomy's 6,857 roles (Anduril 2,603, Shield AI 702, Saronic 324). Civilian drone makers such as Zipline and Wing leave Autonomy too.
+    - `tools/apply_screening.py` drops the Autonomy tag (95 registry companies on 2026-12-05) and `tools.validate` rejects a registry that holds both (`CATEGORY_YIELDS`).
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.

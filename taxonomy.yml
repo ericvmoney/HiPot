@@ -201,8 +201,9 @@ sectors:
 # the rest are one click away in its category filter.
 categories:
   - {id: clean-tech, label: Clean tech, default: true, covers: "Core or enabling under the climate rubric (PLAN.md section 6)."}
-  - {id: autonomy-robotics, label: Autonomy and robotics, covers: "Autonomous vehicles, trucks and drones; industrial, warehouse, field and humanoid robots."}
-  - {id: aerospace-space, label: Aerospace and space, covers: "Aircraft, launch, satellites and space hardware."}
+  # Autonomy gives way to Aerospace and space and to Defense (decision 35, tools/validate.py CATEGORY_YIELDS).
+  - {id: autonomy-robotics, label: Autonomy and robotics, covers: "Self-driving cars and trucks; industrial, warehouse, field, marine and humanoid robots. Not drones, aircraft, space robots or defense makers, which are under Aerospace and space or Defense."}
+  - {id: aerospace-space, label: Aerospace and space, covers: "Aircraft and drones, launch, satellites and space hardware, space robots included."}
   - {id: semis-electronics, label: Semiconductors and electronics, covers: "Chips and chip equipment, sensors, lidar, photonics, electronics makers."}
   - {id: advanced-manufacturing, label: Advanced manufacturing, covers: "Factory automation, additive manufacturing, industrial machinery and equipment."}
   - {id: data-centers, label: Data-center equipment, covers: "Cooling, power and hardware sold to data centers."}

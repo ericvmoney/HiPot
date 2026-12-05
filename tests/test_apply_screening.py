@@ -314,3 +314,29 @@ def test_clear_facts_runs_after_a_fix_that_would_fill_the_field_again():
     from tools import apply_screening
     source = inspect.getsource(apply_screening.main)
     assert source.index("fill_missing(") < source.index("clear_facts(") < source.index("startup_test(company)")
+
+
+import pytest  # noqa: E402
+
+from tools.apply_screening import drop_yielded_categories  # noqa: E402
+
+
+@pytest.mark.parametrize("held,kept", [
+    (["aerospace-space", "autonomy-robotics", "defense"], ["aerospace-space", "defense"]),
+    (["autonomy-robotics", "defense"], ["defense"]),
+    (["aerospace-space", "autonomy-robotics"], ["aerospace-space"]),
+    (["advanced-manufacturing", "autonomy-robotics"], ["advanced-manufacturing", "autonomy-robotics"]),
+    (["autonomy-robotics"], ["autonomy-robotics"]),
+])
+def test_autonomy_gives_way_to_aerospace_and_defense(held, kept):
+    company = {"id": "x", "categories": list(held)}
+    assert drop_yielded_categories(company) == (held != kept)
+    assert company["categories"] == kept
+    assert drop_yielded_categories(company) is False          # applying again changes nothing
+
+
+def test_yielded_categories_are_dropped_after_every_categories_fix():
+    import inspect
+    from tools import apply_screening
+    source = inspect.getsource(apply_screening.main)
+    assert source.index("categorize(") < source.index("apply_probe(") < source.index("drop_yielded_categories(")

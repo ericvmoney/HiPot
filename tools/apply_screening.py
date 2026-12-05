@@ -28,7 +28,7 @@ from collections import Counter
 
 from pipeline.io import ROOT, dump_yaml, load_yaml
 from pipeline.collect.run import READERS as COLLECTOR_READERS
-from tools.validate import check_companies, is_listed, schema_errors, schema_registry
+from tools.validate import check_companies, is_listed, schema_errors, schema_registry, yielded_categories
 
 REGISTRY = ROOT / "companies.yml"
 REVIEW = ROOT / "data" / "screening" / "seed-review.yml"
@@ -210,6 +210,16 @@ def categorize(company: dict, fix: dict) -> None:
     note = f"Categories (decision 23): {fix['reason']}"
     if wanted and note not in (company.get("notes") or ""):
         company["notes"] = f"{company.get('notes') or ''} {note}".strip()
+
+
+def drop_yielded_categories(company: dict) -> bool:
+    """Drop a category that gives way to another the company carries (decision 35: Aerospace
+    and space or Defense wins over Autonomy and robotics). True when something was dropped."""
+    held = company.get("categories") or []
+    gone = yielded_categories(held)
+    if gone:
+        company["categories"] = [c for c in held if c not in gone]
+    return bool(gone)
 
 
 def set_hq(company: dict, fix: dict) -> None:
@@ -551,6 +561,12 @@ def main() -> int:
     cleared = [problem for fix in fixes if fix["id"] in companies for problem in clear_facts(companies[fix["id"]], fix)]
     if cleared:
         print("clear-facts left undone:\n  " + "\n  ".join(cleared))
+
+    # Categories that give way to another the company holds (decision 35), after every
+    # proposal and fix that sets categories.
+    yielded = sum(drop_yielded_categories(company) for company in companies.values())
+    if yielded:
+        print(f"categories: {yielded} companies left Autonomy and robotics for Aerospace and space or Defense (decision 35)")
 
     # The agreed startup definition, for every company that has been looked at.
     # An owner ruling that names a company (OWNER_RULINGS) still wins, below.
