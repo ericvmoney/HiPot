@@ -72,7 +72,7 @@ Commands are for PowerShell on Windows, run from the repository root. If `uv` is
 uv run python -m pipeline.collect
 ```
 
-Writes `data/jobs.raw.json` and remembers when each role was first seen in `data/state/seen.json`. Add `--company <id>` to read one company. Add `--record data/fixtures-live` to save every feed answer, then rebuild later with no network using `--replay data/fixtures-live`.
+Writes `data/jobs.raw.json` and remembers when each role was first seen in `data/state/seen.json`. Add `--company <id>` to read one company, or `--changed-since <commit>` to read the companies that are new or have a changed board since companies.yml at that commit; either way the result is merged into the existing file, replacing only those companies' postings (`--no-merge` writes them alone). Add `--record data/fixtures-live` to save every feed answer, then rebuild later with no network using `--replay data/fixtures-live`.
 
 **2. Tag** every posting with role type, disciplines, level, pay and workplace (no network, a few seconds):
 
