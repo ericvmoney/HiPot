@@ -1,8 +1,12 @@
 """Collect every posting from the public feeds of the companies in the registry.
 
     uv run python -m pipeline.collect [--company <id>] [--out data/jobs.raw.json]
+    uv run python -m pipeline.collect --changed-since <commit before an apply>
 
-Writes a raw jobs file (schema/raw-jobs-file.schema.json). A company is
+Writes a raw jobs file (schema/raw-jobs-file.schema.json). A run of chosen
+companies (--company, --changed-since) is merged into the existing file
+(merge_runs): those companies' postings are replaced, every other company's are
+kept. --no-merge writes the chosen companies alone. A company is
 collected when it is listed (tools.validate.is_listed: clean tech, or in an
 adjacent category, decision 23) and its ATS has a reader and a board token,
 whatever its startup status: established companies are collected too (PLAN.md
@@ -16,6 +20,7 @@ import argparse
 import faulthandler
 import json
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -25,6 +30,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from typing import Callable
+
+import yaml
 
 from pipeline.collect import normalize
 from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, paylocity,
@@ -36,7 +43,7 @@ from pipeline.collect.locations import decide_workplace, metros_for
 from pipeline.collect.probe_careers import AGGREGATORS
 from pipeline.collect.state import DEFAULT_RUNS, DEFAULT_STATE, SeenState, record_run, write_json_atomic
 from pipeline.collect.text import clip
-from pipeline.io import ROOT, load_yaml
+from pipeline.io import ROOT, load_json, load_yaml
 from pipeline.seed.import_old_hub import job_id, parse_source
 from tools.validate import is_listed
 
@@ -410,9 +417,19 @@ def collect(
             for future in [pool.submit(read_group, members) for members in groups]:
                 future.result()
 
+    return _assemble(companies, outcomes, started, now(), log)
+
+
+def _assemble(companies: list[dict], outcomes: list, started: str, finished: str,
+              log: Callable[[str], None]) -> dict:
+    """The raw jobs file from each company's (entry, postings), in registry order.
+    A company whose outcome is None gets no entry."""
     # Registry order from here on: a posting two companies both list stays with the first.
     entries, jobs, seen_ids = [], [], set()
-    for company, (entry, kept) in zip(companies, outcomes):
+    for company, outcome in zip(companies, outcomes):
+        if outcome is None:
+            continue
+        entry, kept = outcome
         doubles = [job for job in kept if job["id"] in seen_ids]
         if doubles:
             entry["postings"] -= len(doubles)
@@ -424,7 +441,6 @@ def collect(
         entries.append(entry)
 
     jobs = shared_workday_postings(jobs, entries, [company["id"] for company in companies], log)
-    finished = now()
     jobs.sort(key=lambda job: (job["company_id"], job["title"].lower(), job["id"]))
     return {
         "schema_version": 0,
@@ -432,6 +448,72 @@ def collect(
         "run": {"started_at": started, "finished_at": finished, "companies": entries},
         "jobs": jobs,
     }
+
+
+def _board_key(company: dict) -> tuple:
+    """What decides how a company is read: its board, the read field, and whether it is listed."""
+    return (company["ats"]["type"], company["ats"]["board"], company.get("read"), is_listed(company))
+
+
+def changed_since(before: list[dict], after: list[dict]) -> list[str]:
+    """Ids, in registry order, of the companies in `after` that are new since `before`
+    or whose board, read field or listing changed."""
+    earlier = {company["id"]: _board_key(company) for company in before}
+    return [company["id"] for company in after if earlier.get(company["id"]) != _board_key(company)]
+
+
+def registry_at(ref: str, path: Path) -> list[dict]:
+    """The registry file as it was at a git commit (e.g. the commit before an apply)."""
+    shown = subprocess.run(["git", "show", f"{ref}:./{path.name}"], cwd=path.parent, capture_output=True,
+                           text=True, encoding="utf-8")
+    if shown.returncode != 0:
+        raise ValueError(f"git show {ref}:{path.name} failed: {shown.stderr.strip()[:200]}")
+    return yaml.safe_load(shown.stdout)["companies"]
+
+
+def merge_runs(previous: dict, fresh: dict, companies: list[dict], readers: dict = READERS, disabled=(),
+               log: Callable[[str], None] = lambda line: None) -> dict:
+    """A run of some companies (`fresh`) folded into the last full raw jobs file.
+
+    The companies read in `fresh` take their new entries and postings; their earlier
+    postings all go, so a board a company no longer has leaves nothing behind. Every
+    other company in the registry keeps its earlier entry and postings, except:
+      - one no longer collected (skip_reason) gets a skipped entry and no postings;
+      - one whose system changed since its earlier entry keeps nothing (read it again);
+      - one no longer in the registry is left out.
+    The run times are this run's; each carried posting keeps its own last_seen."""
+    fresh_entries = {entry["company_id"]: entry for entry in fresh["run"]["companies"]}
+    fresh_jobs: dict[str, list] = {}
+    for job in fresh["jobs"]:
+        fresh_jobs.setdefault(job["company_id"], []).append(job)
+    earlier_entries = {entry["company_id"]: entry for entry in previous["run"]["companies"]}
+    earlier_jobs: dict[str, list] = {}
+    for job in previous["jobs"]:
+        earlier_jobs.setdefault(job["company_id"], []).append(job)
+
+    outcomes: list = []
+    for company in companies:
+        cid, ats = company["id"], company["ats"]["type"]
+        if cid in fresh_entries:
+            outcomes.append((fresh_entries[cid], fresh_jobs.get(cid, [])))
+            continue
+        reason = skip_reason(company, readers, disabled)
+        if reason:
+            if earlier_jobs.get(cid):
+                log(f"dropped  {cid}: {len(earlier_jobs[cid])} earlier postings ({reason})")
+            outcomes.append((_entry(company, "skipped", error=reason), []))
+            continue
+        entry = earlier_entries.get(cid)
+        if entry is None:
+            outcomes.append(None)
+            continue
+        if entry["ats"] != ats:
+            log(f"dropped  {cid}: {len(earlier_jobs.get(cid, []))} earlier postings from {entry['ats']}; "
+                f"its board is now {ats}, not read in this run")
+            outcomes.append(None)
+            continue
+        outcomes.append((dict(entry), [job for job in earlier_jobs.get(cid, []) if job["source"]["ats"] == ats]))
+    return _assemble(companies, outcomes, fresh["run"]["started_at"], fresh["run"]["finished_at"], log)
 
 
 def last_postings(path: Path) -> dict[str, int]:
@@ -460,6 +542,12 @@ def summary(raw: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.collect", description=__doc__.split("\n\n")[0])
     parser.add_argument("--company", action="append", help="collect only this company id (may be repeated)")
+    parser.add_argument("--changed-since", metavar="GIT_REF",
+                        help="collect only the companies that are new since the registry at this commit, or whose "
+                             "board, read field or listing changed (with --company, both)")
+    parser.add_argument("--no-merge", action="store_true",
+                        help="with --company or --changed-since, write only those companies; by default their "
+                             "results replace their part of the existing --out file and every other company is kept")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--companies", type=Path, default=ROOT / "companies.yml")
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE, help="first-seen state file")
@@ -496,13 +584,31 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{cid}: {why}")
         print(f"{len(problems)} boards to fix" if problems else "every board is in the form its reader needs")
         return 1 if problems else 0
+    registry = companies
+    wanted: set[str] | None = None
     if args.company:
         known = {company["id"] for company in companies}
-        unknown = [wanted for wanted in args.company if wanted not in known]
+        unknown = [name for name in args.company if name not in known]
         if unknown:
             print(f"Not in {args.companies.name}: {', '.join(unknown)}", file=sys.stderr)
             return 2
-        companies = [company for company in companies if company["id"] in args.company]
+        wanted = set(args.company)
+    if args.changed_since:
+        try:
+            changed = changed_since(registry_at(args.changed_since, args.companies), companies)
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 2
+        print(f"{len(changed)} companies new or with a changed board since {args.changed_since}")
+        wanted = (wanted or set()) | set(changed)
+    if wanted is not None:
+        companies = [company for company in companies if company["id"] in wanted]
+    previous = None
+    if wanted is not None and not args.no_merge:
+        try:
+            previous = load_json(args.out)
+        except (OSError, ValueError):
+            print(f"No earlier {args.out.name} to merge into: writing only the {len(companies)} companies read")
 
     readers = dict(READERS)
     careers_context = careers.Context.load(args.careers_state)
@@ -539,10 +645,15 @@ def main(argv: list[str] | None = None) -> int:
         details.save()
         print(details.summary())
     state.forget_old(raw["generated_at"])
+    if not args.replay:
+        record_run(raw, args.runs)                    # the run history names only the companies read
+    if previous is not None:
+        read = len(raw["run"]["companies"])
+        raw = merge_runs(previous, raw, registry, readers, set(args.disable_reader), log=print)
+        print(f"merged {read} companies read now into {args.out.name}: "
+              f"{len(raw['run']['companies'])} companies, {len(raw['jobs'])} postings")
     write_json_atomic(raw, args.out)
     state.save(args.state)
-    if not args.replay:
-        record_run(raw, args.runs)
 
     print(summary(raw))
     print(f"{fetcher.requests} requests; wrote {args.out}")
