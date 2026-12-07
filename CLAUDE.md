@@ -38,6 +38,7 @@ These come from PLAN.md tenets and section 5, and from README.
   - Careers pages whose robots.txt disallows them are read at most weekly (decision 12b). Discovery sources follow robots.txt (decision 17).
 - **A permission refusal is final.** When a session's own permission check refuses a request, stop that line of work and record it as refused. Never reach the same data another way: no browser pane, other subagent, other URL or other session. Only the owner, in that session, can approve it. Put this rule in every helper agent's brief.
 - **A usage limit is a stop, not a detour.** When a tool hits its usage limit, stop and record the rest as unknown. Never fall back to curl or another fetcher.
+  - One exception (decision 37): when a tool's own check answers "rate-limited" and says a later attempt is fine, one later retry with the same tool is allowed. Never a second retry, never another tool.
 
 ## How the work flows
 

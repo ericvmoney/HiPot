@@ -119,6 +119,8 @@ def check_companies(registry_file: dict, taxonomy: dict) -> list[str]:
     for company in registry_file["companies"]:
         tag = f"company {company['id']}"
         problems += [f"{tag}: unknown sector '{s}'" for s in company["sectors"] if s not in sectors]
+        if company["sectors"] and company["climate"]["tier"] == "out":
+            problems.append(f"{tag}: climate tier is out, so it has no clean-tech sectors (decision 36)")
         if company["stage"] is not None and company["stage"] not in stages:
             problems.append(f"{tag}: unknown stage '{company['stage']}'")
     return problems

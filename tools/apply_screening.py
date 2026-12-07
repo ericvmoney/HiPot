@@ -222,6 +222,15 @@ def drop_yielded_categories(company: dict) -> bool:
     return bool(gone)
 
 
+def clear_out_tier_sectors(company: dict) -> bool:
+    """Decision 36: sectors are clean-tech sectors, so a company whose climate tier is out has
+    none (it is listed by its categories). True when some were cleared."""
+    if company["climate"]["tier"] == "out" and company["sectors"]:
+        company["sectors"] = []
+        return True
+    return False
+
+
 def set_hq(company: dict, fix: dict) -> None:
     """Correct a company's HQ: `kind: hq`, `hq: "City, ST"` and a `source`. For an HQ that
     is wrong or only a country ("Japan" for a US subsidiary based in Southfield, MI)."""
@@ -580,6 +589,11 @@ def main() -> int:
         sys.exit(f"owner rulings name companies not in the registry: {missing}")
     for cid, ruling in OWNER_RULINGS.items():
         apply_ruling(companies[cid], ruling)
+
+    # After every step that can set a tier (fixes, probes, owner rulings).
+    cleared_sectors = sum(clear_out_tier_sectors(company) for company in companies.values())
+    if cleared_sectors:
+        print(f"sectors: cleared on {cleared_sectors} companies whose climate tier is out (decision 36)")
 
     ordered = [companies[cid] for cid in sorted(companies)]
     out = {"registry_version": registry["registry_version"], "companies": ordered}

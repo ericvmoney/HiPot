@@ -142,6 +142,15 @@ def test_autonomy_gives_way_to_aerospace_and_defense():
     assert not any("gives way" in line for line in check_companies(registry, TAXONOMY))
 
 
+def test_an_out_tier_company_has_no_sectors():
+    """Decision 36: sectors are clean-tech sectors."""
+    company = copy.deepcopy(COMPANIES["companies"][0])
+    out = dict(company, sectors=["buildings"], categories=["defense"],
+               climate=dict(company["climate"], tier="out", reason="Defense hardware."))
+    assert any("decision 36" in line for line in check_companies({"companies": [out]}, TAXONOMY))
+    assert not any("decision 36" in line for line in check_companies({"companies": [dict(out, sectors=[])]}, TAXONOMY))
+
+
 def test_screened_company_needs_a_reason():
     company = copy.deepcopy(COMPANIES["companies"][0])
     company["climate"] = {"tier": "out", "reason": None, "basis": "human", "approved": True}

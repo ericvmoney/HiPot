@@ -335,6 +335,28 @@ def test_autonomy_gives_way_to_aerospace_and_defense(held, kept):
     assert drop_yielded_categories(company) is False          # applying again changes nothing
 
 
+from tools.apply_screening import clear_out_tier_sectors  # noqa: E402
+
+
+@pytest.mark.parametrize("tier,sectors,kept", [
+    ("out", ["buildings"], []),
+    ("out", [], []),
+    ("core", ["solar"], ["solar"]),
+    ("enabling", ["components"], ["components"]),
+])
+def test_out_tier_companies_have_no_sectors(tier, sectors, kept):
+    company = {"id": "x", "climate": {"tier": tier}, "sectors": list(sectors)}
+    assert clear_out_tier_sectors(company) == (sectors != kept)
+    assert company["sectors"] == kept
+
+
+def test_sectors_are_cleared_after_owner_rulings():
+    import inspect
+    from tools import apply_screening
+    source = inspect.getsource(apply_screening.main)
+    assert source.index("apply_ruling(") < source.index("clear_out_tier_sectors(") < source.index("schema_errors(")
+
+
 def test_yielded_categories_are_dropped_after_every_categories_fix():
     import inspect
     from tools import apply_screening
