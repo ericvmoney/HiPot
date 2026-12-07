@@ -1,0 +1,3456 @@
+# Reference list for Florida: companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: florida
+built: '2026-11-25'
+sources:
+- id: refreshmiami-runway-vc
+  name: 'Refresh Miami: FAU Tech Runway unveils its next venture program cohort'
+  url: https://refreshmiami.com/news/fau-tech-runway-unveils-its-next-venture-program-cohort-lets-meet-them-2/
+  note: Stand-in for the unreadable FAU class lists (17 companies, 4 hardware). The 2024 class article (…-lets-meet-them/)
+    had 13 companies, none hardware.
+- id: emerge-alumni
+  name: eMerge Americas alumni success stories
+  url: https://emergeamericas.com/alumni-success-stories/
+  note: The startups/ and startup-showcase-accelerator/ pages name only testimonial companies, none hardware. No
+    finalist list on the site; a Refresh Miami 2025 day-2 article named finalists, none a South Florida hardware
+    maker.
+- id: beacon-aviation
+  name: 'Miami-Dade Beacon Council: Aviation & Aerospace target industry'
+  url: https://www.beaconcouncil.com/aviation-aerospace/
+  note: Logo list; airlines, distributors, lessors and MRO-only shops skipped.
+- id: beacon-blue-green
+  name: 'Miami-Dade Beacon Council: Blue & Green Economy target industry'
+  url: https://www.beaconcouncil.com/blue-and-green-economy/
+  note: Logo list. The Technology, Other Industries and Project Announcements pages named no hardware makers.
+- id: bdb-aviation
+  name: 'Business Development Board of Palm Beach County: Aviation, Aerospace & Engineering'
+  url: https://bdb.org/industries/aviation-aerospace-engineering/
+  note: crawl-delay 10. Skipped MRO/charter/services, distributors and names without a product (Hanwha Power, Parametric
+    Solutions, Skill Metric, CEL Aerospace, Control Logistics).
+- id: bdb-manufacturing
+  name: 'Business Development Board of Palm Beach County: Advanced Manufacturing'
+  url: https://bdb.org/industries/manufacturing/
+  note: Food, cosmetics, pharma, medical and building-product makers skipped.
+- id: bdb-technology
+  name: 'Business Development Board of Palm Beach County: Technology + Innovation (incl. clean energy)'
+  url: https://bdb.org/industries/technology-cleantech/
+- id: bdb-marine
+  name: 'Business Development Board of Palm Beach County: Marine Industries'
+  url: https://bdb.org/industries/marine-industries/
+  note: Only Blue Ops is a hardware maker; the rest are yards, brokers and services.
+- id: bdb-quantum
+  name: 'Business Development Board of Palm Beach County: Quantum Technologies'
+  url: https://bdb.org/quantum-technologies/
+- id: bdb-relocations
+  name: 'Business Development Board of Palm Beach County: corporate relocations and expansions'
+  url: https://bdb.org/services/relocation-expansion/corporate-relocations-and-expansions/
+  note: Pages 1-3 of 29 read; low yield (food, finance, health), no new hardware names, so stopped.
+- id: um-news
+  name: University of Miami News (eMerge 2025 story)
+  url: https://news.miami.edu/stories/2025/03/the-u-shines-at-emerge-americas.html
+  note: No UM spinout list found (innovation.miami.edu and caneangelnetwork.miami.edu name none); the College of
+    Engineering commercialization story and the 2025 student-startups story named no in-scope hardware maker.
+- id: gfla-aviation
+  name: 'Greater Fort Lauderdale Alliance: Aviation & Aerospace'
+  url: https://www.gflalliance.org/information-center/aviation-aerospace/
+  note: Stand-in for Broward. The Manufacturing page named only a contract metal shop. broward.org is barred by
+    its robots.txt.
+- id: sfbw-made-2018
+  name: 'South Florida Business & Wealth: Manufacturing companies made in South Florida (2018-12-28)'
+  url: https://sfbwmag.com/?p=28806
+  note: Stand-in for the unreadable SFMA list. Old (2018); each kept company checked on its own site where possible.
+- id: research-park-fau
+  name: 'Research Park at Florida Atlantic University: tenants and alumni'
+  url: https://researchparkfau.com/about-research-park/research-park-companies/
+  note: research-park.org home links here (crawl-delay 10).
+- id: research-park-gv
+  name: 'Research Park at FAU: Global Ventures companies'
+  url: https://researchparkfau.com/global-ventures/global-ventures-companies/
+- id: refreshmiami-earthday
+  name: 'Refresh Miami: Earth Day spotlight on South Florida innovators (2024-04-22)'
+  url: https://refreshmiami.com/news/this-earth-day-lets-shine-a-spotlight-on-south-florida-innovators-building-a-greener-world/
+- id: seaworthy-fall-2024
+  name: 'Refresh Miami: Seaworthy Collective fall 2024 BlueTech cohort'
+  url: https://refreshmiami.com/meet-the-bluetech-startups-participating-in-seaworthy-collectives-fall-cohort/
+  note: Stand-in for a blue-economy accelerator portfolio; most of the cohort is outside Florida.
+- id: wlrn-citylabs
+  name: 'WLRN: Miami company sends into orbit tiny nuclear batteries (2026-07-23)'
+  url: https://www.wlrn.org/science-technology/2026-07-23/nuclear-battery-tritium-space-miami
+  note: Found from a related-story link in WLRN's 2026-11-24 South Dade aerospace hub article, which named no companies.
+- id: oep-adv-mfg
+  name: 'Orlando Economic Partnership, Leading Employers: Advanced Manufacturing, Orlando region (PDF, updated July
+    2026)'
+  url: https://business.orlando.org/wp-content/uploads/sites/3/2020/02/Leading-Employers-Advanced-Manufacturing-1.pdf
+  note: PDF read with pdftext_FB.py; OEP region = Brevard, Lake, Polk, Orange, Osceola, Seminole, Volusia
+- id: oep-aad
+  name: 'Orlando Economic Partnership, Leading Employers: Aviation, Aerospace and Defense (PDF, updated July 2026)'
+  url: https://business.orlando.org/wp-content/uploads/sites/3/2020/02/Leading-Employers-Aviation-Aerospace-Defense-1.pdf
+  note: PDF read with pdftext_FB.py; most simulation-and-training firms skipped as software or services
+- id: oep-sectors
+  name: Orlando Economic Partnership sector pages (optics and photonics, semiconductors, clean tech, aerospace and
+    defense, advanced manufacturing, autonomous vehicles)
+  url: https://business.orlando.org/l/key-sectors/
+  note: pages /l/optics-photonics/, /l/semiconductor-magic/, /l/clean-tech/, /l/aerospace-defense/, /l/advanced-manufacturing/,
+    /l/autonomous-vehicle-technology/
+- id: oep-semi-cluster
+  name: Orlando Economic Partnership semiconductor industry cluster page (cluster members)
+  url: https://business.orlando.org/l/semiconductor-industry-cluster/
+  note: member names with one-line descriptions; most members not checked on their own sites
+- id: ucf-bip
+  name: UCF Business Incubation Program current clients and graduates
+  url: https://incubator.ucf.edu/companies/
+  note: 102 current clients and 289 graduates (https://incubator.ucf.edu/graduates/); category pages timed out twice,
+    the list pages loaded later; profile pages read for about 45 likely hardware names; profiles give no city, so
+    'Orlando area' means a UCF incubator site in Central Florida
+- id: fpc-members
+  name: Florida Photonics Cluster member list (FloridaMakes)
+  url: https://www.floridamakes.com/floridaphotonics/member-list
+  note: 56 members, names and websites only; each kept member checked on its own home page
+- id: space-florida
+  name: Space Florida news (2025-26 wins; Seraphim investment-readiness cohorts 1 and 2; Seagate Space)
+  url: https://www.spaceflorida.gov/news/space-florida-drives-major-wins-for-the-global-aerospace-industry
+  note: also /news/space-florida-and-seraphim-launch-program-to-fast-track-spacetech-startups-to-investment-readiness/,
+    /news/space-florida-and-seraphim-showcase-second-investment-readiness-cohort-at-farnborough and /news/space-florida-partners-with-seagate-space-to-bring-offshore-launch-capability-to-florida;
+    Space Florida has no partner or portfolio list page that I found
+- id: spacecoast-edc
+  name: 'Economic Development Commission of Florida''s Space Coast: industry profile, news archive and investor
+    list'
+  url: https://spacecoastedc.org/news-archives/
+  note: news pages 1-2, /data-downloads/industry-profile/, /about-the-edc/investors/, and articles on LHERS, Rogue
+    Valley Microdevices and the Basque delegation visit; crawl-delay 10 s kept
+- id: fit-vertex
+  name: Florida Tech VERTEX Applied Innovation Hub, businesses in residence (Palm Bay)
+  url: https://vertex.fit.edu/
+  note: linked from the Space Coast EDC innovation-ecosystem page
+- id: erau-micaplex
+  name: Embry-Riddle Research Park, MicaPlex tenant partners and incubator companies
+  url: https://erau.edu/research-and-innovation/research-park/micaplex
+  note: plus the May 2025 news story https://erau.edu/about/news-and-stories/news/the-intersection-of-innovation-and-economic-development
+- id: team-volusia
+  name: Team Volusia EDC industry pages (aviation and aerospace; advanced manufacturing; major employers)
+  url: https://www.teamvolusiaedc.com/industries/aviation-and-aerospace
+  note: also /industries/advanced-manufacturing and /site-selection/major-employers/index; no robots.txt (404)
+- id: tbwave-bluetech-2026
+  name: Tampa Bay Wave BlueTech|X 2026 cohort announcement
+  url: https://www.tampabaywave.org/2026-bluetechx-cohort-ocean-innovation/
+  note: 5 companies named; 4 outside Florida or software. The 2025 BlueTech|X recap PDF was too large for WebFetch
+    (over 10 MB).
+- id: usf-tbti-alumni
+  name: USF Research Foundation, Tampa Bay Technology Incubator companies (alumni list)
+  url: https://www.research.usf.edu/rf/usfri-connect-incubator-co.php
+  note: 108 alumni names, no descriptions; most are biotech, pharma or software
+- id: uf-innovate-news-tags
+  name: UF Innovate news tags (company tags in its WordPress tag sitemaps, read through each tag's RSS feed)
+  url: https://innovate.research.ufl.edu/wp-sitemap-taxonomies-post_tag-1.xml
+  note: The Hub page names no residents; tag sitemaps 1-3 read for company names, then single tag feeds at /tag/<slug>/feed/
+    for descriptions
+- id: pasco-edc-aad
+  name: Pasco EDC Aerospace, Aviation and Defense Industry Snapshot (PDF; lists Pasco, Hillsborough and Pinellas
+    companies)
+  url: https://pascoedc.com/images/uploads/Aerospace_Aviation__Defense_Pasco_County_Snapshot.pdf
+  note: Text read with pdftext_FC.py; names only, so each company checked on its own site where a site was found.
+    The same list is on https://pascoedc.com/aerospace-aviation-defense .
+- id: tbwave-techx-2026
+  name: Tampa Bay Wave 2026 Tech|X accelerator cohort
+  url: https://www.tampabaywave.org/2026-techx-accelerator/
+  note: 15 companies, mostly software; Hybron (CA) and Surgicure (MA) are hardware outside Florida
+- id: usf-startups
+  name: USF Technology Transfer startup companies listing (all categories, pages 1-3)
+  url: https://www.usf.edu/research-innovation/pl/startups-news/listing.aspx?category=all&page=0
+  note: 36 startups, mostly biotech, medical and software
+- id: tbedc-manufacturing
+  name: 'Tampa Bay EDC target industries: manufacturing'
+  url: https://tampabayedc.com/target-industries-tampa/manufacturing/
+  note: The Tampa EDC page named in the task (tampaedc.com/target-industries-2/) redirects to tampabayedc.com. robots.txt
+    Crawl-delay 10 kept. 3 companies named; 2 are pharma or medical.
+- id: tbedc-defense
+  name: 'Tampa Bay EDC target industries: defense and security'
+  url: https://tampabayedc.com/target-industries-tampa/defense-security/
+  note: 4 companies named
+- id: pced-target-industries
+  name: 'Pinellas County Economic Development (Florida''s Pinellas EDC) target-industry pages: advanced manufacturing,
+    aviation and aerospace, defense and homeland security'
+  url: https://pced.org/advanced-manufacturing/
+  note: Also https://pced.org/aviation-aerospace/ and https://pced.org/defense-homeland-security/ (logo lists of
+    industry leaders plus news). Read on the bare pced.org host only.
+- id: jaxusa-aerospace
+  name: 'JAXUSA Partnership target industry: aerospace and defense'
+  url: https://jaxusa.org/industries/aerospace-defense
+  note: 14 names, mostly logos; Fleet Readiness Center Southeast (Navy) and MROH Flightstar (repair services) skipped
+- id: jaxusa-manufacturing
+  name: 'JAXUSA Partnership target industry: advanced manufacturing'
+  url: https://jaxusa.org/industries/advanced-manufacturing
+  note: 13 names; medical, food, rail and logistics firms skipped
+- id: jaxusa-success
+  name: JAXUSA Partnership success stories
+  url: https://jaxusa.org/success-stories
+  note: 24 companies on the first page; mostly finance, logistics, building materials and medical
+- id: jaxusa-news
+  name: JAXUSA Partnership news and insights (project announcements 2022-2026)
+  url: https://jaxusa.org/success-stories/news
+  note: First page only
+- id: jaxchamber-manufacturers
+  name: 'JAX Chamber member directory: Manufacturers'
+  url: https://members.jaxchamber.com/Manufacturers
+  note: 19 listings; robots.txt Crawl-delay 10 kept
+- id: gnv-chamber-focus
+  name: Greater Gainesville Chamber focus industries
+  url: https://gainesvillechamber.com/focus-industries
+  note: 53 names across life sciences, ag tech, digital tech, distribution and business services; only SATLANTIS
+    is hardware. The chamber's member directory (members.gainesvillechamber.com) answered 403; madeingnv.com, its
+    manufacturer site, no longer resolves.
+- id: gnv-search-leads
+  name: Company found through a web search result, then checked on its own site
+  url: null
+  note: Search results only pointed to the company; facts come from its own site
+- id: arpae-fy2023
+  name: ARPA-E FY2023 Annual Report to Congress, Appendix I project tables
+  url: https://arpa-e.energy.gov/sites/default/files/2025-09/ARPA-E%20FY%202023%20Annual%20Report.pdf
+  note: 'Florida rows: Mainstream Engineering (Rockledge); University of Florida twice (skipped, university). Text
+    read with pdftext_FD.py'
+- id: arpae-fy2022
+  name: ARPA-E FY2022 Annual Report to Congress, Appendix I project tables
+  url: https://arpa-e.energy.gov/sites/default/files/2025-07/EXEC-2022-008205%20-%20ARPA-E%20FY%202022%20Annual%20Report_PDF.pdf
+  note: only Florida row is BamCore (Ocala). The FY2021 report URL answered 404; an earlier part's extracted FY2021
+    text in the scratchpad has no Florida rows
+- id: maglab-collab
+  name: National MagLab Magnet Science and Technology collaborations page
+  url: https://nationalmaglab.org/magnet-development/magnet-science-technology/collaborations/
+  note: also read /research/industry/, /research/industry/patents-and-products/ (table loads by script, empty) and
+    /research/industry/fusion-energy/ (no Florida companies)
+- id: innovation-park
+  name: Innovation Park Tallahassee (Leon County R&D Authority) home and projects pages
+  url: https://innovation-park.com/projects/
+  note: /community/ answered 404
+- id: oev-magnetic
+  name: Tallahassee-Leon County Office of Economic Vitality, Magnetic Capital of the World page
+  url: https://oevforbusiness.org/why-tallahassee/magnetic-capital-of-the-world/
+  note: Danfoss logo only; /locate-and-grow/map-center/major-developments/ names no companies
+- id: mdsm-850biz
+  name: 850 Business Magazine article on the Tallahassee magnetics conference (MDSM)
+  url: https://www.850businessmagazine.com/driving-synergy-between-innovators-and-businesses/
+  note: most speakers are from outside Florida (skipped)
+- id: nist-mep-fl
+  name: NIST MEP Florida success stories (FloridaMakes clients)
+  url: https://www.nist.gov/states/mep/Florida
+  note: listing pages 0-1 plus two story pages; used in place of floridamakes.com, whose bare host answered 404
+    and whose www form was not fetched (no hostname swap)
+- id: fsec-advisory
+  name: FSEC Energy Research Center (UCF) advisory board
+  url: https://energyresearch.ucf.edu/advisory_board/
+  note: the FSEC site names no industry partners; advisory board companies used instead
+- id: selectflorida-cleantech
+  name: Select Florida cleantech industry profile (PDF)
+  url: https://selectflorida.org/wp-content/uploads/cleantech-industry-profile.pdf
+  note: no company list; Saft named only in a photo caption ('SAFT Jacksonville'). The defense and military industry
+    profiles name no companies either
+- id: bayeda-news
+  name: Bay County EDA news archive
+  url: https://www.bayeda.com/news/
+- id: floridawest-employers
+  name: FloridaWest EDA top private-sector employers (Escambia County)
+  url: https://www.floridawesteda.com/top-private-sector-employers/
+- id: floridawest-news
+  name: FloridaWest EDA news, pages 1-3
+  url: https://www.floridawesteda.com/news-media-center/
+  note: 34 pages; read 1-3 only
+- id: santarosa-news
+  name: Santa Rosa County Economic Development Office news
+  url: https://www.santarosaedo.com/news
+  note: plus the Gulf Cable/WTEC item
+- id: oneokaloosa-tecmen
+  name: One Okaloosa EDC, TeCMEN (Technology Coast Manufacturing and Engineering Network) membership roster, 13
+    October 2026
+  url: https://www.oneokaloosa.org/images/content/TeCMEN_Directory_13October26.pdf
+  note: most members are services, government or education (skipped)
+- id: oneokaloosa-home
+  name: One Okaloosa EDC home page
+  url: https://www.oneokaloosa.org/
+- id: wuwf-williams
+  name: WUWF news, Williams International Shoal River plant (2025-05-29)
+  url: https://www.wuwf.org/local-news/2025-05-29/williams-international-to-break-ground-later-this-year-at-the-shoal-river-site-bringing-1b-investment
+- id: oppfl-mfg
+  name: Opportunity Florida (12 Northwest Florida counties) manufacturing target page
+  url: https://www.opportunityflorida.com/targets/manufacturing/
+  note: names only, no products or towns
+- id: spacefl-fvf2025
+  name: 'Space Florida: Florida Venture Forum 2025 Early Stage Venture Conference award winners'
+  url: https://www.spaceflorida.gov/news/florida-venture-forum-and-space-florida-announce-winners-of-150-000-in-2025-early-stage-venture-conference-investment
+companies:
+- name: 1Print
+  website: https://1print.one
+  hq: Pompano Beach, FL
+  sources:
+  - beacon-blue-green
+  - um-news
+  - refreshmiami-earthday
+  - tbwave-bluetech-2026
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed, but no page read after April 2024 shows current
+    activity. The University of Miami SEAHIVE page (cae.coe.miami.edu) does not mention 1Print. theinvadingsea.com
+    2024-04-23 article U
+  ats: null
+  open_roles: null
+- name: ABB Inc.
+  website: https://new.abb.com
+  hq: Cary, NC
+  sources:
+  - oep-adv-mfg
+  registry_id: abb
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ACR Electronics
+  website: https://www.acrartex.com
+  hq: Fort Lauderdale, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: acr-electronics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ACW
+  website: null
+  hq: Riviera Beach, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: the 15-search budget went to companies with
+    stronger leads.'
+  ats: null
+  open_roles: null
+- name: Advanced Magnet Lab
+  website: https://amlsuperconductivity.com
+  hq: Melbourne, FL
+  sources:
+  - maglab-collab
+  registry_id: advanced-magnet-lab
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Aero Simulation
+  website: https://www.aerosimulation.com/
+  hq: Tampa, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: aero-simulation
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: '4054561'
+  open_roles: null
+- name: Aerohead
+  website: https://www.aeroheadmfg.com/
+  hq: Crestview, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: aerohead
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aeronautical Systems Engineering
+  website: null
+  hq: Odessa, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: Aerosonic
+  website: https://www.aerosonic.com/
+  hq: Clearwater, FL
+  sources:
+  - pasco-edc-aad
+  - pced-target-industries
+  registry_id: aerosonic
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aerospace Technologies Group
+  website: https://atgshades.com
+  hq: Boca Raton, FL
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  - research-park-fau
+  registry_id: aerospace-technologies-group
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AI Chips
+  website: null
+  hq: FL
+  sources:
+  - usf-startups
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a University of South Florida
+    startup).
+  ats: null
+  open_roles: null
+- name: AIKOLO
+  website: https://www.aikolo.com
+  hq: Delray Beach, FL
+  sources:
+  - refreshmiami-runway-vc
+  registry_id: aikolo
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Air Temp of America
+  website: null
+  hq: Panama City, FL
+  sources:
+  - bayeda-news
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Automotive supplier, not aerospace. No evidence after 2019 found;
+    current operation not confirmed. The 10 is a planned start-up figure, not a count.
+  ats: null
+  open_roles: null
+- name: Airbus U.S. Space & Defense
+  website: https://www.airbus.com
+  hq: Leiden, Netherlands
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - spacecoast-edc
+  registry_id: airbus
+  decision: registry
+  reason: Registry entry 'airbus' is the same company under its current name.
+  ats:
+    type: workday
+    token: ag
+  open_roles: null
+- name: Aircraft Tooling & Design Group
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: AJ's Power Source
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: Amazon Leo (Project Kuiper)
+  website: https://www.aboutamazon.com/what-we-do/devices-services/project-kuiper
+  hq: Seattle, WA
+  sources:
+  - space-florida
+  - spacecoast-edc
+  registry_id: amazon-project-kuiper-amazon-leo
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: AMD (Advanced Micro Devices)
+  website: https://www.amd.com
+  hq: Santa Clara, CA
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  registry_id: amd
+  decision: registry
+  reason: null
+  ats:
+    type: icims
+    token: internal-amd
+  open_roles: null
+- name: American Coolair
+  website: https://www.coolair.com
+  hq: Jacksonville, FL
+  sources:
+  - jaxchamber-manufacturers
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Own site not fetched: the input says it redirects to plain http
+    (not readable under the rules). No other source was searched.'
+  ats: null
+  open_roles: null
+- name: American Photonics
+  website: https://americanphotonics.com
+  hq: Sarasota, FL
+  sources:
+  - fpc-members
+  registry_id: american-photonics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: AMPERA
+  website: https://amperaglobal.com
+  hq: Palm Beach Gardens, FL
+  sources:
+  - bdb-technology
+  - bdb-relocations
+  registry_id: ampera
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Amphenol SV Microwave
+  website: https://www.svmicrowave.com
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  - bdb-technology
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. svmicrowave.com and amphenol.com are both on the blocked list,
+    so neither was fetched. Location still unconfirmed.
+  ats: null
+  open_roles: null
+- name: AMROK
+  website: https://www.amrok.space/
+  hq: Orlando, FL
+  sources:
+  - space-florida
+  - ucf-bip
+  registry_id: amrok
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Analog Modules
+  website: https://analogmodules.com
+  hq: Longwood, FL
+  sources:
+  - fpc-members
+  registry_id: analog-modules
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Applied Research Associates (ARA)
+  website: https://ara.com
+  hq: Albuquerque, NM
+  sources:
+  - bayeda-news
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Mainly an engineering and research services firm. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Arachnid Systems
+  website: https://arachnidsys.com
+  hq: Miami, FL
+  sources:
+  - space-florida
+  registry_id: arachnid-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Argonide Corporation
+  website: https://www.argonide.com
+  hq: Sanford, FL
+  sources:
+  - oep-sectors
+  registry_id: argonide-corporation
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Argotec
+  website: https://www.argotecgroup.com/
+  hq: San Mauro Torinese
+  sources:
+  - spacecoast-edc
+  registry_id: argotec
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: workday
+    token: argotecgroup.wd502.myworkdayjobs.com/ArgotecCareers
+  open_roles: null
+- name: Ascend Manufacturing
+  website: null
+  hq: FL
+  sources:
+  - usf-startups
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: Asphericon
+  website: https://www.asphericon.com/en/
+  hq: Jena, Germany
+  sources:
+  - fpc-members
+  registry_id: asphericon
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Astronics DME
+  website: https://astronics.com
+  hq: East Aurora, NY
+  sources:
+  - oep-aad
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed only to 2016. Which Florida site DME uses,
+    and whether the name is still in use, is not confirmed. astronics.com redirects to plain http (not readable).
+    Only the first 100,000 char
+  ats: null
+  open_roles: null
+- name: AURA AERO
+  website: https://aura-aero.com/
+  hq: Toulouse, France
+  sources:
+  - space-florida
+  - erau-micaplex
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); its Florida site
+    is unresolved and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: Aviation Instrument Technologies
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: BAE Systems (Okaloosa County)
+  website: https://baesystems.com
+  hq: Falls Church, VA
+  sources:
+  - oneokaloosa-tecmen
+  - oneokaloosa-home
+  registry_id: bae-systems-york
+  decision: registry
+  reason: Registry entry 'bae-systems-york' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Baker Hughes (Jacksonville)
+  website: https://www.bakerhughes.com
+  hq: Houston, TX
+  sources:
+  - jaxusa-manufacturing
+  registry_id: baker-hughes
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: bakerhughes
+  open_roles: null
+- name: BamCore
+  website: https://www.bamcore.com/
+  hq: 'Outside region: BamCore was Windsor, CA'
+  sources:
+  - arpae-fy2022
+  registry_id: null
+  decision: acquired
+  reason: Succeeded by PrimeTech (bamcore.com redirects to primetech.build; PR Newswire, 2026-03-30, datelined Hines,
+    Oregon); no Florida site confirmed.
+  ats: null
+  open_roles: null
+- name: Bay Tech Industries
+  website: https://baytechindustries.com
+  hq: Odessa, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: bay-tech-industries
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Beckwith Electric
+  website: null
+  hq: Largo, FL
+  sources:
+  - pced-target-industries
+  registry_id: beckwith-electric
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Bigorre Aerospace
+  website: https://bigorreaerospace.com/
+  hq: Pinellas Park, FL
+  sources:
+  - pced-target-industries
+  registry_id: null
+  decision: not-in-scope
+  reason: 'An aviation repair station (MRO). Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Blackstar Orbital
+  website: https://blackstarorbital.com
+  hq: Florida
+  sources:
+  - space-florida
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city ('Space Coast'); its only named site is a test setup in Coolidge,
+    AZ.
+  ats: null
+  open_roles: null
+- name: Blink Charging
+  website: https://blinkcharging.com
+  hq: Bowie, MD
+  sources:
+  - beacon-blue-green
+  - refreshmiami-earthday
+  registry_id: blink-charging
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://blinkcharging.com/company/careers
+  open_roles: null
+- name: Blue Frontier
+  website: https://bluefrontierac.com
+  hq: Parkland, FL
+  sources:
+  - beacon-blue-green
+  - research-park-fau
+  - refreshmiami-earthday
+  registry_id: blue-frontier
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Blue Ops (Red Cat Holdings)
+  website: https://www.redcat.red
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-aviation
+  - bdb-marine
+  - bdb-relocations
+  registry_id: blue-ops-red-cat-holdings
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: paycom
+    token: DF82F4FEC533913CE59D380DC7829351
+  open_roles: null
+- name: Blue Origin
+  website: https://www.blueorigin.com
+  hq: Kent, WA
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - oep-sectors
+  - spacecoast-edc
+  registry_id: blue-origin
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: BlueWind Technology
+  website: null
+  hq: Pensacola, FL
+  sources:
+  - floridawest-news
+  registry_id: bluewind-technology
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Boeing
+  website: https://www.boeing.com
+  hq: Arlington, VA
+  sources:
+  - spacecoast-edc
+  - space-florida
+  - erau-micaplex
+  - jaxusa-aerospace
+  - jaxusa-manufacturing
+  - jaxusa-success
+  - oneokaloosa-tecmen
+  - oneokaloosa-home
+  registry_id: boeing
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: boeing
+  open_roles: null
+- name: Borusan Berg Pipe (Berg Steel Pipe)
+  website: https://www.borusanbergpipe.com/
+  hq: Panama City, FL
+  sources:
+  - bayeda-news
+  registry_id: borusan-berg-pipe-berg-steel-pipe
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: CAE USA
+  website: https://www.cae.com/
+  hq: Tampa, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); its Tampa site is
+    unresolved and is not to be reached by any other route.
+  ats:
+    type: workday
+    token: cae.wd3.myworkdayjobs.com/en-US/career
+  open_roles: null
+- name: Caelight
+  website: null
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a UCF incubator client).
+  ats: null
+  open_roles: null
+- name: Capacitech
+  website: https://capacitechenergy.com
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: capacitech-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Carbon Limit
+  website: https://carbonlimit.com
+  hq: South Florida
+  sources:
+  - beacon-blue-green
+  - refreshmiami-earthday
+  registry_id: null
+  decision: null
+  reason: Identified, but its Boca Raton location rests only on search snippets.
+  ats: null
+  open_roles: null
+- name: Censys Technologies
+  website: https://censystech.com/
+  hq: Daytona Beach, FL
+  sources:
+  - erau-micaplex
+  - team-volusia
+  registry_id: censys-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Central Moloney
+  website: https://centralmoloney.com
+  hq: Pine Bluff, AR
+  sources:
+  - bayeda-news
+  - oppfl-mfg
+  registry_id: central-moloney
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: CesiumAstro
+  website: https://www.cesiumastro.com/
+  hq: Bee Cave, TX
+  sources:
+  - spacecoast-edc
+  registry_id: cesiumastro
+  decision: registry
+  reason: null
+  ats:
+    type: lever
+    token: CesiumAstro
+  open_roles: null
+- name: Chiptronics (Pasco)
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: Chromalloy
+  website: https://www.chromalloy.com
+  hq: Palm Beach Gardens, FL
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  registry_id: chromalloy
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Chronos Photonics
+  website: null
+  hq: null
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: City Labs
+  website: https://citylabs.net
+  hq: Miami, FL
+  sources:
+  - wlrn-citylabs
+  registry_id: city-labs
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: CL Chemical Company
+  website: null
+  hq: FL
+  sources:
+  - usf-startups
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a University of South Florida
+    startup).
+  ats: null
+  open_roles: null
+- name: Collins Aerospace (RTX)
+  website: https://www.collinsaerospace.com
+  hq: Charlotte, NC
+  sources:
+  - bdb-aviation
+  - oep-adv-mfg
+  - oep-aad
+  - spacecoast-edc
+  - jaxusa-aerospace
+  registry_id: collins-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Control Laser Corporation
+  website: https://clc1965.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: control-laser-corporation
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Control Micro Systems
+  website: null
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: control-micro-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Craig Technologies
+  website: https://craigtechinc.com
+  hq: Merritt Island, FL
+  sources:
+  - spacecoast-edc
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Aerospace and defense engineering services: systems engineering, software, IT
+    and cybersecurity, training, range operations and engineering/manufactur'
+  ats: null
+  open_roles: null
+- name: Crane Aerospace & Electronics
+  website: https://www.craneae.com/
+  hq: Lynnwood, WA
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: crane-aerospace-and-electronics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: workday
+    token: cranecompany.wd5.myworkdayjobs.com/Careers
+  open_roles: null
+- name: Critical Frequency Design
+  website: https://criticalfrequency.com
+  hq: Melbourne, FL
+  sources:
+  - fpc-members
+  - ucf-bip
+  registry_id: critical-frequency-design
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: D-Wave Quantum
+  website: https://www.dwavequantum.com
+  hq: Palo Alto, CA
+  sources:
+  - bdb-aviation
+  - bdb-technology
+  - bdb-quantum
+  - bdb-relocations
+  registry_id: d-wave-quantum
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: rippling
+    token: d-wave-quantum
+  open_roles: 44
+- name: Danfoss Turbocor Compressors
+  website: null
+  hq: Tallahassee, FL
+  sources:
+  - maglab-collab
+  - innovation-park
+  - oev-magnetic
+  - mdsm-850biz
+  registry_id: danfoss-turbocor-compressors
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Decentrafly
+  website: https://decentrafly.com/
+  hq: Gainesville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Decentralized aircraft and drone tracking network (ADS-B/UAT and Remote ID maps);
+    own about page describes software built on readsb and tar1090, with '
+  ats: null
+  open_roles: null
+- name: Defense Operations & Execution Solutions (DOES)
+  website: null
+  hq: null
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Not researched: search budget used up.'
+  ats: null
+  open_roles: null
+- name: DeTect
+  website: https://detect-inc.com/
+  hq: Panama City, FL
+  sources:
+  - bayeda-news
+  registry_id: detect
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Dioxide Materials
+  website: https://dioxidematerials.com
+  hq: Boca Raton, FL
+  sources:
+  - research-park-fau
+  registry_id: dioxide-materials
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Disruptive Electronic Warfare Machines (DEWM)
+  website: https://www.dewm.io/
+  hq: Niceville, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: disruptive-electronic-warfare-machines-dewm
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: E.R. Precision Optical
+  website: https://eroptics.com
+  hq: Apopka, FL
+  sources:
+  - fpc-members
+  registry_id: e-r-precision-optical
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Eagle Quality Components
+  website: null
+  hq: Tavares, FL
+  sources:
+  - nist-mep-fl
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract CNC machining and assembly. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: EAM Worldwide
+  website: https://www.eamworldwide.com
+  hq: Miami, FL
+  sources:
+  - beacon-aviation
+  registry_id: eam-worldwide
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: 1dfd301d-7d77-457c-86ec-f160d351a81f
+  open_roles: null
+- name: Eastern Shipbuilding Group
+  website: https://www.easternshipbuilding.com/
+  hq: Panama City, FL
+  sources:
+  - bayeda-news
+  registry_id: eastern-shipbuilding-group
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: workday
+    token: easternshipbuilding.wd12.myworkdayjobs.com/EasternShipbuildingGroupsystem
+  open_roles: null
+- name: ecoSPEARS
+  website: https://www.ecospears.com/
+  hq: Altamonte Springs, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site not fetched (the input says it was not readable). Not
+    on the current UCF incubator client list (https://incubator.ucf.edu/companies/). No newer evidence found.
+  ats: null
+  open_roles: null
+- name: Edge Aerodynamix
+  website: null
+  hq: Panama City, FL
+  sources:
+  - bayeda-news
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its own site does not resolve (per input; not fetched). Latest
+    evidence is the 2016 release plus 2018 APS abstracts in search pointers; current status unknown.
+  ats: null
+  open_roles: null
+- name: eJet Aerospace
+  website: null
+  hq: null
+  sources:
+  - refreshmiami-runway-vc
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. gjet.tech failed DNS lookup (ENOTFOUND); not retried. No Florida
+    site confirmed; the funding claim is doubtful.
+  ats: null
+  open_roles: null
+- name: Embraer
+  website: https://www.embraer.com
+  hq: São José dos Campos, Brazil
+  sources:
+  - beacon-aviation
+  - gfla-aviation
+  - spacecoast-edc
+  - jaxusa-aerospace
+  registry_id: embraer
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Encell Technology
+  website: https://www.encell.com/
+  hq: not stated on own site
+  sources:
+  - gnv-search-leads
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Location now confirmed from its own site, but the site has no
+    dated content after 2017, so current activity is not confirmed. The site's internal links use the bare form
+    encell.com and were not follo
+  ats: null
+  open_roles: null
+- name: Ender Technologies
+  website: null
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a UCF incubator client).
+  ats: null
+  open_roles: null
+- name: Energized Composite Technologies
+  website: null
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a UCF incubator client).
+  ats: null
+  open_roles: null
+- name: EPC Aerospace
+  website: https://epcaerospace.com
+  hq: Orlando, FL
+  sources:
+  - oep-sectors
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Aircraft maintenance (MRO), fleet technical management, aircraft asset lifecycle
+    management and technical consultancy, focused on the Boeing 737.'
+  ats: null
+  open_roles: null
+- name: esc Aerospace
+  website: https://www.esc-aerospace.com/
+  hq: Prague, Czech Republic
+  sources:
+  - ucf-bip
+  registry_id: esc-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Eta Space
+  website: https://etaspace.com
+  hq: Rockledge, FL
+  sources:
+  - space-florida
+  registry_id: eta-space
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ExtremeComms Lab
+  website: null
+  hq: null
+  sources:
+  - refreshmiami-runway-vc
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity not established. Could be a university lab rather than
+    a company.
+  ats: null
+  open_roles: null
+- name: Fabco-Air
+  website: https://www.fabco-air.com/
+  hq: Gainesville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: fabco-air
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: FARO Technologies
+  website: https://faro.com
+  hq: Lake Mary, FL
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  registry_id: faro-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Field International USA
+  website: null
+  hq: United Kingdom
+  sources:
+  - floridawest-news
+  registry_id: field-international-usa
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Fincantieri Marine Systems (Jacksonville)
+  website: https://www.fincantierimarinesystems.com/
+  hq: Chesapeake, VA
+  sources:
+  - jaxusa-news
+  registry_id: fincantieri-marine-systems-jacksonville
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: 83c5fec5-dfc7-48f4-80fb-c639ada1bb6c
+  open_roles: null
+- name: Fiplex Communications
+  website: https://www.fiplex.com
+  hq: Miami, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: fiplex-communications
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: FL Semiconductor
+  website: https://flsemi.us
+  hq: Kissimmee, FL
+  sources:
+  - ucf-bip
+  registry_id: fl-semiconductor
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Florida Aero Precision (Meyer Tool)
+  website: https://www.meyertool.com
+  hq: Cincinnati, OH
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  - bdb-relocations
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining (a plant of Meyer Tool). Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Flymotion
+  website: null
+  hq: Tampa, FL
+  sources:
+  - pasco-edc-aad
+  - tbedc-defense
+  registry_id: flymotion
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Fort Walton Machining
+  website: https://www.fwmachining.com/
+  hq: Fort Walton Beach, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: fort-walton-machining
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FOS Defense
+  website: https://fosdefense.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: fos-defense
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: FPF Defense
+  website: https://www.fpfdefense.com
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-aviation
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The domain exists but its page confirms nothing. The counter-drone
+    claim (per BDB) remains unconfirmed.
+  ats: null
+  open_roles: null
+- name: Future Optek
+  website: https://futureoptek.com
+  hq: Boca Raton, FL
+  sources:
+  - refreshmiami-runway-vc
+  registry_id: future-optek
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Garmor
+  website: https://www.garmortech.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: acquired
+  reason: Acquired by Asbury Carbons (announced July 2021), which planned production in Lumberton, NC.
+  ats: null
+  open_roles: null
+- name: GE Aerospace (Clearwater)
+  website: https://www.geaerospace.com
+  hq: Evendale
+  sources:
+  - pced-target-industries
+  - pasco-edc-aad
+  registry_id: ge-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: GE Vernova
+  website: https://www.gevernova.com
+  hq: Cambridge, MA
+  sources:
+  - floridawest-employers
+  - floridawest-news
+  registry_id: ge-vernova
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: gevernova.wd5/Vernova_ExternalSite
+  open_roles: null
+- name: Gencor Industries
+  website: https://gencor.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: gencor-industries
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: General Dynamics (Niceville office)
+  website: https://gd.com
+  hq: null
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No page read names Niceville, so the site and what it does there
+    stay unconfirmed. Search results suggest the Niceville site is GD-OTS (ordnance/warhead work), but that comes
+    from snippets only and i
+  ats: null
+  open_roles: null
+- name: General Dynamics Mission Systems
+  website: https://gdmissionsystems.com
+  hq: Fairfax, VA
+  sources:
+  - oep-aad
+  registry_id: general-dynamics-mission-systems
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: General Dynamics Ordnance and Tactical Systems (St. Petersburg)
+  website: https://www.gdots.com/
+  hq: St. Petersburg, FL area
+  sources:
+  - pced-target-industries
+  - pasco-edc-aad
+  registry_id: general-dynamics-ordnance-and-tactical-systems-st-petersburg
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: icims
+    token: gd-ots
+  open_roles: null
+- name: Gigantor Technologies
+  website: https://gigantor.com
+  hq: not stated on its site
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: Global Photonics
+  website: https://globalphotonics.com
+  hq: Trinity, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: acquired
+  reason: Acquired by Gooch & Housego; now runs as G&H Tampa (its own domain redirects to gandh.com).
+  ats: null
+  open_roles: null
+- name: Guard Dog Valves
+  website: https://guarddogvalves.com/
+  hq: Oviedo, FL
+  sources:
+  - ucf-bip
+  registry_id: guard-dog-valves
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Guardian Manufacturing
+  website: https://guardianmfg.com
+  hq: Cocoa, FL
+  sources:
+  - spacecoast-edc
+  registry_id: guardian-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Gulf Cable
+  website: null
+  hq: Milton, FL
+  sources:
+  - santarosa-news
+  registry_id: gulf-cable
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Harris Aerial
+  website: https://www.harrisaerial.com/
+  hq: Casselberry, FL
+  sources:
+  - ucf-bip
+  registry_id: harris-aerial
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: HEICO Corporation
+  website: https://www.heico.com
+  hq: Hollywood, FL
+  sources:
+  - beacon-aviation
+  - gfla-aviation
+  registry_id: heico-corporation
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Helicon Chemical Company
+  website: https://heliconchemical.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: helicon-chemical-company
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hermeus (Jacksonville test facility)
+  website: https://www.hermeus.com/
+  hq: Hawthorne, CA
+  sources:
+  - jaxusa-aerospace
+  - jaxusa-news
+  registry_id: hermeus
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: lever
+    token: hermeus
+  open_roles: 79
+- name: Hernon Manufacturing
+  website: https://www.hernon.com
+  hq: Sanford, FL
+  sources:
+  - oep-sectors
+  registry_id: hernon-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Hexagon Optics
+  website: https://hexagonoptics.com
+  hq: Apopka, FL
+  sources:
+  - fpc-members
+  registry_id: hexagon-optics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: High Performance Magnetics (HPM)
+  website: null
+  hq: Tallahassee, FL
+  sources:
+  - maglab-collab
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed; current activity not. Own site no longer
+    resolves (input), so not fetched. The MagLab industry page (https://nationalmaglab.org/research/industry/, modified
+    2026-08-20) does not m
+  ats: null
+  open_roles: null
+- name: HOERBIGER Corporation of America
+  website: https://www.hoerbiger.com
+  hq: Zug, Switzerland
+  sources:
+  - bdb-manufacturing
+  - bdb-relocations
+  registry_id: hoerbiger-corporation-of-america
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Honeywell Aerospace (Clearwater)
+  website: https://aerospace.honeywell.com
+  hq: Phoenix, AZ
+  sources:
+  - pced-target-industries
+  - pasco-edc-aad
+  registry_id: honeywell-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Hoover Pumping Systems
+  website: https://www.hooverpumping.com
+  hq: Pompano Beach, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: hoover-pumping-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: HT Global Circuits
+  website: https://htglobalcircuits.com/
+  hq: St. Petersburg, FL
+  sources:
+  - pced-target-industries
+  registry_id: ht-global-circuits
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Hudson Deep Draw (formerly Hudson Technologies)
+  website: https://www.hudson-technologies.com/
+  hq: Ormond Beach, FL
+  sources:
+  - team-volusia
+  registry_id: hudson-deep-draw-formerly-hudson-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: 8cad9636-6a96-44a8-a0a1-58df08dec817
+  open_roles: null
+- name: HYCARB Inc.
+  website: null
+  hq: Orlando, FL
+  sources:
+  - team-volusia
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Identity confirmed, current status not: its own site https://www.hycarbinc.com
+    returns only WordPress PHP warnings (2026-12-06), and no evidence after 2018 was found. The 2018 Signet LOI
+    comes from a'
+  ats: null
+  open_roles: null
+- name: IAG Aero Group
+  website: https://iagaerogroup.com
+  hq: Miami, FL
+  sources:
+  - bayeda-news
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Commercial aircraft engine services: MRO for CFM, GE and Pratt & Whitney engines,
+    engine component repair, on-wing field services, engine and aircraft'
+  ats: null
+  open_roles: null
+- name: IC2
+  website: https://thinkic2.com
+  hq: Gainesville, FL
+  sources:
+  - oep-semi-cluster
+  registry_id: ic2
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Imperx
+  website: https://www.imperx.com
+  hq: Boca Raton, FL
+  sources:
+  - bdb-manufacturing
+  - fpc-members
+  registry_id: imperx
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Industrial Lighting Products
+  website: null
+  hq: Sanford, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Search leads (not facts): LED fixture maker in Sanford, FL,
+    part of ILLUMUS. Nothing recorded because no permitted page could be read.'
+  ats: null
+  open_roles: null
+- name: InfraRed Associates
+  website: https://www.irassociates.com
+  hq: Stuart, FL
+  sources:
+  - fpc-members
+  registry_id: null
+  decision: acquired
+  reason: Acquired by VIGO Photonics; now operates as VIGO Photonics Corporation in Stuart, FL (its own site).
+  ats: null
+  open_roles: null
+- name: INTEGSENSE
+  website: null
+  hq: Central Florida
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a UCF incubator client).
+  ats: null
+  open_roles: null
+- name: IRGLARE
+  website: https://irglare.com
+  hq: Orlando, FL
+  sources:
+  - fpc-members
+  - ucf-bip
+  registry_id: irglare
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: IRradiance Glass
+  website: https://www.irradianceglass.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Latest evidence remains 2015 (per input). Status unknown.
+  ats: null
+  open_roles: null
+- name: Iscar GSE
+  website: https://www.iscargse.com
+  hq: Miami Gardens, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: iscar-gse
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Jabil
+  website: https://www.jabil.com/
+  hq: St. Petersburg, FL
+  sources:
+  - pced-target-industries
+  registry_id: jabil
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: workday
+    token: jabil.wd5.myworkdayjobs.com/en-US/Jabil_Careers
+  open_roles: null
+- name: JBT AeroTech
+  website: https://oshkoshaerotech.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: null
+  decision: acquired
+  reason: Bought by Oshkosh Corporation (August 2023) and renamed Oshkosh AeroTech.
+  ats: null
+  open_roles: null
+- name: Jenoptik Optical Systems
+  website: https://www.jenoptik.us
+  hq: Jena, Germany
+  sources:
+  - bdb-aviation
+  registry_id: jenoptik-optical-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: JETechnology Solutions
+  website: https://jetechnologysolutions.com
+  hq: Apopka, FL
+  sources:
+  - nist-mep-fl
+  registry_id: jetechnology-solutions
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Jetline Systems
+  website: null
+  hq: Hillsborough County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity not established.
+  ats: null
+  open_roles: null
+- name: JST Power Equipment
+  website: https://www.jstpower.com/
+  hq: Lake Mary, FL
+  sources:
+  - oep-adv-mfg
+  - nist-mep-fl
+  registry_id: jst-power-equipment
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Jupiter Bach
+  website: null
+  hq: Denmark
+  sources:
+  - floridawest-employers
+  - floridawest-news
+  registry_id: jupiter-bach
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: KB Electronics
+  website: https://www.kbelectronics.com
+  hq: Coral Springs, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Coral Springs plant still confirmed only as of 2015.
+  ats: null
+  open_roles: null
+- name: Kind Designs
+  website: https://kinddesigns.com
+  hq: Miami, FL
+  sources:
+  - emerge-alumni
+  - beacon-blue-green
+  - refreshmiami-earthday
+  registry_id: kind-designs
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: King Aero Management
+  website: null
+  hq: Pensacola, FL
+  sources:
+  - floridawest-news
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own website not found. Nothing recorded from snippets.
+  ats: null
+  open_roles: null
+- name: Kratos Defense & Security Solutions
+  website: https://www.kratosdefense.com
+  hq: San Diego, CA
+  sources:
+  - bdb-aviation
+  - oep-aad
+  registry_id: kratos-defense-and-security-solutions
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Kratos Defense (Fort Walton Beach)
+  website: null
+  hq: null
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Fort Walton Beach location not confirmed.
+  ats: null
+  open_roles: null
+- name: L3Harris Technologies
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - oep-sectors
+  - oep-semi-cluster
+  - fpc-members
+  - spacecoast-edc
+  - pced-target-industries
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Laminar Flow Systems
+  website: https://www.laminarflowsystems.com/
+  hq: Daytona Beach, FL
+  sources:
+  - team-volusia
+  registry_id: laminar-flow-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: LC Matter
+  website: https://www.lcmatter.com/
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed (2015); current activity not.
+  ats: null
+  open_roles: null
+- name: Leonardo DRS
+  website: https://www.leonardodrs.com
+  hq: Arlington, VA
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - spacecoast-edc
+  - pced-target-industries
+  registry_id: leonardo-drs
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: LHERS LLC
+  website: https://lhersgroup.com
+  hq: Titusville, FL
+  sources:
+  - spacecoast-edc
+  registry_id: lhers-llc
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: LightPath Technologies
+  website: https://lightpath.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  - fpc-members
+  - uf-innovate-news-tags
+  registry_id: lightpath-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: paycom
+    token: EE5F4E8E7AD5477D2BC8DCE0CD4168C8
+  open_roles: null
+- name: Lithionics Battery
+  website: https://lithionics.com/
+  hq: Clearwater, FL
+  sources:
+  - pced-target-industries
+  registry_id: lithionics-battery
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup out.'
+  ats:
+    type: adp
+    token: 82c90207-af7d-495b-b437-aa9a4c72f4e8
+  open_roles: null
+- name: LOC Pump & Equipment / Tuffskid
+  website: https://tuffskid.com
+  hq: Stuart, FL
+  sources:
+  - sfbw-made-2018
+  registry_id: loc-pump-and-equipment-tuffskid
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lockheed Martin Missiles and Fire Control
+  website: https://www.lockheedmartin.com
+  hq: Littleton, CO
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - oep-sectors
+  - oep-semi-cluster
+  - fpc-members
+  - spacecoast-edc
+  registry_id: lockheed-martin-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Logus Microwave
+  website: https://www.logus.com
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-aviation
+  registry_id: logus-microwave
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lonestar Data Holdings
+  website: https://lonestar.space
+  hq: Austin, TX
+  sources:
+  - space-florida
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Mainly data services delivered from space hardware. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Lumitec
+  website: https://www.lumiteclighting.com
+  hq: Delray Beach, FL
+  sources:
+  - bdb-manufacturing
+  registry_id: lumitec
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: M-tron Industries
+  website: https://mtron.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: m-tron-industries
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: MagCorp (Magnetics Corporation)
+  website: https://www.magneticscorp.com/
+  hq: Tallahassee, FL
+  sources:
+  - mdsm-850biz
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Superconductivity consulting, sponsored research, feasibility studies, prototyping
+    and product development support; no products of its own for sale.'
+  ats: null
+  open_roles: null
+- name: Mainstream Engineering
+  website: https://www.mainstream-engr.com/
+  hq: Rockledge, FL
+  sources:
+  - arpae-fy2023
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Facts still unconfirmed.
+  ats: null
+  open_roles: null
+- name: Manasota Optics
+  website: https://manasotaoptics.com/
+  hq: Sarasota, FL
+  sources:
+  - fpc-members
+  registry_id: manasota-optics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Martinson Machine
+  website: https://martinsonmachine.com/
+  hq: Gainesville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: null
+  decision: null
+  reason: Its city rests on a 2019 release, and its product is mostly software with meters.
+  ats: null
+  open_roles: null
+- name: Mattrix Technologies
+  website: https://mattrix.com
+  hq: Gainesville, FL
+  sources:
+  - oep-semi-cluster
+  registry_id: mattrix-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: MC Armor
+  website: https://www.mcarmor.com
+  hq: Boca Raton, FL
+  sources:
+  - bdb-manufacturing
+  registry_id: mc-armor
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Medical Photonics
+  website: https://www.mediphotonic.com/index.html
+  hq: Oviedo, FL
+  sources:
+  - fpc-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Authorized North American distributor of LaserAtWork GmbH femtosecond laser systems,
+    with integration, field service and custom engineering.'
+  ats: null
+  open_roles: null
+- name: Metra Electronics
+  website: https://www.metraonline.com/
+  hq: Daytona Beach, FL
+  sources:
+  - team-volusia
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); its location and
+    product is unresolved and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: Micro Nano Technologies
+  website: https://www.mntusa.com/
+  hq: Gainesville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: micro-nano-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Microflex Inc.
+  website: https://www.microflexinc.com/
+  hq: Ormond Beach, FL
+  sources:
+  - team-volusia
+  registry_id: microflex-inc
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Micross Components
+  website: https://micross.com
+  hq: Melville, NY
+  sources:
+  - oep-adv-mfg
+  - oep-semi-cluster
+  registry_id: micross-components
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Microvast
+  website: https://www.microvast.com
+  hq: Stafford, TX
+  sources:
+  - oep-sectors
+  registry_id: microvast
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: MicroVision
+  website: https://microvision.com
+  hq: Redmond, WA
+  sources:
+  - oep-sectors
+  - fpc-members
+  registry_id: microvision
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: lever
+    token: microvision
+  open_roles: 6
+- name: Mitsubishi Power Americas
+  website: https://power.mhi.com/regions/amer
+  hq: Lake Mary, FL
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  registry_id: mitsubishi-power-americas
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Motortronics (Phasetronics)
+  website: https://phasetronics.com/
+  hq: Clearwater, FL
+  sources:
+  - pced-target-industries
+  registry_id: motortronics-phasetronics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Multicore Technologies
+  website: https://multicore.tech
+  hq: Atlanta, GA
+  sources:
+  - oep-semi-cluster
+  registry_id: multicore-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Nautical Structures
+  website: https://nautical-structures.com/
+  hq: Largo, FL
+  sources:
+  - pced-target-industries
+  registry_id: nautical-structures
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NOETRONIS
+  website: https://noetronis.com
+  hq: Melbourne, FL
+  sources:
+  - oep-semi-cluster
+  registry_id: noetronis
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - bdb-aviation
+  - oep-adv-mfg
+  - oep-aad
+  - oep-sectors
+  - spacecoast-edc
+  - jaxusa-aerospace
+  - jaxusa-manufacturing
+  - jaxusa-success
+  - pasco-edc-aad
+  registry_id: northrop-grumman
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: NovaCharge
+  website: https://novacharge.net
+  hq: Maitland, FL
+  sources:
+  - fsec-advisory
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); the company is unresolved
+    and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: nScrypt
+  website: null
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: nscrypt
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: nTessimal
+  website: https://ntessimal.com
+  hq: null
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: OBE Power
+  website: https://www.obepower.com
+  hq: not stated on its pages
+  sources:
+  - beacon-blue-green
+  registry_id: null
+  decision: not-in-scope
+  reason: 'EV charging as a service (installs and operates chargers). Out of scope: the board lists companies that
+    build their own products.'
+  ats: null
+  open_roles: null
+- name: Oboro Labs
+  website: https://oborolabs.com
+  hq: Delray Beach, FL
+  sources:
+  - spacefl-fvf2025
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Specialty catalysts and polymers; no clean-tech use shown and not in an adjacent category. Out of scope:
+    the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Ocean Optics (Ocean Insight)
+  website: https://www.oceanoptics.com
+  hq: Orlando, FL
+  sources:
+  - oep-sectors
+  - fpc-members
+  registry_id: ocean-optics-ocean-insight
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: workday
+    token: halma.wd3.myworkdayjobs.com/en-US/Halma
+  open_roles: null
+- name: Oceaneering International
+  website: https://oceaneering.com
+  hq: Houston, TX
+  sources:
+  - bayeda-news
+  registry_id: oceaneering-international
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Olkin Optics
+  website: https://www.olkinoptics.com
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: olkin-optics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Omega Photonics Systems
+  website: https://omega-photonics.com/
+  hq: Central Florida
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its city (a regional listing names only a UCF incubator client).
+  ats: null
+  open_roles: null
+- name: On-Point Defense Technologies
+  website: https://onpoint-dt.com/
+  hq: Fort Walton Beach, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: on-point-defense-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ondas
+  website: https://www.ondas.com/
+  hq: Marlborough, MA
+  sources:
+  - bdb-aviation
+  registry_id: ondas-autonomous-systems-american-robotics
+  decision: registry
+  reason: null
+  ats:
+    type: breezy
+    token: ondas
+  open_roles: null
+- name: OptiGrate
+  website: https://optigrate.com
+  hq: Oviedo, FL
+  sources:
+  - oep-sectors
+  - fpc-members
+  - ucf-bip
+  registry_id: optigrate
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Optonetic
+  website: https://www.optonetic.com/
+  hq: Orlando, FL
+  sources:
+  - fpc-members
+  registry_id: optonetic
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Optoprofiler
+  website: https://www.optoprofiler.com
+  hq: Sunrise, FL
+  sources:
+  - fpc-members
+  registry_id: optoprofiler
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Orbital Corporation
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Lead only: probably Orbital Corporation of Tampa, Zephyrhills,
+    FL (cable and wire harness maker). Not the Australian Orbital Corporation (ASX: OEC).'
+  ats: null
+  open_roles: null
+- name: Orion Edge
+  website: https://orionedgegroup.com
+  hq: Tampa, FL
+  sources:
+  - tbedc-defense
+  registry_id: orion-edge
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pall Aeropower
+  website: null
+  hq: New Port Richey, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: pall-aeropower
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Pangolin Laser Systems
+  website: https://pangolin.com
+  hq: Sanford, FL
+  sources:
+  - fpc-members
+  registry_id: pangolin-laser-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Performance Designs
+  website: https://www.performancedesigns.com/
+  hq: DeLand, FL
+  sources:
+  - team-volusia
+  registry_id: performance-designs
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Phononic MEMS (PMI)
+  website: https://phononicmems.com
+  hq: null
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site is an unfinished template; no product, location or status.
+    No search spent on it.
+  ats: null
+  open_roles: null
+- name: Photon-X
+  website: https://photon-x.com
+  hq: Orlando, FL
+  sources:
+  - oep-sectors
+  registry_id: photon-x
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Plasmonics
+  website: https://www.plasmonics-inc.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: plasmonics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Point Blank Enterprises
+  website: https://www.pointblankenterprises.com/
+  hq: Pompano Beach, FL
+  sources:
+  - oppfl-mfg
+  registry_id: point-blank-enterprises
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: ukg
+    token: recruiting.ultipro.com/POI1001POIB/JobBoard/4ff555fe-2366-42f2-b6a4-7f98fb2ef258
+  open_roles: null
+- name: PolyMaterials APP
+  website: https://www.polymaterialsapp.com/
+  hq: Tampa, FL
+  sources:
+  - usf-startups
+  registry_id: polymaterials-app
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Power Flow Systems
+  website: https://www.powerflowsystems.com/
+  hq: Daytona Beach, FL
+  sources:
+  - team-volusia
+  registry_id: power-flow-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pratt & Whitney (RTX)
+  website: https://www.prattwhitney.com
+  hq: East Hartford, CT
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  registry_id: pratt-and-whitney
+  decision: registry
+  reason: Registry entry 'pratt-and-whitney' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Precision Periodic
+  website: https://thorore.webnode.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Its city rests on a 2019 release, and its Florida refinery may still be under construction.
+  ats: null
+  open_roles: null
+- name: Progetti Speciali Italiani (PSI)
+  website: https://psi-space.eu
+  hq: null
+  sources:
+  - erau-micaplex
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Host failed on certificate; no other page read.
+  ats: null
+  open_roles: null
+- name: Prosper Water
+  website: https://www.prosperwater.com
+  hq: Miami, FL
+  sources:
+  - seaworthy-fall-2024
+  registry_id: prosper-water
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: PureCycle Technologies
+  website: https://purecycle.com
+  hq: Orlando, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: purecycle-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Quality Manufacturing Services
+  website: null
+  hq: Lake Mary, FL
+  sources:
+  - oep-adv-mfg
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Product and location confirmed only from a 2017 trade article;
+    current status not confirmed from a page read (own domain unknown; other results were directories). Contract
+    work: builds customers'' boa'
+  ats: null
+  open_roles: null
+- name: QuantumSilicon Clocks
+  website: https://qsi-clocks.com
+  hq: null
+  sources:
+  - oep-semi-cluster
+  - usf-startups
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site gives no product, location or status.
+  ats: null
+  open_roles: null
+- name: R4 Integration
+  website: https://www.r4-integration.com/
+  hq: Fort Walton Beach, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: r4-integration
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Rahm Sensor Development
+  website: https://www.rahmsd.com/
+  hq: Orlando, FL
+  sources:
+  - tbwave-techx-2026
+  registry_id: rahm-sensor-development
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Raytheon (St. Petersburg)
+  website: https://www.rtx.com
+  hq: Arlington, VA
+  sources:
+  - pasco-edc-aad
+  registry_id: raytheon-rtx
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Red 6
+  website: https://red6ar.com
+  hq: Miami, FL
+  sources:
+  - oep-aad
+  - oep-sectors
+  - ucf-bip
+  registry_id: red-6
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: ashby
+    token: red6
+  open_roles: 12
+- name: Redwire
+  website: https://rdw.com
+  hq: Jacksonville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: redwire
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Relativity Space
+  website: https://www.relativityspace.com
+  hq: Long Beach, CA
+  sources:
+  - spacecoast-edc
+  registry_id: relativity-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: RENCO USA
+  website: https://renco-usa.com
+  hq: Jupiter, FL
+  sources:
+  - beacon-blue-green
+  - bdb-manufacturing
+  - refreshmiami-earthday
+  registry_id: renco-usa
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: RGF Environmental Group
+  website: https://www.rgf.com
+  hq: Riviera Beach, FL
+  sources:
+  - bdb-manufacturing
+  registry_id: rgf-environmental-group
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: RH Technologies (RHT)
+  website: null
+  hq: Daytona Beach, FL
+  sources:
+  - erau-micaplex
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No page found for the company.
+  ats: null
+  open_roles: null
+- name: Rogue Valley Microdevices
+  website: https://www.roguevalleymicrodevices.com
+  hq: Medford, OR
+  sources:
+  - spacecoast-edc
+  - oep-semi-cluster
+  registry_id: rogue-valley-microdevices
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SafeSky Systems USA
+  website: https://safeskysystemsusa.com/
+  hq: Melbourne, FL
+  sources:
+  - fit-vertex
+  registry_id: safesky-systems-usa
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Saikou Optics
+  website: https://www.saikouoptics.com/
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site home page 404; possibly closed, but no evidence of closure.
+  ats: null
+  open_roles: null
+- name: Satellite Augmentation, LLC
+  website: https://satelliteaugmentation.com
+  hq: null
+  sources:
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Own site home page 404; no other page found.
+  ats: null
+  open_roles: null
+- name: Satlantis
+  website: https://satlantis.com/
+  hq: Bilbao, Spain
+  sources:
+  - space-florida
+  - spacecoast-edc
+  - uf-innovate-news-tags
+  - gnv-chamber-focus
+  registry_id: satlantis
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sauer Group Inc.
+  website: null
+  hq: null
+  sources:
+  - team-volusia
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity not established.
+  ats: null
+  open_roles: null
+- name: SDR Drone
+  website: https://www.sdrdrone.com
+  hq: North Palm Beach, FL
+  sources:
+  - bdb-aviation
+  registry_id: sdr-drone
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Seagate Space
+  website: https://seagatespace.com/
+  hq: St. Petersburg, FL
+  sources:
+  - space-florida
+  - pced-target-industries
+  registry_id: seagate-space
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Semplastics (X-MAT)
+  website: https://semplastics.com
+  hq: Oviedo, FL
+  sources:
+  - fpc-members
+  - ucf-bip
+  registry_id: semplastics-x-mat
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sensatek Propulsion Technology
+  website: https://www.sensatek.com
+  hq: Daytona Beach, FL
+  sources:
+  - erau-micaplex
+  - team-volusia
+  - ucf-bip
+  registry_id: sensatek-propulsion-technology
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Sentry View Systems
+  website: https://sentryviewsystems.com
+  hq: Melbourne, FL
+  sources:
+  - spacecoast-edc
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Systems integration for command-and-control, counter-UAS, communications, surveillance,
+    remote video analytics and remote power.'
+  ats: null
+  open_roles: null
+- name: Sidus Space
+  website: https://sidusspace.com
+  hq: Cape Canaveral, FL
+  sources:
+  - spacecoast-edc
+  registry_id: sidus-space
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 274f5796-403b-41e3-b324-309840b20c85
+  open_roles: null
+- name: Siemens Energy Inc.
+  website: https://www.siemens.com/
+  hq: Munich, Germany
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  - oep-semi-cluster
+  registry_id: siemens
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.siemens.com/en-us/company/jobs/
+  open_roles: null
+- name: Sierra Victor
+  website: null
+  hq: null
+  sources:
+  - team-volusia
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Possibly a reversal of Victor Sierra, but not confirmed; not
+    recorded as that company.
+  ats: null
+  open_roles: null
+- name: Sikorsky (Lockheed Martin)
+  website: https://www.sikorsky.com
+  hq: Stratford, CT
+  sources:
+  - bdb-aviation
+  - bdb-manufacturing
+  registry_id: sikorsky
+  decision: registry
+  reason: Registry entry 'sikorsky' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Sintavia
+  website: https://www.sintavia.com
+  hq: Hollywood, FL
+  sources:
+  - gfla-aviation
+  registry_id: sintavia
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SKIF TECH
+  website: https://skif-tech.com/
+  hq: Ukraine
+  sources:
+  - ucf-bip
+  - oep-semi-cluster
+  registry_id: skif-tech
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Skyborne Technology
+  website: null
+  hq: null
+  sources:
+  - oppfl-mfg
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Current status not confirmed: the only page read is from 2018.
+    A search result pointed to a 2026 release naming it a UAV Corp subsidiary; not read, not relied on. Unrelated
+    Australian ''Skyborne Techn'
+  ats: null
+  open_roles: null
+- name: SkyWater Technology
+  website: https://www.skywatertechnology.com
+  hq: Bloomington, MN
+  sources:
+  - oep-adv-mfg
+  - oep-sectors
+  - oep-semi-cluster
+  registry_id: skywater-technology
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Slice Engineering
+  website: https://www.sliceengineering.com/
+  hq: Gainesville, FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: slice-engineering
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Smart Charging Technologies
+  website: https://www.smartchargetech.com/
+  hq: Orlando area, FL
+  sources:
+  - ucf-bip
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); the company is unresolved
+    and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: Solitron Devices
+  website: https://www.solitrondevices.com
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-technology
+  registry_id: solitron-devices
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: SpaceX
+  website: https://www.spacex.com/
+  hq: Starbase, TX
+  sources:
+  - oep-adv-mfg
+  - oep-aad
+  - space-florida
+  - spacecoast-edc
+  registry_id: spacex
+  decision: registry
+  reason: null
+  ats:
+    type: greenhouse
+    token: spacex
+  open_roles: null
+- name: Spargo Space Corp
+  website: https://www.spargospace.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: spargo-space-corp
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Standard Space Antennas
+  website: https://www.ssa-lab.com
+  hq: Boca Raton, FL
+  sources:
+  - research-park-gv
+  registry_id: standard-space-antennas
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Star Catcher
+  website: https://www.star-catcher.com/
+  hq: Jacksonville, FL
+  sources:
+  - space-florida
+  registry_id: star-catcher
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: star-catcher
+  open_roles: 43
+- name: Stellar Energy
+  website: https://www.stellar-energy.net
+  hq: Jacksonville, FL
+  sources:
+  - jaxchamber-manufacturers
+  - jaxusa-news
+  registry_id: stellar-energy
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 5962325d-8130-47f6-887b-852cf5e52e6c
+  open_roles: null
+- name: Sunshine Aero Industries
+  website: https://www.sunshineaero.com/
+  hq: Crestview, FL
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Sunshine Aero Industries Inc. (SAI Flight Test): flight test and test support,
+    aircraft modifications and maintenance (FAA repair station), avionics, '
+  ats: null
+  open_roles: null
+- name: Sunsight Instruments
+  website: https://www.sunsight.com/
+  hq: Orlando, FL
+  sources:
+  - ucf-bip
+  registry_id: sunsight-instruments
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Sustainable Landfill Solutions
+  website: null
+  hq: FL
+  sources:
+  - uf-innovate-news-tags
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity not established.
+  ats: null
+  open_roles: null
+- name: T2C-Energy
+  website: https://t2cenergy.com/
+  hq: FL
+  sources:
+  - usf-tbti-alumni
+  - usf-startups
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search results point to Pinellas Park, FL and DOE BETO peer reviews
+    (2021, 2023) for a demonstration plant; the 2023 DOE PDF was fetched but its text could not be extracted, so
+    neither city nor plant
+  ats: null
+  open_roles: null
+- name: TacMed Solutions (formerly RINI Technologies)
+  website: https://www.rinitech.com
+  hq: Oviedo, FL
+  sources:
+  - ucf-bip
+  registry_id: tacmed-solutions-formerly-rini-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tampa Brass & Aluminum
+  website: https://www.tampabrass.com/
+  hq: Tampa, FL
+  sources:
+  - tbedc-defense
+  registry_id: tampa-brass-and-aluminum
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Tampa Deep Sea Xplorers
+  website: https://tampadeepseaxplorers.com/
+  hq: Tampa, FL
+  sources:
+  - usf-tbti-alumni
+  registry_id: tampa-deep-sea-xplorers
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Techno Aerospace
+  website: https://technoaerospace.com/
+  hq: Miami, FL
+  sources:
+  - pasco-edc-aad
+  - pced-target-industries
+  registry_id: techno-aerospace
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Tecport Optics
+  website: https://tecportoptics.com/
+  hq: Orlando, FL
+  sources:
+  - fpc-members
+  registry_id: tecport-optics
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Teledyne Technologies (Volusia site)
+  website: https://teledyne.com
+  hq: Thousand Oaks, CA
+  sources:
+  - team-volusia
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search results suggest the Daytona Beach campus is Teledyne Oil
+    & Gas / Teledyne Marine and was hiring in 2026, but only job-board pages showed that; not relied on. Current
+    unit name and status uncon
+  ats: null
+  open_roles: null
+- name: The Shyft Group
+  website: https://theshyftgroup.com/
+  hq: Novi, MI
+  sources:
+  - bdb-manufacturing
+  registry_id: the-shyft-group
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: The Skyway Organization
+  website: https://theskywayorg.com
+  hq: not stated on own site
+  sources:
+  - space-florida
+  - oep-semi-cluster
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: Timeplast
+  website: https://www.timeplast.net
+  hq: Winter Springs, FL
+  sources:
+  - ucf-bip
+  registry_id: timeplast
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Tower Optical Corporation
+  website: https://toweroptical.com
+  hq: Boynton Beach, FL
+  sources:
+  - fpc-members
+  registry_id: tower-optical-corporation
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: TRU Simulation + Training
+  website: https://www.trusimulation.com/
+  hq: Lutz, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: tru-simulation-training
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Twenty-Six Defense Maritime (formerly Sparton)
+  website: https://www.26defensemaritime.com/
+  hq: DeLeon Springs, FL
+  sources:
+  - team-volusia
+  registry_id: twenty-six-defense-maritime-formerly-sparton
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: TwinStar Optics, Coatings & Crystals
+  website: https://www.twinstaroptics.com
+  hq: Port Richey, FL
+  sources:
+  - fpc-members
+  - pasco-edc-aad
+  registry_id: twinstar-optics-coatings-and-crystals
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ultrafast Systems
+  website: https://www.ultrafast.systems
+  hq: Sarasota, FL
+  sources:
+  - fpc-members
+  registry_id: ultrafast-systems
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ultrasonic Technologies
+  website: https://www.ultrasonictech.com/
+  hq: Wesley Chapel, FL
+  sources:
+  - usf-tbti-alumni
+  registry_id: ultrasonic-technologies
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: United Launch Alliance
+  website: https://www.ulalaunch.com
+  hq: Denver, CO
+  sources:
+  - spacecoast-edc
+  registry_id: united-launch-alliance
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Vaya Space
+  website: https://vayaspace.com/
+  hq: Cocoa, FL
+  sources:
+  - spacecoast-edc
+  registry_id: vaya-space
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats:
+    type: bamboohr
+    token: vayaspace
+  open_roles: 4
+- name: VerdeGo Aero
+  website: https://verdegoaero.com/
+  hq: Daytona Beach, FL
+  sources:
+  - erau-micaplex
+  - team-volusia
+  registry_id: verdego-aero
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Vertex Aerospace (V2X)
+  website: https://gov2x.com
+  hq: Reston, VA
+  sources:
+  - oneokaloosa-tecmen
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: V2X: government services (operations and logistics, aircraft sustainment and
+    modernization, training, cyber and IT) for defense, national security, ci'
+  ats: null
+  open_roles: null
+- name: Voltari Electric
+  website: https://www.voltarielectric.com/
+  hq: Fort Lauderdale, FL
+  sources:
+  - bayeda-news
+  registry_id: voltari-electric
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: VOXX International
+  website: https://www.voxxintl.com
+  hq: Orlando, FL
+  sources:
+  - oep-sectors
+  registry_id: voxx-international
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 36498403-c6c3-4f51-8bca-941cc80b8010
+  open_roles: null
+- name: Wafer World
+  website: https://www.waferworld.com
+  hq: West Palm Beach, FL
+  sources:
+  - bdb-aviation
+  registry_id: wafer-world
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Wave Vector Technologies
+  website: null
+  hq: Daytona Beach, FL
+  sources:
+  - erau-micaplex
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity not established.
+  ats: null
+  open_roles: null
+- name: WeatherFlow-Tempest
+  website: https://tempest.earth/
+  hq: not stated on own site
+  sources:
+  - erau-micaplex
+  registry_id: null
+  decision: null
+  reason: Identified, but its own site gives no location.
+  ats: null
+  open_roles: null
+- name: X-Lumin
+  website: https://x-lumin.com
+  hq: Merritt Island, FL
+  sources:
+  - space-florida
+  registry_id: x-lumin
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: XTEND
+  website: https://xtend.me/
+  hq: not stated on own site
+  sources:
+  - tbedc-defense
+  registry_id: null
+  decision: null
+  reason: Its own site (www form) was refused by this session's permission check (2026-12-06); its Florida site
+    is unresolved and is not to be reached by any other route.
+  ats: null
+  open_roles: null
+- name: Zeal OTM
+  website: https://zealotm.com/
+  hq: Melbourne, FL
+  sources:
+  - fit-vertex
+  registry_id: zeal-otm
+  decision: registry
+  reason: 'Proposed in proposals-13-florida.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Zephyr Aircraft Engines
+  website: null
+  hq: Pasco County, FL
+  sources:
+  - pasco-edc-aad
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Directory results describe a piston-engine overhaul shop at Zephyrhills
+    airport, i.e. a maintenance service, not an engine maker; not confirmed from a permitted primary page.
+  ats: null
+  open_roles: null
+- name: Zulu Pods
+  website: https://www.zulupods.com/
+  hq: Coral Springs, FL
+  sources:
+  - spacefl-fvf2025
+  registry_id: zulu-pods
+  decision: registry
+  reason: Registry entry 'zulu-pods' is the same company under its current name.
+  ats: null
+  open_roles: null
+excluded:
+- name: ACMT
+  sources:
+  - bayeda-news
+  reason: Headquartered in Connecticut; no sourced, operating site in Florida.
+- name: Altona North America
+  sources:
+  - ucf-bip
+  reason: Headquartered in Brazil; no sourced, operating site in Florida.
+- name: Applied Science & Technology Research Organization (ASTRO)
+  sources:
+  - oneokaloosa-tecmen
+  reason: Headquartered in Bethesda, MD; no sourced, operating site in Florida.
+- name: Arden Photonics
+  sources:
+  - fpc-members
+  - ucf-bip
+  reason: Headquartered in Solihull, UK; no sourced, operating site in Florida.
+- name: Cubic Corporation
+  sources:
+  - oep-aad
+  reason: Headquartered in San Diego, CA; no sourced, operating site in Florida.
+- name: Exxelia
+  sources:
+  - oep-adv-mfg
+  reason: Headquartered in Paris, France; no sourced, operating site in Florida.
+- name: GKN Aerospace
+  sources:
+  - bayeda-news
+  reason: Headquartered in outside the region; no sourced, operating site in Florida.
+- name: GovComm
+  sources:
+  - sfbw-made-2018
+  reason: Headquartered in Greenville, TX; no sourced, operating site in Florida.
+- name: Holon (Jacksonville)
+  sources:
+  - jaxusa-news
+  reason: Headquartered in Germany; its Jacksonville plant was still planned as of November 2025.
+- name: Interplex Sunbelt
+  sources:
+  - sfbw-made-2018
+  reason: Headquartered in Singapore; no sourced, operating site in Florida.
+- name: Kaman (Jacksonville)
+  sources:
+  - jaxusa-aerospace
+  reason: Headquartered in Bloomfield, CT; no sourced, operating site in Florida.
+- name: Kaman Precision Products (Kaman Fuzing)
+  sources:
+  - oep-sectors
+  reason: Headquartered in Middletown, CT; no sourced, operating site in Florida.
+- name: L3Harris Aerojet Rocketdyne
+  sources:
+  - bdb-aviation
+  reason: Headquartered in L3Harris Technologies; no sourced, operating site in Florida.
+- name: Leonardo Helicopters
+  sources:
+  - santarosa-news
+  reason: Headquartered in Philadelphia, PA; its Milton, FL sites do maintenance and support only.
+- name: Lockheed Martin (Jacksonville region)
+  sources:
+  - jaxusa-aerospace
+  - pasco-edc-aad
+  - oneokaloosa-home
+  reason: Headquartered in Bethesda, MD; no sourced, operating site in Florida.
+- name: Nano Dimension
+  sources:
+  - bdb-manufacturing
+  reason: Headquartered in Waltham, MA; no sourced, operating site in Florida.
+- name: Natural Energia U.S.
+  sources:
+  - ucf-bip
+  reason: 'Headquartered in outside the region: parent Natural Energia is in Brazil. US subsidiary is a UCF Business
+    Incubation Program client; no sourced, operating site in Florida.'
+- name: Norwalt Automation Group (Tampa Bay)
+  sources:
+  - tbedc-manufacturing
+  reason: Headquartered in Randolph, NJ; no sourced, operating site in Florida.
+- name: OPTOKON North America
+  sources:
+  - fpc-members
+  reason: Headquartered in Jihlava, Czech Republic; no sourced, operating site in Florida.
+- name: OSI LaserScan
+  sources:
+  - ucf-bip
+  reason: Headquartered in Hawthorne, CA; no sourced, operating site in Florida.
+- name: Otto Aerospace
+  sources:
+  - jaxusa-aerospace
+  - jaxusa-success
+  - jaxusa-news
+  reason: Headquartered in Fort Worth, TX; its Jacksonville HQ and plant are planned, with construction from 2028.
+- name: Percepto
+  sources:
+  - bdb-aviation
+  - bdb-technology
+  reason: Headquartered in Austin, TX; no sourced, operating site in Florida.
+- name: PICadvanced
+  sources:
+  - fpc-members
+  - oep-semi-cluster
+  reason: Headquartered in Ilhavo, Portugal; no sourced, operating site in Florida.
+- name: Saft
+  sources:
+  - fsec-advisory
+  - selectflorida-cleantech
+  reason: Headquartered in Levallois-Perret, France; no sourced, operating site in Florida.
+- name: Saft America (Jacksonville)
+  sources:
+  - jaxusa-aerospace
+  reason: Headquartered in Levallois-Perret, France; no sourced, operating site in Florida.
+- name: Seamax Aircraft
+  sources:
+  - team-volusia
+  reason: Headquartered in Sao Joao da Boa Vista, SP, Brazil; no sourced, operating site in Florida.
+- name: Smiths Interconnect (Tampa Bay)
+  sources:
+  - pasco-edc-aad
+  reason: Headquartered in London, UK; no sourced, operating site in Florida.
+- name: SRS.MOBILITY
+  sources:
+  - oep-semi-cluster
+  reason: Headquartered in Seoul, South Korea; no sourced, operating site in Florida.
+- name: Thomson Broadcast
+  sources:
+  - bdb-manufacturing
+  reason: Headquartered in Paris, France; no sourced, operating site in Florida.
+- name: Veethree
+  sources:
+  - nist-mep-fl
+  reason: Headquartered in United Kingdom; no sourced, operating site in Florida.
+- name: VRgineers
+  sources:
+  - ucf-bip
+  reason: Headquartered in Dover, DE address listed first; no sourced, operating site in Florida.
+- name: Williams International
+  sources:
+  - space-florida
+  - wuwf-williams
+  - oneokaloosa-home
+  reason: Headquartered in Pontiac, MI; its Crestview, FL engine plant is under construction (first phase due late
+    2026).
