@@ -1,0 +1,34 @@
+# Registry fixes 45: two units folded into their parents under decision 28 (supervisor, 2026-12-06). Written by
+# workstream A2.
+# Each pair shared one website. In both, the unit has no website of its own, so it reads as part of the parent:
+# - Turbine Kinetics, Inc. (Glastonbury, CT) is one of HEICO's many subsidiaries and uses heico.com. Its site becomes
+#   an office of heico-corporation (HQ Hollywood, FL), the way BAE's York plant is an office of BAE Systems, Inc.
+#   (fixes 44). heico-corporation has no offices on main, so the list below is complete.
+# - Oceaneering Space Systems is a division inside Oceaneering International's Houston HQ (its own registry notes say
+#   so) and uses oceaneering.com; the Mid-Atlantic merge had already matched "Oceaneering International" to it. Its
+#   space work becomes a category of oceaneering-international.
+# The unit entries are removed from proposals-12-new-england.yml and proposals-05-texas-adjacent.yml, and the universe
+# files now point at the parents. The apply tool does not delete registry entries, so the supervisor removes
+# turbine-kinetics-inc-heico and oceaneering-space-systems from companies.yml. Neither has a board, so no job ids move.
+
+fixes:
+- id: heico-corporation
+  name: HEICO Corporation
+  kind: offices
+  offices:
+  - place: Glastonbury, CT
+    kind: site
+    source: https://www.heico.com/subsidiaries/
+  reason: HEICO's subsidiaries page lists Turbine Kinetics, Inc. at 60 Sequin Drive, Glastonbury, CT (FAA-PMA engine
+    and component parts, HEICO Parts Group); it was a separate registry entry (turbine-kinetics-inc-heico) with no
+    website of its own.
+  checked: '2026-12-05'
+- id: oceaneering-international
+  name: Oceaneering International
+  kind: categories
+  categories:
+  - aerospace-space
+  - oil-gas
+  reason: Its Space Systems division in Houston makes spaceflight hardware (thermal protection, flight manipulators,
+    EVA systems; https://www.oceaneering.com/space-systems/); the division was a separate registry entry
+    (oceaneering-space-systems), now folded in here.
