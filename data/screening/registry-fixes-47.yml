@@ -1,0 +1,47 @@
+# Registry fixes 47: upstate New York sites of three registry companies (upstate New York pass, 2026-12-06). Written by
+# workstream A2. Under decision 28 a unit or plant that is not a company of its own is an office of its parent, so these
+# upstate names become offices rather than proposals (universe/upstate-new-york.yml points them at the parent):
+# - General Motors Rochester Operations and GM Components Holdings (Lockport) are GM plants; GM's list restates main's
+#   Warren, MI entry.
+# - Thorlabs Lens Systems (formerly JML Optical) is Thorlabs' Rochester unit; thorlabs has no offices on main.
+# - Ocean Insight, now trading as Ocean Optics again, keeps its FluxData line in Rochester; ocean-optics-ocean-insight
+#   has no offices on main.
+
+fixes:
+- id: general-motors
+  name: General Motors
+  kind: offices
+  offices:
+  - place: Warren, MI
+    kind: lab
+    source: https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm
+  - place: Rochester, NY
+    kind: plant
+    source: https://www.schumer.senate.gov/newsroom/press-releases/schumer-announces-general-motors-will-invest-over-68-million-at-rochester-manufacturing-plant-bringing-new-electric-vehicle-battery-component-production-fueling-revival-of-finger-lakes-auto-industry-and-supercharging-electric-vehicle-future
+  - place: Lockport, NY
+    kind: plant
+    source: https://www.governor.ny.gov/news/governor-hochul-announces-general-motors-invest-nearly-154m-lockport-plant-production-electric
+  reason: GM's Rochester Operations plant (fuel-system and emission parts, plus EV cooling lines) and its Lockport
+    Components plant (radiators, condensers and HVAC modules, with a $154M investment for EV stator modules announced
+    in January 2022) were upstate New York candidates; both are GM plants, not companies of their own.
+  checked: '2026-12-06'
+- id: thorlabs
+  name: Thorlabs
+  kind: offices
+  offices:
+  - place: Rochester, NY
+    kind: plant
+    source: https://jmloptical.com/about/our-history/
+  reason: JML Optical (Rochester, NY; custom precision lenses and optical assemblies) was acquired by Thorlabs in
+    January 2023 and now runs as Thorlabs Lens Systems, per its own history page.
+  checked: '2026-12-06'
+- id: ocean-optics-ocean-insight
+  name: Ocean Optics (Ocean Insight)
+  kind: offices
+  offices:
+  - place: Rochester, NY
+    kind: site
+    source: https://www.oceanoptics.com/contact-us/locations-distributors/
+  reason: Ocean Optics' locations page lists its FluxData product line at 176 Anderson Avenue, Rochester, NY
+    (oceaninsight.com now redirects to oceanoptics.com).
+  checked: '2026-12-06'

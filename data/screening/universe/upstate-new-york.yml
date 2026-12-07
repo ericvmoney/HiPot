@@ -1,0 +1,3350 @@
+# Reference list for upstate New York (outside New York City, Long Island, the lower Hudson Valley and the Capital Region): companies that plausibly build physical clean-technology or
+# electrification products here, drawn from the named sources below (not from companies.yml).
+# Written by workstream A2. Format: tools/coverage.py. 'excluded' lists companies a source named
+# that turned out not to be in the region; they are not part of the list.
+
+region: upstate-new-york
+built: '2026-11-25'
+sources:
+- id: invest-bn
+  name: Invest Buffalo Niagara (advanced manufacturing pages, major employers, success stories, news sitemaps)
+  url: https://www.buffaloniagara.org/industry/advanced-manufacturing/
+  note: Also /advantages/major-employers/, /success-story/<slug>/ pages and news-sitemap1/2.xml slugs. Success-story
+    index pagination did not load; individual stories read from success-story-sitemap.xml.
+- id: 43north
+  name: 43North portfolio companies
+  url: https://www.43north.org/portfolio-companies/
+  note: pages 1-7, 79 companies; 46 outside WNY
+- id: launchny
+  name: Launch NY portfolio
+  url: https://www.launchny.org/portfolio/
+  note: 116 logos, no locations on the page; candidate sites checked one by one; non-WNY upstate hardware left for
+    the other parts
+- id: bnp-ilf-mfg
+  name: 'Buffalo Niagara Partnership Industry Leaders Forum: Manufacturing, participating members'
+  url: https://www.thepartnership.org/economic-development/industry-leaders-forum-manufacturing/
+  note: 25 members, names only
+- id: gcedc
+  name: Genesee County Economic Development Center (advanced manufacturing page and projects list)
+  url: https://www.gcedc.com/projects
+  note: projects 2013-2026
+- id: niagara-ced
+  name: Niagara County Center for Economic Development (manufacturing summary sheet 2017 and featured projects)
+  url: https://www.niagaracountybusiness.com/file-library/100010/Industry-MF-Sheet-101017.pdf
+  note: PDF read with pdftext_A_nyup.py; also /featured-projects
+- id: esd-press
+  name: Empire State Development press releases
+  url: https://esd.ny.gov/esd-media-center/press-releases/
+  note: releases read for Natrion, MAHLE, NOVAIR USA, Renold; Americarb and Retech found through ESD search results
+    (www form, not fetched) and confirmed on their own sites
+- id: retool-wny
+  name: Retool WNY (Jamestown BPU)
+  url: https://retoolwny.jamestownbpu.com/
+  note: names Electrovaya and Truck-Lite only
+- id: own-site-direct
+  name: Regional companies named from general knowledge and confirmed on their own home pages (no list source)
+  url: null
+  note: weak sourcing; drop if a list source is required
+- id: gre-opi
+  name: 'Greater Rochester Enterprise: Optics, Photonics, Imaging & Lasers page and Top OPI Companies PDF (Sept
+    2024)'
+  url: https://www.rochesterbiz.com/optics-photonics-imaging/
+  note: PDF read with pdftext_B_nyup.py; one PDF row (160 employees, display products) lost its name in extraction
+- id: gre-energy
+  name: 'Greater Rochester Enterprise: Energy Innovation page and Notable Energy Innovation and Green Industry Companies
+    PDF (Mar 2026)'
+  url: https://www.rochesterbiz.com/energy-innovation/
+  note: one PDF row (60 employees, energy storage and fuel cell test center) lost its name; the page shows it is
+    Toyota Material Handling North America / Raymond
+- id: gre-advmfg
+  name: 'Greater Rochester Enterprise: Top Advanced Manufacturing Companies PDF (Mar 2026) and Advanced Manufacturing
+    page'
+  url: https://www.rochesterbiz.com/wp-content/uploads/2026/03/Top-Advanced-Manufacturers-2026.pdf
+  note: some PDF descriptions are shifted one row (Goulds Pumps and G.W. Lisk swapped); food, pharma, medical and
+    packaging rows skipped
+- id: gre-semis
+  name: 'Greater Rochester Enterprise: Semiconductor page'
+  url: https://www.rochesterbiz.com/semiconductor/
+  note: Applied Materials shown only as a logo (its host is blocked); not kept
+- id: gre-investments
+  name: 'Greater Rochester Enterprise: Recent Business Investments, plus its TE Connectivity and Edwards Vacuum
+    news pages'
+  url: https://www.rochesterbiz.com/recent-business-investments
+- id: gre-hiring
+  name: 'Greater Rochester Enterprise: Companies Hiring Here'
+  url: https://www.rochesterbiz.com/companies-hiring-here/
+  note: only the home pages of the employers were fetched, never their job-board links
+- id: luminate
+  name: Luminate NY (NextCorps) accelerator portfolio
+  url: https://luminate.org/portfolio
+  note: 85 names shown (header says 96); 41 profile pages checked for location; the rest (mostly foreign or medical)
+    not examined
+- id: nextcorps
+  name: NextCorps startups (incubator clients)
+  url: https://www.nextcorps.org/startups/
+  note: 150 names shown, mostly software; hardware profiles checked
+- id: rit-vc
+  name: 'RIT Venture Creations incubator: member companies and success stories'
+  url: https://www.rit.edu/incubator/member-companies
+  note: also https://www.rit.edu/incubator/success-stories (57 graduates)
+- id: nyphotonics
+  name: New York Photonics member directory
+  url: https://newyorkphotonics.org/membership/directory/
+  note: 83 members, no locations; members without a link are 'not checked on its own site' and some may be outside
+    the region
+- id: ceis
+  name: University of Rochester CEIS industry partners
+  url: https://www.ceis.rochester.edu/collaboration/industry-partners/
+  note: logos only; used to confirm names found elsewhere
+- id: rtma-board
+  name: Rochester Technology & Manufacturing Association board members page
+  url: https://www.rtma.org/about-board-members
+  note: RTMA's member list is not public; only the board members' employers are named
+- id: esd-advmfg
+  name: Empire State Development press releases tagged advanced materials and manufacturing (page 1)
+  url: https://esd.ny.gov/tags/industry/advanced-materials-and-manufacturing?page=0
+  note: headlines only
+- id: own-site-search
+  name: Companies found by web search and confirmed on their own sites
+  url: null
+  note: search results used only as pointers
+- id: mvedge-awards
+  name: Mohawk Valley EDGE 2026 Leading EDGE Awards
+  url: https://www.mvedge.org/leading-edge-awards/
+  note: www form; other pages (active projects, news) named no in-scope makers
+- id: nuair-alliance
+  name: NUAIR Alliance partners
+  url: https://www.nuair.org/nuairalliance
+  note: five partners; only SRC is an in-region hardware maker
+- id: nuairdefense-alliance
+  name: NUAIR Defense Alliance partners
+  url: https://nuairdefense.org/alliance
+- id: griffiss-hustle
+  name: Griffiss Institute HUSTLE accelerator cohorts 3-6
+  url: https://www.griffissinstitute.org/hustle/
+- id: clarkson-icorps
+  name: Clarkson University I-Corps success stories (Shipley Center)
+  url: https://corporate.clarkson.edu/icorps/success-stories/
+- id: macny-members
+  name: Manufacturers Association of Central New York (MACNY) member list (member sitemap; member pages themselves
+    return 404)
+  url: https://www.macny.org/member-sitemap.xml
+  note: names only; each kept company checked on its own site where possible
+- id: inspyre-hub
+  name: 'INSPYRE Innovation Hub (former Tech Garden, CenterState CEO incubator) news posts: members, Cleantech Accelerator
+    2026, EPIC Buildings Accelerator 2024, GENIUS NY'
+  url: https://inspyrehub.com/post-sitemap.xml
+- id: namtrans-cluster
+  name: NAmTrans (North Country Chamber) transportation equipment cluster page
+  url: https://www.namtrans.org/cluster
+- id: namtrans-members
+  name: NAmTrans member directory
+  url: https://www.namtrans.org/member-directory
+- id: syracusecoe-fund
+  name: SyracuseCoE Innovation Fund awards (2024 news.syr.edu article and the CoE's five-company CenterState award
+    page)
+  url: https://news.syr.edu/2024/12/06/syracusecoe-announces-innovation-fund-awards-to-four-cleantech-companies-working-with-faculty-and-students
+  note: also https://centerofexcellence.syracuse.edu/syracusecoe-selects-five-companies-from-centerstate-ny-to-receive-funding-to-advance-innovations/
+- id: griffiss-park-tenants
+  name: Griffiss Business and Technology Park tenant list (Rome, NY; tenant sitemap, tenant pages answered 500)
+  url: https://www.griffissbusinesspark.com/wp-sitemap-posts-tenants-1.xml
+  note: names only
+- id: oswego-business
+  name: Oswego County Business Magazine (Operation Oswego County) articles
+  url: https://oswegocountybusiness.com/manufacturing-growth-across-oswego-county/
+  note: read as https://oswegocountybusiness.com/?p=5092; also /local-drone-company-wins-500000-innovation-prize/
+    and /up-and-coming-cny-manufacturers/
+- id: jcida-employers
+  name: Jefferson County (NY) Economic Development largest employers
+  url: https://www.jcida.com/strategic-advantages/largest-employers/
+- id: esd-novacab
+  name: Empire State Development press release, Novacab in Clinton County
+  url: https://esd.ny.gov/esd-media-center/press-releases/novacab-expansion-clinton-county
+- id: rev-members
+  name: 'Rev: Ithaca Startup Works member list (current and alumni stardom members)'
+  url: https://www.revithaca.com/rev-members/
+  note: 44 names; most are food, software, services or ag
+- id: rev-pages
+  name: 'Rev: Ithaca Startup Works company job pages'
+  url: https://www.revithaca.com/page-sitemap.html
+  note: hub-controls and seaarctos pages
+- id: rev-hw-alumni
+  name: Rev hardware accelerator alumni
+  url: https://www.revithaca.com/hardware-accelerator-alumni/
+  note: about 190 teams, no locations given; only SeaArctos kept (Rev page places it in Ithaca)
+- id: cornell-ctl-ithaca
+  name: Cornell Center for Technology Licensing startups, Ithaca campus
+  url: https://ctl.cornell.edu/news/startups/campus/ithaca
+  note: 52 startups; also the energy/semiconductor category page
+- id: stsa-crea
+  name: Southern Tier Startup Alliance posts (Cornell CREA)
+  url: https://crea.cornell.edu/category/stsa
+  note: one post only
+- id: binghamton-news
+  name: Binghamton University news (Koffman incubator, Battery Week, NENY stories)
+  url: https://www.binghamton.edu/news/story/6018/how-the-koffman-incubator-turned-2025-into-a-milestone-year
+  note: stories 6018, 5816, 5287, 5289, 2372, 4255, 6115; Koffman's own site bars Claude-User
+- id: cornell-76west
+  name: Cornell Chronicle 76West competition stories
+  url: https://news.cornell.edu/node/288261
+  note: nodes 288261, 312836, 320304
+- id: esd-southern-tier
+  name: Empire State Development Southern Tier region page
+  url: https://esd.ny.gov/regions/southern-tier
+- id: theagency-broome
+  name: 'The Agency (Broome County IDA): top employers, advanced manufacturing article and approved projects'
+  url: https://www.theagency-ny.com/broome-county-ida-ldc-approved-projects
+  note: also /invest-in-broome-county and the advanced-manufacturing-pioneers article
+- id: siemens-usa-ny
+  name: Siemens USA New York page
+  url: https://www.siemens.com/en-us/company/about/siemens-usa/new-york
+- id: amt-case-studies
+  name: Alliance for Manufacturing & Technology (Southern Tier MEP) case studies and home page logo strip
+  url: https://amt-mep.org/case-studies/
+  note: names only; most locations not given
+- id: otsego-now
+  name: AllOtsego article on Otsego Now / County of Otsego IDA
+  url: https://www.allotsego.com/otsego-now-helping-businesses-grow-with-tax-incentives-grants/
+- id: esd-amphenol-sidney
+  name: ESD press release on Amphenol Aerospace solar farm, Sidney
+  url: https://esd.ny.gov/esd-media-center/press-releases/esd-announces-amphenol-aerospace-will-establish-solar-farm-delaware
+- id: steuben-ida
+  name: Steuben County IDA public hearing notice (Siemens Energy)
+  url: https://steubencountyida.com/wp-content/uploads/2024/05/Siemens-Energy-Public-Hearing-Notice-6-11-2024.docx.pdf
+  note: 2025 annual report read too; named no manufacturers
+- id: iaed-supporters
+  name: Ithaca Area Economic Development home page (supporters)
+  url: https://ithacaareaed.org/
+- id: esd-nysivcf
+  name: ESD New York State Innovation Venture Capital Fund portfolio
+  url: https://esd.ny.gov/new-york-state-innovation-venture-capital-fund
+  note: statewide state-fund list filtered to upstate; esd.ny.gov then answered 403 on the NY Ventures direct fund
+    page
+companies:
+- name: 3AM Innovations
+  website: https://3aminnovations.com/
+  hq: Buffalo, NY
+  sources:
+  - launchny
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: FLORIAN software platform that tracks firefighters and responders on a 3D map,
+    sold with deployable kits of rugged tablets and phones preloaded with l'
+  ats: null
+  open_roles: null
+- name: Accelerate Wind
+  website: https://acceleratewind.com
+  hq: Birmingham, AL
+  sources:
+  - rit-vc
+  registry_id: accelerate-wind
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.acceleratewind.com/careers-1
+  open_roles: null
+- name: AccuCoat
+  website: https://accucoatinc.com
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: accucoat
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Advanced Atomization Technologies
+  website: null
+  hq: Clyde, NY
+  sources:
+  - gre-advmfg
+  registry_id: advanced-atomization-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Advanced Interconnect Manufacturing
+  website: https://www.aim-mfg.com/
+  hq: Greater Rochester, NY
+  sources:
+  - gre-energy
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract wire harness and cable assembly. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Advanced Mechatronics Laboratories
+  website: https://advancedmechatronics.com/
+  hq: Rochester, NY
+  sources:
+  - gre-hiring
+  registry_id: advanced-mechatronics-laboratories
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Air Innovations
+  website: https://www.airinnovations.com
+  hq: North Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: air-innovations
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Aktiwave
+  website: https://www.aktiwave.com/
+  hq: West Henrietta, NY
+  sources:
+  - nextcorps
+  - ceis
+  registry_id: aktiwave
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Alcoa Massena Operations
+  website: https://www.alcoa.com
+  hq: Pittsburgh, PA
+  sources:
+  - namtrans-members
+  registry_id: alcoa
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Alliance Precision Plastics
+  website: https://www.allianceppc.com/
+  hq: Rochester, NY
+  sources:
+  - gre-advmfg
+  - gre-hiring
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract injection molding and assembly. Out of scope: the board lists companies that build their own
+    products.'
+  ats:
+    type: paylocity
+    token: ebb82896-2fc1-433c-8e83-b0fa66244585
+  open_roles: null
+- name: Alstom (Plattsburgh)
+  website: https://www.alstom.com
+  hq: Saint-Ouen, France
+  sources:
+  - namtrans-cluster
+  - namtrans-members
+  - esd-southern-tier
+  registry_id: alstom
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Amada North America (Batavia)
+  website: null
+  hq: Buena Park, CA
+  sources:
+  - gcedc
+  registry_id: null
+  decision: null
+  reason: Only a plant of Amada Tool America, part of AMADA Co. (Batavia, NY); the parent is not in the registry
+    and was not screened this pass.
+  ats: null
+  open_roles: null
+- name: Ambrell
+  website: https://www.ambrell.com/
+  hq: Rochester, NY
+  sources:
+  - gre-energy
+  registry_id: ambrell
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AMD
+  website: https://www.amd.com
+  hq: Santa Clara, CA
+  sources:
+  - gre-semis
+  registry_id: amd
+  decision: registry
+  reason: null
+  ats:
+    type: icims
+    token: internal-amd
+  open_roles: null
+- name: AMDOR
+  website: https://www.amdor.com/
+  hq: Lancaster, NY
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The redirect suggests AMDOR's site now sits under Innomotive
+    Solutions (possible acquisition or rebrand), but no page confirming it was read. A search found nothing on AMDOR
+    or Innomotive Solutions.
+  ats: null
+  open_roles: null
+- name: Americarb
+  website: https://www.americarb.com/
+  hq: Niagara Falls, NY
+  sources:
+  - esd-press
+  registry_id: americarb
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: AMETEK Power Instruments
+  website: null
+  hq: not checked
+  sources:
+  - gre-energy
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search snippets (blocked hosts, not used as evidence) placed
+    it in Rochester, NY 14605 making instruments for electric utilities (fault recorders, annunciators, revenue
+    meters).
+  ats: null
+  open_roles: null
+- name: Amphenol Aerospace
+  website: null
+  hq: Sidney, NY
+  sources:
+  - esd-amphenol-sidney
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: Angstrom Precision Optics
+  website: https://apoptics.com
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: angstrom-precision-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: API Delevan
+  website: https://www.delevan.com/
+  hq: East Aurora, NY
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search snippets (not verified) said the company now brands as
+    Delevan, signs notices 'A Regal Rexnord Company', and in Oct 2025 announced moving manufacturing of 47 product
+    series from East Aurora to
+  ats: null
+  open_roles: null
+- name: Apollo Optical Systems
+  website: https://www.apollooptical.com/
+  hq: West Henrietta, NY
+  sources:
+  - gre-hiring
+  - nyphotonics
+  registry_id: apollo-optical-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Applied Biorefinery Sciences
+  website: https://absciences.com
+  hq: Jamesville, NY
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: A technology licensor that intends to sell pellets; its pages describe no plant or pilot facility of its
+    own (demonstration production is planned with partners).
+  ats: null
+  open_roles: null
+- name: Applied Image
+  website: https://www.appliedimage.com
+  hq: Rochester, NY
+  sources:
+  - gre-hiring
+  - nyphotonics
+  registry_id: applied-image
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Apre Instruments
+  website: https://www.apreinstruments.com
+  hq: Tucson, AZ
+  sources:
+  - nyphotonics
+  registry_id: apre-instruments
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Archangel Autonomy
+  website: https://www.archangelautonomy.com
+  hq: Oxford, UK
+  sources:
+  - inspyre-hub
+  - griffiss-hustle
+  registry_id: null
+  decision: null
+  reason: Headquartered in Oxford, UK; its Syracuse office is in an incubator, and its pages do not show a hardware
+    product of its own.
+  ats:
+    type: breezy
+    token: archangelautonomy
+  open_roles: 9
+- name: Ariel Optics
+  website: https://arieloptics.com
+  hq: Ontario, NY
+  sources:
+  - nyphotonics
+  registry_id: ariel-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Ashlawn Industries
+  website: null
+  hq: null
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Possibly a garbled name for Ashlawn Energy LLC (https://ashlawnenergyllc.com/,
+    710 Resende Rd Bldg 199, Webster, NY 14580; VanCharg vanadium redox flow batteries; founded 2008 per https://www.revitha
+  ats: null
+  open_roles: null
+- name: Astronics Corporation
+  website: https://www.astronics.com/
+  hq: East Aurora, NY
+  sources:
+  - own-site-direct
+  registry_id: astronics-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: greenhouse
+    token: astronicscorporation
+  open_roles: 93
+- name: Ateios Systems
+  website: https://ateios.com
+  hq: San Diego, CA
+  sources:
+  - binghamton-news
+  registry_id: ateios-systems
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://ateios.com/careers
+  open_roles: null
+- name: AudioSears Corporation
+  website: https://www.audiosears.com
+  hq: Stamford, NY
+  sources:
+  - amt-case-studies
+  registry_id: audiosears-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Aurora Machine
+  website: https://auroramachine.com
+  hq: Rochester, NY
+  sources:
+  - rtma-board
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Automated Systems, Inc.
+  website: null
+  hq: Buffalo, NY
+  sources:
+  - 43north
+  registry_id: null
+  decision: closed
+  reason: Inferred from the identity pass; no shutdown notice unless stated. The only closure evidence is its investor's
+    portfolio status 'Inactive'; no own website or later activity found. Treat as likely closed.
+  ats:
+    type: greenhouse
+    token: automated
+  open_roles: 1
+- name: BAE Systems (Rome)
+  website: https://baesystems.com
+  hq: Falls Church, VA
+  sources:
+  - griffiss-park-tenants
+  - namtrans-members
+  - esd-southern-tier
+  - theagency-broome
+  - binghamton-news
+  registry_id: bae-systems-york
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Bartell Machinery Systems
+  website: https://www.bartellmachinery.com
+  hq: Rome, NY
+  sources:
+  - mvedge-awards
+  - macny-members
+  registry_id: bartell-machinery-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: BETA Technologies
+  website: https://www.beta.team/
+  hq: South Burlington, VT
+  sources:
+  - namtrans-cluster
+  - namtrans-members
+  registry_id: beta-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Biological Energy
+  website: null
+  hq: Ithaca, NY
+  sources:
+  - cornell-76west
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Latest source read is June 2018 and no website was found, so
+    current status is unknown. A search snippet from an aggregator said out of business (2022); not used as evidence.
+  ats: null
+  open_roles: null
+- name: Black River Systems Company
+  website: https://blackriversystems.com
+  hq: Utica, NY
+  sources:
+  - mvedge-awards
+  registry_id: black-river-systems-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Bluefors
+  website: https://bluefors.com
+  hq: Helsinki, Finland
+  sources:
+  - macny-members
+  registry_id: bluefors
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: BorgWarner
+  website: https://www.borgwarner.com/
+  hq: Auburn Hills, MI
+  sources:
+  - iaed-supporters
+  registry_id: borgwarner
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.borgwarner.com/careers
+  open_roles: null
+- name: BRASH Engines
+  website: null
+  hq: Connecticut
+  sources:
+  - binghamton-news
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search snippets (not verified) describe a home combined heat
+    and power unit retrofitting boilers/furnaces, presented at a 2018 Stony Brook energy conference and tested in
+    a 2018 US DOT report. No own
+  ats: null
+  open_roles: null
+- name: Bridge Green Upcycle
+  website: https://bridgegreenupcycle.com
+  hq: Binghamton, NY
+  sources:
+  - binghamton-news
+  registry_id: bridge-green-upcycle
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Bridgestone APM Company
+  website: null
+  hq: Findlay, OH
+  sources:
+  - niagara-ced
+  - invest-bn
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No upstate New York site found or checked.
+  ats: null
+  open_roles: null
+- name: Brinkman Precision
+  website: https://brinkmanprecision.com
+  hq: West Henrietta, NY
+  sources:
+  - gre-opi
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Bristol Instruments
+  website: https://www.bristol-inst.com
+  hq: Victor, NY
+  sources:
+  - nyphotonics
+  registry_id: bristol-instruments
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: C&D Assembly
+  website: https://cdassembly.com
+  hq: Groton, NY
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Carbonix
+  website: null
+  hq: overseas
+  sources:
+  - binghamton-news
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: Cargill (salt)
+  website: https://www.cargill.com/
+  hq: Minnetonka, MN
+  sources:
+  - iaed-supporters
+  registry_id: null
+  decision: null
+  reason: Only a mine of Cargill (Cayuga Salt Mine, South Lansing, NY); Cargill, an agricultural company, is not
+    in the registry and was not screened this pass.
+  ats: null
+  open_roles: null
+- name: Cellec Technologies
+  website: https://cellectech.com
+  hq: Henrietta, NY
+  sources:
+  - rit-vc
+  registry_id: cellec-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Cerion Nanomaterials
+  website: https://cerionnano.com
+  hq: Rochester, NY
+  sources:
+  - rit-vc
+  - gre-advmfg
+  registry_id: cerion-nanomaterials
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Circle Optics
+  website: https://www.circleoptics.com/
+  hq: Rochester, NY
+  sources:
+  - luminate
+  - nextcorps
+  - rit-vc
+  - griffiss-hustle
+  - inspyre-hub
+  registry_id: circle-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: CleanFiber
+  website: https://cleanfiber.com
+  hq: Buffalo, NY
+  sources:
+  - 43north
+  - invest-bn
+  - cornell-76west
+  registry_id: cleanfiber
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: CMP Advanced Mechanical Solutions (NY), LLC
+  website: null
+  hq: Quebec, Canada
+  sources:
+  - theagency-broome
+  - amt-case-studies
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search snippets (not verified) describe a Canadian contract manufacturer
+    with a Binghamton plant (90 Bevier St.) that designs and builds mechanical, sheet metal and machined systems
+    and enclosures, m
+  ats: null
+  open_roles: null
+- name: Cobey, Inc.
+  website: https://www.cobey.com/
+  hq: Buffalo, NY
+  sources:
+  - bnp-ilf-mfg
+  registry_id: cobey-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Cocoon Construct
+  website: null
+  hq: Syracuse, NY
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Exists as a fabrication partner in a DOE-funded university project
+    (performance period to mid-2026 per DOE snippets); no own website, product line or location page found, so whether
+    it sells its own '
+  ats: null
+  open_roles: null
+- name: Collins Aerospace (Rome)
+  website: https://www.collinsaerospace.com
+  hq: Charlotte, NC
+  sources:
+  - griffiss-park-tenants
+  registry_id: collins-aerospace
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Conamix, Inc.
+  website: https://www.conamix.com/
+  hq: Ithaca, NY
+  sources:
+  - cornell-ctl-ithaca
+  - esd-nysivcf
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: Conax Technologies
+  website: https://www.conaxtechnologies.com/
+  hq: Buffalo, NY
+  sources:
+  - invest-bn
+  registry_id: conax-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: paycom
+    token: 4EAA6553CE65252C54BF388D645C4E25
+  open_roles: null
+- name: Consolidated Precision Products (CPP)
+  website: https://www.cppcorp.com
+  hq: Cleveland, OH
+  sources:
+  - macny-members
+  registry_id: consolidated-precision-products-cpp
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Construction Robotics
+  website: https://www.construction-robotics.com/
+  hq: Victor, NY
+  sources:
+  - own-site-search
+  registry_id: construction-robotics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Corning Advanced Optics
+  website: null
+  hq: Fairport, NY
+  sources:
+  - gre-opi
+  - gre-advmfg
+  - gre-semis
+  - gre-investments
+  - gre-hiring
+  - ceis
+  registry_id: corning-incorporated
+  decision: registry
+  reason: Same company as 'corning-incorporated', proposed in proposals-14-upstate-new-york.yml.
+  ats: null
+  open_roles: null
+- name: Corning Incorporated
+  website: https://www.corning.com
+  hq: Corning, NY
+  sources:
+  - macny-members
+  - esd-southern-tier
+  - theagency-broome
+  registry_id: corning-incorporated
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Creation Technologies
+  website: https://www.creationtech.com/
+  hq: Boston, MA
+  sources:
+  - gre-advmfg
+  - gre-investments
+  - gre-hiring
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Electronics manufacturing services. Out of scope: the board lists companies that build their own products.'
+  ats:
+    type: workday
+    token: creationtech.wd1.myworkdayjobs.com/Creation
+  open_roles: null
+- name: Crowley Fabricating & Machining Co.
+  website: https://crowleyfab.com
+  hq: Endicott, NY
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining and fabrication (job shop). Out of scope: the board lists companies that build their
+    own products.'
+  ats: null
+  open_roles: null
+- name: Cummins (Jamestown Engine Plant)
+  website: null
+  hq: Columbus, IN
+  sources:
+  - invest-bn
+  registry_id: cummins
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Current Applications
+  website: https://www.currentapps.com
+  hq: Watertown, NY
+  sources:
+  - jcida-employers
+  registry_id: current-applications
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: enabling, startup in.'
+  ats: null
+  open_roles: null
+- name: Custom Electronics, Inc.
+  website: https://www.customelec.com/
+  hq: Oneonta, NY
+  sources:
+  - otsego-now
+  registry_id: custom-electronics-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: D & R Technical Solutions
+  website: null
+  hq: null
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: DaStrong
+  website: null
+  hq: Buffalo, NY
+  sources:
+  - 43north
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. 43North lists it as Active, but no website and no dated activity
+    after 2015 were found, so current operation is not confirmed.
+  ats: null
+  open_roles: null
+- name: Dimensional Energy
+  website: https://dimensionalenergy.com
+  hq: Ithaca, NY
+  sources:
+  - rev-members
+  - esd-nysivcf
+  registry_id: dimensional-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Dropcopter
+  website: https://www.dropcopter.com
+  hq: Syracuse, NY
+  sources:
+  - inspyre-hub
+  - oswego-business
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Drone pollination sold as a service, not as hardware. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Ducted Wind Turbines
+  website: https://www.ductedwind.com
+  hq: Potsdam, NY
+  sources:
+  - inspyre-hub
+  registry_id: ducted-wind-turbines
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: DYCO Electronics
+  website: https://www.dycoelectronics.com/
+  hq: Hornell, NY
+  sources:
+  - amt-case-studies
+  registry_id: dyco-electronics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: adp
+    token: bbb1e92e-50fc-4331-93ed-bbd97f9ffbdc
+  open_roles: null
+- name: Eastman Kodak
+  website: https://www.kodak.com/en/
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - gre-energy
+  - gre-advmfg
+  - gre-investments
+  - gre-hiring
+  registry_id: eastman-kodak
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Eastman Machine Company
+  website: https://www.eastmancuts.com/
+  hq: Buffalo, NY
+  sources:
+  - invest-bn
+  registry_id: eastman-machine-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Eaton Crouse-Hinds
+  website: null
+  hq: Dublin, Ireland
+  sources:
+  - macny-members
+  registry_id: eaton
+  decision: registry
+  reason: Registry entry 'eaton' is the same company under its current name.
+  ats:
+    type: eightfold
+    token: eaton
+  open_roles: null
+- name: Ecolectro
+  website: https://ecolectro.com
+  hq: Ithaca, NY
+  sources:
+  - rit-vc
+  - rev-members
+  - cornell-ctl-ithaca
+  - esd-nysivcf
+  registry_id: ecolectro
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Edison Innovative Power
+  website: https://www.edisoninnovativepower.com
+  hq: null
+  sources:
+  - syracusecoe-fund
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. '
+  ats: null
+  open_roles: null
+- name: Edwards Vacuum
+  website: https://www.edwardsvacuum.com
+  hq: Burgess Hill, UK
+  sources:
+  - invest-bn
+  - gcedc
+  - niagara-ced
+  - gre-semis
+  - gre-investments
+  - gre-hiring
+  registry_id: edwards-vacuum
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Eigenlabs
+  website: https://www.eigenlabsllc.com
+  hq: Victor, NY
+  sources:
+  - nyphotonics
+  - ceis
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Engineering services (modeling, prototyping); its pages show no product line. Out of scope: the board
+    lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Electrovaya
+  website: https://www.electrovaya.com/
+  hq: Mississauga, ON, Canada
+  sources:
+  - invest-bn
+  - retool-wny
+  registry_id: electrovaya
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats:
+    type: adp
+    token: f46cae4f-24f6-446d-83f7-134c33f00467
+  open_roles: null
+- name: Elite Machine
+  website: null
+  hq: not checked
+  sources:
+  - rtma-board
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Machine shop by name (input); likely contract machining rather
+    than its own product.
+  ats: null
+  open_roles: null
+- name: Empire Precision Plastics
+  website: https://empireprecision.com
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - nyphotonics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract injection molding. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Eoptic
+  website: https://www.eoptic.com
+  hq: Rochester, NY
+  sources:
+  - gre-hiring
+  - nyphotonics
+  - ceis
+  registry_id: eoptic
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Era73 Technologies
+  website: https://era73.com/
+  hq: not shown on its site
+  sources:
+  - nextcorps
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Company name confirmed by its placeholder site; location and
+    product not shown.
+  ats: null
+  open_roles: null
+- name: EvolvOptic
+  website: https://www.evolvoptic.com
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: evolvoptic
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Exiscan
+  website: https://exiscan.com
+  hq: Rochester, NY
+  sources:
+  - rit-vc
+  registry_id: exiscan
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Farm to Flame Energy
+  website: null
+  hq: West Orange, NJ
+  sources:
+  - syracusecoe-fund
+  registry_id: farm-to-flame-energy
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Feldmeier Equipment
+  website: https://www.feldmeier.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: feldmeier-equipment
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: '4703412'
+  open_roles: null
+- name: Firomar, Inc.
+  website: https://www.firomar.com/
+  hq: Binghamton, NY
+  sources:
+  - theagency-broome
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: Fulton Companies
+  website: https://www.fulton.com
+  hq: Pulaski, NY
+  sources:
+  - macny-members
+  registry_id: fulton-companies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: G.W. Lisk Company
+  website: https://www.gwlisk.com/
+  hq: Clifton Springs, NY
+  sources:
+  - gre-advmfg
+  registry_id: g-w-lisk-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 2e49ef41-71b5-475a-9037-9e3449296f1b
+  open_roles: null
+- name: Gallox Semiconductors, Inc.
+  website: https://www.galloxsemi.com
+  hq: Boston, MA
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: gallox-semiconductors
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Garlock Sealing Technologies
+  website: https://www.garlock.com/
+  hq: Palmyra, NY
+  sources:
+  - gre-advmfg
+  registry_id: garlock-sealing-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Geegah, LLC
+  website: https://www.geegah.com/
+  hq: Ithaca, NY
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: geegah-llc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: General Motors Rochester Operations
+  website: https://www.gm.com/
+  hq: Detroit, MI
+  sources:
+  - gre-energy
+  - gre-advmfg
+  registry_id: general-motors
+  decision: registry
+  reason: Registry entry 'general-motors' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Gleason Corporation
+  website: https://www.gleason.com/en
+  hq: Rochester, NY
+  sources:
+  - gre-energy
+  - gre-advmfg
+  - gre-hiring
+  registry_id: gleason-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: GM Components Holdings, LLC
+  website: https://www.gm.com/
+  hq: Detroit, MI
+  sources:
+  - niagara-ced
+  - invest-bn
+  registry_id: general-motors
+  decision: registry
+  reason: Registry entry 'general-motors' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: GMM Pfaudler US
+  website: https://www.gmmpfaudler.com/
+  hq: Rochester, NY
+  sources:
+  - gre-advmfg
+  registry_id: gmm-pfaudler-us
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: adp
+    token: 0ae2caf1-a4d7-4c32-b932-79ff1b15c39b
+  open_roles: null
+- name: Gorbel
+  website: https://www.gorbel.com/
+  hq: Fishers, NY
+  sources:
+  - gre-energy
+  - gre-advmfg
+  registry_id: gorbel
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Goulds Pumps
+  website: null
+  hq: not confirmed
+  sources:
+  - gre-advmfg
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: GP:50 NY Ltd.
+  website: https://www.gp50.com/
+  hq: Grand Island, NY
+  sources:
+  - invest-bn
+  registry_id: gp-50-ny-ltd
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Graham Corporation
+  website: https://www.grahamcorp.com/
+  hq: Batavia, NY
+  sources:
+  - gcedc
+  - gre-investments
+  - gre-hiring
+  registry_id: graham-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Graphenix Development (Graphnx)
+  website: https://gdinrg.com
+  hq: Rochester, NY
+  sources:
+  - rit-vc
+  registry_id: gdi
+  decision: registry
+  reason: Registry entry 'gdi' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: Gray Metal Products
+  website: https://graymetal.com
+  hq: Avon, NY
+  sources:
+  - gre-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'HVAC duct, stovepipe and hearth accessories; no clean-tech use shown and not in an adjacent category.
+    Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Harris Assembly Group
+  website: https://harrisassemblygroup.com
+  hq: Binghamton, NY
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract cable and harness assembly. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Heat Inverse
+  website: https://heatinverse.com
+  hq: Ithaca, NY
+  sources:
+  - rev-members
+  - cornell-76west
+  registry_id: heat-inverse
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Helios Remote Sensing Systems
+  website: https://heliossensors.com
+  hq: Rome, NY
+  sources:
+  - griffiss-park-tenants
+  registry_id: null
+  decision: null
+  reason: The only source read is a 2016 profile; current activity not confirmed.
+  ats: null
+  open_roles: null
+- name: Hidden Level
+  website: https://www.hiddenlevel.com
+  hq: Syracuse, NY
+  sources:
+  - nuairdefense-alliance
+  - macny-members
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats:
+    type: adp
+    token: cbabd1ae-568b-4f70-933b-3f462f76c1b5
+  open_roles: null
+- name: Hydronic Shell Technologies
+  website: https://hydronicshell.com
+  hq: Long Island City, NY
+  sources:
+  - syracusecoe-fund
+  registry_id: hydronic-shell-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ICM Controls
+  website: https://www.icmcontrols.com
+  hq: North Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: icm-controls
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: IDEX Health & Science
+  website: https://www.idex-hs.com/
+  hq: Not stated on its site
+  sources:
+  - gre-opi
+  - gre-advmfg
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: A unit of IDEX Corporation with a West Henrietta, NY site; the parent is not in the registry and was not
+    screened this pass.
+  ats: null
+  open_roles: null
+- name: iM3NY
+  website: null
+  hq: Endicott, NY
+  sources:
+  - binghamton-news
+  registry_id: null
+  decision: closed
+  reason: Inferred from the identity pass; no shutdown notice unless stated. Assets were sold under a court Sale
+    Order and the case was dismissed on 2025-06-26. The buyer (reported in search results as Musashi Auto Parts
+    Michigan, $10M, April 2025) w
+  ats: null
+  open_roles: null
+- name: IMA Life North America
+  website: null
+  hq: Tonawanda, NY
+  sources:
+  - invest-bn
+  registry_id: ima-life-north-america
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Indium Corporation
+  website: https://www.indium.com
+  hq: Clinton, NY
+  sources:
+  - macny-members
+  - griffiss-park-tenants
+  registry_id: indium-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Innovation Semiconductor
+  website: https://www.innovationsemi.com/
+  hq: not shown on its site
+  sources:
+  - nextcorps
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity confirmed, but no page read gives a city or state, and
+    the site still says it launches in Summer 2023, so current activity is unclear.
+  ats: null
+  open_roles: null
+- name: InteliEQ (IoTRight)
+  website: https://intelieq.life
+  hq: Syracuse, NY
+  sources:
+  - inspyre-hub
+  registry_id: intelieq-iotright
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: ITT Enidine
+  website: https://www.enidine.com/
+  hq: Orchard Park, NY per the input
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: JCS Process & Control Systems
+  website: null
+  hq: not checked
+  sources:
+  - gre-investments
+  registry_id: null
+  decision: null
+  reason: 'Identity check found nothing conclusive. Rochester, NY and a 2025 UltraPhil center in Rochester appear
+    only in search snippets (not used). jcs.com refused the connection (ECONNREFUSED) and packworld.com answered
+    403. Identity is plausible, '
+  ats: null
+  open_roles: null
+- name: JMA Wireless
+  website: https://www.jmawireless.com
+  hq: Syracuse, NY per the input
+  sources:
+  - macny-members
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats:
+    type: lever
+    token: jmawireless
+  open_roles: 2
+- name: Kennedy Valve Company
+  website: https://kennedyvalve.com
+  hq: Elmira, NY
+  sources:
+  - amt-case-studies
+  registry_id: kennedy-valve-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kilian Manufacturing
+  website: https://www.kiliancorp.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: kilian-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kistler
+  website: https://www.kistler.com/
+  hq: Winterthur, Switzerland
+  sources:
+  - invest-bn
+  registry_id: kistler
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: KLAW Industries
+  website: https://www.klawindustries.com
+  hq: Binghamton, NY
+  sources:
+  - clarkson-icorps
+  - binghamton-news
+  registry_id: klaw-industries
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Knowlton Technologies
+  website: https://www.knowlton-co.com
+  hq: Watertown, NY
+  sources:
+  - jcida-employers
+  - namtrans-members
+  registry_id: knowlton-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kodak Alaris
+  website: https://kodakalaris.com
+  hq: Hemel Hempstead, UK
+  sources:
+  - gre-opi
+  registry_id: kodak-alaris
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Kris-Tech Wire
+  website: https://www.kristechwire.com
+  hq: Rome, NY
+  sources:
+  - macny-members
+  - griffiss-park-tenants
+  registry_id: kris-tech-wire
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: enabling, startup out.'
+  ats: null
+  open_roles: null
+- name: L&M Specialty Fabrication
+  website: null
+  hq: Batavia, NY
+  sources:
+  - gcedc
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not identified from a permitted page.
+  ats: null
+  open_roles: null
+- name: L3Harris
+  website: https://www.l3harris.com
+  hq: Melbourne, FL
+  sources:
+  - gre-opi
+  - gre-advmfg
+  - gre-hiring
+  - ceis
+  registry_id: l3harris-technologies
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: LAPP Insulators
+  website: https://www.lappinsulator.com/
+  hq: LeRoy, NY
+  sources:
+  - gre-energy
+  registry_id: lapp-insulators
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: LaserMax
+  website: null
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity is confirmed (weapon laser sight maker, Rochester),
+    but the newest page read is from 2013. lasermax.com is on the blocked list and was not read, so current activity
+    is not confirmed.
+  ats: null
+  open_roles: null
+- name: Layer Metrics
+  website: https://layermetricsinc.com
+  hq: Rochester, NY
+  sources:
+  - luminate
+  - nextcorps
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. The site is in maintenance mode and does not describe the product;
+    current activity is not confirmed.
+  ats: null
+  open_roles: null
+- name: LC Drives
+  website: https://lcdrives.com
+  hq: Potsdam, NY
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No page read shows activity or closure.
+  ats: null
+  open_roles: null
+- name: Liberty Pumps
+  website: https://www.libertypumps.com/
+  hq: Bergen, NY
+  sources:
+  - gcedc
+  - gre-advmfg
+  registry_id: liberty-pumps
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: LighTopTech
+  website: https://lightoptech.com
+  hq: Rochester, NY per the input
+  sources:
+  - luminate
+  - nextcorps
+  - ceis
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: LLUME (Organic Robotics Corp.)
+  website: https://llume.io
+  hq: Ithaca, NY per the input
+  sources:
+  - luminate
+  registry_id: null
+  decision: duplicate
+  reason: The same company as Organic Robotics Corporation, listed here as LLume.
+  ats: null
+  open_roles: null
+- name: Lockheed Martin (Liverpool and Rome)
+  website: https://www.lockheedmartin.com
+  hq: Littleton, CO
+  sources:
+  - macny-members
+  - griffiss-park-tenants
+  - oswego-business
+  - esd-southern-tier
+  - theagency-broome
+  registry_id: lockheed-martin-space
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Lumetrics
+  website: https://www.lumetrics.com/
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - nyphotonics
+  registry_id: lumetrics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Lux Semiconductors
+  website: https://www.luxsemiconductors.com
+  hq: Albany, NY
+  sources:
+  - rit-vc
+  registry_id: lux-semiconductors
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: MAHLE (Lockport)
+  website: https://us.mahle.com
+  hq: Farmington Hills, MI
+  sources:
+  - esd-press
+  - niagara-ced
+  registry_id: mahle-industries
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Marquardt (North America)
+  website: https://www.marquardt.com
+  hq: Rietheim-Weilheim, Germany
+  sources:
+  - inspyre-hub
+  registry_id: marquardt
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: MICATU Inc.
+  website: https://www.micatu.com/
+  hq: Horseheads, NY
+  sources:
+  - amt-case-studies
+  registry_id: micatu-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Micro Bird
+  website: https://www.microbird.com
+  hq: Drummondville, QC
+  sources:
+  - namtrans-cluster
+  - namtrans-members
+  registry_id: micro-bird
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Micro Instrument Corp
+  website: https://microinst.com
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  registry_id: micro-instrument-corp
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Microart Services
+  website: https://www.microartservices.com/
+  hq: Markham, ON, Canada
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Electronics manufacturing services (its North Tonawanda site''s role is not described). Out of scope:
+    the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Micron Technology
+  website: https://www.micron.com
+  hq: Boise, ID
+  sources:
+  - macny-members
+  registry_id: micron-technology
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: micron
+  open_roles: null
+- name: Microwave Filter Company
+  website: https://www.microwavefilter.com
+  hq: East Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: microwave-filter-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Mildex
+  website: null
+  hq: not checked
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Which Mildex the source meant, and whether it operates in Rochester,
+    is not confirmed on a page read.
+  ats: null
+  open_roles: null
+- name: Mirion
+  website: null
+  hq: Not confirmed on a page read
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: Modovolo
+  website: https://modovolo.com
+  hq: Vernon, NY
+  sources:
+  - inspyre-hub
+  registry_id: modovolo
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Moog Inc.
+  website: https://www.moog.com
+  hq: Elma, NY
+  sources:
+  - invest-bn
+  registry_id: moog
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: moog
+  open_roles: null
+- name: Moondog Optics
+  website: https://moondogoptics.com
+  hq: Fairport, NY
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Optical and opto-mechanical design and consulting (cameras, projection, AR/VR
+    displays, life-science instruments), plus MTF testing.'
+  ats: null
+  open_roles: null
+- name: Morse Manufacturing
+  website: https://www.morsedrum.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: morse-manufacturing
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Mosaic Microsystems
+  website: https://mosaicmicro.com
+  hq: Rochester, NY
+  sources:
+  - luminate
+  - esd-nysivcf
+  registry_id: mosaic-microsystems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Natrion
+  website: https://www.natrion.co/
+  hq: Binghamton, NY
+  sources:
+  - esd-press
+  registry_id: natrion
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Navitar
+  website: https://www.navitar.com/
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: navitar
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: NAVMAR Applied Sciences (Rome)
+  website: null
+  hq: Warminster, PA
+  sources:
+  - griffiss-park-tenants
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Its Rome, NY site is unconfirmed; no current source was read.
+  ats: null
+  open_roles: null
+- name: New Dominion Enterprises, Inc.
+  website: https://www.newdominionenterprises.com
+  hq: San Antonio, TX
+  sources:
+  - stsa-crea
+  registry_id: new-dominion-enterprises
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: New Flyer
+  website: https://www.newflyer.com
+  hq: Winnipeg, MB, Canada
+  sources:
+  - invest-bn
+  registry_id: new-flyer-of-america
+  decision: registry
+  reason: null
+  ats:
+    type: workable
+    token: new-flyer
+  open_roles: null
+- name: New Scale Technologies
+  website: https://www.newscaletech.com/
+  hq: New York
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats: null
+  open_roles: null
+- name: New York Air Brake
+  website: https://www.nyab.com
+  hq: Watertown, NY
+  sources:
+  - namtrans-cluster
+  - namtrans-members
+  registry_id: new-york-air-brake
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Niagara Transformer Corp.
+  website: https://www.niagaratransformer.com/
+  hq: Buffalo, NY
+  sources:
+  - own-site-direct
+  registry_id: niagara-transformer-corp
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Nixon Gear
+  website: https://www.nixongear.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: nixon-gear
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Norsk Titanium US Inc.
+  website: https://www.norsktitanium.com
+  hq: Honefoss, Norway
+  sources:
+  - namtrans-cluster
+  - namtrans-members
+  registry_id: norsk-titanium
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: NorthPoint Defense
+  website: https://www.northpointdefense.com
+  hq: Rome, NY
+  sources:
+  - griffiss-park-tenants
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Not a physical product: Software-enabled signals intelligence (SIGINT) exploitation and sensor integration
+    with AI/ML autonomous signal processing and data dissemination.'
+  ats: null
+  open_roles: null
+- name: Northrop Grumman Systems (Rome)
+  website: https://www.northropgrumman.com
+  hq: Falls Church, VA
+  sources:
+  - griffiss-park-tenants
+  registry_id: northrop-grumman
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Novacab (Smart Phases Inc.)
+  website: null
+  hq: Montreal area, QC
+  sources:
+  - esd-novacab
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identity is confirmed from 2017, but no upstate New York site
+    was found and no current page was read. energy-xprt.com answered 403.
+  ats: null
+  open_roles: null
+- name: NOVAIR USA
+  website: https://novair-usa.com
+  hq: North Tonawanda, NY
+  sources:
+  - esd-press
+  registry_id: novair-usa
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Novelis (Oswego)
+  website: https://www.novelis.com
+  hq: Atlanta, GA
+  sources:
+  - macny-members
+  - oswego-business
+  registry_id: novelis
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: icims
+    token: jobs-novelis.icims.com
+  open_roles: null
+- name: NRD LLC
+  website: https://nrdllc.com
+  hq: Grand Island, NY
+  sources:
+  - nyphotonics
+  registry_id: nrd-llc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Ocean Insight
+  website: https://www.oceanoptics.com
+  hq: Orlando, FL
+  sources:
+  - nyphotonics
+  registry_id: ocean-optics-ocean-insight
+  decision: registry
+  reason: Registry entry 'ocean-optics-ocean-insight' is the same company under its current name.
+  ats:
+    type: workday
+    token: halma
+  open_roles: null
+- name: Oneida Air Systems
+  website: https://www.oneida-air.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: oneida-air-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: OptiCool Technologies
+  website: https://opticooltechnologies.com
+  hq: Webster, NY
+  sources:
+  - rit-vc
+  registry_id: opticool-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Optimax Systems
+  website: https://www.optimaxsi.com
+  hq: Ontario, NY
+  sources:
+  - gre-opi
+  - gre-semis
+  - gre-investments
+  - gre-hiring
+  - nyphotonics
+  - ceis
+  - rtma-board
+  registry_id: optimax-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 0dfe1cd9-a147-4cda-846c-b9a9083395e6
+  open_roles: null
+- name: OptiPro Systems
+  website: https://www.optipro.com
+  hq: Ontario, NY
+  sources:
+  - gre-opi
+  - nyphotonics
+  - ceis
+  - rtma-board
+  - macny-members
+  registry_id: optipro-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Organic Robotics Corporation
+  website: https://llume.io
+  hq: Ithaca, NY
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: llume
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Orthogonal, Inc.
+  website: https://orthogonalinc.com/
+  hq: Rochester, NY
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: orthogonal-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: OWiC Technologies, Inc.
+  website: https://www.owictechnologies.com/
+  hq: Durham, NC
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: owic-technologies-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Owl Autonomous Imaging (Owl AI)
+  website: https://www.owlai.us/
+  hq: Fairport, NY
+  sources:
+  - luminate
+  - rit-vc
+  registry_id: owl-autonomous-imaging-owl-ai
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Oxbo
+  website: https://www.oxbocorp.com/
+  hq: Netherlands
+  sources:
+  - gcedc
+  - gre-investments
+  - gre-hiring
+  registry_id: oxbo
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Pace Electronics
+  website: https://paceelectronics.com
+  hq: Williamson, NY
+  sources:
+  - gre-investments
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: PCB Piezotronics
+  website: https://www.pcb.com/
+  hq: Depew, NY
+  sources:
+  - invest-bn
+  registry_id: pcb-piezotronics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Peko Precision Products
+  website: https://www.pekoprecision.com/
+  hq: Rochester, NY
+  sources:
+  - gre-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A self-described full-service contract manufacturer. Out of scope: the board lists companies that build
+    their own products.'
+  ats:
+    type: jazzhr
+    token: peko
+  open_roles: null
+- name: Peregrinus Solutions
+  website: null
+  hq: Manlius, NY
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not identified; no website found.
+  ats: null
+  open_roles: null
+- name: PFISTERER North America
+  website: https://www.pfisterer.com/
+  hq: Winterbach, Germany
+  sources:
+  - gre-energy
+  - gre-investments
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No permitted page found that names its North American location.
+  ats: null
+  open_roles: null
+- name: Phlotonics
+  website: https://phlotonics.com
+  hq: Rochester, NY
+  sources:
+  - luminate
+  - nextcorps
+  - ceis
+  registry_id: phlotonics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Photon Counting Systems LLC
+  website: https://www.photoncountingsystems.com
+  hq: Not confirmed
+  sources:
+  - rev-members
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Photon Gear
+  website: https://photongear.com
+  hq: Ontario, NY
+  sources:
+  - nyphotonics
+  registry_id: photon-gear
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Photonect Interconnect Solutions
+  website: https://photonectcorp.com
+  hq: Rochester, NY
+  sources:
+  - luminate
+  - nextcorps
+  registry_id: photonect-interconnect-solutions
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Plug Power
+  website: https://www.plugpower.com
+  hq: Latham, NY
+  sources:
+  - invest-bn
+  - gcedc
+  - gre-energy
+  - gre-investments
+  - gre-hiring
+  registry_id: plug-power
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: plugpower.wd5/Plug_Power_Inc
+  open_roles: null
+- name: Positive Science
+  website: https://positivescience.com
+  hq: Not confirmed
+  sources:
+  - luminate
+  - rit-vc
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: PostProcess Technologies
+  website: https://www.postprocess.com/
+  hq: Buffalo, NY
+  sources:
+  - launchny
+  - esd-nysivcf
+  registry_id: postprocess-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Precision Optical Technologies
+  website: https://precisionot.com
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - nyphotonics
+  registry_id: precision-optical-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Progressive Machine & Design
+  website: https://www.pmdautomation.com/
+  hq: Greater Rochester, NY
+  sources:
+  - gre-energy
+  - gre-advmfg
+  registry_id: null
+  decision: null
+  reason: Its upstate location was not confirmed on a page read (HQ from the input or as best known).
+  ats:
+    type: paylocity
+    token: 1dd64908-256e-44fa-93f2-f4c269f36e71
+  open_roles: null
+- name: QED Technologies
+  website: https://qedtech.com
+  hq: Rochester, NY
+  sources:
+  - gre-hiring
+  - nyphotonics
+  registry_id: qed-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: adp
+    token: 91186510-f89c-431c-a1b3-0c8e2a7caac0
+  open_roles: null
+- name: Quality Vision International
+  website: https://www.qvii.com/
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - gre-advmfg
+  registry_id: quality-vision-international
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: R.Kraft
+  website: null
+  hq: not checked
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No website or product found.
+  ats: null
+  open_roles: null
+- name: Re:Build Optimation Technology
+  website: https://optimation.rebuildmanufacturing.com
+  hq: Rush, NY
+  sources:
+  - rtma-board
+  registry_id: re-build-optimation-technology
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: REEgen Inc.
+  website: https://reegen.tech
+  hq: Ithaca, NY
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: reegen
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: ResET Water
+  website: https://www.resetwater.com
+  hq: null
+  sources:
+  - clarkson-icorps
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Identified, but latest dated item is 2021, so current activity
+    is unclear; location not found (/team returned 404).
+  ats: null
+  open_roles: null
+- name: Retech Systems
+  website: https://www.retechsystemsllc.com/
+  hq: Buffalo, NY
+  sources:
+  - esd-press
+  registry_id: retech-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: '4668696'
+  open_roles: null
+- name: RETRN Bioworks
+  website: https://retrnbio.com
+  hq: Ithaca, NY
+  sources:
+  - inspyre-hub
+  registry_id: retrn-bioworks
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Revere Copper Products
+  website: https://www.reverecopper.com
+  hq: Rome, NY
+  sources:
+  - macny-members
+  registry_id: revere-copper-products
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Riverhawk Company
+  website: https://www.riverhawk.com
+  hq: New Hartford, NY
+  sources:
+  - macny-members
+  registry_id: riverhawk-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Rlab
+  website: https://rlab.com
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  registry_id: null
+  decision: not-in-scope
+  reason: 'A prescription eyeglass lens lab; no clean-tech use shown and not in an adjacent category. Out of scope:
+    the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Rochester Precision Optics
+  website: https://www.rpoptics.com/
+  hq: West Henrietta, NY
+  sources:
+  - gre-opi
+  - gre-hiring
+  - nyphotonics
+  registry_id: rochester-precision-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: adp
+    token: caf30e6e-18e7-4242-ab75-1f23025a2aa8
+  open_roles: null
+- name: Rockit Motors
+  website: https://rockitmotors.com
+  hq: not labelled
+  sources:
+  - namtrans-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract manufacturing and rewinding of electric motors built to other companies'' designs. Out of scope:
+    the board lists companies that build their own products.'
+  ats:
+    type: pinpoint
+    token: rockitmotors
+  open_roles: 2
+- name: SaferStreet Solutions
+  website: https://saferstreet.org/
+  hq: Rochester, NY or Seattle, WA
+  sources:
+  - luminate
+  registry_id: null
+  decision: null
+  reason: Its pages name Rochester, NY and Seattle, WA without saying which is the HQ.
+  ats: null
+  open_roles: null
+- name: Safran Federal Systems
+  website: https://www.safranfederalsystems.com/
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: safran-federal-systems
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: bamboohr
+    token: safransed
+  open_roles: 49
+- name: Schneider Packaging Equipment
+  website: https://pacteon.com/schneider-case-packers-and-palletizers
+  hq: Brewerton, NY
+  sources:
+  - macny-members
+  registry_id: schneider-packaging-equipment
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: paylocity
+    token: affe5c59-3f12-4cc3-9e18-40423f534443
+  open_roles: null
+- name: SeaArctos
+  website: https://seaarctos.com
+  hq: Not confirmed
+  sources:
+  - rev-hw-alumni
+  - rev-pages
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Servotronics
+  website: https://www.servotronics.com/
+  hq: Elma, NY
+  sources:
+  - invest-bn
+  registry_id: servotronics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Siemens Energy, Inc.
+  website: https://www.siemens.com/
+  hq: Munich, Germany
+  sources:
+  - steuben-ida
+  registry_id: siemens
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.siemens.com/en-us/company/jobs/
+  open_roles: null
+- name: Siemens Mobility
+  website: https://www.siemens.com/
+  hq: Munich, Germany
+  sources:
+  - siemens-usa-ny
+  registry_id: siemens
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://www.siemens.com/en-us/company/jobs/
+  open_roles: null
+- name: Silicon Carbide Products, Inc.
+  website: https://www.scprobond.com
+  hq: Horseheads, NY
+  sources:
+  - amt-case-studies
+  registry_id: null
+  decision: null
+  reason: The newest source read is a 2017 press release; current activity not confirmed.
+  ats: null
+  open_roles: null
+- name: Sionic Energy
+  website: https://sionicenergy.com
+  hq: Boulder, CO
+  sources:
+  - gre-energy
+  registry_id: sionic-energy
+  decision: registry
+  reason: null
+  ats:
+    type: other
+    token: https://sionicenergy.com/about/careers
+  open_roles: null
+- name: Six 15 Technologies
+  website: https://six-15.com
+  hq: Henrietta, NY
+  sources:
+  - nyphotonics
+  registry_id: six-15-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: SmartKable PowerLine Solutions
+  website: https://skpls.com
+  hq: Skaneateles, NY
+  sources:
+  - rit-vc
+  registry_id: smartkable-powerline-solutions
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: SoPark Corporation
+  website: https://www.sopark.com/
+  hq: Buffalo, NY
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: SparkCharge
+  website: https://sparkcharge.io
+  hq: Somerville, MA
+  sources:
+  - inspyre-hub
+  registry_id: sparkcharge
+  decision: registry
+  reason: null
+  ats:
+    type: rippling
+    token: sparkcharge
+  open_roles: null
+- name: Spectrum Thin Films
+  website: https://spectrumthinfilms.com
+  hq: not checked
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not read.
+  ats: null
+  open_roles: null
+- name: SPX Flow
+  website: https://www.ittflowtechnologies.com
+  hq: Not stated on the page read
+  sources:
+  - rtma-board
+  - ceis
+  registry_id: null
+  decision: acquired
+  reason: Its site now redirects to ITT Flow Technologies (ITT Inc.), which names no Rochester, NY site.
+  ats: null
+  open_roles: null
+- name: SRC, Inc.
+  website: https://www.srcinc.com
+  hq: Syracuse, NY
+  sources:
+  - nuair-alliance
+  - nuairdefense-alliance
+  - macny-members
+  - griffiss-park-tenants
+  registry_id: src-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: jobvite
+    token: src-inc
+  open_roles: null
+- name: Stature Electric
+  website: https://www.statureelectric.com
+  hq: Watertown, NY
+  sources:
+  - jcida-employers
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not read.
+  ats: null
+  open_roles: null
+- name: Sturges Electronics
+  website: https://www.sturgeselectronics.com
+  hq: Dryden, NY
+  sources:
+  - namtrans-members
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Build-to-print wire and cable harnesses. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Sumitomo Rubber USA
+  website: null
+  hq: Tonawanda, NY
+  sources:
+  - invest-bn
+  registry_id: null
+  decision: closed
+  reason: 'Closed: plant closed: WARN notice 2024-11-07, reason closure; 1,144 separated 2024-11-11, 101 on 2024-11-15,
+    135 on 2025-02-14 (closure end date) automotive: tire maker (parts supplier)'
+  ats: null
+  open_roles: null
+- name: SunDensity
+  website: https://sundensity.com
+  hq: Rochester, NY
+  sources:
+  - luminate
+  registry_id: sundensity
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Surmet Corporation
+  website: https://www.surmet.com/
+  hq: Burlington, MA
+  sources:
+  - invest-bn
+  registry_id: surmet-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Swift Glass
+  website: https://swiftglass.com
+  hq: Elmira, NY
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract glass fabrication to customer specification. Out of scope: the board lists companies that build
+    their own products.'
+  ats: null
+  open_roles: null
+- name: Sydor Optics
+  website: https://www.sydor.com/
+  hq: Rochester, NY
+  sources:
+  - gre-opi
+  - gre-hiring
+  - nyphotonics
+  - rtma-board
+  registry_id: sydor-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Sydor Technologies
+  website: https://www.sydortechnologies.com/
+  hq: Fairport, NY
+  sources:
+  - nyphotonics
+  registry_id: sydor-technologies
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Syntec Optics
+  website: https://www.syntecoptics.com/
+  hq: Rochester, NY
+  sources:
+  - gre-advmfg
+  - nyphotonics
+  registry_id: syntec-optics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats:
+    type: adp
+    token: a30dd2bc-5132-4c13-8752-c5aed2024f86
+  open_roles: null
+- name: Systematic Power Manufacturing (Ioxus)
+  website: null
+  hq: Oneonta, NY
+  sources:
+  - otsego-now
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Search results (2009-2014) describe Ioxus ultracapacitor plants
+    in Oneonta, NY; no current page read. The dead ioxus.com domain suggests but does not prove closure.
+  ats: null
+  open_roles: null
+- name: Taylor Devices
+  website: https://www.taylordevices.com/
+  hq: North Tonawanda, NY
+  sources:
+  - niagara-ced
+  registry_id: taylor-devices
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: TE Connectivity
+  website: https://te.com
+  hq: Galway, Ireland
+  sources:
+  - gre-investments
+  - gre-hiring
+  registry_id: te-connectivity
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Tectran Manufacturing
+  website: https://www.tectran.com/
+  hq: Buffalo, NY
+  sources:
+  - bnp-ilf-mfg
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not read.
+  ats: null
+  open_roles: null
+- name: TEKE Machine
+  website: https://tekemachine.com
+  hq: Rochester, NY
+  sources:
+  - rtma-board
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract CNC machining. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: TelosAir
+  website: https://www.telosair.com/
+  hq: Potsdam, NY
+  sources:
+  - rit-vc
+  - clarkson-icorps
+  registry_id: telosair
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Tenrehte Technologies
+  website: https://tenrehte.com
+  hq: Rochester, NY
+  sources:
+  - rit-vc
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. No sign of activity after 2010 and no evidence of closure.
+  ats: null
+  open_roles: null
+- name: Tesla (Gigafactory New York)
+  website: https://www.tesla.com/
+  hq: Austin, TX
+  sources:
+  - invest-bn
+  - bnp-ilf-mfg
+  registry_id: tesla
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: The Eraser Company
+  website: https://www.eraser.com
+  hq: Syracuse, NY
+  sources:
+  - macny-members
+  registry_id: the-eraser-company
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: The Hilliard Corporation
+  website: https://www.hilliardcorp.com/
+  hq: Elmira, NY
+  sources:
+  - amt-case-studies
+  registry_id: the-hilliard-corporation
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: The Raymond Corporation (Toyota Material Handling North America)
+  website: https://www.raymondcorp.com/
+  hq: Greene, NY
+  sources:
+  - gre-energy
+  - gre-investments
+  - gre-hiring
+  - macny-members
+  - esd-southern-tier
+  - theagency-broome
+  - binghamton-news
+  registry_id: the-raymond-corporation-toyota-material-handling-north-america
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: ThermoVerse
+  website: https://thermoverse.com
+  hq: Detroit, MI
+  sources:
+  - syracusecoe-fund
+  registry_id: thermoverse
+  decision: registry
+  reason: null
+  ats: null
+  open_roles: null
+- name: Think Variant
+  website: https://www.thinkvariant.com
+  hq: Schroeppel, NY
+  sources:
+  - oswego-business
+  registry_id: think-variant
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Thorlabs Lens Systems
+  website: https://www.thorlabs.com
+  hq: Newton, NJ
+  sources:
+  - gre-opi
+  - gre-hiring
+  - nyphotonics
+  registry_id: thorlabs
+  decision: registry
+  reason: Registry entry 'thorlabs' is the same company under its current name.
+  ats: null
+  open_roles: null
+- name: tkFabricate (TKF)
+  website: https://tkfabricate.com
+  hq: Syracuse, NY
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not read.
+  ats: null
+  open_roles: null
+- name: Tokai Carbon GS
+  website: https://www.tokaicarbongraphitesolutions.com/
+  hq: Rochester, NY
+  sources:
+  - gre-hiring
+  registry_id: tokai-carbon-gs
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Toptica Photonics
+  website: https://www.toptica.com
+  hq: Gräfelfing, Germany
+  sources:
+  - nyphotonics
+  registry_id: toptica-photonics
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Travertine Technologies
+  website: https://travertinetech.com
+  hq: Boulder, CO
+  sources:
+  - own-site-search
+  registry_id: travertine
+  decision: registry
+  reason: null
+  ats:
+    type: lever
+    token: travertine
+  open_roles: null
+- name: Trident Precision Manufacturing
+  website: https://www.tridentprecision.com/
+  hq: Webster, NY
+  sources:
+  - gre-energy
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract machining, fabrication and assembly to customer job orders. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Tyll Solar
+  website: https://tyllsolar.com/
+  hq: Rochester, NY
+  sources:
+  - rit-vc
+  registry_id: tyll-solar
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Ultralife Corporation
+  website: https://ultralifecorporation.com
+  hq: Newark, NY
+  sources:
+  - gre-energy
+  - gre-advmfg
+  - gre-hiring
+  registry_id: ultralife
+  decision: registry
+  reason: null
+  ats:
+    type: adp
+    token: 97ffe3f9-c46a-4663-a60c-582c752e8bd1
+  open_roles: null
+- name: Unison Industries (Norwich)
+  website: https://www.unisonindustries.com
+  hq: Jacksonville, FL
+  sources:
+  - macny-members
+  registry_id: unison-industries
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: UV-Clear
+  website: https://www.uv-clear.com
+  hq: Not confirmed
+  sources:
+  - inspyre-hub
+  registry_id: null
+  decision: null
+  reason: Identified, but no page read gives its location.
+  ats: null
+  open_roles: null
+- name: Vacuum Innovations
+  website: https://www.vacuuminnovations.com
+  hq: Dansville, NY
+  sources:
+  - nyphotonics
+  registry_id: vacuum-innovations
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Vance Metal Fabricators
+  website: https://www.vancemetal.com/
+  hq: Geneva, NY
+  sources:
+  - gre-energy
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract metal fabrication and welding. Out of scope: the board lists companies that build their own
+    products.'
+  ats: null
+  open_roles: null
+- name: Viatran
+  website: https://www.viatran.com/
+  hq: Tonawanda, NY
+  sources:
+  - invest-bn
+  registry_id: viatran
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Vincent Associates (Uniblitz)
+  website: https://www.uniblitz.com
+  hq: Rochester, NY
+  sources:
+  - nyphotonics
+  registry_id: vincent-associates-uniblitz
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Viridi Parente
+  website: https://www.viridi.com/
+  hq: Buffalo, NY
+  sources:
+  - invest-bn
+  registry_id: viridi-parente
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: Vishay Thin Film
+  website: https://www.vishay.com/
+  hq: Malvern, PA
+  sources:
+  - niagara-ced
+  registry_id: null
+  decision: null
+  reason: Only a plant of Vishay Intertechnology (Wheatfield, NY), which is not in the registry and was not screened
+    this pass; its website and Workday board are the parent's.
+  ats:
+    type: workday
+    token: vishay.wd3.myworkdayjobs.com/en-US/VishayCareers
+  open_roles: null
+- name: Vuzix
+  website: https://www.vuzix.com/
+  hq: West Henrietta, NY
+  sources:
+  - gre-opi
+  - nyphotonics
+  registry_id: vuzix
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats:
+    type: paylocity
+    token: af00d8b5-1b0c-4956-a993-3e76e9c19794
+  open_roles: null
+- name: Westech Optical
+  website: https://westechoptical.com
+  hq: Fairport, NY
+  sources:
+  - nyphotonics
+  registry_id: westech-optical
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup out.'
+  ats: null
+  open_roles: null
+- name: Western New York Energy
+  website: https://www.wnyenergy.com/
+  hq: Medina, NY
+  sources:
+  - gre-energy
+  registry_id: western-new-york-energy
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup out.'
+  ats: null
+  open_roles: null
+- name: WexEnergy
+  website: https://www.wexenergy.com
+  hq: Rochester, NY
+  sources:
+  - inspyre-hub
+  registry_id: wexenergy
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup in.'
+  ats: null
+  open_roles: null
+- name: Whitman Technological Corporation
+  website: null
+  hq: not checked
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Not identified.
+  ats: null
+  open_roles: null
+- name: Widetronix, Inc.
+  website: https://www.widetronix.com/
+  hq: Ithaca, NY
+  sources:
+  - cornell-ctl-ithaca
+  registry_id: widetronix-inc
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Wolfspeed
+  website: https://www.wolfspeed.com
+  hq: Research Triangle Park / Durham, NC
+  sources:
+  - macny-members
+  registry_id: wolfspeed
+  decision: registry
+  reason: null
+  ats:
+    type: workday
+    token: cree.wd108/EXT
+  open_roles: null
+- name: Worksport
+  website: https://worksport.com/
+  hq: West Seneca, NY
+  sources:
+  - invest-bn
+  registry_id: worksport
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: out, startup in.'
+  ats: null
+  open_roles: null
+- name: Xactiv
+  website: https://www.xactiv.com/
+  hq: Fairport, NY
+  sources:
+  - gre-energy
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Mainly contract product development, testing and manufacturing. Out of scope: the board lists companies
+    that build their own products.'
+  ats: null
+  open_roles: null
+- name: Xactra
+  website: https://www.globalppi.com
+  hq: Rush, NY
+  sources:
+  - nyphotonics
+  registry_id: null
+  decision: acquired
+  reason: Its domain now redirects to Global Precision Products (Rush, NY), a contract machining firm; only the
+    redirect links the two.
+  ats: null
+  open_roles: null
+- name: XLI Manufacturing
+  website: null
+  hq: not checked
+  sources:
+  - gre-opi
+  registry_id: null
+  decision: null
+  reason: Identity check found nothing conclusive. Snippets describe a Rochester contract manufacturer (machining,
+    sheet metal, electro-mechanical assembly); contract work, not its own hardware. Not recorded as facts.
+  ats: null
+  open_roles: null
+- name: Xylem Dewatering Solutions
+  website: null
+  hq: Washington, DC
+  sources:
+  - gcedc
+  registry_id: null
+  decision: null
+  reason: Only a plant of Xylem Inc. (Batavia, NY), which is not in the registry and was not screened this pass.
+  ats: null
+  open_roles: null
+- name: Z-Axis
+  website: https://www.zaxis.net/
+  hq: Phelps, NY
+  sources:
+  - esd-advmfg
+  registry_id: null
+  decision: not-in-scope
+  reason: 'Contract electronics manufacturing. Out of scope: the board lists companies that build their own products.'
+  ats: null
+  open_roles: null
+- name: Zehnder Rittling
+  website: https://www.rittling.com/
+  hq: Buffalo, NY
+  sources:
+  - bnp-ilf-mfg
+  registry_id: zehnder-rittling
+  decision: registry
+  reason: 'Proposed in proposals-14-upstate-new-york.yml: core, startup out.'
+  ats: null
+  open_roles: null
+excluded:
+- name: Density
+  sources:
+  - inspyre-hub
+  reason: Headquartered in San Francisco; its Syracuse manufacturing move was a 2018 plan, and no current Syracuse
+    operation was confirmed.
+- name: DIOPTIC
+  sources:
+  - nextcorps
+  - nyphotonics
+  reason: Headquartered in Weinheim, Germany; its Rochester, NY office is for customer support and demonstrations.
+- name: ESCO Optics
+  sources:
+  - nyphotonics
+  reason: Headquartered in Oak Ridge, NJ; no sourced, operating site in upstate New York.
+- name: G&H (Gooch & Housego)
+  sources:
+  - gre-investments
+  - nyphotonics
+  reason: Headquartered in Ilminster, Somerset, UK; no sourced, operating site in upstate New York.
+- name: Glencore Battery Recycling (former Li-Cycle)
+  sources:
+  - gre-energy
+  reason: Li-Cycle's Rochester Hub was paused in October 2023 and never operated; Glencore bought Li-Cycle in August
+    2025.
+- name: Guardian Glass
+  sources:
+  - gre-energy
+  reason: Headquartered in Auburn Hills, MI; no sourced, operating site in upstate New York.
+- name: Gurley Precision Instruments
+  sources:
+  - nyphotonics
+  reason: Headquartered in Troy, NY; no sourced, operating site in upstate New York.
+- name: Hub Controls
+  sources:
+  - rev-pages
+  reason: Headquartered in Ireland; no sourced, operating site in upstate New York.
+- name: INFICON
+  sources:
+  - macny-members
+  reason: Headquartered in Bad Ragaz, Switzerland; no sourced, operating site in upstate New York.
+- name: Linde (Tonawanda)
+  sources:
+  - invest-bn
+  reason: Headquartered in Woking, United Kingdom per the input; no sourced, operating site in upstate New York.
+- name: Lynch Fluid Controls
+  sources:
+  - invest-bn
+  reason: Headquartered in Mississauga, ON; its pages do not say whether the North Tonawanda site makes anything
+    or only sells.
+- name: MKS Instruments (Newport Rochester)
+  sources:
+  - gre-opi
+  - gre-hiring
+  - nyphotonics
+  reason: Headquartered in Andover, MA; no sourced, operating site in upstate New York.
+- name: Ohara
+  sources:
+  - nyphotonics
+  reason: A Japanese glass maker (OHARA INC.) whose US offices are in Branchburg, NJ and Rancho Santa Margarita,
+    CA; no upstate New York site.
+- name: Omega Optical Holdings
+  sources:
+  - nyphotonics
+  reason: Headquartered in Brattleboro, VT; no sourced, operating site in upstate New York.
+- name: Optikos Corporation
+  sources:
+  - nyphotonics
+  reason: Headquartered in Wakefield, MA; no sourced, operating site in upstate New York.
+- name: Phase3D
+  sources:
+  - rit-vc
+  reason: Headquartered in Chicago, IL; no sourced, operating site in upstate New York.
+- name: Renold (Westfield plant)
+  sources:
+  - esd-press
+  reason: Headquartered in Outside the region; no sourced, operating site in upstate New York.
+- name: Rotork
+  sources:
+  - gre-hiring
+  reason: Headquartered in Bath, UK; its Rochester, NY site is a service centre.
+- name: Standard Hydrogen Corp.
+  sources:
+  - rev-members
+  reason: Headquartered in Albany, NY; no sourced, operating site in upstate New York.
+- name: SWS Warning Lights
+  sources:
+  - invest-bn
+  reason: Headquartered in Niagara Falls, ON, Canada; no sourced, operating site in upstate New York.
+- name: Universal Photonics
+  sources:
+  - nyphotonics
+  reason: Headquartered in Central Islip (Long Island); its Vernon, NY site is from a 2012 timeline entry, not shown
+    as current, and part of its line is distributed.
+- name: Welded Tube USA
+  sources:
+  - invest-bn
+  - bnp-ilf-mfg
+  reason: Headquartered in Concord, ON, Canada; no sourced, operating site in upstate New York.
+- name: Xerox
+  sources:
+  - gre-opi
+  - gre-advmfg
+  reason: Headquartered in Norwalk, CT; no sourced, operating site in upstate New York.
