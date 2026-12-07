@@ -1,0 +1,35 @@
+# Registry fixes 44: two follow-ups from the supervisor (2026-12-06). Written by workstream A2.
+# 1. FUJIFILM Electronic Materials: the New England pass matched its regional candidate to this entry. The US
+#    company's own head office is in North Kingstown, RI (Fujifilm's US affiliates page, read by the New England facts
+#    helper on 2026-12-05). An offices fix replaces the whole list, so main's Mesa plant is restated.
+#    The registry HQ stays Tokyo, Japan here; North Kingstown could instead become the HQ of the US entity, which
+#    would move the company into the New England region. That is left to the supervisor.
+# 2. BAE Systems (York): its HQ is BAE Systems, Inc. in Falls Church, VA, and York, PA is that company's combat-vehicle
+#    plant, already recorded as its office (decision 28). It is not an office of BAE Systems Space & Mission Systems,
+#    which is a separate business with its own HQ in Broomfield, CO, even though both use baesystems.com. So the entry
+#    already reads as "BAE Systems, Inc. with a York plant"; only its name says otherwise. Renamed, id kept.
+
+fixes:
+- id: fujifilm-electronic-materials
+  name: FUJIFILM Electronic Materials
+  kind: offices
+  offices:
+  - place: Mesa, AZ
+    kind: plant
+    source: https://fujifilm.com/us/en/news/FEUS_Mesa_Expansion_Completion
+  - place: North Kingstown, RI
+    kind: office
+    source: https://www.fujifilm.com/us/en/about/region/affiliates/electronic-materials
+  reason: Fujifilm's US affiliates page lists FUJIFILM Electronic Materials U.S.A. at 80 Circuit Drive, North
+    Kingstown, RI, the US entity's own head office. The Mesa plant is restated from main.
+  checked: '2026-12-05'
+- id: bae-systems-york
+  name: BAE Systems, Inc.
+  kind: name
+  was: BAE Systems (York)
+  source: 'https://www.baesystems.com/en-us/who-we-are/locations (read by the Mid-Atlantic facts helper): BAE
+    Systems, Inc. is headquartered at 2941 Fairview Park Drive, Falls Church, VA'
+  note: 'The entry is BAE Systems, Inc., the US arm of BAE Systems
+    plc, HQ Falls Church, VA; York, PA is its combat-vehicle plant, kept as an office (decision 28). BAE Systems Space &
+    Mission Systems (Broomfield, CO) is a separate entry and business.'
+  checked: '2026-12-06'
