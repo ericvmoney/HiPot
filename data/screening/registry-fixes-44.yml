@@ -33,3 +33,17 @@ fixes:
     plc, HQ Falls Church, VA; York, PA is its combat-vehicle plant, kept as an office (decision 28). BAE Systems Space &
     Mission Systems (Broomfield, CO) is a separate entry and business.'
   checked: '2026-12-06'
+- id: itt-inc
+  name: ITT Inc.
+  ats: {type: icims, board: "careerhub-itt-inc.icims.com"}
+  careers_url: https://careerhub-itt-inc.icims.com/jobs/intro
+  source: >-
+    ITT's own pages (https://www.itt.com/, https://www.itt.com/people-careers/working-at-itt and
+    https://www.itt.com/people-careers/application-faq, read 2026-12-06) link "Search Open Positions" to
+    https://careerhub-itt-inc.icims.com/jobs/intro?hashed=-625974257 . The host is right, but the registry held the
+    bare token 'careerhub-itt-inc', and the collector turns a token without a dot into careers-{token}.icims.com, so
+    it asked careers-careerhub-itt-inc.icims.com and got 404. The full host fixes that.
+  note: >-
+    The linked intro page showed no roles to WebFetch (iCIMS frames its content), so the role count is not confirmed.
+    If the hub's /jobs/search lists nothing, the US portal careersenus-itt-inc.icims.com (linked from the FAQ page as
+    "Connect with us", hub=19) is the likely job portal; no ITT page links a job search there, so it is not used here.
