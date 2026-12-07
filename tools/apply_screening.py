@@ -28,7 +28,7 @@ from collections import Counter
 
 from pipeline.io import ROOT, dump_yaml, load_yaml
 from pipeline.collect.run import READERS as COLLECTOR_READERS
-from tools.validate import check_companies, is_listed, schema_errors, schema_registry
+from tools.validate import check_companies, is_listed, schema_errors, schema_registry, yielded_categories
 
 REGISTRY = ROOT / "companies.yml"
 REVIEW = ROOT / "data" / "screening" / "seed-review.yml"
@@ -210,6 +210,25 @@ def categorize(company: dict, fix: dict) -> None:
     note = f"Categories (decision 23): {fix['reason']}"
     if wanted and note not in (company.get("notes") or ""):
         company["notes"] = f"{company.get('notes') or ''} {note}".strip()
+
+
+def drop_yielded_categories(company: dict) -> bool:
+    """Drop a category that gives way to another the company carries (decision 35: Aerospace
+    and space or Defense wins over Autonomy and robotics). True when something was dropped."""
+    held = company.get("categories") or []
+    gone = yielded_categories(held)
+    if gone:
+        company["categories"] = [c for c in held if c not in gone]
+    return bool(gone)
+
+
+def clear_out_tier_sectors(company: dict) -> bool:
+    """Decision 36: sectors are clean-tech sectors, so a company whose climate tier is out has
+    none (it is listed by its categories). True when some were cleared."""
+    if company["climate"]["tier"] == "out" and company["sectors"]:
+        company["sectors"] = []
+        return True
+    return False
 
 
 def set_hq(company: dict, fix: dict) -> None:
@@ -552,6 +571,12 @@ def main() -> int:
     if cleared:
         print("clear-facts left undone:\n  " + "\n  ".join(cleared))
 
+    # Categories that give way to another the company holds (decision 35), after every
+    # proposal and fix that sets categories.
+    yielded = sum(drop_yielded_categories(company) for company in companies.values())
+    if yielded:
+        print(f"categories: {yielded} companies left Autonomy and robotics for Aerospace and space or Defense (decision 35)")
+
     # The agreed startup definition, for every company that has been looked at.
     # An owner ruling that names a company (OWNER_RULINGS) still wins, below.
     for company in companies.values():
@@ -564,6 +589,11 @@ def main() -> int:
         sys.exit(f"owner rulings name companies not in the registry: {missing}")
     for cid, ruling in OWNER_RULINGS.items():
         apply_ruling(companies[cid], ruling)
+
+    # After every step that can set a tier (fixes, probes, owner rulings).
+    cleared_sectors = sum(clear_out_tier_sectors(company) for company in companies.values())
+    if cleared_sectors:
+        print(f"sectors: cleared on {cleared_sectors} companies whose climate tier is out (decision 36)")
 
     ordered = [companies[cid] for cid in sorted(companies)]
     out = {"registry_version": registry["registry_version"], "companies": ordered}

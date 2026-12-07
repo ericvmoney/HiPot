@@ -95,6 +95,17 @@ def check_raw_jobs(raw_file: dict, taxonomy: dict, company_ids: set[str]) -> lis
     return problems
 
 
+# A category a company does not carry when it carries one of the others named (decision 35):
+# drone, aircraft, space-robot and defense makers are filtered under Aerospace and space or
+# Defense, not also under Autonomy and robotics. tools/apply_screening.py drops the yielding one.
+CATEGORY_YIELDS: dict[str, set[str]] = {"autonomy-robotics": {"aerospace-space", "defense"}}
+
+
+def yielded_categories(categories: list[str]) -> list[str]:
+    """The categories in the list that give way to another one it holds (CATEGORY_YIELDS)."""
+    return [c for c in categories if CATEGORY_YIELDS.get(c, set()) & set(categories)]
+
+
 def check_companies(registry_file: dict, taxonomy: dict) -> list[str]:
     sectors, stages = ids(taxonomy, "sectors"), ids(taxonomy, "stages")
     categories = ids(taxonomy, "categories") - {"clean-tech"}
@@ -102,10 +113,14 @@ def check_companies(registry_file: dict, taxonomy: dict) -> list[str]:
     counts = Counter(company["id"] for company in registry_file["companies"])
     for company in registry_file["companies"]:
         problems += [f"company {company['id']}: unknown category '{c}'" for c in company.get("categories") or [] if c not in categories]
+        problems += [f"company {company['id']}: category '{c}' gives way to {sorted(CATEGORY_YIELDS[c])} (decision 35)"
+                     for c in yielded_categories(company.get("categories") or [])]
     problems += [f"duplicate company id {cid} ({n} times)" for cid, n in counts.items() if n > 1]
     for company in registry_file["companies"]:
         tag = f"company {company['id']}"
         problems += [f"{tag}: unknown sector '{s}'" for s in company["sectors"] if s not in sectors]
+        if company["sectors"] and company["climate"]["tier"] == "out":
+            problems.append(f"{tag}: climate tier is out, so it has no clean-tech sectors (decision 36)")
         if company["stage"] is not None and company["stage"] not in stages:
             problems.append(f"{tag}: unknown stage '{company['stage']}'")
     return problems
