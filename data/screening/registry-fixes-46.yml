@@ -1,0 +1,32 @@
+# Registry fixes 46: two boards from the Florida collection (supervisor, 2026-12-06). Written by workstream A2.
+# - lithionics-battery carried Winnebago Industries' own ADP board, so the collector filed Winnebago's postings under
+#   its subsidiary. Lithionics has no board of its own: its careers page links the parent's board. The board goes back
+#   to the owner alone. Lithionics stays a company of its own (its own name, site and products; decision 28 keeps a
+#   subsidiary that runs under its own name), and its Clearwater and Largo plants are already offices of
+#   winnebago-industries (Winnebago's 10-K), so Winnebago's Lithionics roles keep a Florida location there.
+# - eam-worldwide's Paylocity board now redirects to JobNotFound, and its careers page no longer links any board.
+
+fixes:
+- id: lithionics-battery
+  name: Lithionics Battery
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: null
+  source: >-
+    https://lithionics.com/careers/ links ADP board 82c90207-af7d-495b-b437-aa9a4c72f4e8 (probe, 2026-12-05), which is
+    Winnebago Industries' own board (winnebago-industries carries the same board, linked from
+    https://www.winnebagoind.com). Lithionics has been part of Winnebago Industries since 2023
+    (https://lithionics.com/about-us/). No board of Lithionics' own was found.
+  note: Hires through its parent's board; those roles are read under winnebago-industries, whose offices include the
+    Clearwater, FL and Largo, FL plants.
+- id: eam-worldwide
+  name: EAM Worldwide
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://eamworldwide.com/about/careers/
+  source: >-
+    The Paylocity board 1dfd301d-7d77-457c-86ec-f160d351a81f, linked from https://eamworldwide.com/about/careers/ on
+    2026-12-05, answered HTTP 302 to /Recruiting/jobs/JobNotFound in the supervisor's collection (2026-12-06). The
+    careers page read on 2026-12-06 links no board: its "See Open Positions" button is an in-page anchor and the list
+    shows "Loading open positions…", filled in by script.
+  note: The careers page loads its openings by script from a source not shown in the page; no readable board found.
