@@ -1,0 +1,69 @@
+# Registry fixes 51: headcounts for the Leads tab (decision 40; supervisor's request of 2026-12-08). Written by
+# workstream A2. Listed companies with no headcount or one dated before 2025-06-08, hiring 3 or more engineering or
+# technician roles or at an early stage. Each figure is the company's (or unit's) own, from its site, an SEC
+# filing, Wikipedia's cited source or a government record, dated on or after 2025-06-08; an undated figure on the
+# company's own page carries the date it was read. Ranges, 'NN+' banners, parent-wide figures and older figures
+# were left out (see the hand-over note). A newer as_of replaces the registry's figure.
+
+fixes:
+- id: strattec-security
+  name: Strattec Security
+  headcount:
+    value: 2654
+    as_of: '2026-06-28'
+    source: https://www.sec.gov/Archives/edgar/data/0000933034/000119312526374333/strt-20260628.htm ('At June 28, 2026, we
+      had 2,654 associates including 395 in the United States, 2,252 in Mexico and 7 in other countries.')
+- id: blacksky
+  name: BlackSky
+  headcount:
+    value: 321
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/bksy-20251231.htm ('As of December 31, 2025,
+      we had 321 employees.')
+- id: cyngn
+  name: Cyngn
+  headcount:
+    value: 62
+    as_of: '2026-03-26'
+    source: https://www.sec.gov/Archives/edgar/data/1874097/000121390026034900/ea0277796-10k_cyngn.htm ('As of March 26, 2026,
+      we had 62 full-time employees.')
+- id: syntec-optics
+  name: Syntec Optics
+  headcount:
+    value: 164
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1866816/000149315226014180/form10-k.htm ('As of December 31, 2025, we
+      have 164 employees.')
+- id: astra
+  name: Astra
+  headcount:
+    value: 100
+    as_of: '2026-01-20'
+    source: 'about 100: https://astra.com/news/astra-ships-110 (''shipped the 110 systems with a team of approximately 100
+      employees'')'
+  was:
+    headcount:
+      value: 130
+      as_of: '2025-01-01'
+      source: Wikipedia infobox (https://en.wikipedia.org/wiki/Astra_(American_spaceflight_company))
+- id: yaskawa-america
+  name: Yaskawa America
+  headcount:
+    value: 1000
+    as_of: '2026-12-08'
+    source: 'https://www.yaskawa.com/about-us/corporate-data (''Corporate Name: Yaskawa America, Inc. ... Associates: 1000'')
+      (undated figure on the company''s own page, read 2026-12-08)'
+- id: doodle-labs
+  name: Doodle Labs
+  headcount:
+    value: 100
+    as_of: '2026-01-01'
+    source: https://doodlelabs.com/about/ ('100 people across Austin and Singapore, building for machines that don't exist
+      yet.')
+- id: agile-space-industries
+  name: Agile Space Industries
+  headcount:
+    value: 167
+    as_of: '2026-02-08'
+    source: https://www.agilespaceindustries.com/press/ribbon-cutting ('The company currently employs 167 people companywide,
+      including 124 in Durango.')
