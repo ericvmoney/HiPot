@@ -15,10 +15,10 @@ import pytest
 from pipeline.io import ROOT
 
 SITE = ROOT / "site"
-PAGES = {"index.html": "index.html", "companies.html": "companies.html", "pay.html": "pay.html",
-         "persona.html": "persona.html"}
+PAGES = {"index.html": "index.html", "companies.html": "companies.html", "leads.html": "leads.html",
+         "pay.html": "pay.html", "persona.html": "persona.html"}
 TABS = [("index.html", "Jobs"), ("index.html#my-roles", "My Roles"), ("companies.html", "Companies"),
-        ("pay.html", "Pay"), ("persona.html", "Persona")]
+        ("leads.html", "Leads"), ("pay.html", "Pay"), ("persona.html", "Persona")]
 
 
 def page(name: str) -> str:

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HiPot Leads</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Clean-technology hardware companies posting contract engineering work, or with more open technical roles than their team size suggests, or small and funded.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Layout: the Companies page's header, filter column and cards, for the companies that show a lead signal
+   (PLAN.md decision 40). On a phone the filters fold into a "Filters" panel above the list. */
+:root {
+  --bg: #F5F2EA; --surface: #ECE8DD; --card: #FBF9F4; --ink: #1A1A18; --soft: #4A4842; --muted: #5A574F;
+  --rule: #C8C2B3; --accent: #5C6B0F; --olive: #5C6B0F; --rust: #9A4A12; --blue: #1F5A7A; --ochre: #7A5A10;
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0E0D; --surface: #191917; --card: #151513; --ink: #EDEAE2; --soft: #C9C5BA; --muted: #A19D92;
+    --rule: #34322D; --accent: #C9DB5A; --olive: #C9DB5A; --rust: #F0A56A; --blue: #7CC3E6; --ochre: #E3C26B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0E0D; --surface: #191917; --card: #151513; --ink: #EDEAE2; --soft: #C9C5BA; --muted: #A19D92;
+  --rule: #34322D; --accent: #C9DB5A; --olive: #C9DB5A; --rust: #F0A56A; --blue: #7CC3E6; --ochre: #E3C26B;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans);
+  padding-block: 0 48px; padding-left: var(--gutter-l); padding-right: var(--gutter-r); -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--ink); text-underline-offset: 0.15em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.mono { font: 500 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.page > * { min-width: 0; }
+/* Top bar: the same on every page. One tab per page, an icon over each label; the open page is underlined. */
+.topnav {
+  margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 0 var(--gutter-r) 0 var(--gutter-l);
+  background: var(--card); border-bottom: 1px solid var(--rule);
+}
+.topnav-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: stretch; gap: 16px; min-height: 58px; }
+.brand { align-self: center; margin-right: auto; font: 700 21px var(--sans); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.navlist { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.navlist li { display: flex; }
+.navitem {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 76px; padding: 7px 8px 5px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font: 500 12px/1.2 var(--sans); color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.navitem svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.navitem:hover { color: var(--ink); }
+.navitem[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.nav-n {
+  position: absolute; top: 4px; left: calc(50% + 5px); min-width: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--mine, var(--accent)); color: var(--bg); font: 600 11px/18px var(--mono); text-align: center;
+}
+@media (max-width: 560px) {
+  .brand { display: none; }
+  .navlist { flex: 1; }
+  .navlist li { flex: 1; }
+  .navitem { flex: 1; min-width: 0; padding-inline: 2px; }
+}
+/* End of top bar */
+
+.top { padding: 28px 0 26px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
+.top-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
+.top h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; margin: 10px 0 12px; }
+.top > p:not(.mono) { max-width: 66ch; color: var(--soft); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; }
+.stats b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+@media (min-width: 860px) {
+  .layout { grid-template-columns: 250px minmax(0, 1fr); gap: 30px; align-items: start; }
+  .filters { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 2px 6px 2px 2px; margin: -2px -6px -2px -2px; }
+}
+.filters > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 16px; width: fit-content; font-weight: 500; }
+.filters > summary::-webkit-details-marker { display: none; }
+@media (min-width: 860px) { .filters > summary { display: none; } }
+.filter-body { display: flex; flex-direction: column; gap: 14px; padding-top: 10px; }
+.group { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; font-size: 14.5px; color: var(--soft); }
+.opt input { width: 17px; height: 17px; margin: 0; flex: none; accent-color: var(--ink); }
+.opt input:checked + span { color: var(--ink); font-weight: 600; }
+.opt-n { margin-left: auto; font: 400 12px var(--mono); color: var(--muted); }
+@media (pointer: coarse) { .opt { min-height: 44px; } }
+.input, .select {
+  background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 999px;
+  min-height: 40px; padding: 7px 14px; width: 100%; font-size: 14.5px; max-width: 100%;
+}
+
+.results { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.count { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count strong { color: var(--ink); font-weight: 600; }
+.sort { display: flex; align-items: center; gap: 8px; }
+.sort .select { width: auto; min-height: 38px; padding-block: 5px; font-size: 13.5px; }
+.note { color: var(--muted); font-size: 13.5px; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.co { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.co-top { display: flex; align-items: baseline; gap: 10px; }
+.co-top h3 { flex: 1; min-width: 0; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.co-top h3 a { text-decoration: none; }
+.co-top h3 a:hover { text-decoration: underline; }
+.fit { font: 500 12px var(--mono); color: var(--accent); white-space: nowrap; }
+.ext { font: 400 0.8em var(--mono); margin-left: 0.3em; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-block; font: 500 10.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px; color: var(--muted); }
+.tag-contract { color: var(--olive); font-weight: 600; }
+.tag-stretched { color: var(--rust); }
+.tag-small { color: var(--blue); }
+.reason, .meta { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.reason { color: var(--soft); }
+.facts { display: flex; flex-direction: column; gap: 3px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+.facts small { color: var(--muted); font-size: 12.5px; }
+.ctr { margin: 2px 0 0 1.1em; list-style: disc; font-size: 13.5px; }
+.more { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; }
+.state { padding: 26px; border: 1px dashed var(--rule); border-radius: 10px; color: var(--muted); text-align: center; }
+.how { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; max-width: 76ch; }
+.how h2 { font-size: 20px; }
+.how p { color: var(--soft); font-size: 14.5px; }
+.how strong { color: var(--ink); }
+</style>
+<script id="theme">
+/* Follows the colour theme chosen on the job board (Light or Dark; Auto keeps nothing). This page only reads it. */
+(function () {
+  var kept = null;
+  try { kept = localStorage.getItem('hipot-theme'); } catch (error) { /* storage blocked: follow the browser */ }
+  if (kept === 'light' || kept === 'dark') document.documentElement.setAttribute('data-theme', kept);
+})();
+</script>
+<script id="leads-rank">
+/* Orders the leads (PLAN.md decision 40). Pure: no fetch, storage or document, so tests run it in V8.
+
+   Without a persona: strongest signal first. Contract postings count most, then a stretched team, then
+   small but funded. With a persona (the board's, as kept in this tab): best fit first, out of 100.
+   - discipline 45: the persona's first discipline among the lead's open technical roles earns it all,
+     each later one 15% less (at least 40%);
+   - sector 30: a preferred sector, in the persona's order, as discipline; with no preferred sectors, a
+     sector the persona knows earns 20 and any other 15;
+   - place 25: one of the persona's metro areas, in its order (at least 50%); a persona open to remote
+     work earns 10 anywhere, since contract work is often remote.
+   A lead whose sectors the persona excludes, or that it names, is left out. Ties go to signal strength. */
+var HiPotLeads = (function () {
+  var WEIGHTS = { disc: 45, sector: 30, place: 25 };
+  var REMOTE_PLACE = 10, KNOWN_SECTOR = 20, NEUTRAL_SECTOR = 15;
+  var RANK_STEP = 0.15;
+
+  function list(value) { return Array.isArray(value) ? value.filter(function (v) { return typeof v === 'string' && v; }) : []; }
+  function fold(text) { return String(text || '').trim().toLowerCase(); }
+  function rankWeight(i, floor) { return Math.max(floor, 1 - RANK_STEP * i); }
+
+  // The persona as the board keeps it in this tab (HiPotRank.forTab), or null.
+  function persona(data) {
+    if (!data || typeof data !== 'object' || data.persona_version !== 0) return null;
+    var loc = data.locations || {}, prefs = data.preferences || {}, exclude = data.exclude || {};
+    return {
+      disciplines: list(data.disciplines), domains: list(data.domains), metros: list(loc.metros), remote: loc.remote === true,
+      sectors: list(prefs.sectors), excludeSectors: list(exclude.sectors), excludeCompanies: list(exclude.companies).map(fold)
+    };
+  }
+
+  function strength(lead) {
+    var signals = lead.lead || [];
+    var score = 0;
+    if (signals.indexOf('contract') !== -1) score += 100 + 10 * Math.min((lead.ctr && lead.ctr.n) || 0, 20);
+    if (signals.indexOf('stretched') !== -1) score += 50 + Math.min(lead.per_head || 0, 5) * 10;
+    if (signals.indexOf('small') !== -1) score += 30;
+    return score;
+  }
+
+  function best(have, wanted, floor) {
+    for (var i = 0; i < wanted.length; i++) if (have.indexOf(wanted[i]) !== -1) return rankWeight(i, floor);
+    return 0;
+  }
+
+  function excluded(lead, p) {
+    if (p.excludeCompanies.indexOf(fold(lead.name)) !== -1) return true;
+    var sectors = list(lead.sectors);
+    return sectors.length > 0 && sectors.every(function (s) { return p.excludeSectors.indexOf(s) !== -1; });
+  }
+
+  function fit(lead, p) {
+    var disc = Object.keys(lead.disc || {});
+    var sectors = list(lead.sectors);
+    var parts = { disc: WEIGHTS.disc * best(disc, p.disciplines, 0.4) };
+    if (p.sectors.length) parts.sector = WEIGHTS.sector * best(sectors, p.sectors, 0.4);
+    else parts.sector = sectors.some(function (s) { return p.domains.indexOf(s) !== -1; }) ? KNOWN_SECTOR : NEUTRAL_SECTOR;
+    var near = WEIGHTS.place * best(list(lead.metros), p.metros, 0.5);
+    parts.place = Math.max(near, p.remote ? REMOTE_PLACE : 0);
+    var total = parts.disc + parts.sector + parts.place;
+    return { score: Math.round(total * 10) / 10, parts: parts };
+  }
+
+  // The leads in order, each as {lead, fit (or null), strength}; with a persona, its exclusions left out.
+  function rank(leads, personaData, sort) {
+    var p = persona(personaData);
+    var rows = leads.filter(function (lead) { return !p || !excluded(lead, p); }).map(function (lead) {
+      return { lead: lead, fit: p ? fit(lead, p) : null, strength: strength(lead) };
+    });
+    var byName = function (a, b) { return a.lead.name.localeCompare(b.lead.name); };
+    if (sort === 'name') return rows.sort(byName);
+    if (sort === 'fit' && p) {
+      return rows.sort(function (a, b) { return b.fit.score - a.fit.score || b.strength - a.strength || byName(a, b); });
+    }
+    return rows.sort(function (a, b) { return b.strength - a.strength || byName(a, b); });
+  }
+
+  return { WEIGHTS: WEIGHTS, persona: persona, strength: strength, fit: fit, rank: rank, excluded: excluded };
+})();
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="HiPot pages">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">HiPot</a>
+    <ul class="navlist">
+      <li><a class="navitem" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span>Jobs</span></a></li>
+      <li><a class="navitem" href="index.html#my-roles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Roles</span></a></li>
+      <li><a class="navitem" href="companies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg><span>Companies</span></a></li>
+      <li><a class="navitem" href="leads.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Leads</span></a></li>
+      <li><a class="navitem" href="pay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V5M16 17V9"/></svg><span>Pay</span></a></li>
+      <li><a class="navitem" href="persona.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Persona</span></a></li>
+    </ul>
+  </div>
+</nav>
+<div class="page">
+  <header class="top">
+    <div class="top-line">
+      <p class="mono">Contract engineering leads · facts from the companies' own postings and records</p>
+    </div>
+    <h1>Leads</h1>
+    <p>Companies that may want contract engineering help: they are posting contract or temporary technical roles now, or have many open technical roles for the size of their team, or are small and funded. Each lead shows the facts behind it and where they came from. HiPot lists companies, never people, and contacts no one.</p>
+    <div class="stats" id="stats" hidden>
+      <div><b id="s-leads">0</b><span class="mono">Leads</span></div>
+      <div><b id="s-contract">0</b><span class="mono">Posting contract work</span></div>
+      <div><b id="s-stretched">0</b><span class="mono">Stretched teams</span></div>
+      <div><b id="s-small">0</b><span class="mono">Small but funded</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <details class="filters" id="filters" open>
+      <summary>Filters</summary>
+      <form class="filter-body" id="filter-form" autocomplete="off">
+        <div>
+          <label class="mono" for="q">Search by name</label>
+          <input class="input" id="q" type="search" maxlength="80" placeholder="Company name" spellcheck="false">
+        </div>
+        <fieldset class="group"><legend class="mono">Signal</legend><div id="f-signals"></div></fieldset>
+        <div class="group">
+          <label class="mono" for="f-sector">Sector</label>
+          <select class="select" id="f-sector"><option value="">Any sector</option></select>
+        </div>
+        <div class="group">
+          <label class="mono" for="f-metro">Metro area</label>
+          <select class="select" id="f-metro"><option value="">Anywhere</option></select>
+        </div>
+      </form>
+    </details>
+
+    <section class="results" aria-labelledby="count">
+      <div class="bar">
+        <p class="count" id="count" role="status" aria-live="polite">Loading leads…</p>
+        <span class="sort"><label class="mono" for="sort">Order</label>
+          <select class="select" id="sort">
+            <option value="fit" id="sort-fit" hidden>Best fit for you</option>
+            <option value="strength" selected>Strongest signal</option>
+            <option value="name">Name A to Z</option>
+          </select></span>
+      </div>
+      <p class="note" id="persona-note">Open your persona on the Jobs tab, in this browser tab, and leads are ranked by how well they fit it. It never leaves your browser.</p>
+      <ol class="list" id="list" aria-label="Leads"></ol>
+      <p class="state" id="state" hidden></p>
+    </section>
+  </div>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How leads are found</h2>
+    <p><strong>Posting contract work:</strong> the company has open engineering, science, technician, project or quality roles that its own job board offers as contract or temporary work, by the posting's employment type or its title. A role about contracts as a job, such as a contracts manager, does not count.</p>
+    <p><strong>Stretched team:</strong> it has at least 3 open technical roles, and they come to a quarter or more of its headcount.</p>
+    <p><strong>Small but funded:</strong> 50 people or fewer, at Series A or later or with a raise in the last 18 months.</p>
+    <p>A headcount counts only if it is dated within the last 18 months; each one shows its date and source. Nothing is estimated. A company with no recent headcount can still be a lead by posting contract work.</p>
+  </section>
+</div>
+<script>
+(function () {
+  'use strict';
+  var DATA_URL = 'data/companies.json';
+  var PERSONA_KEY = 'hipot-persona';   // kept by the board in this tab's sessionStorage; this page only reads it
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var $ = function (id) { return document.getElementById(id); };
+  var data = null, leads = [], labels = {}, persona = null;
+
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (name) {
+      var value = props[name];
+      if (value === null || value === undefined || value === false) return;
+      if (name === 'text') node.textContent = value;
+      else if (name === 'class') node.className = value;
+      else node.setAttribute(name, value === true ? '' : value);
+    });
+    (children || []).forEach(function (child) {
+      if (child === null || child === undefined || child === '') return;
+      node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+    });
+    return node;
+  }
+
+  function isHttps(url) { return typeof url === 'string' && /^https:\/\//i.test(url); }
+
+  function outLink(url, text, hiddenText) {
+    if (!isHttps(url)) return el('span', { text: text });
+    return el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, [
+      text, el('span', { class: 'ext', 'aria-hidden': 'true', text: '↗' }), hiddenText ? el('span', { class: 'sr-only', text: hiddenText }) : null
+    ]);
+  }
+
+  function formatDate(iso) {
+    var m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(iso || '');
+    if (!m) return '';
+    if (!m[2]) return m[1];
+    return (m[3] ? Number(m[3]) + ' ' : '') + MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+  }
+
+  function plural(n, one, many) { return n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many); }
+
+  function labelOf(kind, id) {
+    var found = (labels[kind] || []).filter(function (entry) { return entry.id === id; })[0];
+    return found ? found.label : id;
+  }
+
+  // The source of a headcount: its link when the registry gives one in brackets or as the whole text.
+  function sourceNode(text) {
+    var m = /\((https:\/\/[^)\s]+)\)\s*$/.exec(text || '') || /^(https:\/\/\S+)$/.exec(text || '');
+    if (!m) return el('span', { text: text || 'source not recorded' });
+    var name = text.replace(/\s*\(https:\/\/[^)\s]+\)\s*$/, '').trim() || 'source';
+    return outLink(m[1], name, ' (opens in a new tab)');
+  }
+
+  function storedPersona() {
+    try {
+      var text = sessionStorage.getItem(PERSONA_KEY);
+      return text ? JSON.parse(text) : null;
+    } catch (error) { return null; }
+  }
+
+  function card(row) {
+    var lead = row.lead;
+    var tags = el('div', { class: 'tags' }, (lead.lead || []).map(function (signal) {
+      return el('span', { class: 'tag tag-' + signal, text: labelOf('signals', signal) });
+    }).concat((lead.sectors || []).slice(0, 3).map(function (s) { return el('span', { class: 'tag', text: labelOf('sectors', s) }); })));
+
+    var facts = [];
+    if (lead.ctr) {
+      facts.push(el('div', null, [
+        el('span', { text: plural(lead.ctr.n, 'open technical role', 'open technical roles') + ' offered as contract or temporary work:' }),
+        el('ul', { class: 'ctr' }, lead.ctr.roles.map(function (role) {
+          return el('li', null, [outLink(role.u, role.t, ' at ' + lead.name + ' (opens in a new tab)')]);
+        }))
+      ]));
+    }
+    if (lead.hc) {
+      var staff = [plural(lead.hc.n, 'person', 'people') + ' on staff'];
+      if (typeof lead.per_head === 'number' && lead.tech) staff.push(plural(lead.tech, 'open technical role', 'open technical roles') + ' (' + Math.round(lead.per_head * 100) + ' per 100 staff)');
+      facts.push(el('div', null, [staff.join(' · '), ' ', el('small', null, ['as of ' + formatDate(lead.hc.as_of) + ', ', sourceNode(lead.hc.src)])]));
+    } else if (lead.tech) {
+      facts.push(el('div', { text: plural(lead.tech, 'open technical role', 'open technical roles') + '; no recent headcount found' }));
+    }
+    var money = [];
+    if (lead.stage) money.push(labelOf('stages', lead.stage));
+    if (lead.raise) money.push('raised ' + lead.raise.type + ', ' + formatDate(lead.raise.date));
+    if (money.length) facts.push(el('div', { text: money.join(' · ') }));
+    var disc = Object.keys(lead.disc || {}).slice(0, 4).map(function (d) { return labelOf('disciplines', d); });
+    if (disc.length) facts.push(el('div', { class: 'meta', text: 'Open roles in ' + disc.join(', ') }));
+
+    var where = [];
+    if (lead.hq) where.push('HQ: ' + lead.hq);
+    var metros = (lead.metros || []).slice(0, 4).map(function (m) { return labelOf('metros', m); });
+    if (metros.length) where.push(metros.join('; ') + ((lead.metros || []).length > 4 ? ' and more' : ''));
+    if (lead.remote) where.push('Remote roles');
+
+    return el('li', { class: 'co' }, [
+      el('div', { class: 'co-top' }, [
+        el('h3', null, [outLink(lead.website, lead.name, ' (website, opens in a new tab)')]),
+        row.fit ? el('span', { class: 'fit', title: 'Fit with your persona, out of 100', text: 'Fit ' + Math.round(row.fit.score) }) : null
+      ]),
+      tags,
+      lead.reason ? el('p', { class: 'reason', text: lead.reason }) : null,
+      el('div', { class: 'facts' }, facts),
+      where.length ? el('p', { class: 'meta', text: where.join(' · ') }) : null,
+      el('div', { class: 'more' }, [
+        lead.roles ? el('a', { href: 'index.html#c-' + lead.id + '--cat-all', text: 'Its ' + plural(lead.roles, 'open role', 'open roles') + ' on HiPot' }) : null,
+        lead.careers ? outLink(lead.careers, 'Careers page', ' at ' + lead.name + ' (opens in a new tab)') : null
+      ])
+    ]);
+  }
+
+  function chosenSignals() {
+    return Array.prototype.slice.call(document.querySelectorAll('#f-signals input:checked')).map(function (input) { return input.value; });
+  }
+
+  function update() {
+    var q = $('q').value.trim().toLowerCase();
+    var signals = chosenSignals();
+    var sector = $('f-sector').value, metro = $('f-metro').value;
+    var shown = leads.filter(function (lead) {
+      if (q && lead.name.toLowerCase().indexOf(q) === -1) return false;
+      if (signals.length && !signals.some(function (s) { return lead.lead.indexOf(s) !== -1; })) return false;
+      if (sector && (lead.sectors || []).indexOf(sector) === -1) return false;
+      if (metro && (lead.metros || []).indexOf(metro) === -1) return false;
+      return true;
+    });
+    var rows = HiPotLeads.rank(shown, persona, $('sort').value);
+    $('list').replaceChildren.apply($('list'), rows.map(card));
+    $('count').replaceChildren(el('strong', { text: rows.length.toLocaleString('en-US') }), ' of ' + plural(leads.length, 'lead', 'leads'));
+    $('state').hidden = rows.length > 0;
+    $('state').textContent = rows.length ? '' : 'No leads match these filters.';
+  }
+
+  function fillSelect(select, ids, kind) {
+    ids.forEach(function (id) { select.appendChild(el('option', { value: id, text: labelOf(kind, id) })); });
+  }
+
+  function build() {
+    var counts = data.counts.leads || {};
+    $('s-leads').textContent = leads.length.toLocaleString('en-US');
+    $('s-contract').textContent = (counts.contract || 0).toLocaleString('en-US');
+    $('s-stretched').textContent = (counts.stretched || 0).toLocaleString('en-US');
+    $('s-small').textContent = (counts.small || 0).toLocaleString('en-US');
+    $('stats').hidden = false;
+    (labels.signals || []).forEach(function (entry) {
+      $('f-signals').appendChild(el('label', { class: 'opt' }, [
+        el('input', { type: 'checkbox', value: entry.id }), el('span', { text: entry.label }),
+        el('span', { class: 'opt-n', text: String(counts[entry.id] || 0) })
+      ]));
+    });
+    var sectors = {}, metros = {};
+    leads.forEach(function (lead) {
+      (lead.sectors || []).forEach(function (s) { sectors[s] = true; });
+      (lead.metros || []).forEach(function (m) { metros[m] = true; });
+    });
+    fillSelect($('f-sector'), (labels.sectors || []).map(function (e) { return e.id; }).filter(function (id) { return sectors[id]; }), 'sectors');
+    fillSelect($('f-metro'), (labels.metros || []).map(function (e) { return e.id; }).filter(function (id) { return metros[id]; }), 'metros');
+    if (HiPotLeads.persona(persona)) {
+      $('sort-fit').hidden = false;
+      $('sort').value = 'fit';
+      $('persona-note').textContent = 'Ranked by fit with the persona you opened on the Jobs tab. It never leaves your browser.';
+    }
+    $('filter-form').addEventListener('input', update);
+    $('filter-form').addEventListener('submit', function (event) { event.preventDefault(); });
+    $('sort').addEventListener('change', update);
+    if (window.matchMedia('(max-width: 859px)').matches) $('filters').open = false;
+  }
+
+  persona = storedPersona();
+  fetch(DATA_URL).then(function (response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  }).then(function (json) {
+    if (!json || json.companies_version !== 0 || !Array.isArray(json.companies) || !json.labels) throw new Error('unexpected data format');
+    data = json;
+    labels = json.labels;
+    leads = json.companies.filter(function (company) { return Array.isArray(company.lead) && company.lead.length; });
+    build();
+    update();
+  }).catch(function (error) {
+    $('count').textContent = 'Leads did not load';
+    $('state').textContent = 'The data did not load (' + (error && error.message ? error.message : 'unknown error') + '). Reload the page to try again.';
+    $('state').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

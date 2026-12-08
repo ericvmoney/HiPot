@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from pipeline.publish import grades as paygrades
 from pipeline.geo import metro_for
+from pipeline.publish.leads import SIGNALS, lead_facts
 from pipeline.publish.states import US_STATES, elsewhere_states, metro_states, place_class, state_from_text, states_for
 from tools.validate import company_categories, company_type, is_listed
 
@@ -86,7 +87,7 @@ def site_place(text: str | None) -> tuple[str, str | None] | None:
 
 
 def _record(company: dict, roles: list[dict], new_ids: set[str], graded: dict[str, dict], careers_sites: dict | None,
-            metro_codes: dict[str, list[str]] | None = None) -> dict:
+            metro_codes: dict[str, list[str]] | None = None, generated_at: str | None = None) -> dict:
     record: dict[str, Any] = {"id": company["id"], "name": company["name"], "cats": company_categories(company),
                               "tier": company["climate"]["tier"], "type": company_type(company)}
     if company["climate"].get("reason"):
@@ -159,6 +160,8 @@ def _record(company: dict, roles: list[dict], new_ids: set[str], graded: dict[st
     if note:
         record["pay"] = note
     record["read"] = read_status(company, careers_sites)
+    if generated_at:
+        record.update(lead_facts(company, roles, generated_at))   # the Leads page (decision 40)
     return record
 
 
@@ -172,7 +175,7 @@ def build_companies(companies: dict[str, dict], kept: list[dict], taxonomy: dict
     chosen = [company for company in companies.values() if include_unlisted or is_listed(company)]
     chosen.sort(key=lambda company: (company["name"].casefold(), company["id"]))
     metro_codes = {entry["id"]: metro_states(entry["label"]) for entry in taxonomy["metros"]}
-    records = [_record(company, by_company.get(company["id"], []), new_ids, graded, careers_sites, metro_codes)
+    records = [_record(company, by_company.get(company["id"], []), new_ids, graded, careers_sites, metro_codes, generated_at)
                for company in chosen]
 
     used_metros = {metro for record in records for metro in record.get("metros", [])}
@@ -189,6 +192,8 @@ def build_companies(companies: dict[str, dict], kept: list[dict], taxonomy: dict
                    if code.lower() in used_states],
         "pay": [{"id": key, "label": label} for key, label in PAY_NOTES],
         "read": [{"id": key, "label": label} for key, label in READ_STATUSES],
+        "signals": [{"id": key, "label": label} for key, label in SIGNALS],
+        "disciplines": [{"id": e["id"], "label": e["label"]} for e in taxonomy["disciplines"]],
     }
     return {
         "companies_version": COMPANIES_VERSION,
@@ -199,6 +204,8 @@ def build_companies(companies: dict[str, dict], kept: list[dict], taxonomy: dict
             "hiring": sum(1 for record in records if record["roles"]),
             "read": {key: sum(1 for record in records if record["read"] == key) for key, _ in READ_STATUSES},
             "pay": {key: sum(1 for record in records if record.get("pay", {}).get("v") == key) for key, _ in PAY_NOTES},
+            "leads": {key: sum(1 for record in records if key in record.get("lead", [])) for key, _ in SIGNALS},
+            "leads_any": sum(1 for record in records if record.get("lead")),
         },
         "labels": labels,
         "companies": records,
