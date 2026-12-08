@@ -283,14 +283,14 @@ pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overf
       <legend class="mono">Where you want to work</legend>
       <div class="row">
         <div class="field">
-          <label for="metro-pick">Add a metro area</label>
+          <label for="metro-pick">Add a metro area or remote</label>
           <select class="select" id="metro-pick"><option value="">Choose…</option></select>
         </div>
       </div>
       <p class="rank-note" id="metros-order-note" hidden>Your order counts: the first place weighs most. Move them with the arrows.</p>
-      <ol class="ranked" id="metros" aria-label="Your metro areas, first counts most"></ol>
+      <ol class="ranked" id="metros" aria-label="Your places, first counts most"></ol>
       <p class="help" id="metros-help" hidden></p>
-      <label class="check"><input type="checkbox" id="remote"><span>Open to remote roles</span></label>
+      <label class="check"><input type="checkbox" id="remote"><span>Open to remote roles <small>(ranked with your metro areas above)</small></span></label>
       <div class="field">
         <label for="relocate">Willing to relocate</label>
         <select class="select" id="relocate"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select>
@@ -926,7 +926,8 @@ var PersonaRules = (function () {
       return item;
     });
     if (p.standards && p.standards.length) out.standards = p.standards.slice();
-    out.locations = { metros: p.locations.metros.slice(), remote: !!p.locations.remote };
+    // "remote" among the metro areas is remote ranked in the candidate's order; it also sets `remote`.
+    out.locations = { metros: p.locations.metros.slice(), remote: !!p.locations.remote || p.locations.metros.indexOf('remote') !== -1 };
     if (typeof p.locations.relocate === 'boolean') out.locations.relocate = p.locations.relocate;
     var hard = p.hard_constraints || {}, pref = p.preferences || {}, ex = p.exclude || {};
     if (hard.work_authorization || hard.clearance) {
@@ -1149,10 +1150,52 @@ var PersonaRules = (function () {
     if (!persona.skills.length) host.appendChild(el('p', { class: 'help', text: 'No skills yet. Add them below.' }));
   }
 
-  // Your metro areas in your order (decision 39): the first earns full place points.
+  // Your places in your order (decision 39): the first earns full place points. Remote is ranked among the
+  // metro areas as the entry "remote" (the owner, 2026-12-08), and the checkbox below follows it.
+  var REMOTE = 'remote', REMOTE_LABEL = 'Remote (US)';
+  function placeSource() { return [{ id: REMOTE, label: REMOTE_LABEL }].concat(tax.metros); }
   function renderMetros() {
-    renderRanked($('metros'), $('metros-order-note'), persona.locations.metros, tax.metros,
+    $('remote').checked = persona.locations.metros.indexOf(REMOTE) !== -1;
+    renderRanked($('metros'), $('metros-order-note'), persona.locations.metros, placeSource(),
                  function () { renderMetros(); refreshOutput(); }, true);
+  }
+
+  // A persona saved before remote could be ranked says only `remote: true`, which counted as a first
+  // choice; put the entry first so its ranking does not change.
+  function rankRemote(locations) {
+    var listed = locations.metros.indexOf(REMOTE) !== -1;
+    if (locations.remote && !listed) locations.metros.unshift(REMOTE);
+    locations.remote = locations.remote || listed;
+  }
+
+  // "New York-Newark-Jersey City, NY-NJ-PA" -> { name: "New York-Newark-Jersey City", codes: ["NY", "NJ", "PA"] }.
+  function splitMetro(label) {
+    var cut = String(label).lastIndexOf(', ');
+    if (cut === -1) return { name: String(label), codes: [] };
+    return { name: label.slice(0, cut), codes: label.slice(cut + 2).split('-').filter(function (c) { return /^[A-Z]{2}$/.test(c); }) };
+  }
+
+  // The metro picker as the board's location list (2026-11-28): remote first, then states A to Z by full name
+  // with their metro areas A to Z. A metro area spanning states sits under its first state, with the others noted.
+  function fillMetroPicker(pick, metros, states) {
+    pick.appendChild(el('option', { value: REMOTE, text: REMOTE_LABEL }));
+    var byCode = {}, groups = {}, other = [];
+    (states || []).forEach(function (s) { byCode[s.id.toUpperCase()] = s; });
+    metros.forEach(function (m) {
+      var parts = splitMetro(m.label), state = byCode[parts.codes[0]];
+      var entry = { id: m.id, text: parts.name + (parts.codes.length > 1 ? ' (also ' + parts.codes.slice(1).join(', ') + ')' : '') };
+      if (!state) { other.push({ id: m.id, text: m.label }); return; }
+      (groups[state.id] = groups[state.id] || { label: state.label, metros: [] }).metros.push(entry);
+    });
+    function byText(a, b) { return a.text.localeCompare(b.text, 'en'); }
+    Object.keys(groups).map(function (id) { return groups[id]; })
+      .sort(function (a, b) { return a.label.localeCompare(b.label, 'en'); })
+      .concat(other.length ? [{ label: 'Elsewhere', metros: other }] : [])
+      .forEach(function (group) {
+        var optgroup = el('optgroup', { label: group.label });
+        group.metros.sort(byText).forEach(function (m) { optgroup.appendChild(el('option', { value: m.id, text: m.text })); });
+        pick.appendChild(optgroup);
+      });
   }
 
   // Where a skill's years came from, in words.
@@ -1198,7 +1241,7 @@ var PersonaRules = (function () {
     checkList($('domains'), tax.sectors, persona.domains, function (id, on) { toggle(persona.domains, id, on); refreshOutput(); });
     renderSkills();
     $('standards').value = (persona.standards || []).join('\n');
-    $('remote').checked = !!persona.locations.remote;
+    rankRemote(persona.locations);
     $('relocate').value = persona.locations.relocate === true ? 'yes' : persona.locations.relocate === false ? 'no' : '';
     renderMetros();
     persona.hard_constraints = persona.hard_constraints || {};
@@ -1226,7 +1269,7 @@ var PersonaRules = (function () {
   function readForm() {
     persona.level = $('level').value || null;
     persona.standards = lines($('standards').value);
-    persona.locations.remote = $('remote').checked;
+    persona.locations.remote = persona.locations.metros.indexOf(REMOTE) !== -1;
     var relocate = $('relocate').value;
     if (relocate) persona.locations.relocate = relocate === 'yes'; else delete persona.locations.relocate;
     var base = $('min-base').value.replace(/[$,\s]/g, '');
@@ -1455,7 +1498,12 @@ var PersonaRules = (function () {
       $('metro-pick').value = '';
       renderMetros(); refreshOutput();
     });
-    ['standards', 'remote', 'relocate', 'min-base', 'work-auth', 'clearance', 'exclude-companies', 'notes', 'reviewed', 'level'].forEach(function (id) {
+    // Ticking remote adds it last in your order, like a new metro area; unticking removes it.
+    $('remote').addEventListener('change', function () {
+      toggle(persona.locations.metros, REMOTE, $('remote').checked);
+      renderMetros(); refreshOutput();
+    });
+    ['standards', 'relocate', 'min-base', 'work-auth', 'clearance', 'exclude-companies', 'notes', 'reviewed', 'level'].forEach(function (id) {
       $(id).addEventListener('input', refreshOutput);
       $(id).addEventListener('change', refreshOutput);
     });
@@ -1488,9 +1536,7 @@ var PersonaRules = (function () {
     clearTimeout(listsTimer);
     setStatus('read-status', '');
     tax = data;
-    tax.metros.slice().sort(function (a, b) { return a.label.localeCompare(b.label); }).forEach(function (m) {
-      $('metro-pick').appendChild(el('option', { value: m.id, text: m.label }));
-    });
+    fillMetroPicker($('metro-pick'), tax.metros, tax.states);
     wire();
     loadScript(LIBS.yaml).then(refreshOutput, function () {});
     offerModel();

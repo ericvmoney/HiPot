@@ -173,8 +173,10 @@ var HiPotLeads = (function () {
   function persona(data) {
     if (!data || typeof data !== 'object' || data.persona_version !== 0) return null;
     var loc = data.locations || {}, prefs = data.preferences || {}, exclude = data.exclude || {};
+    // `metros` keeps the persona's order, "remote" included when it is ranked: a metro area after it weighs less.
+    var metros = list(loc.metros);
     return {
-      disciplines: list(data.disciplines), domains: list(data.domains), metros: list(loc.metros), remote: loc.remote === true,
+      disciplines: list(data.disciplines), domains: list(data.domains), metros: metros, remote: loc.remote === true || metros.indexOf('remote') !== -1,
       sectors: list(prefs.sectors), excludeSectors: list(exclude.sectors), excludeCompanies: list(exclude.companies).map(fold)
     };
   }

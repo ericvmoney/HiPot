@@ -167,6 +167,37 @@ def test_ranked_sectors_metros_and_stages_count_in_order(js):
     assert sum(weights.values()) == 100 and weights["place"] > weights["sector"] > weights["stage"] * 3
 
 
+def test_remote_ranks_among_the_metro_areas(js):
+    # The owner, 2026-12-08: remote is rankable as a metro area, by the entry "remote" in the persona's order.
+    second = dict(PERSONA, locations={"metros": ["denver", "remote", "austin-tx"], "remote": True})
+    remote_role = role(metros=[], loc=["Remote, US"], wp="remote")
+    assert match(js, role(), second)["parts"]["place"] == 20
+    assert match(js, remote_role, second)["parts"]["place"] == 17
+    assert match(js, role(metros=["austin-tx"], loc=["Austin, TX"]), second)["parts"]["place"] == 14
+    # A remote role in a metro area takes whichever of its places you rank higher, and says that one first.
+    first = dict(PERSONA, locations={"metros": ["remote", "denver"], "remote": False})
+    both = match(js, role(wp="remote"), first)
+    assert both["parts"]["place"] == 20 and " · remote or Denver · " in both["why"]
+    later = match(js, role(metros=["austin-tx"], loc=["Austin, TX"], wp="remote"), second)
+    assert later["parts"]["place"] == 17 and " · remote or Austin · " in later["why"]
+    # The entry alone means open to remote, even with `remote: false`.
+    assert js.call("HiPotRank.normalize", first)["remote"] is True
+
+
+def test_a_persona_that_only_ticks_remote_ranks_it_first_as_before(js):
+    # PERSONA says remote: true without an entry: a remote role keeps full place points.
+    assert match(js, role(metros=[], loc=["Remote, US"], wp="remote"))["parts"]["place"] == 20
+    normal = js.call("HiPotRank.normalize", PERSONA)
+    assert normal["metros"] == ["denver"] and normal["order"] == ["denver"] and normal["remoteRank"] == 0
+
+
+def test_the_tab_and_the_summary_keep_remote_in_its_place(js):
+    ranked = dict(PERSONA, locations={"metros": ["remote", "denver", "austin-tx"], "remote": True})
+    assert js.call("HiPotRank.forTab", ranked)["locations"]["metros"] == ["remote", "denver", "austin-tx"]
+    said = js.call("HiPotRank.describe", js.call("HiPotRank.normalize", ranked), LABELS)
+    assert " · remote or Denver or Austin · " in said
+
+
 @pytest.mark.parametrize("company,the_role,reason", [
     (dict(COMPANY, name="ACME Reactors"), role(), "a company you left out"),
     (dict(COMPANY, sectors=["fission"]), role(), "a sector you left out (nuclear fission)"),

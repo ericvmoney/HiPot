@@ -89,4 +89,17 @@ def test_taxonomy_file_for_the_page():
     assert {entry["id"] for entry in data["disciplines"]} == {entry["id"] for entry in TAXONOMY["disciplines"]}
     assert all("covers" in entry for entry in data["disciplines"])
     assert len(data["metros"]) == len(TAXONOMY["metros"])
-    assert set(data) == {"taxonomy_version", "functions", "disciplines", "levels", "sectors", "stages", "metros"}
+    assert set(data) == {"taxonomy_version", "functions", "disciplines", "levels", "sectors", "stages", "metros", "states"}
+    names = [entry["label"] for entry in data["states"]]
+    assert names == sorted(names) and {"id": "co", "label": "Colorado"} in data["states"]
+
+
+def test_remote_is_ranked_with_the_metro_areas_and_the_picker_is_grouped_by_state():
+    # The owner, 2026-12-08: remote is rankable as a metro area; the picker reads like the board's location list.
+    assert "fillMetroPicker($('metro-pick'), tax.metros, tax.states)" in SCRIPT
+    assert "el('optgroup', { label: group.label })" in SCRIPT
+    assert "pick.appendChild(el('option', { value: REMOTE, text: REMOTE_LABEL }))" in SCRIPT
+    # The checkbox follows the ranked entry, and a persona saved with only `remote: true` keeps remote first.
+    assert "toggle(persona.locations.metros, REMOTE, $('remote').checked)" in SCRIPT
+    assert "locations.metros.unshift(REMOTE)" in SCRIPT
+    assert "renderRanked($('metros'), $('metros-order-note'), persona.locations.metros, placeSource()" in SCRIPT

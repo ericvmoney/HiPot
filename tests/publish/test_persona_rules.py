@@ -54,6 +54,15 @@ def test_the_controls_resume(js):
     assert [role["title"] for role in found["roles"]] == ["Staff Controls Engineer", "Senior Systems Engineer", "Controls Engineer"]
 
 
+def test_remote_ranked_among_the_metro_areas_saves_as_open_to_remote(js):
+    # The owner, 2026-12-08: the entry "remote" in metros ranks remote; it always saves `remote: true`.
+    persona = extract(js, RESUME_01)["persona"]
+    persona["locations"] = {"metros": ["fort-collins-co", "remote"], "remote": False}
+    saved = js.call("PersonaRules.forSaving", persona)
+    assert saved["locations"] == {"metros": ["fort-collins-co", "remote"], "remote": True}
+    assert [error.message for error in SCHEMA.iter_errors(saved)] == []
+
+
 def test_years_come_from_every_role_that_names_a_skill(js):
     found = skills(extract(js, RESUME_01))
     assert found["Simulink"]["years"] == 10 and found["Simulink"]["from"] == ["2021 - present", "2017 - 2021"]

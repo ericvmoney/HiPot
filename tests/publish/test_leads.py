@@ -165,6 +165,12 @@ def test_with_no_preferred_sectors_a_known_one_still_counts(js):
     assert known["parts"]["place"] == 10   # open to remote work
 
 
+def test_remote_ranked_among_the_metro_areas_counts_as_open_to_remote_and_pushes_later_ones_down(js):
+    persona = js.call("HiPotLeads.persona", dict(PERSONA, locations={"metros": ["remote", "denver"], "remote": False}))
+    assert persona["remote"] is True
+    assert js.call("HiPotLeads.fit", lead("D", ["small"], metros=["denver"]), persona)["parts"]["place"] == 25 * 0.85
+
+
 def test_the_weights_sum_to_one_hundred(js):
     assert sum(js.eval("HiPotLeads.WEIGHTS").values()) == 100
 

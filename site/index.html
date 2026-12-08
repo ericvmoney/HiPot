@@ -772,6 +772,7 @@ var HiPotRank = (function () {
   var LADDER = { intern: 0, entry: 1, mid: 2, senior: 3, staff: 4, principal: 5, manager: 4, director: 5, executive: 6 };
   var MANAGEMENT = { manager: true, director: true, executive: true };
   var SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  var REMOTE = 'remote';   // remote in the US, as an entry in the persona's ranked places
 
   function fold(text) { return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
   function slugs(list) { return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && SLUG.test(x); }) : []; }
@@ -791,13 +792,19 @@ var HiPotRank = (function () {
     var prefs = data.preferences && typeof data.preferences === 'object' ? data.preferences : {};
     var exclude = data.exclude && typeof data.exclude === 'object' ? data.exclude : {};
     var minBase = prefs.min_base_usd;
+    // Places in the candidate's order. "remote" may stand among the metro areas, ranked like one (the
+    // owner, 2026-12-08); a persona that only ticks remote ranks it first, as before.
+    var order = slugs(loc.metros).filter(function (id, i, all) { return all.indexOf(id) === i; });
+    var remoteAt = order.indexOf(REMOTE);
     return {
       functions: functions.length ? functions : DEFAULT_FUNCTIONS.slice(),
       disciplines: disciplines.slice(0, 6),
       level: typeof data.level === 'string' && LADDER.hasOwnProperty(data.level) ? data.level : null,
       domains: slugs(data.domains),
-      metros: slugs(loc.metros),
-      remote: loc.remote === true,
+      order: order,
+      metros: order.filter(function (id) { return id !== REMOTE; }),
+      remote: loc.remote === true || remoteAt !== -1,
+      remoteRank: remoteAt === -1 ? 0 : remoteAt,
       relocate: typeof loc.relocate === 'boolean' ? loc.relocate : null,
       sectors: slugs(prefs.sectors),
       stages: slugs(prefs.stage),
@@ -813,7 +820,7 @@ var HiPotRank = (function () {
     return {
       persona_version: 0,
       functions: p.functions, disciplines: p.disciplines, level: p.level, domains: p.domains,
-      locations: { metros: p.metros, remote: p.remote, relocate: p.relocate === null ? undefined : p.relocate },
+      locations: { metros: p.order, remote: p.remote, relocate: p.relocate === null ? undefined : p.relocate },
       preferences: { sectors: p.sectors, stage: p.stages, min_base_usd: p.minBase },
       exclude: { sectors: p.excludeSectors, companies: strings((data.exclude || {}).companies) }
     };
@@ -935,20 +942,22 @@ var HiPotRank = (function () {
 
     // Place.
     var metros = role.metros || [];
-    // Your metro areas in your order: the first earns full place points, later ones less (decision 39).
+    // Your places in your order: the first earns full place points, later ones less (decision 39). Remote
+    // is one of them when the persona ranks it; a remote role takes whichever of its places you rank higher.
     var here = metros.filter(function (id) { return p.metros.indexOf(id) !== -1; })
-      .sort(function (a, b) { return p.metros.indexOf(a) - p.metros.indexOf(b); });
+      .sort(function (a, b) { return p.order.indexOf(a) - p.order.indexOf(b); });
     var away = abroad(role);
     var remote = role.wp === 'remote' && !away;   // remote counts only within the US
     var placeNames = here.slice(0, 2).map(function (id) { return shortMetro(label('metros', id)); });
+    var remoteFirst = remote && p.remote && (!here.length || p.remoteRank < p.order.indexOf(here[0]));
     if (away) {
       // Outside the US, remote or not: a US candidate would have to move abroad.
       parts.place = p.relocate === false ? NOT_MOVING : 0;
       why.push((role.wp === 'remote' ? 'remote from ' : '') + away.replace(/\s*[-–(]\s*remote\)?\s*$/i, '') + ', outside the US');
     } else if (here.length || (remote && p.remote)) {
-      var placeWeight = remote && p.remote ? 1 : rankWeight(p.metros.indexOf(here[0]), 0.5);
+      var placeWeight = rankWeight(remoteFirst ? p.remoteRank : p.order.indexOf(here[0]), 0.5);
       parts.place = Math.round(WEIGHTS.place * placeWeight * 10) / 10;
-      why.push(placeNames.concat(remote ? ['remote'] : []).join(' or '));
+      why.push((remoteFirst ? ['remote'].concat(placeNames) : placeNames.concat(remote ? ['remote'] : [])).join(' or '));
     } else if (remote) {
       parts.place = PLACE.remoteUnwanted; why.push('remote');
     } else {
@@ -1030,8 +1039,10 @@ var HiPotRank = (function () {
     var bits = [p.disciplines.length ? p.disciplines.slice(0, 3).map(function (id) { return label('disciplines', id); }).join(', ')
                                      : p.functions.map(function (id) { return label('functions', id); }).join(', ')];
     if (p.level) bits.push(label('levels', p.level));
-    var places = p.metros.slice(0, 2).map(function (id) { return shortMetro(label('metros', id)); });
-    if (p.remote) places.push('remote');
+    // The first two metro areas and remote, in the persona's order.
+    var shown = p.order.filter(function (id) { return id === REMOTE || p.metros.indexOf(id) < 2; });
+    if (p.remote && shown.indexOf(REMOTE) === -1) shown.push(REMOTE);
+    var places = shown.map(function (id) { return id === REMOTE ? 'remote' : shortMetro(label('metros', id)); });
     if (places.length) bits.push(places.join(' or '));
     if (p.minBase) bits.push(compactMoney(p.minBase) + ' minimum');
     return bits.join(' · ');

@@ -43,8 +43,8 @@
       "additionalProperties": false,
       "required": ["metros", "remote"],
       "properties": {
-        "metros": {"description": "In the candidate's order: the first earns full place points (decision 39).", "type": "array", "uniqueItems": true, "items": {"type": "string"}},
-        "remote": {"type": "boolean"},
+        "metros": {"description": "Metro area ids in the candidate's order: the first earns full place points (decision 39). The id \"remote\" ranks remote US roles among them (2026-12-08).", "type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "remote": {"description": "Open to remote US roles. True whenever \"remote\" is in metros; true without that entry, remote ranks first.", "type": "boolean"},
         "relocate": {"type": "boolean"}
       }
     },

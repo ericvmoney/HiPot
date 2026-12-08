@@ -349,6 +349,10 @@ Decided by Eric on 2026-11-24:
     - Headcount for the stretched and small signals: A2 fills gaps for likely leads from public sources (the company's site, SEC filings, Wikipedia), never LinkedIn or aggregators. Each figure keeps its date and source, and the page shows both.
     - A loaded persona ranks the leads by fit (disciplines, sectors, metro areas), as Best match does for roles; the persona stays in the browser.
     - HiPot lists companies, not people: no contact names, emails or phone numbers, only the company's own site and careers page. It sends nothing to anyone.
+41. **Remote ranked as a place** (Eric, 2026-12-08: "In terms of metro rankings in a persona, remote should be rankable as a metro. Also the metros should be organized there by state as well similar to the main list for readability"):
+    - The persona's ranked metro areas may include the entry `remote` (remote US roles), weighted by its position like any metro area. A remote role in a metro area takes whichever of its places the candidate ranks higher. The "Open to remote roles" box adds or removes that entry; `remote: true` is saved whenever it is listed.
+    - A persona saved before this, with `remote: true` and no entry, ranks remote first, so its scores do not change.
+    - The persona page's metro picker lists Remote first, then states A to Z with their metro areas, as the board's location filter does.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.

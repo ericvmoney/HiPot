@@ -405,6 +405,8 @@ def build_taxonomy_file(taxonomy: dict) -> dict:
         "sectors": pick("sectors"),
         "stages": pick("stages"),
         "metros": pick("metros"),
+        # For grouping the persona page's metro picker by state, as the board's location list.
+        "states": [{"id": code.lower(), "label": name} for code, name in sorted(US_STATES.items(), key=lambda item: item[1])],
     }
 
 
