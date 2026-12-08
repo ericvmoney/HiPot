@@ -151,7 +151,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 <script id="leads-rank">
 /* Orders the leads (PLAN.md decision 40). Pure: no fetch, storage or document, so tests run it in V8.
 
-   Without a persona: strongest signal first. Contract postings count most, then a stretched team, then
+   Without a persona: strongest signal first. Contract engineering postings count most, then a stretched team, then
    small but funded. With a persona (the board's, as kept in this tab): best fit first, out of 100.
    - discipline 45: the persona's first discipline among the lead's open technical roles earns it all,
      each later one 15% less (at least 40%);
@@ -249,10 +249,10 @@ var HiPotLeads = (function () {
       <p class="mono">Contract engineering leads · facts from the companies' own postings and records</p>
     </div>
     <h1>Leads</h1>
-    <p>Companies that may want contract engineering help: they are posting contract or temporary technical roles now, or have many open technical roles for the size of their team, or are small and funded. Each lead shows the facts behind it and where they came from. HiPot lists companies, never people, and contacts no one.</p>
+    <p>Companies that may want contract engineering help: they are posting contract engineering roles now, or have many open technical roles for the size of their team, or are small and funded. Each lead shows the facts behind it and where they came from. HiPot lists companies, never people, and contacts no one.</p>
     <div class="stats" id="stats" hidden>
       <div><b id="s-leads">0</b><span class="mono">Leads</span></div>
-      <div><b id="s-contract">0</b><span class="mono">Posting contract work</span></div>
+      <div><b id="s-contract">0</b><span class="mono">Posting contract engineering</span></div>
       <div><b id="s-stretched">0</b><span class="mono">Stretched teams</span></div>
       <div><b id="s-small">0</b><span class="mono">Small but funded</span></div>
     </div>
@@ -296,10 +296,10 @@ var HiPotLeads = (function () {
 
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">How leads are found</h2>
-    <p><strong>Posting contract work:</strong> the company has open engineering, science, technician, project or quality roles that its own job board offers as contract or temporary work, by the posting's employment type or its title. A role about contracts as a job, such as a contracts manager, does not count.</p>
+    <p><strong>Posting contract engineering:</strong> the company has open engineer roles whose own titles say contract or contractor, such as "Manufacturing Engineer - Contract". Temporary and part-time work is not contract engineering, so a title that says temp, temporary, temp-to-hire, part-time, seasonal or fixed-term does not count, nor do technician roles, internships, or roles about contracts as a job. A job board's own "contract" label is not used on its own, because many boards file temporary work under it.</p>
     <p><strong>Stretched team:</strong> it has at least 3 open technical roles, and they come to a quarter or more of its headcount.</p>
     <p><strong>Small but funded:</strong> 50 people or fewer, at Series A or later or with a raise in the last 18 months.</p>
-    <p>A headcount counts only if it is dated within the last 18 months; each one shows its date and source. Nothing is estimated. A company with no recent headcount can still be a lead by posting contract work.</p>
+    <p>A headcount counts only if it is dated within the last 18 months; each one shows its date and source. Nothing is estimated. A company with no recent headcount can still be a lead by posting contract engineering roles.</p>
   </section>
 </div>
 <script>
@@ -374,7 +374,7 @@ var HiPotLeads = (function () {
     var facts = [];
     if (lead.ctr) {
       facts.push(el('div', null, [
-        el('span', { text: plural(lead.ctr.n, 'open technical role', 'open technical roles') + ' offered as contract or temporary work:' }),
+        el('span', { text: plural(lead.ctr.n, 'open contract engineering role', 'open contract engineering roles') + ':' }),
         el('ul', { class: 'ctr' }, lead.ctr.roles.map(function (role) {
           return el('li', null, [outLink(role.u, role.t, ' at ' + lead.name + ' (opens in a new tab)')]);
         }))

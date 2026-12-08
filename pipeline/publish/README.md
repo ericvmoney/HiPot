@@ -138,7 +138,7 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 
 `site/leads.html` lists companies that may want contract engineering help. It reads `data/companies.json` only; the signals ride in each company's record, computed by `leads.py`:
 
-- **contract**: open technical roles (engineering, science, technician, project, quality) offered as contract or temporary work, by employment type or title. Not contract work: contracts as a job ("Contract Administrator", "Contract Performance Manager"), contract manufacturing, internships, co-ops and SkillBridge.
+- **contract**: open contract engineering roles: an engineer's role (title says engineer) whose own title says contract or contractor. Temporary and part-time work is not contract engineering (owner, 2026-12-08): titles saying temp, temporary, temp-to-hire, part-time, seasonal, fixed-term or a leave cover do not count, nor do technician roles. The posting's employment type is not used, because the collector files temporary, fixed-term and seasonal work as "contract". Also not contract work: contracts as a job ("Contract Performance Manager"), contract manufacturing, internships, co-ops and SkillBridge.
 - **stretched**: 3 or more open technical roles, at least 0.25 per person on staff.
 - **small**: 50 or fewer staff, at Series A or later or with a raise in the last 18 months.
 

@@ -29,11 +29,27 @@ def company(staff: int | None = None, as_of: str = RECENT, stage: str | None = N
 
 
 @pytest.mark.parametrize("title,function,employment,expected", [
+    # Contract engineering: an engineer's role whose own title says contract.
     ("Test Engineer (6-month contract)", "engineering", "full-time", True),
-    ("Lab Technician (Contractor)", "technician", "unknown", True),
-    ("Facilities Technician - Temporary", "technician", "unknown", True),
-    ("Electrical Engineer - Temp", "engineering", "unknown", True),
-    ("Mechanical Engineer", "engineering", "contract", True),
+    ("Manufacturing Engineer - Contract", "engineering", "contract", True),
+    ("Contractor - Thermal-Hydraulic Engineer", "engineering", "contract", True),
+    ("Senior FPGA Verification Engineer (CONTRACT)", "engineering", "full-time", True),
+    ("Controls Engineer (Contract-to-Hire)", "engineering", "unknown", True),
+    # Temporary and part-time work is not contract engineering (owner, 2026-12-08).
+    ("Electrical Engineer - Temp", "engineering", "unknown", False),
+    ("Electronic Warfare Engineer (Temporary)", "engineering", "contract", False),
+    ("Flight Software Engineer I (Temp-to-hire)", "engineering", "contract", False),
+    ("DevOps Engineer (Contract, Part Time)", "engineering", "contract", False),
+    ("Process Engineer (Contract)", "engineering", "part-time", False),
+    ("Project Engineer (Fixed-Term Contract)", "engineering", "contract", False),
+    ("Quality Engineer - Maternity Leave Cover (Contract)", "engineering", "contract", False),
+    ("Facilities Technician - Temporary", "technician", "contract", False),
+    # Not an engineer's role, though the title says contract.
+    ("Lab Technician (Contractor)", "technician", "unknown", False),
+    ("Production Technician - Second Shift - Contract", "technician", "contract", False),
+    ("Technical Project Manager - Hardware (contract)", "project-program", "contract", False),
+    # The board's "contract" label alone is not enough: the collector files temporary work under it.
+    ("Mechanical Engineer", "engineering", "contract", False),
     ("Contracts Manager", "engineering", "full-time", False),
     ("Contract Administrator", "project-program", "full-time", False),
     ("Talent Coordinator (6 month contract)", "people-admin", "contract", False),   # not technical work
@@ -44,10 +60,10 @@ def company(staff: int | None = None, as_of: str = RECENT, stage: str | None = N
     ("Sr. Contract Performance Manager", "project-program", "full-time", False),
     ("Contract Manufacturing Technician", "technician", "full-time", False),
     ("Contractor Onboarding Coordinator", "technician", "full-time", False),
-    ("Testing Technician (Contract-to-Perm)", "technician", "full-time", True),
+    ("Contract Engineering Manager", "engineering", "full-time", False),   # an engineering manager, not an engineer
     ("Mechanical Engineer", "engineering", "full-time", False),
 ])
-def test_contract_work_is_a_technical_role_offered_as_contract_or_temporary(title, function, employment, expected):
+def test_contract_engineering_is_an_engineer_role_titled_contract_and_not_temporary(title, function, employment, expected):
     assert is_contract(job(1, title, function, employment)) is expected
 
 

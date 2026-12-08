@@ -1,10 +1,13 @@
 """Contract-engineering leads (PLAN.md decision 40): the facts that put a company on the Leads page.
 
 A company is a lead when it shows any of three signals:
-- contract: it has open technical roles offered as contract or temporary work, by the posting's employment
-  type or its title ("Contract", "Contractor", "Temporary", "Temp"). A title about contracts as a job
-  ("Contracts Manager", "Contract Administrator") is not contract work, nor is an internship or co-op,
-  which some boards mark as contract.
+- contract: it has open contract engineering roles: an engineer's role whose own title says contract
+  ("Manufacturing Engineer - Contract", "Contractor - Electrical Engineer", "Test Engineer (6-month contract)").
+  Temporary and part-time work is not contract engineering (owner, 2026-12-08), so a title that says temp,
+  temporary, temp-to-hire, part-time, seasonal, fixed-term or a leave cover does not count, and neither does a
+  technician's role. The posting's employment type is not used: the collector files temporary, fixed-term and
+  seasonal work as "contract" too. A title about contracts as a job ("Contract Performance Manager") is not
+  contract work, nor is an internship, co-op or SkillBridge placement.
 - stretched: it has at least STRETCHED_MIN_ROLES open technical roles, and they come to at least
   STRETCHED_PER_HEAD of its headcount.
 - small: its headcount is at most SMALL_MAX and it is funded: at Series A or later, or with a raise found in
@@ -22,7 +25,11 @@ import re
 from datetime import date, timedelta
 
 LEAD_FUNCTIONS = ("engineering", "science", "technician", "project-program", "quality-compliance")
-CONTRACT_TITLE = re.compile(r"\b(contract|contractor|temporary|temp)\b", re.I)
+CONTRACT_TITLE = re.compile(r"\b(contract|contractor|contractors)\b", re.I)   # "contract-to-hire" too
+ENGINEER_TITLE = re.compile(r"\bengineers?\b", re.I)   # an engineer's role; "Engineering Technician" is not one
+# Temporary or part-time work, which is not contract engineering (owner, 2026-12-08).
+NOT_CONTRACT_ENGINEERING = re.compile(
+    r"\b(temp|temporary|part[- ]?time|seasonal|fixed[- ]term|per[- ]diem|maternity|cover|\d+[- ]month[- ]term)\b", re.I)
 # Contracts as the work itself ("Contract Performance Manager"), or contract manufacturing as a business.
 CONTRACTS_AS_A_JOB = re.compile(
     r"\bcontract(s|or|ors)?\s+(manager|mgr|management|mgmt|administrator|administration|specialist|analyst|negotiator|"
@@ -36,19 +43,18 @@ SMALL_MAX = 50
 FUNDED_STAGES = ("series-a", "series-b", "series-c", "late")
 CONTRACT_SHOWN = 5          # contract postings listed on a lead; the count covers them all
 DISCIPLINES_KEPT = 8
-SIGNALS = (("contract", "Posting contract work"), ("stretched", "Stretched team"), ("small", "Small but funded"))
+SIGNALS = (("contract", "Posting contract engineering"), ("stretched", "Stretched team"), ("small", "Small but funded"))
 
 
 def is_contract(job: dict) -> bool:
-    """A technical role offered as contract or temporary work."""
-    if job["function"] not in LEAD_FUNCTIONS:
-        return False
-    if job.get("level") == "intern" or INTERNSHIP.search(job["title"]):
-        return False   # some boards mark internships as contract work
-    if job["employment"] == "contract":
-        return True
+    """A contract engineering role: an engineer's role whose title says contract, and not temporary or part-time."""
     title = job["title"]
-    return bool(CONTRACT_TITLE.search(title)) and not CONTRACTS_AS_A_JOB.search(title)
+    if job["function"] not in LEAD_FUNCTIONS or job["employment"] == "part-time":
+        return False
+    if job.get("level") == "intern" or INTERNSHIP.search(title):
+        return False   # some boards mark internships as contract work
+    return (bool(CONTRACT_TITLE.search(title)) and bool(ENGINEER_TITLE.search(title))
+            and not CONTRACTS_AS_A_JOB.search(title) and not NOT_CONTRACT_ENGINEERING.search(title))
 
 
 def _day(text: str) -> date:
