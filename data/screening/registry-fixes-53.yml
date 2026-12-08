@@ -1,0 +1,46 @@
+# Registry fixes 53: headcounts for the Leads tab (decision 40; supervisor's request of 2026-12-08). Written by
+# workstream A2. Listed companies with no headcount or one dated before 2025-06-08, hiring 3 or more engineering or
+# technician roles or at an early stage. Each figure is the company's (or unit's) own, from its site, an SEC
+# filing, Wikipedia's cited source or a government record, dated on or after 2025-06-08; an undated figure on the
+# company's own page carries the date it was read. Ranges, 'NN+' banners, parent-wide figures and older figures
+# were left out (see the hand-over note). A newer as_of replaces the registry's figure.
+
+fixes:
+- id: everspin-technologies
+  name: Everspin Technologies
+  headcount:
+    value: 85
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1438423/000162828026014733/mram-20251231.htm ('As of December 31, 2025,
+      we had 85 total employees in the United States, of which all were full-time employees.')
+  was:
+    headcount:
+      value: 75
+      as_of: '2021-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Everspin_Technologies)
+- id: aeye
+  name: AEye
+  headcount:
+    value: 56
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1818644/000143774926008858/lidr20251231_10k.htm ('As of December 31, 2025,
+      we had 56 employees.')
+- id: microvision
+  name: MicroVision
+  headcount:
+    value: 190
+    as_of: '2025-12-31'
+    source: 'about 190: https://ir.microvision.com/sec-filings/all-sec-filings/content/0001493152-26-008898/form10-k.htm (''At
+      the end of fiscal year 2025, throughout our global offices, we had approximately 190 predominantly full-time employees.'')'
+- id: zero-manufacturing
+  name: ZERO Manufacturing
+  headcount:
+    value: 145
+    as_of: '2026-12-08'
+    source: https://www.zerocases.com/ ('145 Team Members') (undated page, read 2026-12-08)
+- id: gradiant
+  name: Gradiant
+  headcount:
+    value: 1200
+    as_of: '2026-12-08'
+    source: https://www.gradiant.com/about-us/ ('1200 Employees Worldwide') (undated page, read 2026-12-08)
