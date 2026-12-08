@@ -81,7 +81,7 @@ def test_save_uses_the_downloads_capability_with_an_allowed_extension():
 
 
 def test_board_links_to_the_persona_builder():
-    assert '<a href="persona.html">Build your persona (draft)</a>' in PAGES["index.html"]
+    assert '<a class="navitem" href="persona.html">' in PAGES["index.html"]   # the top bar's Persona tab
 
 
 def test_taxonomy_file_for_the_page():

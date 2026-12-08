@@ -52,7 +52,36 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 
 .page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .page > * { min-width: 0; }
-.top { padding: 44px 0 26px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
+/* Top bar: the same on every page. One tab per page, an icon over each label; the open page is underlined. */
+.topnav {
+  margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 0 var(--gutter-r) 0 var(--gutter-l);
+  background: var(--card); border-bottom: 1px solid var(--rule);
+}
+.topnav-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: stretch; gap: 16px; min-height: 58px; }
+.brand { align-self: center; margin-right: auto; font: 700 21px var(--sans); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.navlist { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.navlist li { display: flex; }
+.navitem {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 76px; padding: 7px 8px 5px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font: 500 12px/1.2 var(--sans); color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.navitem svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.navitem:hover { color: var(--ink); }
+.navitem[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.nav-n {
+  position: absolute; top: 4px; left: calc(50% + 5px); min-width: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--mine, var(--accent)); color: var(--bg); font: 600 11px/18px var(--mono); text-align: center;
+}
+@media (max-width: 560px) {
+  .brand { display: none; }
+  .navlist { flex: 1; }
+  .navlist li { flex: 1; }
+  .navitem { flex: 1; min-width: 0; padding-inline: 2px; }
+}
+/* End of top bar */
+
+.top { padding: 28px 0 26px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
 .top-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
 .top-line a { font: 500 13.5px var(--sans); color: var(--soft); }
 .top-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -132,11 +161,22 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 </script>
 </head>
 <body>
+<nav class="topnav" aria-label="HiPot pages">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">HiPot</a>
+    <ul class="navlist">
+      <li><a class="navitem" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span>Jobs</span></a></li>
+      <li><a class="navitem" href="index.html#my-roles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My Roles</span></a></li>
+      <li><a class="navitem" href="companies.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg><span>Companies</span></a></li>
+      <li><a class="navitem" href="pay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V5M16 17V9"/></svg><span>Pay</span></a></li>
+      <li><a class="navitem" href="persona.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Persona</span></a></li>
+    </ul>
+  </div>
+</nav>
 <div class="page">
   <header class="top">
     <div class="top-line">
       <p class="mono" id="eyebrow">Every company HiPot lists</p>
-      <span class="top-links"><a href="index.html">Job board</a> <a href="pay.html">Pay ranges</a> <a href="persona.html">Build your persona (draft)</a></span>
     </div>
     <h1>Companies</h1>
     <p>Every company on HiPot, hiring or not: where its open roles are, how many there are, how the pay it publishes compares with the market, and how we read its jobs. A company we cannot read may still be hiring: its careers link is here.</p>
