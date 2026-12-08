@@ -1,0 +1,125 @@
+# Registry fixes 49: Ford's job board and divisions (decision 38; supervisor's request of 2026-12-08). Written by
+# workstream A2 from Ford's own sites, read on 2026-12-08.
+#
+# Board. Ford's careers site, https://www.careers.ford.com/ (a Radancy front end), lists postings held in Oracle
+# Recruiting Cloud: candidate site CX_1 on efds.fa.em5.oraclecloud.com, whose public apply host is apply.ford.com
+# (the site's "Application Status" link goes to https://apply.ford.com/en/sites/CX_1/my-profile/sign-in). The Oracle
+# candidate API answers without a login and the host has no robots.txt (HTTP 404):
+#   list    https://efds.fa.em5.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1,limit=25,offset=0,sortBy=POSTING_DATES_DESC
+#   detail  https://efds.fa.em5.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%2274390%22,siteNumber=CX_1
+# On 2026-12-08 the list gave TotalJobsCount 871 (690 in the United States). The detail answer holds Title,
+# PrimaryLocation, workLocation (street address), ExternalDescriptionStr (HTML), ExternalPostedStartDate and Category.
+# careers.ford.com's robots.txt bars /search-jobs/, and its job pages found by search answered 404 (Radancy page ids,
+# not Oracle requisition ids), so the Oracle API is the readable source. The schema has no Oracle ATS type and the
+# collector no Oracle reader, so the board is recorded as unknown with read: none; adding an `oracle` type and reader
+# is a contract and A1 decision (see the hand-over note a2-ford-divisions-2026-12-08.md).
+#
+# Divisions. Ford's postings carry no business-unit field: BusinessUnit, Department and Organization are null, and
+# Ford Energy's postings share Ford's organisation id (USA01 - USA Automotive). The job categories (PD Operations and
+# Quality, Manufacturing, ...) name no business. What marks them is the title:
+# - every Ford Energy posting read (19 verbatim of 86 for the keyword) ends ", Ford Energy" or "– Ford Energy", and its
+#   description opens with Ford Energy's own paragraph and the tag #FordEnergy;
+# - every BlueOval Battery Park Michigan posting read (17 verbatim of 24) names "BlueOval Battery Park Michigan" (or
+#   "BlueOval Battery Park MI", "BlueOval Battery Michigan") in its title.
+# Words left out because Ford's own text uses them across its businesses: "Model e", "Ford Pro" and "Ford Blue" (the
+# Integrated Services summary on Marshall postings names all three), "charging" (in vehicle battery-management roles,
+# e.g. requisition 75385), and bare "BlueOval" (Ford's EV brand umbrella). Model e and Ford Pro Charging are therefore
+# not divisions here: neither has a title or field that marks only its roles.
+
+fixes:
+- id: ford-motor-company
+  name: Ford Motor Company
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://www.careers.ford.com/
+  source: >-
+    https://www.careers.ford.com/ (Ford's careers site; its Application Status link is
+    https://apply.ford.com/en/sites/CX_1/my-profile/sign-in, Oracle Recruiting Cloud site CX_1). Postings read from the
+    Oracle candidate API on efds.fa.em5.oraclecloud.com, site CX_1, on 2026-12-08 (TotalJobsCount 871).
+  note: Oracle Recruiting Cloud, site CX_1 on efds.fa.em5.oraclecloud.com (public apply host apply.ford.com); public
+    JSON list and detail API, no reader for Oracle yet.
+- id: ford-motor-company
+  name: Ford Motor Company
+  kind: offices
+  offices:
+  - place: Louisville, KY
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Stanton, TN
+    kind: plant
+    source: https://www.fromtheroad.ford.com/us/en/articles/2021/ford-to-lead-americas-shift-to-electric-vehicles
+  - place: Glendale, KY
+    kind: plant
+    source: https://www.fromtheroad.ford.com/us/en/articles/2026/ford-is-in-the-battery-business-now
+  - place: Chicago, IL
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Flat Rock, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Claycomo, MO
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Wayne, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Avon Lake, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Brook Park, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Lima, OH
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Ypsilanti, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Sterling Heights, MI
+    kind: plant
+    source: https://corporate.ford.com/operations/locations/global-plants.html
+  - place: Marshall, MI
+    kind: plant
+    source: https://www.fromtheroad.ford.com/us/en/articles/2026/ford-fathom-lfp-prismatic-battery-cells-ship.html
+  reason: Restates main's twelve sites. Glendale, KY (the former BlueOval SK plant) is now Ford Energy Systems, where
+    Ford Energy assembles its storage systems, so its source moves to that article; Marshall, MI (BlueOval Battery Park
+    Michigan, LFP cells and packs) is added.
+  checked: '2026-12-08'
+- id: ford-motor-company
+  name: Ford Motor Company
+  kind: divisions
+  divisions:
+  - id: vehicles
+    name: Ford vehicles
+    main: true
+    sectors: []
+    categories: [automotive]
+    tier: out
+    reason: Cars, trucks and vans (Ford Blue, Model e and Ford Pro), still mostly combustion.
+    words: []
+    source: Main division (decision 38); Ford's postings name no business unit in a field (Oracle API, 2026-12-08).
+  - id: ford-energy
+    name: Ford Energy
+    sectors: [energy-storage]
+    tier: core
+    reason: Grid-scale and commercial battery energy storage (the Ford Energy DC block, 20-foot LFP containers, FE-250
+      and FE-450), from cells to containers, assembled at Ford Energy Systems in Glendale, KY; a wholly owned subsidiary.
+    words: [Ford Energy, FordEnergy, BESS]
+    places: ['Glendale, KY']
+    source: https://www.fromtheroad.ford.com/us/en/articles/2026/introducing-ford-energy.html and
+      https://www.fromtheroad.ford.com/us/en/articles/2026/ford-is-in-the-battery-business-now (Glendale, KY); words
+      from Ford's postings on the Oracle API, 2026-12-08 (titles end ", Ford Energy"; requisition 74390 at "Ford Energy
+      KY1 Main Plant", Glendale, KY)
+  - id: battery-park-michigan
+    name: BlueOval Battery Park Michigan
+    sectors: [ev]
+    tier: core
+    reason: LFP prismatic battery cells, and from 2027 battery packs, for Ford's electric trucks, made in Marshall, MI.
+    words: [BlueOval Battery Park, BlueOval Battery Michigan]
+    places: ['Marshall, MI']
+    source: https://www.fromtheroad.ford.com/us/en/articles/2026/ford-fathom-lfp-prismatic-battery-cells-ship.html;
+      words from Ford's postings on the Oracle API, 2026-12-08 (24 for the keyword BlueOval, all in Marshall, MI)
+  reason: Decision 38. Ford's vehicle business is out of clean tech, while Ford Energy builds grid battery storage and
+    BlueOval Battery Park Michigan makes battery cells for electric trucks; each role now takes its division's sectors,
+    categories and tier.
+  checked: '2026-12-08'
