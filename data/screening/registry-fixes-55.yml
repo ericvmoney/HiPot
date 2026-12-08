@@ -1,0 +1,18 @@
+# Registry fixes 55 (A1, 2026-12-08): Ford's job board, now that the collector has an Oracle Recruiting Cloud
+# reader (pipeline/collect/oracle.py, ats type `oracle`, board token '{pod}/{site}'). Registry fixes 49 recorded the
+# board as unknown with read: none because there was no reader; this replaces it.
+
+fixes:
+- id: ford-motor-company
+  name: Ford Motor Company
+  ats: {type: oracle, board: "efds.fa.em5/CX_1"}
+  read: auto
+  careers_url: https://www.careers.ford.com/
+  source: >-
+    https://www.careers.ford.com/ (Ford's careers site; its Application Status link is
+    https://apply.ford.com/en/sites/CX_1/my-profile/sign-in, Oracle Recruiting Cloud site CX_1, registry fixes 49).
+    The Oracle candidate API on efds.fa.em5.oraclecloud.com answers without a login (no robots.txt, HTTP 404):
+    recruitingCEJobRequisitions for site CX_1 gave TotalJobsCount 866 on 2026-12-08, and each posting's page is
+    https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/{id} ("Ford Global Career Site").
+  note: Read by the collector's Oracle reader; token efds.fa.em5/CX_1 (host efds.fa.em5.oraclecloud.com, site CX_1).
+  checked: '2026-12-08'
