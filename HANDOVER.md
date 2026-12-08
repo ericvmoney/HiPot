@@ -45,7 +45,7 @@ Written 2026-11-27 so the owner and any AI assistant can restart without the old
   - One retry is allowed on a tool's own "rate-limited" answer (37, in CLAUDE.md).
   - The collect test that pinned a fake-clock tick failed now and then under parallel reads; it now checks against the run.
   - Board: 32,492 roles at 673 companies, 11.4 MB, published with Eric's go-ahead as artifact version 27.
-  - The daily publish task (still on the old Artifact tool) had published version 26 that morning. Its index.html differs only by that tool's page skeleton.
+  - The daily publish task (then still on the old Artifact tool; moved to the claude-artifacts tools on 2026-12-08) had published version 26 that morning. Its index.html differs only by that tool's page skeleton.
   - Later on 12-06:
     - Florida (151) and fixes 44 to 46 were merged, applied and collected: ITT's real board, the Fujifilm, Airbus and BAE York offices, Lithionics off Winnebago's ADP board, and EAM Worldwide's dead board.
     - Fixes 45 folded Turbine Kinetics into HEICO and Oceaneering Space Systems into Oceaneering International (decision 28). The supervisor deleted the two entries by hand, since apply never deletes; their run entries were dropped from `data/jobs.raw.json`. A collection with `--company` or `--changed-since` keeps run entries for companies no longer in the registry, so validation fails until they are dropped or a full collection runs.
@@ -204,7 +204,7 @@ There are two parts, both on the owner's PC:
 
 1. **02:00, Windows Task Scheduler.** A task named "HiPot daily refresh" runs `uv run python -m tools.refresh` in `C:\HiPot`. It started at 08:00 until 2026-11-28 and at 05:00 until 2026-11-30.
    - **Run length:** since 2026-11-30 a run collects about 2,768 companies. Until 2026-12-01 that took about 8 hours awake (collect 442 minutes on 2026-12-01). Since decision 33 (kept details, sites in parallel) the 2026-12-02 refresh took 21 minutes in all (collect 17.6, tag 2.3). About a seventh of the kept details are refreshed each day from the second day on; the first such run, on 2026-12-04, took 47 minutes to collect (1,515 details asked, 2,949 requests) and about 51 in all, so expect 45 to 55 minutes. GE Vernova's Workday site is the longest queue (7 minutes that day). A run without `data/state/details.json.gz` takes 3 to 4 hours awake. Each company's line in the log ends with its read time, so the slowest sites show there.
-   - **Standby:** keep-awake does not stop Modern Standby when the lid closes, and did not keep a run going through an idle standby on the evening of 2026-12-01 (a tag step took 4 hours). A run that finishes within the hour after the 02:00 wake avoids both. The PC slept from 2026-12-02 18:00 to 2026-12-04 10:28, so the 12-03 and 12-04 runs were missed.
+   - **Standby:** keep-awake does not stop Modern Standby when the lid closes, and did not keep a run going through an idle standby on the evening of 2026-12-01 (a tag step took 4 hours). A run that finishes within the hour after the 02:00 wake avoids both. The PC slept from 2026-12-02 18:00 to 2026-12-04 10:28, so the 12-03 and 12-04 runs were missed. The 2026-12-08 run did not start either: at 08:25 the task's last run was still 12-07 02:28 and its next was 12-09 02:00, with no lock and no log for 12-08 (cause not found; the Task Scheduler event log was not readable).
    - **The lock** is removed only by the run that holds it (`release_lock`): on 2026-12-02 a hand-run refresh past `LOCK_STALE_HOURS` removed the 02:00 run's lock when it ended.
    - **Settings:** the task's limit is 12 hours (raised from 8 on 2026-12-01), matching `LOCK_STALE_HOURS`. It wakes the PC (`WakeToRun`, owner's yes, 2026-11-30), and the run keeps the PC awake (`tools/keep_awake.py`).
    - It collects, tags, validates, publishes the local board, and makes the shared build in `data/state/shared-build/`.
@@ -213,6 +213,7 @@ There are two parts, both on the owner's PC:
 2. **About 11:08, a Claude scheduled task, "hipot-daily-publish".**
    - It checks that morning's result and republishes the shared artifact from the shared build. It publishes nothing if the refresh failed, is still running, or looks broken (under 3,000 roles).
    - It runs only while the Claude desktop app is open; a missed run happens when the app next opens.
+   - **Tools (since 2026-12-08, owner's request):** it publishes with the claude-artifacts tools: `get_artifact` for the live version and read mode, `list_files`, then `publish_files` with the slug, `base_version`, `shared_live` and `artifact_title` restated unchanged, and the 9 files as in section 4. The old Artifact tool, which wrapped index.html in its own page skeleton, is no longer used. On a version conflict it stops and reports instead of retrying.
    - Its prompt is in `~/.claude/scheduled-tasks/hipot-daily-publish/SKILL.md`, which is outside the repository: copy that prompt from this section's description if the task must be recreated.
 
 **On a new machine:**
