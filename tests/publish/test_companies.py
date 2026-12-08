@@ -278,7 +278,7 @@ def test_the_companies_page_keeps_one_key_and_talks_only_to_its_own_origin():
 def test_the_companies_page_links_to_the_board_filtered_to_the_company():
     # Every category, so an adjacent company's roles are not hidden by the board's clean-tech default.
     assert "el('a', { href: 'index.html#c-' + company.id + '--cat-all'" in PAGE_SCRIPT
-    assert '<a href="companies.html">Companies</a>' in (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert '<a class="navitem" href="companies.html">' in (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     assert 'href="companies.html"' in (ROOT / "site" / "pay.html").read_text(encoding="utf-8")
 
 

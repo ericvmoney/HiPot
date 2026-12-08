@@ -16,8 +16,8 @@ STYLE = PAGE[PAGE.index("<style>"):PAGE.index("</style>")]
 
 def test_title_and_links_between_the_two_pages_are_relative():
     assert "<title>HiPot Pay Ranges</title>" in PAGE[:8000]
-    assert '<a href="index.html">' in PAGE
-    assert '<a href="pay.html">' in BOARD
+    assert '<a class="navitem" href="index.html">' in PAGE    # the top bar's tabs
+    assert '<a class="navitem" href="pay.html">' in BOARD
 
 
 def test_data_is_one_relative_fetch_and_nothing_else_leaves_the_page():
