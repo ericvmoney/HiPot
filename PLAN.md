@@ -332,6 +332,17 @@ Decided by Eric on 2026-11-24:
 37. **A tool's own rate-limit answer** (Eric, 2026-12-06, choosing "One retry with the same tool"):
     - When a tool's own check answers "rate-limited" and its message says a later attempt is fine, one later retry with the same tool is allowed. Never a second retry, never another fetcher (curl, browser, other agent). Otherwise a usage limit is still a stop.
     - Facts A2's New England helpers gathered with one such retry stay.
+38. **Divisions of large companies** (Eric, 2026-12-08: "HiPot should be smart enough to separate those business divisions to only show persona results that match within the correct large company division"; he chose "Divisions inside the company" and "Assign the main division"):
+    - A company whose businesses work in different sectors lists its divisions in its registry entry. Each division has its own sectors, categories and climate tier, and the words that mark its postings. The company keeps one entry and one board read.
+    - Each role is tagged with its division. Filters, categories, the clean-tech tier and persona ranking use the division's facts, not the whole company's.
+    - A role whose division cannot be told goes to the company's main division, which the entry names.
+    - Examples Eric gave: GE Vernova (mostly gas turbines, plus wind, grid, storage, power conversion and more) and Ford (cars and trucks, and now Ford Energy, grid storage).
+    - Why: GE Vernova's 2,101 roles were all tagged wind and grid, so its gas-turbine roles ranked as wind and grid work.
+39. **Match score and ranked preferences** (Eric, 2026-12-08: "if I'm using a persona & sorting by best match, the first results should always be the Great Match flagged roles"; he chose "New 0-100 score with bands", ranked sectors, metro areas and stages, and added: "build into the algorithm weighting on the field itself, i.e. company sector is far more important than company stage & metro ranking is more important than sector"):
+    - The score is out of 100, with fixed bands: Great 85 and up, Good 70 to 84, Fair 50 to 69. Only a role squarely in the candidate's background (decision 19) can reach Great, so Best match lists every Great match first. This replaces the relative rule (top 2%, at most 30, each 70 or more).
+    - The candidate ranks preferred sectors, metro areas and stages from most to least wanted; the first earns full points and later ones less, as disciplines already do.
+    - The parts are weighted by importance: place above sector, and sector far above stage.
+    - Why: with a mechanical and hydrogen test persona, the Great matches sat at positions 1, 4 and 31 down to 1,361, below space and defense roles that tied at 88.5. A known sector counted only 8 of 100 points yet was required for Great.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.

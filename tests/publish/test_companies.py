@@ -283,7 +283,7 @@ def test_the_companies_page_links_to_the_board_filtered_to_the_company():
 
 
 def test_favorites_on_the_board():
-    assert "companyButton, ' ', favButton(company, role.id), ' ', tierBadge(company), ' '," in BOARD_SCRIPT
+    assert "favButton(company, role.id), ' ', tierBadge(division ? { tier: division.tier, cats: division.cats, type: company.type } : company), ' '," in BOARD_SCRIPT
     assert "if (state.favOnly && !favIds[role.co]) continue;" in BOARD_SCRIPT
     assert 'id="f-fav-only"' in (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     # My Roles' export carries them; an import merges them.

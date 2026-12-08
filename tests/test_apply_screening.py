@@ -156,6 +156,22 @@ def test_offices_are_set_by_a_fix_and_validate():
     assert "offices" not in company
 
 
+def test_divisions_are_set_by_a_fix_and_validate():
+    # Decision 38: the full list each time; an empty list clears them.
+    from tools.apply_screening import set_divisions
+    from tools.validate import schema_errors, schema_registry
+    from tests.tag.test_division import DIVISIONS
+    registry, schemas = schema_registry()
+    company = copy.deepcopy(COMPANIES_FOR_OFFICES)
+    set_divisions(company, {"id": company["id"], "kind": "divisions", "divisions": DIVISIONS + [{"name": "no id"}]})
+    assert [d["id"] for d in company["divisions"]] == ["gas-power", "wind", "grid"]
+    assert schema_errors(company, schemas["company.schema.json"], registry) == []
+    set_divisions(company, {"id": company["id"], "kind": "offices", "divisions": []})   # another kind: untouched
+    assert len(company["divisions"]) == 3
+    set_divisions(company, {"id": company["id"], "kind": "divisions", "divisions": []})
+    assert "divisions" not in company
+
+
 def test_an_hq_fix_needs_a_source():
     from tools.apply_screening import set_hq
     company = {"id": "denso", "hq": "Japan", "notes": None}

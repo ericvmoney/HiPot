@@ -97,6 +97,28 @@
         "reason": {"type": ["string", "null"]}
       }
     },
+    "divisions": {
+      "description": "Businesses of a large company that work in different sectors (decision 38). Each role is tagged with one (pipeline/tag/division.py): by a division's words in the title, else in the posting text, else by its places, else the main division. Filters, categories, the clean-tech tier and persona ranking then use the division's facts.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "sectors", "tier", "reason", "words", "source"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "name": {"type": "string", "minLength": 1},
+          "main": {"type": "boolean", "description": "The division a role goes to when nothing marks it. Exactly one division is main."},
+          "sectors": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+          "categories": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug", "not": {"const": "clean-tech"}}},
+          "tier": {"enum": ["core", "enabling", "out"]},
+          "reason": {"type": "string", "minLength": 1},
+          "words": {"type": "array", "items": {"type": "string", "minLength": 2}, "description": "Plain phrases, matched whole and without regard to case, that mark a posting as this division's."},
+          "places": {"type": "array", "items": {"type": "string", "pattern": "^[^,]+, [A-Z]{2}$"}, "description": "US sites ('City, ST') whose otherwise unmarked postings are this division's."},
+          "source": {"type": "string", "minLength": 3}
+        }
+      }
+    },
     "notes": {"type": "string"}
   },
   "$defs": {

@@ -104,11 +104,15 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 - Never in the address; never sent anywhere.
 - Export and import as YAML. On artifact hosting this needs the `downloads` capability on the board page too; the file is saved as `my-roles.yml.txt` there, and as `my-roles.yml` elsewhere.
 
-**Great match**, only while a persona is in use.
-- `HiPotRank.great()` picks, from the roles the filters show and whatever the sort, the persona's top 2%, at most 30, each scoring at least 70.
-- Each gets a "Great match" badge whose tooltip is the "why" line, and an accent left edge.
-- A "Great matches only" toggle sits in the persona bar.
-- Nothing new is stored.
+**Match score and bands** (decision 39), only while a persona is in use.
+- `HiPotRank.match()` scores a role out of 100. Weights: kind of work 15, discipline 25, level 15, place 20, preferred sector 15, a sector the candidate has worked in 6, stage 4. Pay only takes points off.
+- Ranked lists count in order: the first discipline, metro area, preferred sector or stage earns full points, each later one 15% less (a floor of 40%, 50% for places).
+- Bands: Great 85 and up, Good 70 to 84, Fair 50 to 69. Only a role in the candidate's background (`fit.great`: main discipline, at least 70% of the discipline points, a known sector, and a level within one step) can be Great. Any other role's points above 80 count a fifth, so it stays under 85 and Best match lists every Great match first.
+- `HiPotRank.great()` returns the Great roles among those the filters show. Until 2026-12-08 it was the top 2%, at most 30, each scoring 70 or more.
+- Great cards get a "Great match · NN" badge and an accent left edge; Good and Fair get a quieter "Good match · NN" or "Fair match · NN" badge. Each badge's tooltip is the "why" line.
+- A "Great matches only" toggle sits in the persona bar. Nothing new is stored.
+
+**Divisions** (decision 38). A company with `divisions` in the registry carries `divs` on the board (name, tier, reason, sectors, categories), and each of its roles carries `dv`, set by the tagger (`pipeline/tag/division.py`). The board's sector and category filters, the card's tier badge and reason, and the persona ranking use the role's division instead of the whole company. The card names the division after the company ("GE Vernova · Wind"), and the company panel lists the divisions.
 
 ## Companies page (decision 27)
 

@@ -116,7 +116,9 @@ def test_unknown_categories_in_the_address_fall_back_to_the_default(js):
 
 def test_the_page_wires_the_category_facet():
     assert "{ key: 'cat', title: 'Category', tax: 'categories', none: 'No category', open: true }," in SCRIPT
-    assert "cat: BoardFilters.companyCategories(company)," in SCRIPT
+    # A role in a division takes its division's categories (decision 38).
+    assert "var unit = HiPotRank.unitOf(role, company) || company;" in SCRIPT
+    assert "cat: BoardFilters.companyCategories(unit)," in SCRIPT
     assert "if (!BoardFilters.passes(role.facets[FACETS[f].key], chosen))" in SCRIPT
     assert "defaultCats = BoardFilters.defaults(data.taxonomy.categories);" in SCRIPT
     assert "next.cat = new Set(BoardFilters.fromTokens(all, defaultCats, catIds()));" in SCRIPT

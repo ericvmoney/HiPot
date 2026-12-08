@@ -33,8 +33,8 @@ from pipeline.publish.companies import build_companies
 from pipeline.publish import pay as paybands
 from pipeline.publish import wages as paywages
 from pipeline.publish.states import US_STATES, elsewhere_states, metro_states, place_class, states_for
-from tools.validate import (check_companies, check_jobs, company_categories, company_type, is_listed, listed_functions,
-                            schema_errors, schema_registry)
+from tools.validate import (check_companies, check_jobs, company_categories, company_type, division_categories, is_listed,
+                            listed_functions, registry_division_ids, schema_errors, schema_registry)
 
 BOARD_VERSION = 1   # 1 (2026-12-04): the file is packed (pack_board); the page unpacks it to the shape in board.schema.json
 COMPANY_TYPES = ("startup", "established", "unchecked")
@@ -63,7 +63,7 @@ def _check_inputs(jobs_file: dict, registry_file: dict, taxonomy: dict) -> None:
     problems = schema_errors(jobs_file, schemas["jobs-file.schema.json"], registry)
     if not problems:
         company_ids = {company["id"] for company in registry_file["companies"]}
-        problems = check_jobs(jobs_file, taxonomy, company_ids)
+        problems = check_jobs(jobs_file, taxonomy, company_ids, registry_division_ids(registry_file))
     if problems:
         raise PublishError([f"jobs: {line}" for line in problems])
 
@@ -104,6 +104,21 @@ def _company_record(company: dict) -> dict[str, Any]:
         record["cats"] = categories   # clean tech first when the tier makes it so (decision 23)
     if not is_listed(company):
         record["unlisted"] = True
+    if company.get("divisions"):
+        # Decision 38: a role in a division takes the division's sectors, categories and tier on the board.
+        record["divs"] = {d["id"]: _division_record(d) for d in company["divisions"]}
+    return record
+
+
+def _division_record(division: dict) -> dict[str, Any]:
+    record: dict[str, Any] = {"name": division["name"], "tier": division["tier"], "reason": division["reason"]}
+    if division["sectors"]:
+        record["sectors"] = list(division["sectors"])
+    categories = division_categories(division)
+    if categories:
+        record["cats"] = categories
+    if division.get("main"):
+        record["main"] = True
     return record
 
 
@@ -131,6 +146,8 @@ def _role_record(job: dict, metro_codes: dict[str, list[str]] | None = None) -> 
         "url": job["url"],
         "fn": job["function"],
     }
+    if job.get("division"):
+        record["dv"] = job["division"]   # its company's division (decision 38)
     if job["locations"]:
         record["loc"] = [place["text"] for place in job["locations"]]
     if job["metros"]:

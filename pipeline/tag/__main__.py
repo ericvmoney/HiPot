@@ -13,7 +13,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from pipeline.io import ROOT, dump_json, load_json
+from pipeline.io import ROOT, dump_json, load_json, load_yaml
+from pipeline.tag.division import registry_divisions
 from pipeline.tag.tagger import hardest_titles, listed_functions, tag_file
 
 
@@ -63,6 +64,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "jobs.json")
     parser.add_argument("--report", type=Path, default=None, help="write one record per posting")
     parser.add_argument("--hardest", type=int, default=0, help="print this many of the least certain titles")
+    parser.add_argument("--registry", type=Path, default=ROOT / "companies.yml", help="for companies' divisions (decision 38)")
     args = parser.parse_args()
     # A Windows console may not encode every character in a title; print
     # what it can rather than fail after the files are written.
@@ -72,7 +74,8 @@ def main() -> int:
     if not args.raw.exists():
         print(f"Raw file not found: {args.raw}", file=sys.stderr)
         return 2
-    jobs_file, report = tag_file(load_json(args.raw))
+    divisions = registry_divisions(load_yaml(args.registry))
+    jobs_file, report = tag_file(load_json(args.raw), divisions=divisions)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     dump_json(jobs_file, args.out)

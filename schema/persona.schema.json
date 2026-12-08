@@ -20,7 +20,7 @@
       }
     },
     "functions": {"description": "Kinds of work the candidate wants, from taxonomy.yml functions. Absent means engineering.", "type": "array", "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
-    "disciplines": {"type": "array", "minItems": 0, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+    "disciplines": {"description": "In the candidate's order: the first counts most in ranking.", "type": "array", "minItems": 0, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
     "level": {"oneOf": [{"$ref": "#/$defs/slug"}, {"type": "null"}]},
     "domains": {"description": "Sectors the candidate has worked in.", "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
     "skills": {
@@ -43,7 +43,7 @@
       "additionalProperties": false,
       "required": ["metros", "remote"],
       "properties": {
-        "metros": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "metros": {"description": "In the candidate's order: the first earns full place points (decision 39).", "type": "array", "uniqueItems": true, "items": {"type": "string"}},
         "remote": {"type": "boolean"},
         "relocate": {"type": "boolean"}
       }
@@ -60,8 +60,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "stage": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
-        "sectors": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+        "stage": {"description": "In the candidate's order: the first counts most (decision 39).", "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+        "sectors": {"description": "Sectors the candidate wants, in their order: the first counts most (decision 39).", "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
         "min_base_usd": {"type": ["integer", "null"], "minimum": 0}
       }
     },

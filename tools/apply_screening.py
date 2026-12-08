@@ -254,6 +254,23 @@ def set_offices(company: dict, fix: dict) -> None:
         company.pop("offices", None)
 
 
+DIVISION_FIELDS = ("id", "name", "main", "sectors", "categories", "tier", "reason", "words", "places", "source")
+
+
+def set_divisions(company: dict, fix: dict) -> None:
+    """A large company's divisions (decision 38): `kind: divisions` with the full list, each with
+    id, name, sectors, categories, tier, reason, the words that mark its postings, optional places,
+    and a source; one is `main: true`, for roles whose division cannot be told. An empty list
+    clears them. tools.validate checks the rest."""
+    if fix.get("kind") != "divisions" or not isinstance(fix.get("divisions"), list):
+        return
+    divisions = [d for d in fix["divisions"] if isinstance(d, dict) and d.get("id") and d.get("name")]
+    if divisions:
+        company["divisions"] = [{k: d[k] for k in DIVISION_FIELDS if d.get(k) is not None} for d in divisions]
+    else:
+        company.pop("divisions", None)
+
+
 def fill_missing(company: dict, fix: dict) -> None:
     """Fill hq, founded, stage and headcount where the registry has none."""
     for field in ("hq", "founded", "stage"):
@@ -557,6 +574,7 @@ def main() -> int:
             new_website(companies[fix["id"]], fix)
             categorize(companies[fix["id"]], fix)
             set_offices(companies[fix["id"]], fix)
+            set_divisions(companies[fix["id"]], fix)
             set_hq(companies[fix["id"]], fix)
             rename(companies[fix["id"]], fix)
 

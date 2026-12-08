@@ -69,7 +69,7 @@ def test_normalize_rejects_what_is_not_a_persona_and_defaults_to_engineering(js)
 
 
 def test_the_function_counts(js):
-    assert match(js, role())["parts"]["fn"] == 25
+    assert match(js, role())["parts"]["fn"] == 15
     tech = match(js, role(fn="technician"))
     assert tech["parts"]["fn"] == 0 and tech["why"].startswith("Technicians role")
 
@@ -86,9 +86,9 @@ def test_the_personas_discipline_order_is_its_weight(js):
 
 
 @pytest.mark.parametrize("level,points,said", [
-    ("staff", 20, "Staff"), ("senior", 12, "Senior (one level down)"), ("principal", 12, "Principal (one level up)"),
-    ("manager", 12, "Manager (a management role)"), ("mid", 4, "Mid (2 levels down)"), ("director", 4, "Director (one level up)"),
-    (None, 8, "level not stated"),
+    ("staff", 15, "Staff"), ("senior", 9, "Senior (one level down)"), ("principal", 9, "Principal (one level up)"),
+    ("manager", 9, "Manager (a management role)"), ("mid", 3, "Mid (2 levels down)"), ("director", 3, "Director (one level up)"),
+    (None, 6, "level not stated"),
 ])
 def test_level_fit_exact_then_one_step_then_further(js, level, points, said):
     result = match(js, role(level=level))
@@ -96,17 +96,17 @@ def test_level_fit_exact_then_one_step_then_further(js, level, points, said):
 
 
 def test_place_metro_remote_and_relocation(js):
-    assert match(js, role())["parts"]["place"] == 15
-    assert match(js, role(metros=[], loc=["Remote, US"], wp="remote"))["parts"]["place"] == 15
+    assert match(js, role())["parts"]["place"] == 20
+    assert match(js, role(metros=[], loc=["Remote, US"], wp="remote"))["parts"]["place"] == 20
     elsewhere = role(metros=["austin-tx"], loc=["Round Rock, TX"], wp="onsite")
     not_moving = match(js, elsewhere)
     assert not_moving["parts"]["place"] == -10 and "Round Rock, not where you want to work" in not_moving["why"]
     moving = dict(PERSONA, locations={"metros": ["denver"], "remote": False, "relocate": True})
-    assert match(js, elsewhere, moving)["parts"]["place"] == 8
+    assert match(js, elsewhere, moving)["parts"]["place"] == 10
     unstated = dict(PERSONA, locations={"metros": ["denver"], "remote": False})
-    assert match(js, elsewhere, unstated)["parts"]["place"] == 4
+    assert match(js, elsewhere, unstated)["parts"]["place"] == 5
     not_remote = dict(PERSONA, locations={"metros": ["denver"], "remote": False})
-    assert match(js, role(metros=[], loc=["Remote"], wp="remote"), not_remote)["parts"]["place"] == 6
+    assert match(js, role(metros=[], loc=["Remote"], wp="remote"), not_remote)["parts"]["place"] == 8
 
 
 @pytest.mark.parametrize("places,abroad", [
@@ -121,7 +121,7 @@ def test_remote_means_remote_in_the_us(js, places, abroad):
         assert result["parts"]["place"] == -10   # this persona will not relocate
         assert result["why"].split(" · ")[2].startswith("remote from ") and result["why"].split(" · ")[2].endswith(", outside the US")
     else:
-        assert result["parts"]["place"] == 15 and " · remote · " in result["why"]
+        assert result["parts"]["place"] == 20 and " · remote · " in result["why"]
 
 
 def test_a_role_abroad_gains_nothing_for_place_even_when_the_candidate_would_move(js):
@@ -131,7 +131,7 @@ def test_a_role_abroad_gains_nothing_for_place_even_when_the_candidate_would_mov
     onsite = match(js, role(metros=[], loc=["Bengaluru, India"], wp="onsite"), moving)
     assert onsite["parts"]["place"] == 0 and "Bengaluru, India, outside the US" in onsite["why"]
     # A US state or metro area on the role settles it, whatever else the text says.
-    assert match(js, role(metros=[], st=["ca"], loc=["United Kingdom; San Jose"], wp="remote"), moving)["parts"]["place"] == 15
+    assert match(js, role(metros=[], st=["ca"], loc=["United Kingdom; San Jose"], wp="remote"), moving)["parts"]["place"] == 20
 
 
 def test_non_technical_work_needs_no_discipline(js):
@@ -147,10 +147,24 @@ def test_non_technical_work_needs_no_discipline(js):
 
 
 def test_preferred_sectors_and_stages(js):
-    assert match(js, role())["parts"]["sector"] == 8
+    assert match(js, role())["parts"]["sector"] == 15
     assert match(js, role(), company=dict(COMPANY, sectors=["solar"]))["parts"]["sector"] == 0
     assert match(js, role(), company=dict(COMPANY, stage="late"))["parts"]["stage"] == 0
-    assert match(js, role(), company=dict(COMPANY, stage=None))["parts"]["stage"] == 3
+    assert match(js, role(), company=dict(COMPANY, stage=None))["parts"]["stage"] == 1.5
+
+
+def test_ranked_sectors_metros_and_stages_count_in_order(js):
+    # Decision 39: the first choice earns full points, later ones less; place outweighs sector, and sector outweighs stage.
+    ranked = dict(PERSONA, locations={"metros": ["denver", "austin-tx"], "remote": False},
+                  preferences={"sectors": ["energy-storage", "solar"], "stage": ["series-a", "series-b"]})
+    first, second = match(js, role(), ranked), match(js, role(metros=["austin-tx"], loc=["Austin, TX"]), ranked)
+    assert first["parts"]["place"] == 20 > second["parts"]["place"] == 17
+    solar = match(js, role(), ranked, dict(COMPANY, sectors=["solar"]))
+    assert first["parts"]["sector"] == 15 > solar["parts"]["sector"] == 12.8
+    b = match(js, role(), ranked, dict(COMPANY, stage="series-b"))
+    assert first["parts"]["stage"] == 4 > b["parts"]["stage"] == 3.4
+    weights = js.eval("HiPotRank.WEIGHTS")
+    assert sum(weights.values()) == 100 and weights["place"] > weights["sector"] > weights["stage"] * 3
 
 
 @pytest.mark.parametrize("company,the_role,reason", [
@@ -165,25 +179,25 @@ def test_hard_exclusions(js, company, the_role, reason):
 
 def test_an_inferred_level_counts_a_little_less_and_says_about(js):
     stated, inferred = match(js, role()), match(js, role(lvb="years", yrs=8))
-    assert stated["parts"]["level"] == 20 and inferred["parts"]["level"] == 16
+    assert stated["parts"]["level"] == 15 and inferred["parts"]["level"] == 12
     assert "about Staff (asks 8+ years)" in inferred["why"]
-    assert match(js, role(level="senior", lvb="years", yrs=5))["parts"]["level"] == 12   # one step off: as a stated level
+    assert match(js, role(level="senior", lvb="years", yrs=5))["parts"]["level"] == 9   # one step off: as a stated level
 
 
 def test_a_role_in_a_discipline_next_to_yours_beats_one_far_from_them(js):
     # Owner feedback 2026-11-25: test work (next to controls) and cloud software (far from it) scored the same.
     exact, near, far = match(js, role(disc=["controls"])), match(js, role(disc=["test"])), match(js, role(disc=["software"]))
-    assert near["parts"]["disc"] == 10 and near["parts"]["fn"] == 25
+    assert near["parts"]["disc"] == 10 and near["parts"]["fn"] == 15
     assert near["why"].startswith("test, next to your disciplines")      # no label for test in LABELS: the id is shown
-    assert far["parts"]["disc"] == 0 and far["parts"]["fn"] == 12.5         # a different job: kind of work counts half
+    assert far["parts"]["disc"] == 0 and far["parts"]["fn"] == 7.5         # a different job: kind of work counts half
     assert exact["score"] > near["score"] > far["score"]
     # Only technical work is cut: a non-technical role keeps its function points when no discipline fits.
-    assert match(js, role(fn="supply-chain", disc=["software"]), dict(PERSONA, functions=["engineering", "supply-chain"]))["parts"]["fn"] == 25
+    assert match(js, role(fn="supply-chain", disc=["software"]), dict(PERSONA, functions=["engineering", "supply-chain"]))["parts"]["fn"] == 15
 
 
 def test_a_company_partly_in_a_left_out_sector_is_shown_lower_not_hidden(js):
     partly = match(js, role(), company=dict(COMPANY, sectors=["fission", "energy-storage"]))
-    assert partly["excluded"] is None and partly["parts"]["sector"] == 8 - 6
+    assert partly["excluded"] is None and partly["parts"]["sector"] == 15 - 6
     assert "partly nuclear fission, a sector you left out" in partly["why"]
     assert match(js, role(), company=dict(COMPANY, sectors=["fission"]))["excluded"] == "a sector you left out (nuclear fission)"
 

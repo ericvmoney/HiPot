@@ -258,6 +258,23 @@ def test_company_and_role_fields_are_carried_over():
     assert board_errors(board) == []
 
 
+def test_a_role_carries_its_division_and_the_company_its_divisions():
+    # Decision 38: the board gives each division its own sectors, categories and tier.
+    from tests.tag.test_division import DIVISIONS
+    reg = registry([company("big", "enabling", "out", sectors=["wind", "grid"], categories=["oil-gas"], divisions=DIVISIONS)])
+    tagging = {"function_by": "rule", "disciplines_by": "rule", "level_by": "rule", "model": None, "division_by": "text"}
+    board = build_board(jobs_file([job("b1", "big", division="wind", tagging=tagging),
+                                   job("b2", "big", division="gas-power", tagging=dict(tagging, division_by="main"))]), reg, TAXONOMY)
+    divs = board["companies"]["big"]["divs"]
+    assert divs["gas-power"] == {"name": "Gas Power", "tier": "out", "reason": "Gas turbines.", "cats": ["oil-gas"], "main": True}
+    assert divs["wind"] == {"name": "Wind", "tier": "core", "reason": "Wind turbines.", "sectors": ["wind"], "cats": ["clean-tech"]}
+    assert {role["id"]: role["dv"] for role in board["roles"]} == {"b1": "wind", "b2": "gas-power"}
+    assert board_errors(board) == []
+    # A division the company does not list stops the build.
+    with pytest.raises(PublishError):
+        build_board(jobs_file([job("b3", "big", division="solar", tagging=tagging)]), reg, TAXONOMY)
+
+
 def test_seed_pay_is_copied_exactly():
     board = build_board(JOBS, REGISTRY, TAXONOMY, include_unlisted=True)
     source = {j["id"]: j["pay"] for j in JOBS["jobs"]}

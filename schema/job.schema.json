@@ -76,6 +76,7 @@
     "first_seen": {"type": "string", "format": "date-time"},
     "last_seen": {"type": "string", "format": "date-time"},
     "summary": {"type": "string", "maxLength": 500, "description": "Optional short plain-text excerpt of the posting."},
+    "division": {"$ref": "#/$defs/slug", "description": "Id of one of its company's divisions in companies.yml (decision 38). Only for a company that lists divisions."},
     "tagging": {
       "description": "Who or what set each tag, so a wrong tag can be traced.",
       "type": "object",
@@ -85,6 +86,7 @@
         "function_by": {"$ref": "#/$defs/tagger"},
         "disciplines_by": {"$ref": "#/$defs/tagger"},
         "level_by": {"enum": ["rule", "model", "human", "seed", "years"], "description": "rule: the title states the level. years: inferred from experience_years because the title states none. A title level always wins."},
+        "division_by": {"enum": ["title", "text", "place", "main"], "description": "How `division` was decided (pipeline/tag/division.py): the division's words in the title, else in the posting text, else its places, else the company's main division."},
         "model": {"type": ["string", "null"], "description": "Model name when a model set any tag."}
       }
     },

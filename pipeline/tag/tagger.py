@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from pipeline.io import ROOT, load_yaml
+from pipeline.tag.division import Divisions
 from pipeline.tag.level import level_from_title
 from pipeline.tag.pay import pay_from_text, plausible
 from pipeline.tag.rules import Decision, classify
@@ -27,8 +28,8 @@ def listed_functions() -> set[str]:
     return {entry["id"] for entry in taxonomy["functions"] if entry.get("listed")}
 
 
-def tag_job(raw: dict) -> tuple[dict, dict]:
-    """One raw posting to (job, report record)."""
+def tag_job(raw: dict, divisions: Divisions | None = None) -> tuple[dict, dict]:
+    """One raw posting to (job, report record). `divisions` are its company's, when it lists any (decision 38)."""
     text = raw.get("description_text") or ""
     decision: Decision = classify(raw["title"], raw.get("department"), text)
     level, level_by = level_from_title(raw["title"]), "rule"
@@ -67,6 +68,10 @@ def tag_job(raw: dict) -> tuple[dict, dict]:
     if summary:
         job["summary"] = summary
     job["tagging"] = {"function_by": "rule", "disciplines_by": "rule", "level_by": level_by, "model": None}
+    division = divisions.assign(raw) if divisions else None
+    if division:
+        job["division"] = division[0]
+        job["tagging"]["division_by"] = division[1]
 
     record = {
         "id": raw["id"],
@@ -88,18 +93,23 @@ def tag_job(raw: dict) -> tuple[dict, dict]:
         "has_text": bool(text),
         "pay_basis": pay["basis"] if pay else None,
         "workplace_refined": workplace != raw["workplace"],
+        "division": division[0] if division else None,
+        "division_by": division[1] if division else None,
     }
     if refused:
         record["feed_pay_refused"] = refused
     return job, record
 
 
-def tag_file(raw_file: dict, now: datetime | None = None) -> tuple[dict, dict]:
-    """The whole raw file to (jobs file, report)."""
+def tag_file(raw_file: dict, now: datetime | None = None,
+             divisions: dict[str, Divisions] | None = None) -> tuple[dict, dict]:
+    """The whole raw file to (jobs file, report). `divisions` by company id (registry_divisions);
+    none given, no posting gets a division."""
     now = now or datetime.now(timezone.utc)
+    divisions = divisions or {}
     jobs, records = [], []
     for raw in raw_file["jobs"]:
-        job, record = tag_job(raw)
+        job, record = tag_job(raw, divisions.get(raw["company_id"]))
         jobs.append(job)
         records.append(record)
     jobs_file = {

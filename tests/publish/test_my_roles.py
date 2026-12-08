@@ -141,22 +141,21 @@ def test_export_and_import_merge_by_role_and_by_latest_change(js):
     assert [(e["id"], e["status"]) for e in out["list"]] == [("a", "offer"), ("b", "rejected"), ("c", "applied")]
 
 
-def test_great_matches_are_the_top_two_percent_at_most_thirty_scoring_seventy(js):
-    def scored(scores):
-        return [{"id": str(i), "match": {"score": s, "excluded": None, "fit": {"great": True}}} for i, s in enumerate(scores)]
-    assert js.call("HiPotRank.great", scored([90] * 1000)) == [str(i) for i in range(20)]     # 2% of 1,000
-    assert len(js.call("HiPotRank.great", scored([90] * 5000))) == 30                         # at most 30
-    assert js.call("HiPotRank.great", scored([65] * 1000)) == []                              # none reach 70
-    assert js.call("HiPotRank.great", scored([50, 80, 75])) == ["1"]                          # a small list: its best one
-    # Any order in, the best come out; excluded roles never count.
-    mixed = scored([71, 95, 60] * 100)
+def test_great_matches_are_every_role_in_the_great_band_best_first(js):
+    # Decision 39 (2026-12-08): a fixed band, not the top 2% at most 30. match() sets `great`; great() keeps those shown.
+    def scored(scores, great=True):
+        return [{"id": str(i), "match": {"score": s, "excluded": None, "great": great and s >= 85}} for i, s in enumerate(scores)]
+    assert len(js.call("HiPotRank.great", scored([90] * 1000))) == 1000                     # no share, no cap
+    assert js.call("HiPotRank.great", scored([84] * 100)) == []                             # none reach the band
+    assert js.call("HiPotRank.great", scored([50, 88, 95])) == ["2", "1"]                   # best first
+    mixed = scored([86, 95, 60] * 10)
     mixed[1]["match"]["excluded"] = "a company you left out"
     great = js.call("HiPotRank.great", mixed)
-    assert len(great) == 5 and "1" not in great and all(int(i) % 3 == 1 for i in great)   # 2% of the 299 left
-    # A high score outside the candidate's background is never a great match.
-    outside = scored([95, 90, 80])
-    outside[0]["match"]["fit"]["great"] = False
-    assert js.call("HiPotRank.great", outside) == ["1"]
+    assert "1" not in great and len(great) == 19                                            # excluded roles never count
+    assert js.call("HiPotRank.great", scored([95, 90], great=False)) == []                  # outside the background
+    for score, background, band in ((92, True, "great"), (92, False, "good"), (84, True, "good"), (70, True, "good"),
+                                    (69.9, True, "fair"), (50, False, "fair"), (49.9, True, None)):
+        assert js.call("HiPotRank.band", score, background) == band, (score, background)
 
 
 PERSONA = {
@@ -185,6 +184,47 @@ def test_a_great_match_is_squarely_in_the_candidates_background(js, disc, sector
     known = js.call("HiPotRank.match", dict(role, disc=["controls"]), dict(company, sectors=["energy-storage"]),
                     js.call("HiPotRank.normalize", no_domains), {})
     assert known["fit"]["great"] is True
+
+
+def test_a_great_match_is_within_one_level_of_the_candidate(js):
+    persona = js.call("HiPotRank.normalize", dict(PERSONA, level="mid"))
+    company = {"id": "x", "name": "X", "sectors": ["energy-storage"], "stage": None}
+    def fit(level):
+        role = {"fn": "engineering", "level": level, "disc": ["controls"], "metros": ["denver"], "loc": ["Denver, CO"], "wp": "onsite", "pay": None}
+        return js.call("HiPotRank.match", role, company, persona, {})["fit"]["great"]
+    assert fit("mid") and fit("senior") and fit(None)
+    assert not fit("staff") and not fit("principal")
+
+
+def test_a_division_decides_the_sectors_of_its_roles(js):
+    # Decision 38: GE Vernova's gas-turbine roles are not wind and grid work.
+    company = {"id": "ge-vernova", "name": "GE Vernova", "sectors": ["wind", "grid"], "stage": "public",
+               "divs": {"gas-power": {"name": "Gas Power", "sectors": []}, "wind": {"name": "Wind", "sectors": ["wind"]}}}
+    persona = js.call("HiPotRank.normalize", dict(PERSONA, domains=["wind"], preferences={"sectors": ["wind"]}))
+    role = {"fn": "engineering", "level": None, "disc": ["controls"], "metros": ["denver"], "loc": ["Denver, CO"], "wp": "onsite", "pay": None}
+    gas = js.call("HiPotRank.match", dict(role, dv="gas-power"), company, persona, {})
+    wind = js.call("HiPotRank.match", dict(role, dv="wind"), company, persona, {})
+    whole = js.call("HiPotRank.match", role, company, persona, {})
+    assert wind["fit"]["great"] and whole["fit"]["great"] and not gas["fit"]["great"]
+    assert gas["parts"]["sector"] == 0 and gas["parts"]["known"] == 0 and wind["parts"]["sector"] == 15
+    assert gas["score"] < 85 <= wind["score"]
+
+
+def test_best_match_lists_every_great_match_first(js):
+    persona = js.call("HiPotRank.normalize", dict(PERSONA, level="senior", preferences={"sectors": ["energy-storage", "grid"]}))
+    base ={"fn": "engineering", "level": "senior", "metros": ["denver"], "loc": ["Denver, CO"], "wp": "onsite", "pay": None}
+    known = {"id": "k", "name": "K", "sectors": ["energy-storage"], "stage": None}
+    other = {"id": "o", "name": "O", "sectors": [], "stage": None}
+    roles = []
+    for i, (disc, company) in enumerate([(["controls"], known), (["controls", "firmware"], other), (["firmware"], known),
+                                         (["controls"], other), (["test"], known)]):
+        role = dict(base, id=str(i), disc=disc)
+        role["match"] = js.call("HiPotRank.match", role, company, persona, {})
+        roles.append(role)
+    ranked = js.call("HiPotRank.rank", roles)
+    flags = [r["match"]["great"] for r in ranked]
+    assert any(flags) and flags == sorted(flags, reverse=True), [(r["id"], r["match"]["score"], r["match"]["great"]) for r in ranked]
+    assert all(r["match"]["score"] < 85 for r in ranked if not r["match"]["great"])
 
 
 # --- The board page --------------------------------------------------------------------------------
@@ -229,7 +269,9 @@ def test_a_card_in_my_roles_carries_both_the_tag_and_the_border():
     assert ".role.role-mine { border-color: var(--mine);" in STYLE
     assert "--mine: #2B55A0;" in STYLE and STYLE.count("--mine: #8FB4F5;") == 2   # light, and both dark blocks
     # A great match: badge, accent edge, and the why line as the badge's tooltip.
-    assert "el('li', { class: 'tag-great', title: role.match.why, text: 'Great match' })" in node
+    assert "el('li', { class: 'tag-great', title: role.match.why, text: 'Great match · ' + Math.round(role.match.score) })" in node
+    # Good and Fair show their band and score too, while a persona is in use (decision 39).
+    assert "(role.match.band === 'good' ? 'Good' : 'Fair') + ' match · ' + Math.round(role.match.score)" in node
     assert ".role.role-great { box-shadow: inset 5px 0 0 var(--accent);" in STYLE
 
 

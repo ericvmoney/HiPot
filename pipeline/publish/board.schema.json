@@ -84,7 +84,25 @@
           "careers": {"type": "string", "pattern": "^https://"},
           "cats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"},
                    "description": "The company's categories (tools.validate.company_categories): clean-tech first when its tier is core or enabling, then adjacent ones. Absent only for an unlisted company in a development build."},
-          "unlisted": {"const": true, "description": "Present only in a development build."}
+          "unlisted": {"const": true, "description": "Present only in a development build."},
+          "divs": {
+            "description": "The company's divisions by id (decision 38). A role with `dv` takes its division's sectors, categories and tier on the board.",
+            "type": "object",
+            "minProperties": 2,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "tier", "reason"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "tier": {"enum": ["core", "enabling", "out"]},
+                "reason": {"type": "string", "minLength": 1},
+                "sectors": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/slug"}},
+                "cats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+                "main": {"const": true, "description": "The division a role goes to when nothing marks it."}
+              }
+            }
+          }
         }
       }
     },
@@ -99,6 +117,7 @@
         "properties": {
           "id": {"type": "string", "minLength": 1},
           "co": {"$ref": "#/$defs/slug", "description": "A key of 'companies'."},
+          "dv": {"$ref": "#/$defs/slug", "description": "A key of its company's 'divs' (decision 38)."},
           "title": {"type": "string", "minLength": 1},
           "url": {"type": "string", "pattern": "^https://", "description": "The posting on the company's own board."},
           "fn": {"$ref": "#/$defs/slug", "description": "The role's function: an id from taxonomy.functions."},

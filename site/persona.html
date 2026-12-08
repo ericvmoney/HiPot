@@ -109,6 +109,16 @@ textarea { width: 100%; min-height: 150px; resize: vertical; line-height: 1.45; 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 4px 12px; font: 500 13px var(--sans); cursor: pointer; min-height: 30px; }
 .chip::after { content: "\00d7"; opacity: 0.7; }
+/* Ranked choices (decision 39): your order is the weight, first earns the most. */
+.ranked { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }
+.ranked:empty { display: none; }
+.ranked li { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 8px; padding: 4px 6px 4px 10px; font-size: 14px; list-style: none; }
+.ranked .rank-no { font: 500 12px var(--mono); color: var(--muted); min-width: 1.6em; }
+.ranked .rank-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ranked button { background: transparent; color: var(--soft); border: 1px solid var(--rule); border-radius: 6px; min-width: 30px; min-height: 30px; font: 500 14px var(--sans); cursor: pointer; }
+.ranked button:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+.ranked button:disabled { opacity: 0.35; cursor: default; }
+.rank-note { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
 pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overflow-x: auto; font: 400 12.5px/1.5 var(--mono); margin: 0; max-height: 420px; }
 .errors li { list-style: disc; margin-left: 18px; font-size: 14px; }
 .found { color: var(--soft); font-size: 14px; }
@@ -186,6 +196,8 @@ pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overf
       <legend class="mono">Disciplines</legend>
       <p class="help">Up to six. Ticked ones were proposed from your job titles and the words in your experience; rules often miss or over-pick here, so check them. Disciplines are technical fields: at least one is needed for engineering, science or technician work, and none for other kinds of work, such as supply chain.</p>
       <div class="checks" id="disciplines"></div>
+      <p class="rank-note" id="disciplines-order-note" hidden>Your order counts: the first discipline weighs most. Move them with the arrows.</p>
+      <ol class="ranked" id="disciplines-order" aria-label="Your disciplines, first counts most"></ol>
       <div class="row">
         <button type="button" class="btn btn-small" id="all-disciplines" aria-expanded="false">Show all disciplines</button>
         <button type="button" class="btn btn-small" id="ai-disciplines" hidden>Suggest with the on-device model</button>
@@ -234,7 +246,8 @@ pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overf
           <select class="select" id="metro-pick"><option value="">Choose…</option></select>
         </div>
       </div>
-      <div class="chips" id="metros" aria-label="Chosen metro areas"></div>
+      <p class="rank-note" id="metros-order-note" hidden>Your order counts: the first place weighs most. Move them with the arrows.</p>
+      <ol class="ranked" id="metros" aria-label="Your metro areas, first counts most"></ol>
       <p class="help" id="metros-help" hidden></p>
       <label class="check"><input type="checkbox" id="remote"><span>Open to remote roles</span></label>
       <div class="field">
@@ -261,8 +274,12 @@ pre.yaml { background: var(--surface); border-radius: 10px; padding: 14px; overf
       </div>
       <p class="mono">Company stage you prefer</p>
       <div class="checks" id="stages"></div>
+      <p class="rank-note" id="stages-order-note" hidden>Your order counts: the first stage weighs most.</p>
+      <ol class="ranked" id="stages-order" aria-label="Your company stages, first counts most"></ol>
       <p class="mono">Sectors you want</p>
       <div class="checks" id="pref-sectors"></div>
+      <p class="rank-note" id="pref-sectors-order-note" hidden>Your order counts: the first sector weighs most.</p>
+      <ol class="ranked" id="pref-sectors-order" aria-label="Your sectors, first counts most"></ol>
       <p class="mono">Sectors to leave out</p>
       <div class="checks" id="exclude-sectors"></div>
       <div class="field">
@@ -1012,14 +1029,59 @@ var PersonaRules = (function () {
     if (!on && i !== -1) list.splice(i, 1);
   }
 
+  // A ranked list (decision 39): the persona's order is its weight, the first counting most. A new pick
+  // goes last; the arrows move an entry, and × removes it when `removable`. `changed` re-renders and saves.
+  function renderRanked(host, note, list, source, changed, removable) {
+    host.replaceChildren();
+    if (note) note.hidden = list.length < 2;
+    list.forEach(function (id, i) {
+      var name = labelOf(source, id);
+      var up = el('button', { type: 'button', text: '↑', 'aria-label': 'Move ' + name + ' up', title: 'Move up', disabled: i === 0 });
+      var down = el('button', { type: 'button', text: '↓', 'aria-label': 'Move ' + name + ' down', title: 'Move down', disabled: i === list.length - 1 });
+      function move(by) {
+        list.splice(i, 1);
+        list.splice(i + by, 0, id);
+        changed();
+        // Keep the keyboard on the entry that moved.
+        var row = host.children[i + by], buttons = row ? row.querySelectorAll('button') : [];
+        var next = buttons[by < 0 ? 0 : 1];
+        if (next && next.disabled) next = buttons[by < 0 ? 1 : 0];
+        if (next) next.focus();
+      }
+      up.addEventListener('click', function () { move(-1); });
+      down.addEventListener('click', function () { move(1); });
+      var parts = [el('span', { class: 'rank-no', text: (i + 1) + '.' }), el('span', { class: 'rank-name', text: name }), up, down];
+      if (removable) {
+        var remove = el('button', { type: 'button', text: '×', 'aria-label': 'Remove ' + name, title: 'Remove' });
+        remove.addEventListener('click', function () { list.splice(i, 1); changed(); });
+        parts.push(remove);
+      }
+      host.appendChild(el('li', null, parts));
+    });
+  }
+
+  function renderDisciplineOrder() {
+    renderRanked($('disciplines-order'), $('disciplines-order-note'), persona.disciplines, tax.disciplines,
+                 function () { renderDisciplineOrder(); refreshOutput(); });
+  }
+
+  // Ranked preferences: stages and sectors you want. Ticking adds to the end of the order; unticking removes.
+  function renderPreferenceOrder() {
+    renderRanked($('stages-order'), $('stages-order-note'), persona.preferences.stage, tax.stages,
+                 function () { renderPreferenceOrder(); refreshOutput(); });
+    renderRanked($('pref-sectors-order'), $('pref-sectors-order-note'), persona.preferences.sectors, tax.sectors,
+                 function () { renderPreferenceOrder(); refreshOutput(); });
+  }
+
   function renderDisciplines() {
     var ids = showAllDisciplines ? tax.disciplines.map(function (d) { return d.id; })
       : proposals.disciplines.concat(persona.disciplines).filter(function (id, i, all) { return all.indexOf(id) === i; });
     if (!ids.length && PersonaRules.isTechnical(persona.functions)) ids = tax.disciplines.map(function (d) { return d.id; });
     var entries = ids.map(function (id) { return tax.disciplines.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean);
-    checkList($('disciplines'), entries, persona.disciplines, function (id, on) { toggle(persona.disciplines, id, on); refreshOutput(); }, function (entry) {
+    checkList($('disciplines'), entries, persona.disciplines, function (id, on) { toggle(persona.disciplines, id, on); renderDisciplineOrder(); refreshOutput(); }, function (entry) {
       return el('small', { text: entry.covers || '' });
     });
+    renderDisciplineOrder();
     $('all-disciplines').textContent = showAllDisciplines ? 'Show the short list' : 'Show all disciplines';
     $('all-disciplines').setAttribute('aria-expanded', showAllDisciplines ? 'true' : 'false');
   }
@@ -1046,14 +1108,10 @@ var PersonaRules = (function () {
     if (!persona.skills.length) host.appendChild(el('p', { class: 'help', text: 'No skills yet. Add them below.' }));
   }
 
+  // Your metro areas in your order (decision 39): the first earns full place points.
   function renderMetros() {
-    var host = $('metros');
-    host.replaceChildren();
-    persona.locations.metros.forEach(function (id) {
-      var chip = el('button', { type: 'button', class: 'chip', text: labelOf(tax.metros, id), 'aria-label': 'Remove ' + labelOf(tax.metros, id) });
-      chip.addEventListener('click', function () { toggle(persona.locations.metros, id, false); renderMetros(); refreshOutput(); });
-      host.appendChild(chip);
-    });
+    renderRanked($('metros'), $('metros-order-note'), persona.locations.metros, tax.metros,
+                 function () { renderMetros(); refreshOutput(); }, true);
   }
 
   // Where a skill's years came from, in words.
@@ -1112,8 +1170,9 @@ var PersonaRules = (function () {
     persona.preferences.sectors = persona.preferences.sectors || [];
     persona.exclude.sectors = persona.exclude.sectors || [];
     persona.exclude.companies = persona.exclude.companies || [];
-    checkList($('stages'), tax.stages, persona.preferences.stage, function (id, on) { toggle(persona.preferences.stage, id, on); refreshOutput(); });
-    checkList($('pref-sectors'), tax.sectors, persona.preferences.sectors, function (id, on) { toggle(persona.preferences.sectors, id, on); refreshOutput(); });
+    checkList($('stages'), tax.stages, persona.preferences.stage, function (id, on) { toggle(persona.preferences.stage, id, on); renderPreferenceOrder(); refreshOutput(); });
+    checkList($('pref-sectors'), tax.sectors, persona.preferences.sectors, function (id, on) { toggle(persona.preferences.sectors, id, on); renderPreferenceOrder(); refreshOutput(); });
+    renderPreferenceOrder();
     checkList($('exclude-sectors'), tax.sectors, persona.exclude.sectors, function (id, on) { toggle(persona.exclude.sectors, id, on); refreshOutput(); });
     $('exclude-companies').value = persona.exclude.companies.join('\n');
     $('notes').value = persona.notes || '';

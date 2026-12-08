@@ -59,8 +59,11 @@ def listed_functions(taxonomy: dict) -> set[str]:
     return {entry["id"] for entry in taxonomy["functions"] if entry.get("listed")}
 
 
-def check_jobs(jobs_file: dict, taxonomy: dict, company_ids: set[str]) -> list[str]:
+def check_jobs(jobs_file: dict, taxonomy: dict, company_ids: set[str],
+               divisions: dict[str, set[str]] | None = None) -> list[str]:
+    """`divisions`: each company's division ids, by company id (decision 38); a job's division must be one."""
     disciplines, levels, metros = ids(taxonomy, "disciplines"), ids(taxonomy, "levels"), ids(taxonomy, "metros")
+    divisions = divisions or {}
     functions = ids(taxonomy, "functions")
     problems = []
     counts = Counter(job["id"] for job in jobs_file["jobs"])
@@ -77,7 +80,14 @@ def check_jobs(jobs_file: dict, taxonomy: dict, company_ids: set[str]) -> list[s
             problems.append(f"{tag}: company_id '{job['company_id']}' is not in the registry")
         if job["pay"] and job["pay"]["min"] > job["pay"]["max"]:
             problems.append(f"{tag}: pay min is above max")
+        if job.get("division") and job["division"] not in divisions.get(job["company_id"], set()):
+            problems.append(f"{tag}: division '{job['division']}' is not one of {job['company_id']}'s divisions")
     return problems
+
+
+def registry_division_ids(registry_file: dict) -> dict[str, set[str]]:
+    """Each company's division ids, by company id, for check_jobs."""
+    return {c["id"]: {d["id"] for d in c["divisions"]} for c in registry_file["companies"] if c.get("divisions")}
 
 
 def check_raw_jobs(raw_file: dict, taxonomy: dict, company_ids: set[str]) -> list[str]:
@@ -123,7 +133,41 @@ def check_companies(registry_file: dict, taxonomy: dict) -> list[str]:
             problems.append(f"{tag}: climate tier is out, so it has no clean-tech sectors (decision 36)")
         if company["stage"] is not None and company["stage"] not in stages:
             problems.append(f"{tag}: unknown stage '{company['stage']}'")
+        problems += check_divisions(company, sectors, categories)
     return problems
+
+
+def check_divisions(company: dict, sectors: set[str], categories: set[str]) -> list[str]:
+    """A large company's divisions (decision 38): unique ids, exactly one main, known sectors and
+    categories, no sectors on an out-tier division (decision 36), and the category yields (decision 35)."""
+    divisions = company.get("divisions") or []
+    if not divisions:
+        return []
+    tag = f"company {company['id']}"
+    problems = []
+    counts = Counter(d["id"] for d in divisions)
+    problems += [f"{tag}: division id '{d}' is used {n} times" for d, n in counts.items() if n > 1]
+    mains = [d["id"] for d in divisions if d.get("main")]
+    if len(mains) != 1:
+        problems.append(f"{tag}: exactly one division must be main, found {mains or 'none'}")
+    for division in divisions:
+        where = f"{tag} division {division['id']}"
+        problems += [f"{where}: unknown sector '{s}'" for s in division["sectors"] if s not in sectors]
+        problems += [f"{where}: unknown category '{c}'" for c in division.get("categories") or [] if c not in categories]
+        problems += [f"{where}: category '{c}' gives way to {sorted(CATEGORY_YIELDS[c])} (decision 35)"
+                     for c in yielded_categories(division.get("categories") or [])]
+        if division["sectors"] and division["tier"] == "out":
+            problems.append(f"{where}: tier is out, so it has no clean-tech sectors (decision 36)")
+        if division["tier"] == "out" and not division.get("categories"):
+            problems.append(f"{where}: an out-tier division needs a category, or its roles are not listed (decision 23)")
+        if not division["words"] and not division.get("places") and not division.get("main"):
+            problems.append(f"{where}: no words or places mark its roles, and it is not the main division")
+    return problems
+
+
+def division_categories(division: dict) -> list[str]:
+    """A division's categories as company_categories gives a company's: clean tech first when its tier makes it so."""
+    return (["clean-tech"] if division["tier"] in ("core", "enabling") else []) + list(division.get("categories") or [])
 
 
 def check_persona(persona: dict, taxonomy: dict) -> list[str]:
@@ -206,7 +250,7 @@ def main() -> int:
     jobs_file = load_json(args.jobs)
     problems = schema_errors(jobs_file, schemas["jobs-file.schema.json"], registry)
     if not problems:
-        problems = check_jobs(jobs_file, taxonomy, company_ids)
+        problems = check_jobs(jobs_file, taxonomy, company_ids, registry_division_ids(registry_file))
     ok &= report(f"{args.jobs.name} ({len(jobs_file.get('jobs', []))} jobs)", problems)
 
     for path in args.raw or sorted((SCHEMA_DIR / "examples").glob("raw-jobs*.json")):
