@@ -1,0 +1,23 @@
+# Registry fixes 54: headcounts for the Leads tab (decision 40; supervisor's request of 2026-12-08). Written by
+# workstream A2. Listed companies with no headcount or one dated before 2025-06-08, hiring 3 or more engineering or
+# technician roles or at an early stage. Each figure is the company's (or unit's) own, from its site, an SEC
+# filing, Wikipedia's cited source or a government record, dated on or after 2025-06-08; an undated figure on the
+# company's own page carries the date it was read. Ranges, 'NN+' banners, parent-wide figures and older figures
+# were left out (see the hand-over note). A newer as_of replaces the registry's figure.
+
+fixes:
+- id: stellar-energy
+  name: Stellar Energy
+  headcount:
+    value: 700
+    as_of: '2025-12-02'
+    source: 'about 700: https://www.sec.gov/Archives/edgar/data/1466258/000162828025054789/projectkramerpressrelease.htm (''its
+      highly skilled team of approximately 700 employees (Trane''s announcement of its purchase of the Stellar Energy Digital
+      business, now Stellar Energy Americas, a Trane Technologies company)'')'
+- id: perpetua-resources
+  name: Perpetua Resources
+  headcount:
+    value: 47
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1526243/000110465926037403/ppta-20251231x10k.htm ('At December 31, 2025,
+      the Corporation had 47 full time employees, 1 part time employee and 1 temporary employee.')

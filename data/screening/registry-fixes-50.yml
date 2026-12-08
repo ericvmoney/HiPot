@@ -1,0 +1,145 @@
+# Registry fixes 50: headcounts for the Leads tab (decision 40; supervisor's request of 2026-12-08). Written by
+# workstream A2. Listed companies with no headcount or one dated before 2025-06-08, hiring 3 or more engineering or
+# technician roles or at an early stage. Each figure is the company's (or unit's) own, from its site, an SEC
+# filing, Wikipedia's cited source or a government record, dated on or after 2025-06-08; an undated figure on the
+# company's own page carries the date it was read. Ranges, 'NN+' banners, parent-wide figures and older figures
+# were left out (see the hand-over note). A newer as_of replaces the registry's figure.
+
+fixes:
+- id: ge-vernova
+  name: GE Vernova
+  headcount:
+    value: 75000
+    as_of: '2025-12-31'
+    source: 'about 75000: https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm (''GE Vernova
+      is a global workforce of approximately 75,000 employees'')'
+  was:
+    headcount:
+      value: 70000
+      as_of: '2025-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/GE_Vernova)
+- id: western-digital
+  name: Western Digital
+  headcount:
+    value: 40000
+    as_of: '2026-07-03'
+    source: 'about 40000: https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm (''At the end
+      of 2026, we employed approximately 40,000 people worldwide.'')'
+  was:
+    headcount:
+      value: 40000
+      as_of: '2025-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Western_Digital)
+- id: wolfspeed
+  name: Wolfspeed
+  headcount:
+    value: 2371
+    as_of: '2026-06-28'
+    source: https://www.sec.gov/Archives/edgar/data/895419/000089541926000054/wolf-20260628.htm ('As of June 28, 2026, we
+      employed 2,371 regular full and part-time employees.')
+  was:
+    headcount:
+      value: 5013
+      as_of: '2024-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Wolfspeed)
+- id: vestas
+  name: Vestas
+  headcount:
+    value: 37000
+    as_of: '2026-02-05'
+    source: https://www.vestas.com/en/media/company-news/2026/vestas-annual-report-2025---generating-value-amidst-gro-c4302973
+      ('We want to thank our customers, partners, shareholders, and our 37,000 colleagues for their continued support and
+      dedication.')
+  was:
+    headcount:
+      value: 36973
+      as_of: '2025-01-01'
+      source: Wikipedia (infobox) (https://en.wikipedia.org/wiki/Vestas)
+- id: plug-power
+  name: Plug Power
+  headcount:
+    value: 2582
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1093691/000110465926022286/plug-20251231x10k.htm ('As of December 31,
+      2025, we had 2,582 employees, of which 238 are temporary employees')
+  was:
+    headcount:
+      value: 3353
+      as_of: '2022-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Plug_Power)
+- id: rambus
+  name: Rambus
+  headcount:
+    value: 791
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/917273/000119312526057101/rmbs-20251231.htm ('As of December 31, 2025,
+      we had 791 employees, of which approximately 47% were in the United States')
+  was:
+    headcount:
+      value: 623
+      as_of: '2023-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Rambus)
+- id: planet-labs
+  name: Planet Labs
+  headcount:
+    value: 1000
+    as_of: '2026-01-31'
+    source: 'about 1000: https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/pl-20260131.htm (''As of January
+      31, 2026, we had a total of approximately 1,000 employees'')'
+  was:
+    headcount:
+      value: 1090
+      as_of: '2023-01-11'
+      source: Wikipedia infobox (https://en.wikipedia.org/wiki/Planet_Labs)
+- id: netgear
+  name: NETGEAR
+  headcount:
+    value: 784
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1122904/000119312526051346/ntgr-20251231.htm ('As of December 31, 2025,
+      we had 784 full-time employees,')
+  was:
+    headcount:
+      value: 655
+      as_of: '2024-01-01'
+      source: Wikipedia (https://en.wikipedia.org/wiki/Netgear)
+- id: aeva
+  name: Aeva
+  headcount:
+    value: 239
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1789029/000119312526116518/aeva-20251231.htm ('As of December 31, 2025,
+      we had 239 full-time employees based primarily in Mountain View, California.')
+- id: oil-states-international
+  name: Oil States International
+  headcount:
+    value: 2172
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1121484/000112148426000007/ois-20251231.htm ('As of December 31, 2025,
+      we had a total of 2,172 full-time employees')
+- id: wieland-delaware-oh-operations
+  name: Wieland (Delaware, OH operations)
+  headcount:
+    value: 41
+    as_of: '2026-08-24'
+    source: https://www.wieland.com/da/about/news/digital-infrastructure-growth-drives-15-million-wieland-expansion-in-delaware
+      ('The Delaware operation currently supports 41 positions and has an annual payroll of $2.1 million.')
+  was:
+    headcount:
+      value: 10279
+      as_of: '2025-01-01'
+      source: Wieland group website (average for fiscal 2024/25) (https://www.wieland.com/en/)
+- id: apptronik
+  name: Apptronik
+  headcount:
+    value: 350
+    as_of: '2026-04-28'
+    source: https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires ('has 350
+      employees')
+- id: novelis
+  name: Novelis
+  headcount:
+    value: 12750
+    as_of: '2026-03-31'
+    source: https://creative.novelis.com/asset/da891523-0135-47a3-82f4-7e4c9105d245/Novelis-Corporate-Fact-Sheet.pdf ('every
+      one of our 12,750 employees plays a role in achieving our purpose')

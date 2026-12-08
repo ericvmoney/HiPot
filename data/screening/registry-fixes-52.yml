@@ -1,0 +1,28 @@
+# Registry fixes 52: headcounts for the Leads tab (decision 40; supervisor's request of 2026-12-08). Written by
+# workstream A2. Listed companies with no headcount or one dated before 2025-06-08, hiring 3 or more engineering or
+# technician roles or at an early stage. Each figure is the company's (or unit's) own, from its site, an SEC
+# filing, Wikipedia's cited source or a government record, dated on or after 2025-06-08; an undated figure on the
+# company's own page carries the date it was read. Ranges, 'NN+' banners, parent-wide figures and older figures
+# were left out (see the hand-over note). A newer as_of replaces the registry's figure.
+
+fixes:
+- id: hecla-mining
+  name: Hecla Mining
+  headcount:
+    value: 1865
+    as_of: '2025-12-31'
+    source: https://www.hecla.com/?p=423 ('As of December 31, 2025, we had a total of 1,865 employees.')
+- id: sidus-space
+  name: Sidus Space
+  headcount:
+    value: 99
+    as_of: '2025-12-31'
+    source: https://www.sec.gov/Archives/edgar/data/1879726/000149315226014547/form10-k.htm ('As of December 31, 2025, Sidus
+      employed 99 full-time employees')
+- id: thor-industries
+  name: Thor Industries
+  headcount:
+    value: 19500
+    as_of: '2026-07-31'
+    source: 'about 19500: https://www.sec.gov/Archives/edgar/data/0000730263/000073026326000027/tho-20260731.htm (''At July
+      31, 2026, we employed approximately 19,500 full-time employees worldwide'')'
