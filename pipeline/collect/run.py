@@ -34,8 +34,8 @@ from typing import Callable
 import yaml
 
 from pipeline.collect import normalize
-from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, paylocity,
-                              recruitee, rippling, smartrecruiters, successfactors, teamtailor, ukg, weekly, workable, workday)
+from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, oracle,
+                              paylocity, recruitee, rippling, smartrecruiters, successfactors, teamtailor, ukg, weekly, workable, workday)
 from pipeline.collect.fetch import Blocked, Fetcher, RecordingFetcher, ReplayFetcher, site_of
 from pipeline.collect import reuse
 from pipeline.collect.reuse import DetailCache
@@ -113,7 +113,9 @@ READERS: dict[str, Callable] = {
     "gem": gem.read,
     "paylocity": paylocity.read,
     "workday": workday.read,
-    "icims": icims.read,                       # Terms of Use, Prohibited Uses (robots)
+    # Oracle Recruiting Cloud candidate sites: the public candidate API on the company's Oracle host.
+    "oracle": oracle.read,
+    "icims": icims.read,                     # Terms of Use, Prohibited Uses (robots)
     # SAP SuccessFactors career sites, on the company's own domain: the sitemap
     # and US posting pages only, never the robots-disallowed /services/ search.
     "successfactors": successfactors.read,
@@ -163,6 +165,8 @@ def utc_now() -> str:
 # with the reason, and `--check-boards` lists them all before a run.
 BOARD_SHAPES = {
     "workday": (re.compile(r"^[A-Za-z0-9_-]+\.wd\d+/[A-Za-z0-9_.\-]+$"), "'{tenant}.wd{N}/{site}', e.g. 'solvenergy.wd1/SOLV_External_Career'"),
+    "oracle": (re.compile(r"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*/[A-Za-z0-9_]+$"),
+               "'{pod}/{site}': the host before .oraclecloud.com and the candidate site, e.g. 'efds.fa.em5/CX_1'"),
     "paylocity": (re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(/[A-Za-z0-9-]+)?$"),
                   "the company GUID from recruiting.paylocity.com/recruiting/jobs/All/{GUID}"),
     "other": (re.compile(r"^https://[^/\s]+\.[^/\s]+"), "the careers page's https address"),
