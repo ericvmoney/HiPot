@@ -45,7 +45,7 @@ def test_the_board_has_the_three_choices_at_the_top():
     assert 'id="theme-toggle" role="group" aria-label="Colour theme"' in top
 
 
-@pytest.mark.parametrize("name", ["companies.html", "pay.html", "persona.html"])
+@pytest.mark.parametrize("name", ["companies.html", "leads.html", "pay.html", "persona.html"])
 def test_the_other_pages_only_read_it(name):
     block = code(theme_block(name))
     assert re.findall(r"localStorage\.\w+\([^)]*\)", block) == ["localStorage.getItem('hipot-theme')"]

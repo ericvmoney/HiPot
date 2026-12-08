@@ -134,6 +134,20 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 - Kept in `localStorage` under `hipot-favorite-companies`, and in `local-data/favorite-companies.yml` when served locally.
 - My Roles' export carries them, and its import merges them. They never go in the address.
 
+## Leads page (decision 40)
+
+`site/leads.html` lists companies that may want contract engineering help. It reads `data/companies.json` only; the signals ride in each company's record, computed by `leads.py`:
+
+- **contract**: open technical roles (engineering, science, technician, project, quality) offered as contract or temporary work, by employment type or title. Not contract work: contracts as a job ("Contract Administrator", "Contract Performance Manager"), contract manufacturing, internships, co-ops and SkillBridge.
+- **stretched**: 3 or more open technical roles, at least 0.25 per person on staff.
+- **small**: 50 or fewer staff, at Series A or later or with a raise in the last 18 months.
+
+A headcount counts only when dated within 18 months of the build; the page shows its date and source. Without a persona the order is strongest signal first (contract postings, then stretched, then small). With the board's persona in this tab (`sessionStorage` key `hipot-persona`, read only) it is fit out of 100: discipline 45, sector 30, place 25, by the persona's order; excluded sectors and companies are left out. The order is `<script id="leads-rank">`, pure and tested in V8. The page names no person and contacts no one.
+
+## Top bar
+
+Every page opens with the same bar: Jobs, My Roles, Companies, Leads, Pay, Persona, an icon over each label, the open page underlined. Each page keeps its own copy; `tests/publish/test_topnav.py` keeps them the same. On the board, Jobs and My Roles switch the view in place; elsewhere My Roles links to `index.html#my-roles`, which opens the view and leaves the address at once.
+
 ## Location filter (owner's metro review, 2026-11-28)
 
 **Order:**
