@@ -86,8 +86,9 @@ def test_the_personas_discipline_order_is_its_weight(js):
 
 
 @pytest.mark.parametrize("level,points,said", [
-    ("staff", 15, "Staff"), ("senior", 9, "Senior (one level down)"), ("principal", 9, "Principal (one level up)"),
-    ("manager", 9, "Manager (a management role)"), ("mid", 3, "Mid (2 levels down)"), ("director", 3, "Director (one level up)"),
+    # One step off earns 12, two steps 4 (decision 42; 9 and 3 until then).
+    ("staff", 15, "Staff"), ("senior", 12, "Senior (one level down)"), ("principal", 12, "Principal (one level up)"),
+    ("manager", 12, "Manager (a management role)"), ("mid", 4, "Mid (2 levels down)"), ("director", 4, "Director (one level up)"),
     (None, 6, "level not stated"),
 ])
 def test_level_fit_exact_then_one_step_then_further(js, level, points, said):
@@ -109,11 +110,36 @@ def test_place_metro_remote_and_relocation(js):
     assert match(js, role(metros=[], loc=["Remote"], wp="remote"), not_remote)["parts"]["place"] == 8
 
 
+OUTSIDE = "outside the places you listed"
+
+
+def test_a_place_the_persona_does_not_list_is_left_out(js):
+    # The owner, 2026-12-08: "if a metro isn't included at all in a persona it should be explicitly EXCLUDED" (decision 42).
+    elsewhere = role(metros=["austin-tx"], loc=["Round Rock, TX"], wp="onsite")
+    remote_role = role(metros=[], loc=["Remote, US"], wp="remote")
+    assert match(js, role())["excluded"] is None and match(js, remote_role)["excluded"] is None
+    assert match(js, elsewhere)["excluded"] == OUTSIDE
+    # Even for a persona that would move, and for a remote role when remote is not listed.
+    moving = dict(PERSONA, locations={"metros": ["denver"], "remote": False, "relocate": True})
+    assert match(js, elsewhere, moving)["excluded"] == OUTSIDE and match(js, remote_role, moving)["excluded"] == OUTSIDE
+    # A hybrid or remote role in a listed metro area stays; a role outside every metro area, or abroad, does not.
+    assert match(js, role(wp="hybrid"))["excluded"] is None and match(js, role(wp="remote"), moving)["excluded"] is None
+    assert match(js, role(metros=[], st=["co"], loc=["Craig, CO"], wp="onsite"))["excluded"] == OUTSIDE
+    assert match(js, role(metros=[], loc=["Germany - Remote"], wp="remote"))["excluded"] == OUTSIDE
+    # Remote only: only remote US roles.
+    remote_only = dict(PERSONA, locations={"metros": [], "remote": True})
+    assert match(js, remote_role, remote_only)["excluded"] is None and match(js, role(), remote_only)["excluded"] == OUTSIDE
+    # A persona that lists no place and does not ask for remote is not limited.
+    anywhere = dict(PERSONA, locations={"metros": [], "remote": False})
+    assert match(js, elsewhere, anywhere)["excluded"] is None and match(js, remote_role, anywhere)["excluded"] is None
+
+
 @pytest.mark.parametrize("places,abroad", [
     (["United Kingdom - Remote"], True), (["United-Kingdom---Remote"], True), (["Germany - Remote"], True),
     (["Remote Latin America based"], True), (["Remote - Toronto, Ontario, Canada"], True), (["Remote, EMEA", "United Kingdom"], True),
     (["Canada - Remote", "US - Remote"], False), (["Remote"], False), (["Remote, USA"], False), (["US-CA-Remote"], False),
     (["Remote in the U.S"], False), (["Remote (United States)"], False), ([], False),
+    (["Sydney", "Remote"], True), (["London; Remote"], True),   # a bare "Remote" beside a named place says nothing (2026-12-08)
 ])
 def test_remote_means_remote_in_the_us(js, places, abroad):
     result = match(js, role(metros=[], loc=places, wp="remote"))
@@ -122,6 +148,16 @@ def test_remote_means_remote_in_the_us(js, places, abroad):
         assert result["why"].split(" · ")[2].startswith("remote from ") and result["why"].split(" · ")[2].endswith(", outside the US")
     else:
         assert result["parts"]["place"] == 20 and " · remote · " in result["why"]
+
+
+@pytest.mark.parametrize("title,abroad", [
+    ("Lead FPGA Development Engineer Leader (m,f,d)", True), ("Controls Engineer (m/w/d)", True),
+    ("Commissioning Engineer (all genders)", True), ("Controls Engineer", False), ("Engineer (Remote)", False),
+])
+def test_a_remote_posting_written_for_europe_is_abroad(js, title, abroad):
+    # German-speaking boards add "(m/f/d)" to titles; such a role saying only "Remote" is not a US remote role.
+    found = js.call("HiPotRank.abroad", role(metros=[], loc=["Remote"], wp="remote", title=title))
+    assert (found == "Europe") is abroad
 
 
 def test_a_role_abroad_gains_nothing_for_place_even_when_the_candidate_would_move(js):
@@ -158,11 +194,12 @@ def test_ranked_sectors_metros_and_stages_count_in_order(js):
     ranked = dict(PERSONA, locations={"metros": ["denver", "austin-tx"], "remote": False},
                   preferences={"sectors": ["energy-storage", "solar"], "stage": ["series-a", "series-b"]})
     first, second = match(js, role(), ranked), match(js, role(metros=["austin-tx"], loc=["Austin, TX"]), ranked)
-    assert first["parts"]["place"] == 20 > second["parts"]["place"] == 17
+    # Each later choice 8% less (decision 42; 15% until then).
+    assert first["parts"]["place"] == 20 > second["parts"]["place"] == 18.4
     solar = match(js, role(), ranked, dict(COMPANY, sectors=["solar"]))
-    assert first["parts"]["sector"] == 15 > solar["parts"]["sector"] == 12.8
+    assert first["parts"]["sector"] == 15 > solar["parts"]["sector"] == 13.8
     b = match(js, role(), ranked, dict(COMPANY, stage="series-b"))
-    assert first["parts"]["stage"] == 4 > b["parts"]["stage"] == 3.4
+    assert first["parts"]["stage"] == 4 > b["parts"]["stage"] == 3.7
     weights = js.eval("HiPotRank.WEIGHTS")
     assert sum(weights.values()) == 100 and weights["place"] > weights["sector"] > weights["stage"] * 3
 
@@ -172,14 +209,14 @@ def test_remote_ranks_among_the_metro_areas(js):
     second = dict(PERSONA, locations={"metros": ["denver", "remote", "austin-tx"], "remote": True})
     remote_role = role(metros=[], loc=["Remote, US"], wp="remote")
     assert match(js, role(), second)["parts"]["place"] == 20
-    assert match(js, remote_role, second)["parts"]["place"] == 17
-    assert match(js, role(metros=["austin-tx"], loc=["Austin, TX"]), second)["parts"]["place"] == 14
+    assert match(js, remote_role, second)["parts"]["place"] == 18.4
+    assert match(js, role(metros=["austin-tx"], loc=["Austin, TX"]), second)["parts"]["place"] == 16.8
     # A remote role in a metro area takes whichever of its places you rank higher, and says that one first.
     first = dict(PERSONA, locations={"metros": ["remote", "denver"], "remote": False})
     both = match(js, role(wp="remote"), first)
     assert both["parts"]["place"] == 20 and " · remote or Denver · " in both["why"]
     later = match(js, role(metros=["austin-tx"], loc=["Austin, TX"], wp="remote"), second)
-    assert later["parts"]["place"] == 17 and " · remote or Austin · " in later["why"]
+    assert later["parts"]["place"] == 18.4 and " · remote or Austin · " in later["why"]
     # The entry alone means open to remote, even with `remote: false`.
     assert js.call("HiPotRank.normalize", first)["remote"] is True
 
@@ -210,9 +247,9 @@ def test_hard_exclusions(js, company, the_role, reason):
 
 def test_an_inferred_level_counts_a_little_less_and_says_about(js):
     stated, inferred = match(js, role()), match(js, role(lvb="years", yrs=8))
-    assert stated["parts"]["level"] == 15 and inferred["parts"]["level"] == 12
+    assert stated["parts"]["level"] == 15 and inferred["parts"]["level"] == 13
     assert "about Staff (asks 8+ years)" in inferred["why"]
-    assert match(js, role(level="senior", lvb="years", yrs=5))["parts"]["level"] == 9   # one step off: as a stated level
+    assert match(js, role(level="senior", lvb="years", yrs=5))["parts"]["level"] == 12   # one step off: as a stated level
 
 
 def test_a_role_in_a_discipline_next_to_yours_beats_one_far_from_them(js):

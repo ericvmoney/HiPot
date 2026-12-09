@@ -353,6 +353,14 @@ Decided by Eric on 2026-11-24:
     - The persona's ranked metro areas may include the entry `remote` (remote US roles), weighted by its position like any metro area. A remote role in a metro area takes whichever of its places the candidate ranks higher. The "Open to remote roles" box adds or removes that entry; `remote: true` is saved whenever it is listed.
     - A persona saved before this, with `remote: true` and no entry, ranks remote first, so its scores do not change.
     - The persona page's metro picker lists Remote first, then states A to Z with their metro areas, as the board's location filter does.
+42. **Closing the Great-match gap, and places as a filter** (Eric, 2026-12-08: his persona gave 1 Great match; "Also note that if a metro isn't included at all in a persona it should be explicitly EXCLUDED from the results the persona filters"; on the proposed fixes, "Apply all"):
+    - Great is a role in the candidate's background scoring at least the Good line, 70, instead of 85. Best match lists every Great first.
+    - Ranked lists step down 8% per place instead of 15%, so a fourth discipline or sector still counts strongly.
+    - A sector next to one the candidate knows counts as known (energy storage with grid, distributed generation and components; EV with charging, e-mobility and components; charging with grid; distributed generation with solar; hydrogen with industrial heat).
+    - One level off costs 3 of 15 points instead of 6, since titles differ between companies.
+    - A persona that lists metro areas or remote sees only roles in them; every other role is left out, even when the persona would relocate.
+    - Why: with Eric's persona only 4 roles passed the background test and 1 reached 85, because ranked-list steps, a one-step level gap and unpublished pay each took points. The simulation on the 2026-12-08 board gave 13 Great with the four changes; the supervisor's hand review of his resume expected about 8 to 12.
+    - With it, a remote role is abroad when its only other place is foreign ("Sydney; Remote") or when it says only "Remote" and its title carries the European "(m/f/d)" or "(all genders)": two such GE Vernova roles had come out as Great. After that, his persona gives 12 Great, all clean tech and all US.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.

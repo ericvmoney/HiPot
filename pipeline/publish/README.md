@@ -106,8 +106,10 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 
 **Match score and bands** (decision 39), only while a persona is in use.
 - `HiPotRank.match()` scores a role out of 100. Weights: kind of work 15, discipline 25, level 15, place 20, preferred sector 15, a sector the candidate has worked in 6, stage 4. Pay only takes points off.
-- Ranked lists count in order: the first discipline, metro area, preferred sector or stage earns full points, each later one 15% less (a floor of 40%, 50% for places).
-- Bands: Great 85 and up, Good 70 to 84, Fair 50 to 69. Only a role in the candidate's background (`fit.great`: main discipline, at least 70% of the discipline points, a known sector, and a level within one step) can be Great. Any other role's points above 80 count a fifth, so it stays under 85 and Best match lists every Great match first.
+- Ranked lists count in order: the first discipline, metro area, preferred sector or stage earns full points, each later one 8% less (15% until decision 42; a floor of 40%, 50% for places). Remote may be ranked among the metro areas (decision 41).
+- Level: exact 15, one step off 12, two steps off 4 (9 and 3 until decision 42); an exact level inferred from the years asked earns 13.
+- Bands (decision 42): Great is a role in the candidate's background (`fit.great`: main discipline, at least 70% of the discipline points, a known sector or one next to it in `NEAR_SECTORS`, and a level within one step) scoring 70 or more; Good is any other role at 70 or more; Fair 50 to 69. Until decision 42 Great needed 85, which a strong fit seldom reached. `rank()` lists every Great first. A role outside the background still has its points above 80 counted a fifth.
+- Places (decision 42): a persona that lists metro areas or remote leaves out every role outside them (`excluded: "outside the places you listed"`): unlisted metro areas, remote roles when remote is not listed, places outside every metro area and anywhere abroad, even when the persona would relocate. A persona with no places and no remote is not limited.
 - `HiPotRank.great()` returns the Great roles among those the filters show. Until 2026-12-08 it was the top 2%, at most 30, each scoring 70 or more.
 - Great cards get a "Great match · NN" badge and an accent left edge; Good and Fair get a quieter "Good match · NN" or "Fair match · NN" badge. Each badge's tooltip is the "why" line.
 - A "Great matches only" toggle sits in the persona bar. Nothing new is stored.

@@ -153,9 +153,17 @@ def test_great_matches_are_every_role_in_the_great_band_best_first(js):
     great = js.call("HiPotRank.great", mixed)
     assert "1" not in great and len(great) == 19                                            # excluded roles never count
     assert js.call("HiPotRank.great", scored([95, 90], great=False)) == []                  # outside the background
-    for score, background, band in ((92, True, "great"), (92, False, "good"), (84, True, "good"), (70, True, "good"),
-                                    (69.9, True, "fair"), (50, False, "fair"), (49.9, True, None)):
+    # Decision 42 (later on 2026-12-08): Great is the background test at the Good line, 70, not 85.
+    for score, background, band in ((92, True, "great"), (92, False, "good"), (84, True, "great"), (70, True, "great"),
+                                    (84, False, "good"), (69.9, True, "fair"), (50, False, "fair"), (49.9, True, None)):
         assert js.call("HiPotRank.band", score, background) == band, (score, background)
+
+
+def test_best_match_lists_every_great_match_first(js):
+    # Decision 42: a Great at 72 comes before a Good at 84.
+    roles = [{"id": "good", "match": {"score": 84, "excluded": None, "great": False}},
+             {"id": "great", "match": {"score": 72, "excluded": None, "great": True}}]
+    assert [role["id"] for role in js.call("HiPotRank.rank", roles)] == ["great", "good"]
 
 
 PERSONA = {
@@ -166,7 +174,8 @@ PERSONA = {
 
 @pytest.mark.parametrize("disc,sectors,great,why", [
     (["controls"], ["energy-storage"], True, "main discipline, known sector"),
-    (["firmware", "controls"], ["wind", "grid"], False, "a sector the persona prefers but does not know"),
+    (["firmware", "controls"], ["wind", "fission"], False, "a sector the persona prefers but does not know"),
+    (["firmware", "controls"], ["wind", "grid"], True, "grid is next to energy storage, a sector the persona knows"),
     (["field", "mechanical", "controls"], ["energy-storage"], False, "controls only as a side tag"),
     (["field"], ["energy-storage"], False, "a discipline next to the persona's, not one of them"),
     (["test"], ["ev"], False, "nearby discipline only"),

@@ -668,7 +668,7 @@ body::before {
         <p><strong>Startups and established companies are both listed, and labelled.</strong> A startup here is independent, has fewer than 4,000 people, and still shows a sign of growth: founded in the last 15 years, a funding round in the last 5, or listed on a stock exchange for less than 5. Established climate companies are listed too; use the Company type filter to see only one kind.</p>
         <p id="grade-note" hidden><strong>Pay vs market</strong> tags compare a role's published pay range with the published ranges of comparable roles on this board: the same role group, level and pay period, in the role's metro area, or across the US when its metro area has fewer than five. "Above" and "below" mean the midpoint is more than 10 percent from their median midpoint. It compares employers' published ranges; it is not a salary estimate and says nothing about any candidate. The <a href="pay.html">pay ranges page</a> shows the same groups.</p>
         <p><strong>Ranking for your persona uses plain rules, not an AI model.</strong> It ranks roles for you, never people. A role scores up to 100 points: kind of work 25, discipline 25 (your first discipline counts most), level 20, place 15, a sector you prefer 8, a company stage you prefer 7. A role in a discipline next to one of yours, such as test next to controls, earns part of the discipline points; a technical role in a discipline far from all of yours, such as cloud software for a controls engineer, earns none and only half the points for kind of work. If you said you will not relocate, an on-site role elsewhere loses 10 points instead of gaining any for place. Remote means remote in the US: a role whose only places are in other countries gains nothing for place. A persona for non-technical work, such as supply chain, needs no discipline; then discipline counts the same for every role. Pay counts only when the employer published it: a role with no published pay loses 3 points, no more. Companies you left out are hidden, and so are companies whose only sectors are ones you left out; a company that also works in other sectors stays, 6 points down. A role whose published pay tops out a little under your minimum (within 10%) stays, 5 points down; further under, it is hidden. Each role says in one line why it matches. Your persona stays in the tab and is never sent anywhere.</p>
-        <p><strong>My Roles keeps the roles you mark, on this device only.</strong> Right-click a role, long-press it, or use its ⋯ button to mark it applied or save it, then set its status by hand in My Roles, in your own order, with private notes. It is kept in this browser and nowhere else: never sent anywhere, never put in the page address. Export it to keep a copy or to move it to another browser. While your persona is in use, each role shows how well it fits, out of 100: <strong>Great match</strong> (85 or more, and squarely in your background: your main discipline, in a sector you know), Good (70 to 84) or Fair (50 to 69). Best match lists every Great match first.</p>
+        <p><strong>My Roles keeps the roles you mark, on this device only.</strong> Right-click a role, long-press it, or use its ⋯ button to mark it applied or save it, then set its status by hand in My Roles, in your own order, with private notes. It is kept in this browser and nowhere else: never sent anywhere, never put in the page address. Export it to keep a copy or to move it to another browser. While your persona is in use, each role shows how well it fits, out of 100: <strong>Great match</strong> (70 or more, and squarely in your background: your main discipline, in a sector you know or one next to it, at or near your level), Good (70 or more otherwise) or Fair (50 to 69). Best match lists every Great match first. Roles outside the places your persona lists are left out.</p>
         <p id="provisional-note"><strong>The company screen is provisional.</strong> The climate tier and reason shown for each company are a first pass. They have not yet been checked against the company's own site or approved.</p>
         <p class="mono" id="run-note"></p>
       </div>
@@ -722,11 +722,13 @@ var HiPotRank = (function () {
   // Pay never adds points: it only takes off a little (see PAY_*).
   var WEIGHTS = { fn: 15, disc: 25, level: 15, place: 20, sector: 15, known: 6, stage: 4 };
   // Ranked lists (disciplines, metro areas, preferred sectors, stages): the first earns full points,
-  // each later one RANK_STEP less, never under its floor.
-  var RANK_STEP = 0.15;
+  // each later one RANK_STEP less, never under its floor. 0.15 until 2026-12-08 (decision 42): a
+  // persona's fourth discipline or sector then earned barely half its points.
+  var RANK_STEP = 0.08;
   function rankWeight(i, floor) { return Math.max(floor, 1 - RANK_STEP * i); }
-  // Bands. Only a role squarely in the candidate's background (fit.great) can reach Great; any other
-  // role is eased under the Great line (BAND_GREAT - 1 at most), so Best match lists every Great first.
+  // Bands. Great is a role squarely in the candidate's background (fit.great) scoring at least the Good
+  // line (decision 42; the line was 85 until 2026-12-08, which a strong fit seldom reached). Any other
+  // role is eased under 85, and rank() lists every Great first.
   var BAND_GREAT = 85, BAND_GOOD = 70, BAND_FAIR = 50;
   var EASE_FROM = 80, EASE_SHARE = 0.2;   // a role that is not in your background: points above 80 count a fifth
   var PAY_UNPUBLISHED = 3;     // the most a role loses for having no published pay
@@ -738,8 +740,10 @@ var HiPotRank = (function () {
   var SECTOR_PARTLY = 6;       // a company that works in a left-out sector and in others: shown, this many points off
   var RELATED_SHARE = 0.4;     // a role in a discipline next to one of yours earns this share of that discipline's points
   var MISMATCH_FN = 0.5;       // a technical role in none of your disciplines nor next to one: its kind of work counts half
-  var INFERRED_EXACT = 12;     // level points for an exact fit when the level is inferred from the years asked
-  var LEVEL_STEPS = [WEIGHTS.level, 9, 3];   // exact, one step off, two steps off; further is 0
+  var INFERRED_EXACT = 13;     // level points for an exact fit when the level is inferred from the years asked (12 until decision 42)
+  // Exact, one step off, two steps off; further is 0. One step was 9 until 2026-12-08 (decision 42): titles
+  // differ between companies, and a senior opening often suits a staff engineer.
+  var LEVEL_STEPS = [WEIGHTS.level, 12, 4];
   var LEVEL_UNSTATED = 6;      // the role states no level
   // Disciplines next to each other, that people commonly move between. Symmetric: built from pairs.
   var NEXT_TO = (function (pairs) {
@@ -760,6 +764,21 @@ var HiPotRank = (function () {
     ['test', 'quality'], ['test', 'manufacturing'], ['test', 'field'], ['manufacturing', 'quality'],
     ['manufacturing', 'chemical-process'], ['chemical-process', 'materials']
   ]);
+  // Sectors next to each other, that share products, customers and know-how (decision 42): someone who
+  // has worked in one knows the other. Symmetric, like NEXT_TO.
+  var NEAR_SECTORS = pairsMap([
+    ['energy-storage', 'grid'], ['energy-storage', 'distributed-generation'], ['energy-storage', 'components'],
+    ['grid', 'distributed-generation'], ['distributed-generation', 'solar'], ['ev', 'charging'], ['ev', 'electric-mobility'],
+    ['ev', 'components'], ['charging', 'electric-mobility'], ['charging', 'grid'], ['hydrogen', 'industrial-heat']
+  ]);
+  function pairsMap(pairs) {
+    var map = {};
+    pairs.forEach(function (pair) {
+      (map[pair[0]] = map[pair[0]] || []).push(pair[1]);
+      (map[pair[1]] = map[pair[1]] || []).push(pair[0]);
+    });
+    return map;
+  }
   var HOURS_PER_YEAR = 2080;
   var DEFAULT_FUNCTIONS = ['engineering'];
   var TECHNICAL = ['engineering', 'science', 'technician'];
@@ -767,7 +786,9 @@ var HiPotRank = (function () {
   // names a US metro area or state, or a place that says US; it counts as abroad when every place it
   // names is another country or region. A bare "Remote" counts as US.
   var US_WORDS = /\b(?:united states|usa|us)\b|\bu\.s\b/i;
-  var ABROAD = /\b(?:united kingdom|uk|great britain|britain|england|scotland|wales|ireland|germany|deutschland|france|paris|netherlands|amsterdam|spain|portugal|italy|switzerland|austria|belgium|denmark|sweden|norway|finland|poland|czech|europe|emea|apac|latam|latin america|india|bangalore|bengaluru|china|japan|korea|singapore|taiwan|australia|new zealand|canada|ontario|toronto|vancouver|quebec|montreal|british columbia|alberta|mexico|brazil|chile|colombia|argentina|israel|united arab emirates|uae|dubai|saudi|south africa|philippines|vietnam|indonesia)\b/i;
+  var BARE_REMOTE = /^\s*(?:fully\s+)?remote\s*$/i;
+  var EUROPEAN_TITLE = /\(\s*[mwfd]\s*[,/|]\s*[mwfd]\s*[,/|]\s*[dxi]\s*\)|\(\s*all genders\s*\)/i;
+  var ABROAD = /\b(?:united kingdom|uk|great britain|britain|england|scotland|wales|ireland|germany|deutschland|france|paris|netherlands|amsterdam|spain|portugal|italy|switzerland|austria|belgium|denmark|sweden|norway|finland|poland|czech|europe|emea|apac|latam|latin america|india|bangalore|bengaluru|china|japan|korea|singapore|taiwan|australia|sydney|melbourne|brisbane|perth|new zealand|london|munich|berlin|stockholm|copenhagen|madrid|canada|ontario|toronto|vancouver|quebec|montreal|british columbia|alberta|mexico|brazil|chile|colombia|argentina|israel|united arab emirates|uae|dubai|saudi|south africa|philippines|vietnam|indonesia)\b/i;
   // Level steps. Managers sit beside staff engineers; moving between the IC and management tracks is one more step.
   var LADDER = { intern: 0, entry: 1, mid: 2, senior: 3, staff: 4, principal: 5, manager: 4, director: 5, executive: 6 };
   var MANAGEMENT = { manager: true, director: true, executive: true };
@@ -830,6 +851,12 @@ var HiPotRank = (function () {
   function abroad(role) {
     if ((role.metros || []).length || (role.st || []).length) return null;
     var places = (role.loc || []).filter(function (text) { return typeof text === 'string' && text.trim(); });
+    // A bare "Remote" beside a named place says nothing about the country ("Sydney; Remote").
+    var named = places.filter(function (text) { return !BARE_REMOTE.test(text); });
+    if (named.length) places = named;
+    // A posting that only says "Remote" but is written for Europe: German-speaking boards add "(m/f/d)" or
+    // "(all genders)" to the title by law (2026-12-08: a GE Vernova "(m,f,d)" role ranked as a US remote role).
+    else if (EUROPEAN_TITLE.test(role.title || '')) return 'Europe';
     if (!places.length) return null;
     var foreign = places.every(function (text) {
       var words = text.replace(/[-_]+/g, ' ');   // "United-Kingdom---Remote"
@@ -898,7 +925,7 @@ var HiPotRank = (function () {
     var fnOk = p.functions.indexOf(role.fn) !== -1;
     parts.fn = fnOk ? WEIGHTS.fn : 0;
 
-    // Discipline: the persona's order is its weight (first 1.0, then 0.85, 0.7, ... no lower than 0.4).
+    // Discipline: the persona's order is its weight (first 1.0, then 0.92, 0.84, ... no lower than 0.4).
     // A role in a discipline next to one of the persona's earns a share of that one's weight.
     var disc = role.disc || [], best = 0, hits = [], near = 0, nearBy = null;
     p.disciplines.forEach(function (id, i) {
@@ -950,6 +977,11 @@ var HiPotRank = (function () {
     var remote = role.wp === 'remote' && !away;   // remote counts only within the US
     var placeNames = here.slice(0, 2).map(function (id) { return shortMetro(label('metros', id)); });
     var remoteFirst = remote && p.remote && (!here.length || p.remoteRank < p.order.indexOf(here[0]));
+    // A persona that lists places sees only roles in them (the owner, 2026-12-08: "if a metro isn't included at
+    // all in a persona it should be explicitly EXCLUDED"; decision 42): a metro area it does not list, a remote
+    // role when remote is not listed, a place outside every metro area, and anywhere abroad. This holds even
+    // when the persona would relocate. A persona that lists no places and does not ask for remote is not limited.
+    if (!out.excluded && (p.metros.length || p.remote) && !here.length && !(remote && p.remote)) out.excluded = 'outside the places you listed';
     if (away) {
       // Outside the US, remote or not: a US candidate would have to move abroad.
       parts.place = p.relocate === false ? NOT_MOVING : 0;
@@ -976,13 +1008,18 @@ var HiPotRank = (function () {
     var liked = sectors.filter(function (s) { return p.sectors.indexOf(s) !== -1; })
       .sort(function (a, b) { return p.sectors.indexOf(a) - p.sectors.indexOf(b); });
     var knownList = p.domains.length ? p.domains : p.sectors;
-    var known = sectors.filter(function (s) { return knownList.indexOf(s) !== -1; });
+    var knownExactly = sectors.filter(function (s) { return knownList.indexOf(s) !== -1; });
+    // A sector next to one you know counts as known too (decision 42): grid work for an energy-storage engineer.
+    var known = sectors.filter(function (s) {
+      return knownList.indexOf(s) !== -1 || knownList.some(function (k) { return (NEAR_SECTORS[k] || []).indexOf(s) !== -1; });
+    });
     if (!p.sectors.length) parts.sector = WEIGHTS.sector / 2;
     else if (liked.length) parts.sector = Math.round(WEIGHTS.sector * rankWeight(p.sectors.indexOf(liked[0]), 0.4) * 10) / 10;
     else parts.sector = 0;
     parts.known = !knownList.length ? WEIGHTS.known / 2 : known.length ? WEIGHTS.known : 0;
     if (liked.length) why.push(lower(label('sectors', liked[0])));
-    else if (known.length) why.push(lower(label('sectors', known[0])) + ', a sector you know');
+    else if (knownExactly.length) why.push(lower(label('sectors', knownExactly[0])) + ', a sector you know');
+    else if (known.length) why.push(lower(label('sectors', known[0])) + ', next to a sector you know');
     if (partlyBad) { parts.sector -= SECTOR_PARTLY; why.push('partly ' + lower(label('sectors', partlyBad)) + ', a sector you left out'); }
     if (!p.stages.length) parts.stage = WEIGHTS.stage / 2;
     else if (company.stage && p.stages.indexOf(company.stage) !== -1) {
@@ -1019,17 +1056,20 @@ var HiPotRank = (function () {
 
   // The band a score falls in: 'great', 'good', 'fair' or null (below Fair). Great needs the background test too.
   function band(score, inBackground) {
-    if (score >= BAND_GREAT && inBackground) return 'great';
+    if (score >= BAND_GOOD && inBackground) return 'great';
     if (score >= BAND_GOOD) return 'good';
     if (score >= BAND_FAIR) return 'fair';
     return null;
   }
 
-  // Roles with a `match` (from match()), best first; ties keep the order they came in. Excluded roles are dropped.
+  // Roles with a `match` (from match()), every Great first, then best score first; ties keep the order they
+  // came in. Excluded roles are dropped.
   function rank(roles) {
     return roles.filter(function (role) { return role.match && !role.match.excluded; })
       .map(function (role, i) { return [role, i]; })
-      .sort(function (a, b) { return (b[0].match.score - a[0].match.score) || (a[1] - b[1]); })
+      .sort(function (a, b) {
+        return (Number(!!b[0].match.great) - Number(!!a[0].match.great)) || (b[0].match.score - a[0].match.score) || (a[1] - b[1]);
+      })
       .map(function (pair) { return pair[0]; });
   }
 
@@ -1048,15 +1088,15 @@ var HiPotRank = (function () {
     return bits.join(' · ');
   }
 
-  // Great matches among the roles shown (decisions 18 and 39): every role in the Great band, that is
-  // scoring BAND_GREAT or more and squarely in the candidate's background. Until 2026-12-08 it was the
-  // persona's top 2%, at most 30, each scoring 70 or more; scores then let other roles sort above them.
+  // Great matches among the roles shown (decisions 18, 39 and 42): every role in the Great band, that is
+  // squarely in the candidate's background and scoring BAND_GOOD or more (BAND_GREAT until later on
+  // 2026-12-08). Before decision 39 it was the persona's top 2%, at most 30, each scoring 70 or more.
   // The order of `roles` does not matter; ties keep it. Returns their ids, best first.
   //
   // "In the background" (owner feedback, 2026-11-27: a sales engineer, a balance-of-plant role and
   // gas-turbine plant controls were flagged for a controls and firmware engineer) means all four:
   //   - the role's main discipline (its first) is one of the persona's, not a nearby one or a side tag;
-  //   - it earns at least 70% of the discipline points (one of the persona's first three disciplines,
+  //   - it earns at least 70% of the discipline points (one of the persona's first four disciplines,
   //     or two shared);
   //   - its company, or its division (decision 38), works in a sector the persona knows (`domains`;
   //     the preferred sectors only when the persona names no domains). A sector someone would like
@@ -1664,7 +1704,7 @@ var HiPotBoard = (function () {
     if (!persona) return;
     $('persona-desc').textContent = HiPotRank.describe(persona, labels);
     var notes = ['Roles are sorted by how well they fit it when the sort is Best match; every filter still applies.'];
-    if (personaLeftOut) notes.push(personaLeftOut.toLocaleString('en-US') + (personaLeftOut === 1 ? ' role is' : ' roles are') + ' left out by your exclusions or minimum pay.');
+    if (personaLeftOut) notes.push(personaLeftOut.toLocaleString('en-US') + (personaLeftOut === 1 ? ' role is' : ' roles are') + ' left out by your places, exclusions or minimum pay.');
     if (persona.minBase) notes.push('A role with no published pay loses ' + HiPotRank.PAY_UNPUBLISHED + ' points of 100 for it, no more, and is never hidden for it.');
     if (!localOn) notes.push('Your persona stays in this tab and is gone when you close it.');
     $('persona-note').textContent = notes.join(' ');
