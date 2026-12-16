@@ -1,0 +1,327 @@
+# Portfolio of Prelude Ventures, read once for the national portfolio pass (PLAN.md decision 30). Written by A2's helper.
+fund: prelude
+name: Prelude Ventures
+source_urls:
+- https://www.preludeventures.com/portfolio
+- https://www.preludeventures.com/portfolio/{slug} (37 company pages, for website and sector label)
+- https://jobs.preludeventures.com/companies (checked only; showed 12 of 56 names and no websites)
+robots: 'preludeventures.com robots.txt: User-agent * disallows only /cpresources/, /vendor/, /.env, /cache/; portfolio allowed (2026-12-16). jobs.preludeventures.com robots.txt: Allow / for all, Crawl-delay 1 (2026-12-16).'
+seen: '2026-12-16'
+complete: false
+note: 'The portfolio page lists 63 companies on one page with no pagination (filters: Built Environment, Carbon Management, Compute, Energy, Food & Agriculture, Manufacturing & Industrials, Mobility; tags ACQ and IPO). Websites come from the per-company page /portfolio/{slug} outbound link for 37 companies, and from the portfolio page itself for 9 companies that link straight out. 37 per-company pages were read, one at a time; the 5-hour usage limit then stopped the work, so 12 companies (Ripple Foods, Rumin8, Sense, Tempo, Terabase Energy, Thea Energy, Trove, Understory, Vaulted Deep, Voltus, Xcimer, Zero Homes) have website null and page_label null, and are unknown, not absent. Five acquired companies link on the portfolio page to the acquirer rather than their own site (ClearMetal to project44.com, EnergySavvy to uplight.com, Sense Photonics to ouster.com, SolarBridge Technologies to us.sunpower.com, Zymergen to ginkgobioworks.com); website is null for them. Websites are recorded as the page gives them (some http). The Lime link is li.me, which is in blocked-sites.yml; it was not fetched. Per-company pages show no HQ, so hq is null throughout. Getro board list was not needed beyond the check.'
+companies:
+- name: AMP
+  website: http://www.amprobotics.com/
+  page_label: 'Manufacturing & Industrials'
+  hq: null
+  status: null
+- name: Arable
+  website: http://www.arable.com/
+  page_label: 'Food & Agriculture'
+  hq: null
+  status: null
+- name: Atom Computing
+  website: http://atom-computing.com/
+  page_label: 'Compute'
+  hq: null
+  status: null
+- name: Augmenta
+  website: https://www.augmenta.ai
+  page_label: 'Built Environment'
+  hq: null
+  status: null
+- name: Boston Metal
+  website: http://www.bostonmetal.com/
+  page_label: 'Manufacturing & Industrials'
+  hq: null
+  status: null
+- name: Branch Energy
+  website: https://branchenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Brightband
+  website: https://www.brightband.com
+  page_label: 'Compute'
+  hq: null
+  status: null
+- name: Citrine Informatics
+  website: http://citrine.io/
+  page_label: 'Compute'
+  hq: null
+  status: null
+- name: ClearMetal
+  website: null
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Copper
+  website: https://copperhome.com/
+  page_label: 'Built Environment'
+  hq: null
+  status: null
+- name: CoverCress
+  website: covercress.com
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Ebb Carbon
+  website: http://www.ebbcarbon.com/
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: Electric Hydrogen
+  website: https://eh2.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Element Energy
+  website: http://www.elementenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Elementl Power
+  website: https://elementlpower.io/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: EnergySavvy
+  website: null
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Fervo Energy
+  website: fervoenergy.com
+  page_label: null
+  hq: null
+  status: null
+- name: Form Energy
+  website: http://www.formenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Graphyte
+  website: https://www.graphyte.com
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: GreenLight Biosciences
+  website: greenlightbiosciences.com
+  page_label: null
+  hq: null
+  status: null
+- name: Heirloom Technologies
+  website: https://www.heirloomcarbon.com/
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: Koloma
+  website: https://www.koloma.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Latitude Media
+  website: https://www.latitudemedia.com/
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: LevelTen Energy
+  website: http://leveltenenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Lightship
+  website: http://www.lightshiprv.com
+  page_label: 'Mobility'
+  hq: null
+  status: null
+- name: Lime
+  website: http://li.me/
+  page_label: 'Mobility'
+  hq: null
+  status: null
+- name: Living Carbon
+  website: http://www.livingcarbon.com/
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: Lunar Energy
+  website: https://www.lunarenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: LuxWall
+  website: http://www.luxwall.com/
+  page_label: 'Built Environment'
+  hq: null
+  status: null
+- name: Meridian Clean Energy
+  website: http://www.meridiancleanenergy.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Mill
+  website: http://mill.com/
+  page_label: 'Food & Agriculture'
+  hq: null
+  status: null
+- name: MineSense
+  website: http://minesense.com/
+  page_label: 'Manufacturing & Industrials'
+  hq: null
+  status: null
+- name: OptimoRoute
+  website: http://optimoroute.com/
+  page_label: 'Mobility'
+  hq: null
+  status: null
+- name: Persefoni
+  website: http://persefoni.com/
+  page_label: 'Carbon Management'
+  hq: null
+  status: null
+- name: Perimeter Compute
+  website: https://perimetercompute.com/
+  page_label: 'Compute'
+  hq: null
+  status: null
+- name: Photara
+  website: https://www.photara.tech/
+  page_label: 'Manufacturing & Industrials'
+  hq: null
+  status: null
+- name: Pivot Bio
+  website: http://pivotbio.com/
+  page_label: 'Food & Agriculture'
+  hq: null
+  status: null
+- name: Planet
+  website: planet.com
+  page_label: null
+  hq: null
+  status: 'IPO (NYSE: PL)'
+- name: PLANT PV
+  website: plantpv.com
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Powerhive
+  website: powerhive.com
+  page_label: null
+  hq: null
+  status: null
+- name: Pyka
+  website: http://flypyka.com/
+  page_label: 'Mobility'
+  hq: null
+  status: null
+- name: Quaise
+  website: https://www.quaise.energy/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: QuantumScape
+  website: quantumscape.com
+  page_label: null
+  hq: null
+  status: 'IPO (NYSE: QS)'
+- name: Raxium
+  website: raxium.com
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Recurrent
+  website: http://recurrentauto.com/
+  page_label: 'Mobility'
+  hq: null
+  status: null
+- name: Renew Financial
+  website: https://renewfinancial.com/
+  page_label: 'Energy'
+  hq: null
+  status: null
+- name: Rhoda AI
+  website: https://www.rhoda.ai/
+  page_label: 'Manufacturing & Industrials'
+  hq: null
+  status: null
+- name: Ripple Foods
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Rumin8
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Sense
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Sense Photonics
+  website: null
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: SolarBridge Technologies
+  website: null
+  page_label: null
+  hq: null
+  status: 'ACQ'
+- name: Tempo
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Terabase Energy
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Thea Energy
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Trove
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Understory
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Unspun
+  website: unspun.io
+  page_label: null
+  hq: null
+  status: null
+- name: Vaulted Deep
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Voltus
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Xcimer
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Zero Homes
+  website: null
+  page_label: null
+  hq: null
+  status: null
+- name: Zymergen
+  website: null
+  page_label: null
+  hq: null
+  status: 'ACQ, IPO'
