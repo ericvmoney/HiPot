@@ -1,0 +1,81 @@
+# Registry fixes 56 (A2, 2026-12-16): Branch Energy and Noon Energy, checked at the owner's request ("verify it as a
+# good option"). Branch Energy gets its own Ashby board (empty today); Noon Energy's Greenhouse board is confirmed as
+# its own and complete, its 2026 facts are recorded, and its Mountain View site is added as an office.
+
+fixes:
+- id: branch-energy
+  name: Branch Energy
+  ats: {type: ashby, board: branchenergy}
+  read: auto
+  source: >-
+    https://jobs.ashbyhq.com/branchenergy (board page titled "Branch Energy Jobs", its logo labelled "Branch Energy" and
+    linked to https://branchenergy.com/; "Open Positions (0)" on 2026-12-16). The posting API
+    https://api.ashbyhq.com/posting-api/job-board/branchenergy answered {"jobs":[]}. branchenergy.com itself has no
+    careers or jobs link (its nav: Illinois, Texas, About, Login; /careers is its "Not Found" page), so the board was
+    found by name and its ownership checked on the board's own page, as the rule asks. Greenhouse and Lever
+    (branchenergy) and Ashby branch-energy answered 404.
+  note: >-
+    Readable, but with no open roles on 2026-12-16; Prelude's Getro board (jobs.preludeventures.com/companies/branch-energy)
+    also shows 0 jobs. The earlier rippling:branch was Branch Metrics (registry fixes 41).
+  checked: '2026-12-16'
+- id: branch-energy
+  name: Branch Energy
+  last_raise:
+    date: '2026-09-15'
+    type: Series B ($33M)
+    source: >-
+      https://cleanenergyventures.com/news/branch-energy-raises-33m-to-deliver-ai-power-in-weeks-not-years (Houston,
+      2026-09-15: $33M Series B co-led by Piva Capital and Clean Energy Ventures, with Active Impact Investments,
+      Whitecap Venture Partners, Prelude Ventures, Zero Infinity Partners and Inovia Capital);
+      https://energycapitalhtx.com/branch-energy-series-b (2026-09-22)
+  note: >-
+    Facts checked 2026-12-16. What it does (own site, https://branchenergy.com/about-us): a Texas retail electric
+    provider (PUCT certificate 10295) that pairs commercial electricity supply with behind-the-meter batteries it owns,
+    installs and operates ("Energy+ Battery"), plus fixed-rate commercial and 100% renewable residential plans; now
+    signing battery hosts in Illinois too. HQ: 2700 Post Oak Blvd, Galleria Office Tower 1, Floor 21, Houston, TX
+    77056 (own site footer), so the registry's Houston is right. Arc is a containerized "grid in a box" (battery,
+    grid connection, cooling, controls, cloud software) that CEV's release calls proprietary; no source says whether
+    Branch designs or makes the hardware or buys it, and no supplier is named. Founded 2021 by the Series B release
+    coverage, Latitude Media (2024-09-03) and Getro; the registry's 2020 (Dealroom) is left, since either year passes
+    the startup test. Size: Getro shows 11-50 employees (undated band); the registry's 25 stands.
+  checked: '2026-12-16'
+- id: noon-energy
+  name: Noon Energy
+  ats: {type: greenhouse, board: noonenergy}
+  read: auto
+  careers_url: https://job-boards.greenhouse.io/noonenergy
+  source: >-
+    https://www.noon.energy/about ("For Talent", button "Join the Team" linking https://job-boards.greenhouse.io/noonenergy;
+    the site's only careers link, and /careers answers 404). https://boards-api.greenhouse.io/v1/boards/noonenergy
+    names the board "Noon Energy"; its jobs feed had 1 role on 2026-12-16 (Senior Mechanical Engineer, Mountain View,
+    California, first published 2026-09-26), matching the collector's 12-16 read. Nothing on the own site lists other
+    openings, so the board is complete.
+  note: Board confirmed as Noon Energy's own and complete on 2026-12-16.
+  checked: '2026-12-16'
+- id: noon-energy
+  name: Noon Energy
+  kind: offices
+  offices:
+  - place: Mountain View, CA
+    kind: lab
+    source: >-
+      https://job-boards.greenhouse.io/noonenergy/jobs/5249947007 (Senior Mechanical Engineer, Mountain View,
+      California, first published 2026-09-26)
+  note: >-
+    HQ stays Palo Alto: the company's listed address is 470 Ramona St, ZIP 94301, which is downtown Palo Alto (some
+    third-party profiles say Mountain View for the same address), and its 2026-08-13 Sabanci Renewables release is
+    datelined Palo Alto. Its open engineering role is in Mountain View; the own site names no street address, so the
+    Mountain View site's kind (lab) is a reading of an engineering role, not a stated fact.
+  checked: '2026-12-16'
+- id: noon-energy
+  name: Noon Energy
+  note: >-
+    Facts checked 2026-12-16; nothing in the registry changes. Founded 2018 by Chris Graves and Kalee Whitehouse
+    (https://www.noon.energy/about). Stage: no Series B close found; Heatmap reported in January 2026 that it was
+    raising a Series B, and pv magazine USA (2026-04-21) says it has raised over $45 million plus California Energy
+    Commission grants, so series-a stands. 2026: a containerized pilot ran 100+ hours (pv magazine, 2026-01-21);
+    Meta reserved up to 1 GW / 100 GWh, starting with a 25 MW / 2.5 GWh project due 2028
+    (https://pv-magazine-usa.com/2026/04/21/meta-signs-100-gwh-supply-agreement-for-noon-energys-ultra-long-duration-storage/);
+    a Sabanci Renewables agreement to co-develop up to 1 GW (2026-08-13). Headcount: no dated figure from the company
+    or a filing; the registry's 73 (Revelio estimate, 2026-11-24) stands.
+  checked: '2026-12-16'
