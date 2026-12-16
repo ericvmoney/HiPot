@@ -241,6 +241,8 @@ To run a refresh by hand, use `uv run python -m tools.refresh`. Add `--skip-coll
 
 ## 5. Restart the workstreams
 
+**2026-12-16:** the earlier A1 to A4 sessions were on the other claude.ai account (section 1, 2026-12-14). At Eric's request they were recreated as linked sessions under the new supervisor session, each in its own worktree: A2 with Branch Energy's board, a recheck of Noon Energy and the national portfolio pass (decision 30, Eric: "perform a scan of VC firms & some of their portfolio companies vs the company list"); A1, A3 and A4 with an orientation pass that reports and proposes next steps.
+
 PLAN.md section 5 defines the workstreams. Start each as its own session on its own branch, with a brief that names its directory, CLAUDE.md, and what done looks like. Copy the CLAUDE.md sections on permission refusals and usage limits into every brief.
 
 | Workstream | Owns | Where it stopped (2026-11-27) |
