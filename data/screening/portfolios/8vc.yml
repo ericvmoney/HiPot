@@ -1,0 +1,186 @@
+# Portfolio of 8VC, read once for the national portfolio pass (PLAN.md decision 30). Written by A2's helper.
+fund: 8vc
+name: 8VC
+source_urls:
+- https://www.8vc.com/robots.txt
+- https://www.8vc.com/companies
+robots: 'https://www.8vc.com/robots.txt, 2026-12-16: User-agent * disallows only /advisors, /companies?industry=, /industries, some /resources, /team and /theses pages; /companies itself is allowed. No agent-specific bars.'
+seen: '2026-12-16'
+complete: true
+note: 'Read https://www.8vc.com/companies once, in two WebFetch chunks (characters 0-100000 and 100000-end); the page is a single list with no pagination. Sector labels were not reliably attached to companies in the text, so page_label is null except for four companies in the tail chunk. The stage labels the page shows (Seed, Series A/B/C+, Growth) are funding stages and are not recorded; only the "Exited" label is recorded as status. Company links as the page gives them (Latent Labs, Latus Bio, Tasca Therapeutics had none). Some links point to a product or blog page (Flux, Sable, Mammoth Biosciences, Vals AI, Digital Surgery, RelateIQ) and are recorded as shown. No block or refusal.'
+companies:
+- {name: 180 Insurance, website: 'https://www.180s.com.br/', page_label: null, status: null}
+- {name: Addepar, website: 'https://addepar.com/', page_label: null, status: null}
+- {name: Affinity, website: 'https://www.affinity.co/', page_label: null, status: null}
+- {name: AgVend, website: 'https://www.agvend.com/', page_label: null, status: null}
+- {name: AI21 Labs, website: 'https://www.ai21.com/', page_label: null, status: null}
+- {name: Airbyte, website: 'https://airbyte.com/', page_label: null, status: null}
+- {name: Alloy, website: 'https://alloy.ai/', page_label: null, status: null}
+- {name: Alloy Therapeutics, website: 'https://www.alloytx.com/', page_label: null, status: null}
+- {name: Altos Labs, website: 'https://altoslabs.com/', page_label: null, status: null}
+- {name: American Operator, website: 'https://americanoperator.com/', page_label: null, status: null}
+- {name: AMP, website: 'https://www.amp.tech/', page_label: null, status: Exited}
+- {name: Anduin, website: 'https://www.anduintransact.com/', page_label: null, status: null}
+- {name: Anduril, website: 'https://www.anduril.com/', page_label: null, status: null}
+- {name: Anzenna, website: 'https://www.anzenna.ai/', page_label: null, status: null}
+- {name: Arcos Labs, website: 'https://www.arcoslabs.com/', page_label: null, status: null}
+- {name: Armadin, website: 'https://www.armadin.com/', page_label: null, status: null}
+- {name: Asana, website: 'https://asana.com/', page_label: null, status: Exited}
+- {name: Augment, website: 'https://www.goaugment.com/', page_label: null, status: null}
+- {name: Aviatrix, website: 'https://aviatrix.com/', page_label: null, status: null}
+- {name: Baton, website: 'https://www.baton.io/', page_label: null, status: Exited}
+- {name: Bedrock Robotics, website: 'https://bedrockrobotics.com/', page_label: null, status: null}
+- {name: Bespoke Labs, website: 'https://www.bespokelabs.ai/', page_label: null, status: null}
+- {name: BigHat Biosciences, website: 'https://www.bighatbio.com/', page_label: null, status: null}
+- {name: Blend, website: 'https://blend.com/', page_label: null, status: null}
+- {name: Blink Health, website: 'https://www.blinkhealth.com/', page_label: null, status: null}
+- {name: BlueVoyant, website: 'https://www.bluevoyant.com/', page_label: null, status: null}
+- {name: Bobyard, website: 'https://www.bobyard.com/', page_label: null, status: null}
+- {name: Branch, website: 'https://branch.co/', page_label: null, status: null}
+- {name: Cambium, website: 'https://www.cambiumglobal.com', page_label: null, status: null}
+- {name: Candid Health, website: 'https://www.joincandidhealth.com/', page_label: null, status: null}
+- {name: Cartography, website: 'https://cartography.bio/', page_label: null, status: null}
+- {name: Casetext, website: 'https://casetext.com/', page_label: null, status: null}
+- {name: Cellanome, website: 'https://cellanome.com/', page_label: null, status: null}
+- {name: Cellares, website: 'https://www.cellares.com/', page_label: null, status: null}
+- {name: Cellino Bio, website: 'https://www.cellinobio.com/', page_label: null, status: null}
+- {name: Chaos, website: 'https://chaosinc.com/', page_label: null, status: null}
+- {name: Citizen, website: 'https://citizen.com/', page_label: null, status: null}
+- {name: Cityblock, website: 'https://www.cityblock.com/', page_label: null, status: null}
+- {name: Cognition, website: 'https://www.cognition.ai/', page_label: null, status: null}
+- {name: Color, website: 'https://www.color.com/', page_label: null, status: null}
+- {name: Commure, website: 'https://www.commure.com/', page_label: null, status: null}
+- {name: Coram.ai, website: 'http://www.coram.ai', page_label: null, status: null}
+- {name: CREATE Medicines, website: 'https://createmedicines.com/', page_label: null, status: null}
+- {name: CX2, website: 'https://www.cx2.com/', page_label: null, status: null}
+- {name: DataHub, website: 'https://datahub.com/', page_label: null, status: null}
+- {name: DayDream, website: 'https://www.daydream.dental/', page_label: null, status: null}
+- {name: Dealpath, website: 'https://www.dealpath.com/', page_label: null, status: null}
+- {name: Deliverr, website: 'https://deliverr.com/', page_label: null, status: Exited}
+- {name: Digital Diagnostics, website: 'https://www.digitaldiagnostics.com/', page_label: null, status: null}
+- {name: Digital Surgery, website: 'https://www.medtronic.com/covidien/en-us/products/digital-surgery.html', page_label: null, status: null}
+- {name: Dren Bio, website: 'https://www.drenbio.com/', page_label: null, status: null}
+- {name: Edra, website: 'https://www.edra.ai/', page_label: null, status: null}
+- {name: Elemy, website: 'https://www.elemy.com/', page_label: null, status: null}
+- {name: Enclave, website: 'https://enclave.ai/', page_label: null, status: null}
+- {name: Epirus, website: 'https://www.epirusinc.com/', page_label: null, status: null}
+- {name: Esper, website: 'https://esper.com/', page_label: null, status: null}
+- {name: Fabrion, website: 'https://www.fabrion.com/', page_label: null, status: null}
+- {name: Fieldguide, website: 'https://www.fieldguide.io/', page_label: null, status: null}
+- {name: Fig.1, website: 'https://fig-1.co/', page_label: null, status: null}
+- {name: Flexport, website: 'https://www.flexport.com/', page_label: null, status: null}
+- {name: Flux, website: 'https://www.flux.ai/p', page_label: null, status: null}
+- {name: Flywheel, website: 'https://flywheel.io/', page_label: null, status: null}
+- {name: Forethought, website: 'https://forethought.ai/', page_label: null, status: null}
+- {name: Fractal, website: 'https://www.fractalsoftware.com/', page_label: null, status: null}
+- {name: Fragment, website: 'https://fragment.ai/', page_label: null, status: null}
+- {name: FreightWaves, website: 'https://www.freightwaves.com/', page_label: null, status: null}
+- {name: Galileo, website: 'https://galileohealth.com/', page_label: null, status: null}
+- {name: Gallatin AI, website: 'https://www.gallatin.ai/', page_label: null, status: null}
+- {name: Gatsby, website: 'https://gatsby.events/', page_label: null, status: null}
+- {name: Generalist, website: 'https://generalistai.com/', page_label: null, status: null}
+- {name: Glimpse, website: 'https://tryglimpse.com/', page_label: null, status: null}
+- {name: Guardant Health, website: 'https://guardanthealth.com/', page_label: null, status: null}
+- {name: Halo Health, website: 'https://halomentalhealth.com/', page_label: null, status: null}
+- {name: Harbor Health, website: 'https://www.harborhealth.com/', page_label: null, status: null}
+- {name: HDVI, website: 'https://hdvi.com/', page_label: null, status: null}
+- {name: Hearth, website: 'https://www.gethearth.com/', page_label: null, status: null}
+- {name: Hello Patient, website: 'https://www.hellopatient.com/', page_label: null, status: null}
+- {name: Hill House, website: 'https://www.hillhousehome.com/', page_label: null, status: null}
+- {name: Hims, website: 'https://www.forhims.com/', page_label: null, status: Exited}
+- {name: Hive, website: 'https://thehive.ai/', page_label: null, status: null}
+- {name: Honor, website: 'https://www.joinhonor.com/', page_label: null, status: null}
+- {name: Hopscotch, website: 'https://www.hellohopscotch.com/', page_label: null, status: null}
+- {name: Illumio, website: 'https://www.illumio.com/', page_label: null, status: null}
+- {name: Indigov, website: 'https://indigov.com/', page_label: null, status: null}
+- {name: Indio, website: 'https://www.useindio.com/', page_label: null, status: Exited}
+- {name: Infra, website: 'https://infrahq.com/', page_label: null, status: null}
+- {name: Joby, website: 'https://www.jobyaviation.com/', page_label: null, status: null}
+- {name: KeyCare, website: 'https://www.keycare.org/', page_label: null, status: null}
+- {name: Kojo, website: 'https://www.usekojo.com/', page_label: null, status: null}
+- {name: Kos, website: 'https://www.kos.ai/', page_label: null, status: null}
+- {name: Latent Labs, website: null, page_label: null, status: null}
+- {name: Latus Bio, website: null, page_label: null, status: null}
+- {name: Lightbeam.AI, website: 'https://www.lightbeam.ai/', page_label: null, status: null}
+- {name: Lighten, website: 'https://www.lighten-ai.com/', page_label: null, status: null}
+- {name: Loop, website: 'https://www.loop.us/', page_label: null, status: null}
+- {name: Luminary, website: 'https://www.withluminary.com/', page_label: null, status: null}
+- {name: Luminate, website: 'https://www.luminatemed.com/', page_label: null, status: null}
+- {name: Luna, website: 'http://getluna.com/', page_label: null, status: null}
+- {name: Mammoth Biosciences, website: 'https://mammoth.bio/about/', page_label: null, status: null}
+- {name: Materialize, website: 'https://materialize.com/', page_label: null, status: null}
+- {name: Mendra, website: 'https://www.mendra.com/', page_label: null, status: null}
+- {name: MeritFirst, website: 'https://www.meritfirst.us/', page_label: null, status: null}
+- {name: Mindbloom, website: 'https://www.mindbloom.com/', page_label: null, status: null}
+- {name: Model Medicines, website: 'https://www.modelmedicines.com/', page_label: null, status: null}
+- {name: NewLimit, website: 'https://www.newlimit.com/', page_label: null, status: null}
+- {name: Nile, website: 'https://nilesecure.com/', page_label: null, status: null}
+- {name: Nimbus Health, website: 'https://www.nimbushealth.com/', page_label: null, status: null}
+- {name: Nyansa, website: 'https://www.nyansa.com/', page_label: null, status: Exited}
+- {name: Nylas, website: 'https://www.nylas.com/', page_label: null, status: null}
+- {name: Octant, website: 'https://www.octant.bio/', page_label: null, status: null}
+- {name: Oculus, website: 'https://www.oculus.com/', page_label: null, status: null}
+- {name: Opencare, website: 'https://www.opencare.com/', page_label: null, status: null}
+- {name: OpenGov, website: 'https://opengov.com/', page_label: null, status: Exited}
+- {name: Opto, website: 'https://www.optoinvest.com/', page_label: null, status: null}
+- {name: Orca Bio, website: 'https://orcabio.com/', page_label: null, status: null}
+- {name: Orchestra, website: 'https://orchestra.bio/', page_label: null, status: null}
+- {name: Oscar, website: 'https://www.hioscar.com/', page_label: null, status: null}
+- {name: Oula, website: 'https://oulahealth.com/', page_label: null, status: null}
+- {name: Our Place, website: 'http://fromourplace.com/', page_label: null, status: null}
+- {name: Outrider, website: 'https://www.outrider.ai/', page_label: null, status: null}
+- {name: Outset, website: 'https://outset.ai/', page_label: null, status: null}
+- {name: Overland AI, website: 'https://www.overland.ai/', page_label: null, status: null}
+- {name: Palantir, website: 'https://www.palantir.com/', page_label: null, status: Exited}
+- {name: PathAI, website: 'https://www.pathai.com/', page_label: null, status: null}
+- {name: Platform Science, website: 'https://www.platformscience.com/', page_label: null, status: null}
+- {name: PointOne, website: 'https://pointone.com/', page_label: null, status: null}
+- {name: Polly, website: 'https://polly.io/', page_label: null, status: null}
+- {name: Ponder, website: 'http://ponder.io/', page_label: null, status: Exited}
+- {name: project44, website: 'https://www.project44.com/', page_label: null, status: null}
+- {name: Promise, website: 'https://www.promise-pay.com/', page_label: null, status: null}
+- {name: Qualia, website: 'https://www.qualia.com/', page_label: null, status: null}
+- {name: Quince, website: 'https://www.quince.com/', page_label: null, status: null}
+- {name: Rainbow, website: 'https://www.userainbow.com/', page_label: null, status: null}
+- {name: Ramp, website: 'https://ramp.com/', page_label: null, status: null}
+- {name: RelateIQ, website: 'https://essentials.salesforce.com/', page_label: null, status: null}
+- {name: Reserv, website: 'https://www.reserv.com/', page_label: null, status: null}
+- {name: Resilience, website: 'https://resilience.com/', page_label: null, status: null}
+- {name: Ritten, website: 'https://www.ritten.io/', page_label: null, status: null}
+- {name: Rocketlane, website: 'https://www.rocketlane.com/', page_label: null, status: null}
+- {name: Sable, website: 'https://withsable.com/blog-posts/meet-aidan', page_label: null, status: null}
+- {name: Saris, website: 'https://www.saris.ai/', page_label: null, status: null}
+- {name: Saronic, website: 'https://www.saronic.com/', page_label: null, status: null}
+- {name: Sequence Holdings, website: 'https://seqholdings.com/', page_label: null, status: null}
+- {name: Sesh, website: 'https://seshproducts.com/', page_label: null, status: null}
+- {name: SILA Nanotechnologies, website: 'https://www.silanano.com/', page_label: null, status: null}
+- {name: Sirona, website: 'https://sironamedical.com/', page_label: null, status: null}
+- {name: Socotra, website: 'https://www.socotra.com/', page_label: null, status: null}
+- {name: Software, website: 'https://www.software.com/', page_label: null, status: null}
+- {name: Sonoma Biotherapeutics, website: 'https://www.sonomabio.com/', page_label: null, status: null}
+- {name: Spotnana, website: 'https://www.spotnana.com/', page_label: null, status: null}
+- {name: Stack Health, website: 'https://www.stackhealthcare.com/', page_label: null, status: null}
+- {name: Standard Metrics, website: 'https://standardmetrics.io/', page_label: null, status: null}
+- {name: Structify, website: 'https://www.structify.ai/', page_label: null, status: null}
+- {name: TAP, website: 'https://tap3d.com/', page_label: null, status: null}
+- {name: Tasca Therapeutics, website: null, page_label: null, status: null}
+- {name: Terminal, website: 'https://terminal.io/', page_label: null, status: null}
+- {name: Terminal Logistics, website: 'https://www.terminal-industries.com/', page_label: null, status: null}
+- {name: Terra Industries, website: 'https://www.terraindustries.co/', page_label: null, status: null}
+- {name: The Boring Company, website: 'https://www.boringcompany.com/', page_label: null, status: null}
+- {name: Thorin, website: 'https://www.thorin.com/', page_label: null, status: null}
+- {name: Tilda, website: 'http://tilda.bio/', page_label: null, status: null}
+- {name: Trackonomy, website: 'https://trackonomysystems.com/', page_label: null, status: null}
+- {name: TUL, website: 'https://tul.com.co/', page_label: null, status: null}
+- {name: Twingate, website: 'https://www.twingate.com/', page_label: null, status: null}
+- {name: Unlearn, website: 'https://www.unlearn.ai/', page_label: null, status: null}
+- {name: Ushur, website: 'https://ushur.com/', page_label: null, status: null}
+- {name: Vals AI, website: 'https://www.vals.ai/home', page_label: null, status: null}
+- {name: Vector, website: 'https://www.withvector.com/', page_label: null, status: null}
+- {name: Vercel, website: 'https://vercel.com/', page_label: null, status: null}
+- {name: Waabi, website: 'https://waabi.ai/', page_label: null, status: null}
+- {name: Wish, website: 'https://www.wish.com/', page_label: Consumer, status: null}
+- {name: Wispr Flow, website: 'https://www.flowvoice.ai/', page_label: 'Consumer, AI', status: null}
+- {name: WithCoverage, website: 'https://withcoverage.com/', page_label: null, status: null}
+- {name: Worktrace AI, website: 'https://www.worktrace.ai/', page_label: null, status: null}
+- {name: Yugabyte, website: 'https://www.yugabyte.com/', page_label: IT Infrastructure, status: null}
