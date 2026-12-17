@@ -157,6 +157,15 @@ def main() -> int:
         print(f"{data['fund']:28} {size:>5} {counts['reg']:>6} {counts['listed']:>6} {counts['read']:>5} "
               f"{counts['proposed']:>5} {counts['judged']:>6} {counts['new']:>5}")
     if args.out:
+        # A hint for the identity pass, not a match: a registry name that starts with the portfolio name or the
+        # other way round ("Heart" and "Heart Aerospace"), for names of 5 characters or more.
+        by_id, names = index[0], index[1]
+        for item in unmatched.values():
+            key = norm_name(item["name"])
+            if len(key) >= 5:
+                hits = sorted({rid for n, rid in names.items() if len(n) >= 5 and (n.startswith(key) or key.startswith(n))})
+                if hits:
+                    item["maybe"] = hits[:5]
         with open(args.out, "w", encoding="utf-8") as fh:
             yaml.safe_dump(sorted(unmatched.values(), key=lambda x: (x["status"], x["name"] or "")), fh,
                            sort_keys=False, allow_unicode=True, width=120)
