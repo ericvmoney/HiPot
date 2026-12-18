@@ -1,0 +1,12 @@
+# Portfolio of Countdown Capital, read once for the national portfolio pass (PLAN.md decision 30). Written by A2's helper.
+fund: countdown
+name: Countdown Capital
+source_urls:
+- https://www.countdowncap.com/robots.txt
+- https://www.countdowncap.com/llms.txt
+- https://www.countdowncap.com/sitemap.xml
+robots: 'www.countdowncap.com/robots.txt: User-agent * Allow /; no disallow for any agent (checked 2026-12-16)'
+seen: '2026-12-16'
+complete: false
+note: 'Portfolio not read. The home page (/), /portfolio and /lander (the only URL in sitemap.xml) all came back empty to WebFetch, so the site appears to render its content with JavaScript and no company list was visible. No block, refusal or robots bar. Nothing was guessed; no other route was tried. A2 then opened https://www.countdowncap.com/ in the desktop app''s browser pane (2026-12-16): it redirects to /lander, a GoDaddy parked-domain page ("countdowncap.com is parked free, courtesy of GoDaddy.com"). The fund''s site is gone, so there is no portfolio to read; re-check only if a new site turns up.'
+companies: []

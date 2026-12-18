@@ -1,0 +1,2010 @@
+# Proposals 15 (national portfolio pass, decision 30): companies from VC and accelerator portfolios
+# (data/screening/portfolios/) that the registry lacked, after triage and an identity pass, from workstream A2.
+# Same shape as companies.yml. Every entry is a proposal: climate.basis 'agent', approved false.
+# Draft: many facts rest on search summaries and press rather than the company's own pages (each entry's notes
+# say which); check before setting status final. Region from HQ is in each entry's notes.
+# read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards whose ownership was checked.
+
+registry_version: 0
+status: draft
+companies:
+- id: aqua-membranes
+  name: Aqua Membranes
+  website: https://aquamembranes.com
+  careers_url: https://aquamembranes.com/careers/
+  hq: Albuquerque, NM
+  ats:
+    type: bamboohr
+    board: aquamembranes
+  read: none
+  sectors:
+  - water
+  categories: []
+  stage: series-b
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2024-10-16'
+    type: Series B (amount undisclosed; led by Burnt Island Ventures)
+    source: https://aquamembranes.com/aqua-membranes-secures-oversubscribed-b-series-funding/
+  offices:
+  - place: Albuquerque, NM
+    kind: plant
+    source: https://aquamembranes.com/careers/
+  - place: Knoxville, TN
+    kind: office
+    source: https://aquamembranes.com/careers/
+  climate:
+    tier: enabling
+    reason: Makes spiral-wound reverse osmosis membrane elements with printed spacers that cut the energy and water cost of
+      filtration, displacing the legacy mesh-spacer design.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Board: own careers page links aquamembranes.bamboohr.com/careers/51 to /53, so ownership is shown by the company
+    site (not API-probed; BamboHR). Founded year disputed between sources (2011 vs 2018), left null. Series B date is the
+    search-listed Oct 2024 announcement (Albuquerque Business First dated 2024-10-16; the company release itself not opened).
+    Knoxville is listed on the careers page. Portfolio pass 2026-12: in cev portfolio; region mountain-west.'
+- id: aquafortus
+  name: Aquafortus Technologies
+  website: https://aquafortus.net
+  careers_url: null
+  hq: Houston, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - water
+  categories: []
+  stage: series-b
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2026-12-09'
+    type: Series B ($17M)
+    source: https://www.morningstar.com/news/pr-newswire/20261209ph15133/aquafortus-raises-17-million-series-b-to-turn-the-hardest-industrial-brines-into-new-water-starting-in-the-permian
+  offices:
+  - place: Colorado City, TX
+    kind: site
+    source: search summary of Dec 2026 press (field facility, 2,000 bpd); not opened
+  climate:
+    tier: enabling
+    reason: Builds ABX solvent-exchange desalination units for hypersaline produced-water brines, a lower-energy alternative
+      to thermal evaporation (company claim).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'New Zealand origin (Feb 2023 Series A1 $17M per watertechonline); US HQ Houston per Energy Capital HTX (search result,
+    not opened). Series B $17M date taken from the PR Newswire reprint dated 2026-12-09; similar amount to the 2023 round,
+    so verify. Careers page and board not checked. Portfolio pass 2026-12: in dcvc portfolio; region texas.'
+- id: astral-materials
+  name: Astral Materials
+  website: https://www.astralmaterials.com
+  careers_url: null
+  hq: Mountain View, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: seed
+  founded: 2024
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Builds microgravity furnaces to grow semiconductor crystals; space manufacturing hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Founded 2024 per a search summary of NewSpace/Pitchbook style profile (not primary). NASA SBIR IGNITE Phase II parabolic-flight
+    contract and Sept 2026 Dawn Aerospace flights deal reported. Funding not confirmed from a primary source. Portfolio pass
+    2026-12: in activate portfolio; region bay-area.'
+- id: astranis
+  name: Astranis
+  website: https://www.astranis.com
+  careers_url: null
+  hq: San Francisco, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: late
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Builds small geostationary communications satellites (MicroGEO); aerospace hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Search results only (aggregators mostly); reported Series E of $300M in May 2026, not confirmed from a primary source
+    so last_raise left null. Careers and board not checked. Portfolio pass 2026-12: in a16z-american-dynamism, lux portfolio;
+    region bay-area.'
+- id: fab2-atomic-semi
+  name: Atomic Semi (Fab2)
+  website: https://atomicsemi.com
+  careers_url: null
+  hq: Austin, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://atomicsemi.com/about/ (via search summary)
+  - place: Lockhart, TX
+    kind: plant
+    source: https://atomicsemi.com/about/ (via search summary)
+  - place: San Francisco, CA
+    kind: lab
+    source: https://atomicsemi.com/about/ (via search summary)
+  climate:
+    tier: out
+    reason: Compact chip fabs and the tools inside them; semiconductor manufacturing hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Appears rebranded as Fab2 (site title About fab2). Locations come from the search summary of the company about page;
+    not opened directly. Founding year 2022 or 2023 by source, null. Funding figures only from aggregators: null. Portfolio
+    pass 2026-12: in eclipse portfolio; region texas.'
+- id: beacon-photonics
+  name: Beacon Photonics
+  website: https://www.beaconphotonics.com
+  careers_url: null
+  hq: Arlington, VA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2026-12-08'
+    type: Seed ($20M, led by Playground Global, DCVC participating)
+    source: https://www.semiconductor-today.com/news_items/2026/dec/beacon-081226.shtml
+  offices:
+  - place: Arlington, VA
+    kind: lab
+    source: https://www.beaconphotonics.com/company
+  - place: Santa Barbara, CA
+    kind: lab
+    source: https://www.beaconphotonics.com/company
+  climate:
+    tier: out
+    reason: Chip-scale rare-earth lasers on silicon for quantum computing, AI infrastructure and defense; photonics hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Offices per search summary of the company site (company page not opened). Careers not checked. Portfolio pass 2026-12:
+    in dcvc portfolio; region mid-atlantic.'
+- id: blue-water-autonomy
+  name: Blue Water Autonomy
+  website: null
+  careers_url: null
+  hq: Boston, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: series-a
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2025-08-26'
+    type: Series A ($50M, led by GV)
+    source: https://fortune.com/2025/08/26/exclusive-blue-water-autonomy-raises-gv-led-50-million-series-a-to-build-unmanned-ships/
+  offices: []
+  climate:
+    tier: out
+    reason: Uncrewed autonomous ocean-going ships for the US Navy; defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Search results did not support Newport, RI (input); they place it in Boston or Lexington, MA, with a Louisiana shipyard
+    and DC and San Diego offices. HQ City uncertain, treat as Boston area. Seed $14M April 2025. Own site not fetched. Portfolio
+    pass 2026-12: in eclipse portfolio; region boston.'
+- id: adiabatic-machines
+  name: Adiabatic Machines
+  website: https://adiabaticmachines.com
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: pre-seed
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Superconducting adiabatic-logic AI processors; electronics hardware aimed at lower AI power use, still pre-product.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'HQ disputed between Somerville MA, Cambridge MA and (Pitchbook) Berkeley CA; company site gave no location in results.
+    MIT / MIT Lincoln Lab spinout. Tiny, no funding confirmed. Site and careers not fetched. Portfolio pass 2026-12: in activate
+    portfolio; region boston.'
+- id: aheadcomputing
+  name: AheadComputing
+  website: null
+  careers_url: null
+  hq: Portland, OR
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise:
+    date: 2026-01
+    type: Seed2 ($30M, Eclipse, Toyota Ventures, Cambium co-leads)
+    source: https://www.prnewswire.com/news-releases/aheadcomputing-inc-raises-additional-30m-seed2-round-to-reimagine-cpu-architecture-302666455.html
+  offices: []
+  climate:
+    tier: out
+    reason: RISC-V CPU design; semiconductor hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Press releases datelined Portland; other coverage says Beaverton, one source Hillsboro. Feb 2025 seed $21.5M. A
+    reported Oct 2026 Form D is not announced by the company. Own site not fetched. Portfolio pass 2026-12: in eclipse portfolio;
+    region pacific-northwest.'
+- id: aim-intelligent-machines
+  name: AIM Intelligent Machines
+  website: null
+  careers_url: null
+  hq: Redmond, WA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: series-b
+  founded: 2021
+  headcount: null
+  last_raise:
+    date: '2025-06-10'
+    type: $50M round (Khosla, General Catalyst, others; DCVC among investors)
+    source: https://www.morningstar.com/news/business-wire/20250610615121/aim-automates-construction-and-mining-with-worlds-first-ai-platform-for-heavy-machinery-announces-50-million-in-funding
+  offices:
+  - place: Bellevue, WA
+    kind: office
+    source: 425business article via search summary
+  climate:
+    tier: out
+    reason: Retrofit autonomy kits for bulldozers and excavators in construction and mining; robotics adjacent.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Input said Ohio; every search source places AIM in Washington (Redmond HQ and lab, Bellevue). Founded 2021 per 425business
+    summary. Round name not stated, stage a guess. Own site not fetched. Geekwire not used (blocked host). Portfolio pass
+    2026-12: in dcvc portfolio; region pacific-northwest.'
+- id: bonsai-robotics
+  name: Bonsai Robotics
+  website: https://www.bonsairobotics.ai/
+  careers_url: https://www.bonsairobotics.ai/careers/
+  hq: San Jose, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Autonomy kits and AI for orchard and farm vehicles; robotics adjacent.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Home page does not state HQ, founding or funding; San Jose is from the input and unconfirmed. Careers page has no
+    board link. The 400+ figure on the site counts machines, not staff. Portfolio pass 2026-12: in congruent portfolio; region
+    bay-area.'
+- id: cx2
+  name: CX2
+  website: https://www.cx2.com/
+  careers_url: https://www.cx2.com/careers
+  hq: El Segundo, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: El Segundo, CA
+    kind: office
+    source: 'https://www.cx2.com/ (footer: Built in El Segundo)'
+  climate:
+    tier: out
+    reason: Electronic warfare hardware (Vadris RF-seeking payload, Wraith airborne RF recon system); defense.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Site footer says Built in El Segundo, not labelled HQ. Backers named on the site: a16z, 8VC, P72; no amounts. Careers
+    page has only a Typeform contact form, no board. Portfolio pass 2026-12: in a16z-american-dynamism portfolio; region southern-california.'
+- id: circ
+  name: Circ
+  website: https://www.circ.earth/
+  careers_url: https://www.circ.earth/careers/
+  hq: Danville, VA
+  ats:
+    type: greenhouse
+    board: circ
+  read: auto
+  sectors:
+  - recycling
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Danville, VA
+    kind: plant
+    source: http://www.circ.earth/
+  climate:
+    tier: enabling
+    reason: Recovers polycotton textile waste into Circ polyester and lyocell fibres, displacing virgin fibre; builds textile-to-textile
+      recycling plants.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Address 660 Kentuck Road, Danville VA 24540 in the site footer. The careers page Open Jobs button leads to a Greenhouse
+    sign-in carrying job_board=circ, and boards-api.greenhouse.io/v1/boards/circ/jobs returns 1 job (General Interest, Remote);
+    ownership shown by the own-site link to the Greenhouse circ board. A planned China site (with Huafon) and a Circ France
+    page exist. Founded and headcount not stated. Portfolio pass 2026-12: in bev portfolio; region southeast.'
+- id: chaos-industries
+  name: Chaos Industries
+  website: https://chaosinc.com/
+  careers_url: https://chaosinc.com/careers
+  hq: Los Angeles, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Hermosa Beach, CA
+    kind: lab
+    source: https://chaosinc.com/careers
+  - place: Washington, DC
+    kind: office
+    source: https://chaosinc.com/
+  - place: San Francisco, CA
+    kind: office
+    source: https://chaosinc.com/
+  - place: San Diego, CA
+    kind: office
+    source: https://chaosinc.com/
+  climate:
+    tier: out
+    reason: Makes radar and UAS-interceptor defense systems (Vanquish, Astria, Vespid); defense hardware, not emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Home page lists offices in Los Angeles, Washington DC, San Francisco, San Diego (plus London, Amman, Riyadh, Abu
+    Dhabi) without naming HQ; Los Angeles is from the input triage. Careers page mentions a lab in Hermosa Beach; its job-board
+    link is a placeholder, so no board found. Portfolio pass 2026-12: in 8vc portfolio; region southern-california.'
+- id: diode
+  name: Diode
+  website: https://diode.computer
+  careers_url: https://diode.computer
+  hq: Brooklyn, NY
+  ats:
+    type: ashby
+    board: Diode
+  read: auto
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Brooklyn, NY
+    kind: plant
+    source: https://diode.computer
+  climate:
+    tier: out
+    reason: AI-assisted design, fabrication and in-house assembly of custom circuit boards; electronics manufacturing, not
+      emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own home page says boards are assembled in-house in Brooklyn and links its two open roles to jobs.ashbyhq.com/Diode/...;
+    api.ashbyhq.com/posting-api/job-board/Diode returns 5 jobs (Brooklyn NY, one with a San Francisco secondary location).
+    Funding source given in the input (a16z announcement) was not fetched; founded/raise null. Portfolio pass 2026-12: in
+    a16z-american-dynamism portfolio; region new-york-new-jersey.'
+- id: dusty-robotics
+  name: Dusty Robotics
+  website: https://www.dustyrobotics.com/
+  careers_url: https://www.dustyrobotics.com/careers
+  hq: Mountain View, CA
+  ats:
+    type: rippling
+    board: dusty-robotics-inc
+  read: auto
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: 2018
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Mountain View, CA
+    kind: lab
+    source: https://www.dustyrobotics.com/careers
+  climate:
+    tier: out
+    reason: Mobile robots (FieldPrinter) that print building layouts on construction floors; adjacent robotics hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own careers page links postings to https://ats.rippling.com/dusty-robotics-inc/jobs (ownership shown by the own-site
+    link; the board itself was not fetched). Greenhouse boards-api token dustyrobotics answered 404 (older postings under
+    that token appear in search, now gone). Mountain View is the only office on the own site; founded 2018 per a Robot Report-type
+    search summary (not fetched), so treat as unverified. No headcount used (search figures came from aggregators). Portfolio
+    pass 2026-12: in root portfolio; region bay-area.'
+- id: echodyne
+  name: Echodyne
+  website: https://www.echodyne.com/
+  careers_url: https://www.echodyne.com/careers
+  hq: Kirkland, WA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: 2014
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Kirkland, WA
+    kind: office
+    source: https://www.echodyne.com/
+  - place: Woodinville, WA
+    kind: plant
+    source: https://boards-api.greenhouse.io/v1/boards/echodynecorp/jobs
+  climate:
+    tier: out
+    reason: Electronically scanned metamaterial radar for security, defense and airspace; defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own home page footer: 12112 115th Ave NE, Suite A, Kirkland WA; says systems are manufactured outside Seattle. Greenhouse
+    token echodynecorp exists (76 jobs, Kirkland and Woodinville WA, board URL job-boards.greenhouse.io/echodynecorp) but
+    the own site did not link it in the page read, so ownership is only by the name Echodyne Corp: left as unknown for the
+    supervisor to confirm. Founded 2014 from a search summary, unverified. Portfolio pass 2026-12: in lux portfolio; region
+    pacific-northwest.'
+- id: epirus
+  name: Epirus
+  website: https://www.epirusinc.com/
+  careers_url: https://www.epirusinc.com/careers
+  hq: Torrance, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: High-power-microwave counter-drone systems (Leonidas); defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site confirms product (Epirus Point Defense, Leonidas, Manta, Kosmos) and a /careers section; HQ not stated
+    on the page (Torrance from the input triage). No board link found. Portfolio pass 2026-12: in dcvc portfolio; region southern-california.'
+- id: evolv-technology
+  name: Evolv Technology
+  website: null
+  careers_url: null
+  hq: Waltham, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: public
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: AI-based weapons-screening hardware (Evolv Express); security hardware, not emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site not fetched (no website in the input; budget). A search summary says HQ 500 Totten Pond Road, Waltham MA
+    and a Nasdaq listing in 2021 after a SPAC merger; unverified here. Probably not a startup by now (public); the startup
+    test should decide. Portfolio pass 2026-12: in dcvc, lux portfolio; region boston.'
+- id: eka-robotics
+  name: Eka Robotics
+  website: null
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Force-sensing dexterous robot grippers and a vision-force-action model; adjacent robotics hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site not found. Search results mixed in blocked hosts (seedtable, citybiz), so no raise figures were taken from
+    them; last_raise left null though press from 2026 reports a seed and a large Series A (to be sourced from a non-blocked
+    outlet). Portfolio pass 2026-12: in obvious portfolio; region boston.'
+- id: elysium-robotics
+  name: Elysium Robotics
+  website: null
+  careers_url: null
+  hq: Austin, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Dielectric-elastomer muscle-like actuators to replace electric motors in robots; adjacent robotics components.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Input says Houston; a search found no source for Houston, only Austin (one directory says Round Rock). Funding is
+    DARPA SBIR (about 1M Phase II, 2021) per an SBIR award page; own site not located. Treat HQ as unconfirmed. Portfolio
+    pass 2026-12: in activate portfolio; region texas. Stage reported as grant-funded; left null.'
+- id: euler-materials
+  name: Euler Materials
+  website: https://www.euler-materials.com/
+  careers_url: null
+  hq: Berkeley, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Lightweight architected lattice materials that damp vibration and shock for aerospace, defense and semiconductor
+      systems; adjacent materials.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Founder Nicolas Herard; 2026 Cyclotron Road (Berkeley Lab) and Activate cohort per the Berkeley Lab news page and
+    Activate 2026 cohort page. Own site was found by search, not fetched. Portfolio pass 2026-12: in activate portfolio; region
+    bay-area. Stage reported as grant-funded; left null.'
+- id: carbide-radio
+  name: Carbide Radio
+  website: null
+  careers_url: null
+  hq: Berkeley, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Silicon carbide RF chips for cellular and radar infrastructure; semiconductors, not emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Founder Albert Kumar; Cyclotron Road 2025 and Activate Berkeley 2025 cohort (Berkeley Lab news, https://activate.org/carbide-radio);
+    NSF SBIR Phase I and Phase II awards for SiC RF switches (NSF award listing). No own website found. Portfolio pass 2026-12:
+    in activate portfolio; region bay-area. Stage reported as grant-funded; left null.'
+- id: fourier
+  name: Fourier
+  website: https://www.fouriercmc.com/
+  careers_url: https://www.fouriercmc.com/work-with-us
+  hq: Burlington, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: null
+  founded: 2022
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Burlington, MA
+    kind: office
+    source: https://www.fouriercmc.com/ (footer location)
+  climate:
+    tier: out
+    reason: Makes advanced ceramic substrates and parts for thermal management and barrier protection in ground, air and space
+      uses; adjacent materials hardware, not a direct emissions cut.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Home page names co-founders and 2022 start (via activate.org/fourier). Footer address Burlington MA; input said
+    Boston area. Careers page shows no job board; board unknown. Funding not stated. Portfolio pass 2026-12: in activate,
+    mcj portfolio; region new-england.'
+- id: fox-robotics
+  name: Fox Robotics
+  website: https://www.foxrobotics.com/
+  careers_url: https://foxrobotics.com/careers
+  hq: Austin, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: 2017
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://www.foxrobotics.com/ (footer address 4101 Smith School Rd, Austin TX 78744)
+  climate:
+    tier: out
+    reason: Makes the FoxBot autonomous forklift for trailer loading and unloading; autonomy hardware with no direct emissions
+      claim.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site footer gives Austin TX, while the input said Waltham MA; Waltham not confirmed (may be a second site).
+    The /careers URL linked on the home page returned 404 on direct fetch; no job board seen. Funding not stated. Portfolio
+    pass 2026-12: in congruent portfolio; region texas.'
+- id: frost-methane-labs
+  name: Frost Methane Labs
+  website: https://www.frostmethane.com/
+  careers_url: https://www.frostmethane.com/careers/
+  hq: Juneau, AK
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - methane
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Juneau, AK
+    kind: lab
+    source: https://www.frostmethane.com/ (R&D, 418 Harris St)
+  - place: Tulsa, OK
+    kind: plant
+    source: https://www.frostmethane.com/ (warehouse and assembly, 4810 S Elwood Ave)
+  climate:
+    tier: core
+    reason: Builds modular flares that capture and burn methane from manure ponds, vents and mines; company says it has operated
+      flare sites since 2023.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site lists Juneau R&D and Tulsa assembly; HQ not labelled, Juneau per unreasonablegroup.com/ventures/frost-methane-labs.
+    Juneau Empire 2026-12-07 reports a $250,000 Grow-NY prize investment (type and exact date unconfirmed, not recorded as
+    last_raise). ARPA-E award 2021-2023 ($451,676) on arpa-e.energy.gov. Careers page has no board seen. Founded year not
+    stated. Portfolio pass 2026-12: in lowercarbon portfolio; region other: Alaska.'
+- id: general-flash
+  name: General Flash
+  website: https://generalflash.com/
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - mining
+  stage: series-a
+  founded: 2025
+  headcount: null
+  last_raise:
+    date: '2026-11-17'
+    type: Seed and Series A ($128M combined, split not disclosed)
+    source: https://heatmap.news/climate-tech/general-flash-stealth
+  offices:
+  - place: Cambridge, MA
+    kind: plant
+    source: https://heatmap.news/climate-tech/general-flash-stealth (pilot line near MIT, about 20 t/yr)
+  climate:
+    tier: out
+    reason: Solid-state flash electrolysis refines critical metals (tungsten, titanium, rare earths) from oxides; metals refining
+      for supply security, no fuel-burning displacement shown. Input triaged it core; tier is for the owner to confirm.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site fetch returned only the title; /about 404. Facts from search results (Heatmap, Mining.com headlines; announced
+    2026-11-17, launched Dec 2025 by Ric Fulop). Mining.com was not fetched and its snippet not used. No careers page found.
+    Portfolio pass 2026-12: in construct portfolio; region boston.'
+- id: hyperion-transport-systems
+  name: Hyperion Transport Systems
+  website: https://hts.space/
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: pre-seed
+  founded: 2024
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Cambridge, MA
+    kind: office
+    source: https://activate.org/hyperion-transport-systems-inc
+  climate:
+    tier: out
+    reason: Develops a magnet-integrated electric thruster for satellites using superconducting magnet technology from fusion
+      research; in-space propulsion, not a fusion reactor.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Incorporated Q1 2024 per MIT Proto Ventures (protoventures.mit.edu). Deshpande Center funding mentioned, no amount.
+    hts.space itself not fetched (budget). No careers page seen. Portfolio pass 2026-12: in activate portfolio; region boston.'
+- id: isee
+  name: ISEE
+  website: https://www.isee.ai/
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: 2017
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Cambridge, MA
+    kind: office
+    source: https://www.isee.ai/news/business-wire-isee-and-tico-announce-strategic-partnership-to-deliver-industry-first-fully-integrated-autonomous-yard-trucks-to-customer-operations
+  climate:
+    tier: out
+    reason: Autonomy system for yard trucks, retrofitted to existing tractors; no emissions-cutting product shown.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Search results: Cambridge MA, founded 2017, Holman partnership 2026-10-02 (Holman is also an investor), TICO partnership
+    April 2025. Home page and careers not fetched (budget); isee.ai domain taken from its own news page URL. Business Wire
+    not fetched. Portfolio pass 2026-12: in engine portfolio; region boston.'
+- id: intensivate
+  name: Intensivate
+  website: https://www.intensivate.com
+  careers_url: null
+  hq: Berkeley, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Makes processor chip technology for analytics and database workloads, aimed at lower power use; semiconductor
+      hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site loads but states no location, founding, funding or careers. Berkeley CA comes from the Alchemist accelerator
+    profile (vault.alchemistaccelerator.com) and conflicts with other directory listings (Palo Alto, San Francisco): unresolved.
+    Aggregator listings not used. Portfolio pass 2026-12: in voyager portfolio; region bay-area.'
+- id: kodama-systems
+  name: Kodama Systems
+  website: https://www.kodama.ai/
+  careers_url: https://app.trinethire.com/companies/229661-kodama-systems-inc/jobs
+  hq: Sonora, CA
+  ats:
+    type: other
+    board: https://app.trinethire.com/companies/229661-kodama-systems-inc/jobs
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2026-10-01'
+    type: Seed ($7M, Konvoy Ventures and Breakwater Ventures; $14M total)
+    source: https://www.therobotreport.com/kodama-raises-7m-bring-robotics-forestry/
+  offices: []
+  climate:
+    tier: out
+    reason: Teleoperated and supervised-autonomy forestry machines (skidder) for forest thinning; autonomy hardware, adjacent
+      to wildfire mitigation.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Board: kodama.ai home page links the TrineHire jobs page (company-linked, so counts). HQ Sonora CA per The Robot
+    Report (a directory gave San Francisco; unresolved). Raise date is the month only (October 2026, day set to 01 as placeholder);
+    the article date was not read. Company has shifted focus to southeastern US timber. Portfolio pass 2026-12: in bev, congruent
+    portfolio; region other: California (Sonora).'
+- id: lightfinder
+  name: Lightfinder
+  website: https://www.lightfindertech.com/
+  careers_url: null
+  hq: Cambridge, MA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: pre-seed
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Cambridge, MA
+    kind: office
+    source: https://activate.org/lightfinder
+  climate:
+    tier: out
+    reason: Chip-scale integrated-photonics spectrometer for semiconductor metrology and life-science imaging; no emissions
+      role.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Search results: MIT spinout, CEO Diana Mojahed, won the 2026 Lam Capital Venture Competition. Own site not fetched
+    (budget); its pages carry placeholder text per search. No careers or raise found. Portfolio pass 2026-12: in activate
+    portfolio; region boston.'
+- id: macro-oceans
+  name: Macro Oceans
+  website: null
+  careers_url: null
+  hq: West Sacramento, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: West Sacramento, CA
+    kind: plant
+    source: https://thefishsite.com/articles/macro-oceans-opens-novel-seaweed-bioprocessing-facility (pilot facility, Dec
+      2022)
+  - place: Woodland, CA
+    kind: lab
+    source: https://www.climatory.com/job/research-scientist-analytical-chemist-at-macro-oceans-may-22 (lab at AgStart)
+  climate:
+    tier: out
+    reason: Kelp processing into chemicals and materials at a pilot plant; chemicals manufacturing with a displacement claim
+      only, no emissions-cut product shown.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Company website not found in results; coverage is 2022-2023 so current status unconfirmed ($5M raised to date per
+    Phyconomy, undated). Region set to bay-area as nearest; Sacramento area may need its own region. Climate tier is for the
+    owner to review. Portfolio pass 2026-12: in lowercarbon portfolio; region bay-area.'
+- id: magic-leap
+  name: Magic Leap
+  website: https://magicleap.com/
+  careers_url: null
+  hq: Plantation, FL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Austin, TX
+    kind: plant
+    source: 'https://magicleap.com/ (news headline: new waveguide production facility)'
+  climate:
+    tier: out
+    reason: Makes augmented-reality optics, waveguides and display systems; electronics hardware with no emissions role.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Home page shows copyright to 2025, no acquisition. HQ unresolved: a news link on the page refers to moving headquarters
+    to Texas; Plantation FL is from the input only. Possibly region texas. No careers link on the page. Likely not a startup
+    by size. Portfolio pass 2026-12: in obvious portfolio; region florida. Stage reported as private; left null.'
+- id: nanotronics
+  name: Nanotronics
+  website: null
+  careers_url: null
+  hq: Brooklyn, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Brooklyn, NY
+    kind: plant
+    source: https://bklyner.com/de-blasio-cuts-ribbon-at-navy-yards-new-nanotronics/ (Brooklyn Navy Yard headquarters and
+      manufacturing, opened 2021)
+  climate:
+    tier: out
+    reason: AI-driven optical inspection and automated process-control hardware for manufacturing.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site not fetched (domain not confirmed). Brooklyn Navy Yard headquarters per search results; several government
+    and trade-press hosts in the results were on the blocked list and not used. Funding totals found only on aggregators,
+    not recorded. Portfolio pass 2026-12: in founders-fund portfolio; region new-york-new-jersey.'
+- id: normal-computing
+  name: Normal Computing
+  website: https://normalcomputing.com/
+  careers_url: https://careers.normalcomputing.com
+  hq: New York, NY
+  ats:
+    type: ashby
+    board: NormalComputing
+  read: auto
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Builds Compute-in-Memory AI inference servers and racks (Normal Kelvin); computing hardware, adjacent.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Board: the site-linked careers.normalcomputing.com redirects (302) to jobs.ashbyhq.com/NormalComputing, whose page
+    names Normal Computing Corporation, so ownership shown. Site says over $85M raised with a strategic round led by Samsung
+    Catalyst (no date, so not entered). HQ and offices not stated on the site; New York from the input only. Portfolio pass
+    2026-12: in galvanize portfolio; region new-york-new-jersey.'
+- id: plant-pv
+  name: PLANT PV
+  website: https://plantpv.com
+  careers_url: null
+  hq: Alameda, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - solar
+  - components
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: enabling
+    reason: Makes a silver-on-aluminum rear metallization paste for crystalline-silicon solar cells, claimed to raise cell
+      power output by about 1 percent (PV Tech, 2017 launch).
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site returned only its title, so HQ Alameda comes from the pv-tech.com product launch coverage (2017); the launch
+    text may be dated. No careers page or board found. Materials maker, not a hardware assembler; check the startup test and
+    whether it is still active. Portfolio pass 2026-12: in prelude portfolio; region bay-area.'
+- id: rodatherm-energy
+  name: Rodatherm Energy
+  website: https://rodatherm.com
+  careers_url: null
+  hq: Salt Lake City, UT
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - geothermal
+  categories: []
+  stage: series-a
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2025-09-15'
+    type: Series A ($38M)
+    source: https://techcrunch.com/2025/09/15/rodatherm-energy-wants-to-make-geothermal-more-efficient-but-will-it-be-cheaper
+  offices: []
+  climate:
+    tier: core
+    reason: Builds waterless closed-loop geothermal power systems (refrigerant working fluid, turbo expander) delivering firm
+      baseload electricity; own site describes the Waterless Geothermal System.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own home page confirms the product; /careers answered 404 and no board was found. Salt Lake City HQ and the Series
+    A amount come from TechCrunch (2025-09-15) and Foley (TDK Ventures counsel note); the utahbusiness.com hits were not used
+    (blocked host). Pilot in Beaver and Millard counties, Utah, per press. One search also mentioned a Calgary link; not confirmed.
+    Portfolio pass 2026-12: in mcj portfolio; region mountain-west.'
+- id: rapid-radicals-technology
+  name: Rapid Radicals Technology
+  website: https://www.rapidradicals.com
+  careers_url: null
+  hq: Milwaukee, WI
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - water
+  categories: []
+  stage: null
+  founded: 2016
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Milwaukee, WI
+    kind: office
+    source: https://www.rapidradicals.com
+  climate:
+    tier: enabling
+    reason: Builds the Torrent3 containerized wastewater treatment unit (solids removal plus ozone-based oxidation), claimed
+      20 times faster and 95 percent smaller than conventional treatment; a water product rather than a direct emissions cutter.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site gives address 247 W Freshwater Way, Suite 528, Milwaukee, WI 53204 and the Torrent3 product. /careers answered
+    404. Founded 2016 by Paige Peters per UW-Milwaukee Lubar Center page (https://uwm.edu/lubar-entrepreneurship-center/innovator/rapid-radicals/)
+    and Milwaukee press. Stage grant-funded is a guess from NSF SBIR and Governor business-plan contest coverage; no equity
+    round confirmed. Portfolio pass 2026-12: in activate portfolio; region midwest. Stage reported as grant-funded; left null.'
+- id: oxide-computer
+  name: Oxide Computer Company
+  website: https://oxide.computer
+  careers_url: https://oxide.computer/careers
+  hq: Emeryville, CA
+  ats:
+    type: other
+    board: https://oxide.computer/careers
+  read: none
+  sectors: []
+  categories:
+  - data-centers
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Emeryville, CA
+    kind: office
+    source: https://oxide.computer/careers
+  climate:
+    tier: out
+    reason: Designs and builds rack-scale servers (the Oxide Cloud Computer) for on-premises cloud; data-center equipment,
+      not an emissions product.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own careers page hosts postings itself (no third-party board); roles listed as Remote or Emeryville, CA, plus Minnesota
+    (hardware test, production quality) and Chicago or Upstate New York (field delivery). The page does not call Emeryville
+    its HQ but it is the main listed location. Most of the team is outside the Bay Area per the same page. Portfolio pass
+    2026-12: in eclipse portfolio; region bay-area.'
+- id: orbital-arc
+  name: Orbital Arc
+  website: null
+  careers_url: null
+  hq: Houston, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: pre-seed
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Develops a gas-fed field-effect electric propulsion thruster for satellites; space propulsion hardware with no
+      direct emissions effect.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'No own website found (activate.org/orbital-arc 404; page at activate.org/orbital-arc-corporation lists it, per search).
+    Houston and the thruster come from IEEE Spectrum coverage and a US patent 12,345,244 assigned to Orbital Arc (inventor
+    of Houston). Founding year disagrees across sources (2023 or 2024), so left null. No board found. Portfolio pass 2026-12:
+    in activate portfolio; region texas.'
+- id: performance-drone-works
+  name: Performance Drone Works
+  website: null
+  careers_url: null
+  hq: Huntsville, AL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: series-b
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Rochester, NY
+    kind: office
+    source: https://huntsvillebusinessjournal.com/news/2026/06/05/pdw-to-acquire-new-york-communications-engineering-company/
+  climate:
+    tier: out
+    reason: Makes small military and public-safety drones; defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Input said Hanover, MD; search coverage describes PDW as Alabama-based (Yahoo and Huntsville Business Journal),
+    so Huntsville, AL is probable but not confirmed from its own site (pdw-usa.com and pdw.us guesses returned nothing; site
+    not found). Series B date not read: The Robot Report page answered 403 to a fetch (new block, not retried), the amount
+    comes from the search result text only. The Rochester NY office is from the acquisition of an RF engineering firm (Vanteon)
+    reported in press. PDW itself not reported acquired. Portfolio pass 2026-12: in lux portfolio; region southeast. Raise
+    without a date: Series B (more than $110M) (https://www.therobotreport.com/pdw-raises-over-110m-for-its-drone-based-defense-systems/).'
+- id: pivotal-commware
+  name: Pivotal Commware
+  website: https://www.pivotalcommware.com
+  careers_url: https://pivotalcommware.com/careers/
+  hq: Kirkland, WA
+  ats:
+    type: other
+    board: https://pivotalcommware.com/careers/
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Makes holographic-beamforming mmWave 5G repeaters (Pivot 5G, Echo 5G); telecom electronics.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site confirms the products; no HQ stated on the pages read. Kirkland, WA is from the input record, not verified
+    here. Own careers page says there are no open positions and uses no third-party board. Portfolio pass 2026-12: in lux
+    portfolio; region pacific-northwest.'
+- id: rhoda-ai
+  name: Rhoda AI
+  website: https://www.rhoda.ai
+  careers_url: https://www.rhoda.ai/careers
+  hq: Palo Alto, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: series-a
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2026-03-10'
+    type: Series A ($450M)
+    source: https://www.therobotreport.com/rhoda-ai-exits-stealth-with-450m-to-train-robots-from-video/
+  offices: []
+  climate:
+    tier: out
+    reason: Develops robot foundation models (Direct Video-Action) for industrial robots; robotics AI, not an emissions product.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site confirms the business and lists investors (Khosla, Mayfield, Temasek and others) but no HQ; careers page
+    has no listings or board. Palo Alto and the $450M Series A (2026-03-10, out of stealth) come from press (The Robot Report
+    headline, SiliconANGLE). Mostly software and models; whether it builds hardware is unclear, so the startup test or owner
+    may drop it. Portfolio pass 2026-12: in khosla, prelude portfolio; region bay-area.'
+- id: sabanto
+  name: Sabanto
+  website: null
+  careers_url: null
+  hq: Ames, IA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: series-b
+  founded: 2018
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Itasca, IL
+    kind: office
+    source: https://www.agweb.com/news/machinery/sabanto-adds-precision-planting-support
+  climate:
+    tier: out
+    reason: Makes the Steward autonomy retrofit kit (cameras, sensors, GNSS) for diesel farm tractors; autonomy hardware,
+      not electrification.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'sabanto.com redirects to a GoDaddy for-sale page (own site not reachable; not followed), so its real domain is unknown.
+    Facts come from trade press via search: Ames, Iowa HQ with Itasca, Illinois operations, founded 2018 (AgWeb, Farms.com,
+    search summaries; 2021 coverage called it Chicago-based, so HQ may have changed). Series B date not read. Portfolio pass
+    2026-12: in dcvc portfolio; region midwest. Raise without a date: Series B (undisclosed, led by Leaps by Bayer) (https://www.farms.com/news/farm-equipment/sabanto-and-leaps-by-bayer-announce-oversubscribed-series-b-financing-244558.aspx).'
+- id: sagence-ai
+  name: Sagence AI
+  website: https://www.sagence-ai.com
+  careers_url: null
+  hq: Santa Clara, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Designs analog in-memory AI inference chips, claimed far lower power than digital chips; semiconductors for AI.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site and its About page name investors (Khosla, TDK Ventures, Prosperity7 and others) but give no HQ, founding
+    year, amounts or careers link. Santa Clara is from press (TechCrunch 2024-11-18, formerly Analog Inference) and the input
+    record. No board found. Portfolio pass 2026-12: in khosla portfolio; region bay-area.'
+- id: tesser-atomics
+  name: Tesser Atomics
+  website: https://tesseratomics.com
+  careers_url: null
+  hq: Austin, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - fission
+  categories: []
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: core
+    reason: Develops a fluoride-salt-cooled nuclear propulsion module (two reactors, one heat exchanger, steam turbine) for
+      ships, starting with LNG carriers.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site says only "headquartered in the United States" and gives hiring@tesseratomics.com, no careers page. Austin
+    HQ from CBS Austin (https://cbsaustin.com/news/local/inside-the-austin-company-racing-to-mass-produce-nuclear-reactors-for-the-ai-boom)
+    and Texas Public Radio (2026-12-08). Seed: $5M led by DCVC (trade press, exact date not found, so last_raise left null).
+    Portfolio pass 2026-12: in dcvc portfolio; region texas.'
+- id: telo-trucks
+  name: Telo Trucks
+  website: https://www.telotrucks.com
+  careers_url: null
+  hq: Burlingame, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - ev
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: enabling
+    reason: Builds the MT1, an all-electric mini pickup truck (106 kWh battery), replacing a gasoline pickup.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site calls it a "Californian electric truck company" and has no careers link or address. Burlingame comes only
+    from the MCJ portfolio page (https://mcj.vc/portfolio/telo), unconfirmed on the company site. Prototype stage; deliveries
+    expected 2026 per press. No board found. Portfolio pass 2026-12: in mcj portfolio; region bay-area.'
+- id: senra-systems
+  name: Senra Systems
+  website: https://www.senrasystems.us/
+  careers_url: https://www.senrasystems.us/careers
+  hq: Redondo Beach, CA
+  ats:
+    type: greenhouse
+    board: senrasystems
+  read: auto
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: series-b
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2026-07-15'
+    type: Series B ($65M)
+    source: https://www.senrasystems.us/
+  offices:
+  - place: Redondo Beach, CA
+    kind: office
+    source: https://www.senrasystems.us/careers
+  - place: Cypress, CA
+    kind: plant
+    source: https://www.senrasystems.us/careers
+  climate:
+    tier: out
+    reason: Makes wire harnesses and electrical assemblies for aerospace and defense; adjacent hardware, not emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'senrasystems.com redirects to senrasystems.us. Careers page links my.greenhouse.io?job_board=senrasystems; boards-api.greenhouse.io/v1/boards/senrasystems/jobs
+    returned 29 jobs, all Cypress or Redondo Beach, so ownership shown. Site lists Redondo Beach first (not labelled HQ);
+    Cypress is the 80,000 sq ft factory (input said Cypress HQ). Series A $25M 2025-06-18 per site. Portfolio pass 2026-12:
+    in a16z-american-dynamism portfolio; region southern-california.'
+- id: skysafe
+  name: SkySafe
+  website: https://www.skysafe.io
+  careers_url: https://jobs.lever.co/skysafe
+  hq: San Diego, CA
+  ats:
+    type: lever
+    board: skysafe
+  read: auto
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Drone detection and airspace-intelligence system for security; adjacent defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site (www.skysafe.io/company) links "View Open Roles" to jobs.lever.co/skysafe, so the Lever board is theirs
+    (API not probed). San Diego is from the input only; the site shows no address. No acquisition stated on site. Portfolio
+    pass 2026-12: in a16z-american-dynamism portfolio; region southern-california.'
+- id: swan
+  name: Swan
+  website: https://swan.tech
+  careers_url: null
+  hq: San Francisco, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: series-a
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Autonomous long-range products for defense and industrial customers; adjacent defense hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Only primary source read is the a16z jobs profile (https://jobs.a16z.com/jobs/swan): swan.tech, San Francisco, Series
+    A. swan.tech itself was not fetched, so hardware and careers unverified. swan.ai is an unrelated domain listing. Press
+    funding figures conflict; none used. Portfolio pass 2026-12: in a16z-american-dynamism portfolio; region bay-area.'
+- id: swiftnav
+  name: Swift Navigation
+  website: https://www.swiftnav.com
+  careers_url: https://www.swiftnav.com/join-us/jobs-listing/
+  hq: San Francisco, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: 2012
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Precision GNSS receivers and positioning for automotive and mobile; adjacent electronics.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Site (swiftnav.com/about-us): founded 2012, products designed and assembled in California, no address given. San
+    Francisco is from the input. Jobs page lists no board link. Portfolio pass 2026-12: in eclipse portfolio; region bay-area.'
+- id: terranova
+  name: Terranova
+  website: null
+  careers_url: null
+  hq: San Francisco, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2025-11-07'
+    type: Seed ($7M)
+    source: https://techcrunch.com/2025/11/07/one-founders-plan-to-save-his-city-san-rafael-with-terraforming-robots/
+  offices: []
+  climate:
+    tier: out
+    reason: Car-sized autonomous robots inject wood slurry underground to raise flood-prone land; adjacent robotics, not emissions-cutting.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site not found (terranova.earth is an unrelated ecovillage). Facts from press (TechCrunch 2025-11-07, Robot
+    Report); date given is the article date, not the close date. HQ described as San Francisco area with San Rafael as home
+    market; city unconfirmed. Portfolio pass 2026-12: in congruent portfolio; region bay-area.'
+- id: third-wave-automation
+  name: Third Wave Automation
+  website: https://thirdwave.ai
+  careers_url: https://thirdwave.ai/join-our-team
+  hq: Union City, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Autonomous forklift retrofit kits and fleet software; adjacent robotics.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Union City, CA (not Menlo Park) comes from job postings on job-boards.greenhouse.io/thirdwaveautomation seen in
+    search; boards-api for token thirdwaveautomation answered an empty job list. The company site pages fetched did not show
+    the board link, so ownership is not proven and the board is not recorded; a later check of thirdwave.ai/join-our-team
+    is needed. Portfolio pass 2026-12: in eclipse portfolio; region bay-area.'
+- id: topolight
+  name: TopoLight
+  website: https://www.topolight.ai/
+  careers_url: null
+  hq: Berkeley, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Photonic-crystal semiconductor lasers; adjacent electronics.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Site shows no address or careers link; supported by Activate, Berkeley Lab and NSF, joined the 2024 Activate Berkeley
+    cohort. Berkeley is from the input / cohort context. Portfolio pass 2026-12: in activate portfolio; region bay-area. Stage
+    reported as grant-funded; left null.'
+- id: trackonomy
+  name: Trackonomy
+  website: https://trackonomy.ai/
+  careers_url: https://trackonomy.ai/careers/
+  hq: San Jose, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: San Jose, CA
+    kind: office
+    source: https://trackonomy.ai/
+  climate:
+    tier: out
+    reason: Ultra-thin adhesive wireless sensing tags (SmartTape) and a supply-chain platform; adjacent electronics.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'trackonomysystems.com redirects to trackonomy.ai. Site gives 214 Devcon Drive, San Jose (input said Santa Clara)
+    and offices in US, Mexico, Estonia, India. No job board link seen. Portfolio pass 2026-12: in 8vc portfolio; region bay-area.'
+- id: trustpoint
+  name: TrustPoint
+  website: https://www.trustpointgps.com
+  careers_url: https://trustpoint.breezy.hr/
+  hq: null
+  ats:
+    type: other
+    board: https://trustpoint.breezy.hr/
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Mountain View, CA
+    kind: office
+    source: https://www.trustpointgps.com
+  climate:
+    tier: out
+    reason: Building a C-band low-Earth-orbit microsatellite constellation for positioning and timing; adjacent space hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Site says bi-coastal, operations in Northern Virginia near Washington and Mountain View, CA; no HQ label or street
+    address. Careers link on own site goes to a Breezy board. Region by the Virginia site; Mountain View is a second site.
+    Portfolio pass 2026-12: in dcvc portfolio; region mid-atlantic.'
+- id: velo3d
+  name: Velo3D
+  website: https://www.velo3d.com/
+  careers_url: https://www.velo3d.com/careers
+  hq: Fremont, CA
+  ats:
+    type: lever
+    board: velo3d
+  read: auto
+  sectors: []
+  categories:
+  - advanced-manufacturing
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Fremont, CA
+    kind: office
+    source: https://www.velo3d.com/careers
+  - place: Livermore, CA
+    kind: plant
+    source: https://www.velo3d.com/careers
+  climate:
+    tier: out
+    reason: Makes metal laser-powder-bed 3D printers and print services; adjacent manufacturing hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own careers page links jobs.lever.co/velo3d (API not probed). Site links an investor-relations site; public or private
+    status not confirmed, so stage left null (likely listed; check). Portfolio pass 2026-12: in piva portfolio; region bay-area.'
+- id: verdant-robotics
+  name: Verdant Robotics
+  website: https://www.verdantrobotics.com/
+  careers_url: https://www.verdantrobotics.com/careers
+  hq: Hayward, CA
+  ats:
+    type: other
+    board: https://www.verdantrobotics.com/careers
+  read: none
+  sectors: []
+  categories:
+  - autonomy-robotics
+  stage: series-a
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Hayward, CA
+    kind: office
+    source: https://www.verdantrobotics.com/careers
+  climate:
+    tier: out
+    reason: Makes the SharpShooter robotic precision sprayer for specialty crops; adjacent agricultural robotics hardware,
+      not an emissions-cutting core product.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site: product and Hayward, CA job location on /careers. Jobs are listed on its own page with PDFs and email
+    applications; no external board. Founded 2018 and $46.5M Series A come only from press snippets (thepacker.com, agfundernews.com),
+    not opened, so left null. Portfolio pass 2026-12: in dcvc portfolio; region bay-area.'
+- id: windborne-systems
+  name: WindBorne Systems
+  website: https://windbornesystems.com/
+  careers_url: https://windbornesystems.com/open-roles
+  hq: Redwood Shores, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - aerospace-space
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Redwood Shores, CA
+    kind: office
+    source: https://windbornesystems.com/careers
+  climate:
+    tier: out
+    reason: Builds long-duration weather balloons and an AI forecast model; adjacent aerospace and sensing hardware.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site says based in Redwood Shores, CA (input said Palo Alto); manufactured in the USA. Roles at /open-roles,
+    no external board link seen. Founded and funding not stated on its pages. Portfolio pass 2026-12: in khosla portfolio;
+    region bay-area.'
+- id: verkada
+  name: Verkada
+  website: https://www.verkada.com/
+  careers_url: https://www.verkada.com/careers/
+  hq: San Mateo, CA
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: late
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2025-12-31'
+    type: Series E (amount not stated)
+    source: https://www.verkada.com/about/
+  offices:
+  - place: San Mateo, CA
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Salt Lake City, UT
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Austin, TX
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Phoenix, AZ
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Tampa, FL
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Philadelphia, PA
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: New York, NY
+    kind: office
+    source: https://www.verkada.com/about/
+  - place: Chicago, IL
+    kind: office
+    source: https://www.verkada.com/about/
+  climate:
+    tier: out
+    reason: Cloud-managed security cameras, access control and sensors; adjacent electronics hardware with no emissions function.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own about page: offices and Series E at end of 2025 (month unknown, date approximated; stage actually later than
+    series-d, set per registry rules). A Greenhouse board "verkada" exists (boards-api.greenhouse.io/v1/boards/verkada/jobs,
+    122+ jobs, company name Verkada) but I did not see the company site link to it, so ownership is unconfirmed and it is
+    not recorded. Founded year not stated (timeline starts 2016). Portfolio pass 2026-12: in eclipse portfolio; region bay-area.'
+- id: zeromark
+  name: ZeroMark
+  website: https://www.zeromark.com/
+  careers_url: https://www.zeromark.com/careers
+  hq: New York, NY
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - defense
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices:
+  - place: New York, NY
+    kind: office
+    source: https://www.zeromark.com/careers
+  climate:
+    tier: out
+    reason: Counter-drone fire-control targeting products (Apex, Vanguard, Nexus); defense hardware and software.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site gives New York City as HQ. Careers page has an open-positions section but no external board link was visible.
+    Portfolio pass 2026-12: in a16z-american-dynamism portfolio; region new-york-new-jersey.'
+- id: wave-lumina
+  name: Wave Lumina
+  website: https://wavelumina.com/
+  careers_url: null
+  hq: Michigan
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors: []
+  categories:
+  - semis-electronics
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  offices: []
+  climate:
+    tier: out
+    reason: Field-ready sensor platform that screens water for long-chain PFAS in about 20 minutes, launching 2027; measurement
+      hardware, not an emissions cut. Triage called it core; the page does not support that.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Own site gives no HQ city, founding year, funding or careers page ("Work with us" goes to /contact). HQ is only
+    "Michigan" from the triage input; city unresolved. Portfolio pass 2026-12: in activate portfolio; region midwest. Review
+    tier: triage called it core (PFAS water screening, sector water); identity pass marked it out.'

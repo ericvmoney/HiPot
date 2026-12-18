@@ -1,0 +1,846 @@
+# Portfolio of SOSV (HAX), read once for the national portfolio pass (PLAN.md decision 30). Written by A2's helper.
+fund: sosv
+name: SOSV (HAX)
+source_urls:
+- https://sosv.com/robots.txt
+- https://sosv.com/portfolio/
+- https://sosv.com/sitemap_index.xml
+- https://sosv.com/company-sitemap.xml
+- https://sosv.com/company/still-bright/
+- https://sosv.com/company/hyperlume/
+- https://sosv.com/company/cocoon/
+robots: 'sosv.com/robots.txt checked 2026-12-16: all agents, empty Disallow (nothing blocked), Crawl-delay 10, Yoast sitemap'
+seen: '2026-12-16'
+complete: true
+note: 'The first 10 entries come from the portfolio page cards (https://sosv.com/portfolio/, first 10 cards only; its filters are client-side and could not be applied) with page_label = program and tags and status = stage tag; websites read only from the profile pages of Still Bright, Hyperlume and Cocoon. All later entries come from https://sosv.com/company-sitemap.xml, read in parts (offsets 0, 85000, 96000, 100000; 10 s or more between requests): name is the /company/ slug as title-case words, name_from is sitemap slug, and website, page_label, hq and status are null because no profile page was read. The sitemap covers all of SOSV (IndieBio, HAX, fintech and others, no HAX/climate filter), so most entries are outside the HAX and climate focus. Slugs are not always clean names (suffixes such as -2, -3, -inc, -fka-..., -acqd-by-... are kept). The sitemap lists slugs with no status, so acquired or exited companies are not marked. No block, refusal or rate limit occurred.'
+companies:
+- name: Cayuga Biotech
+  website: null
+  page_label: 'IndieBio NY 01; Deep Tech 100, Human Health, Therapeutics, Biopharma'
+  hq: 'United States'
+  status: 'Seed'
+- name: Hoofprint Biome
+  website: null
+  page_label: 'IndieBio SF 13; Climate Tech, Deep Tech 100, Female Founders'
+  hq: 'United States'
+  status: 'Seed'
+- name: Afynia
+  website: null
+  page_label: 'IndieBio NY 07; Deep Tech 100, Female Founders, Human Health, Physical AI, Women''s Health, Diagnostics'
+  hq: 'Canada'
+  status: 'Pre-Seed'
+- name: Puna Bio
+  website: null
+  page_label: 'IndieBio SF 12; Climate Tech, Deep Tech 100, Female Founders, AgTech'
+  hq: 'Argentina; United States'
+  status: 'Seed'
+- name: Still Bright
+  website: https://stillbright.co
+  page_label: 'HAX 2022; Climate Tech, Critical Minerals, Deep Tech 100, Energy, Materials, Manufacturing & Energy'
+  hq: 'New Jersey, United States'
+  status: 'Series A(+)'
+- name: Calder Biosciences
+  website: null
+  page_label: 'IndieBio NY 06; Deep Tech 100, Human Health, Therapeutics'
+  hq: 'United States'
+  status: 'Pre-Seed'
+- name: Hyperlume
+  website: https://www.hyperlume.com
+  page_label: 'HAX Seed 2023; Climate Tech, Deep Tech 100, Physical AI, Industrial IoT'
+  hq: 'Canada (Ottawa)'
+  status: 'Seed'
+- name: Protonintel
+  website: null
+  page_label: 'IndieBio SF 12; Deep Tech 100, Female Founders, Human Health, Physical AI, Therapeutics, Biopharma, Computational Bio, Diagnostics, Medtech'
+  hq: 'Canada'
+  status: 'Seed'
+- name: Cocoon
+  website: http://cocooncarbon.com
+  page_label: 'HAX Seed 2023; Climate Tech, Deep Tech 100, Energy, Materials, Manufacturing & Energy'
+  hq: 'London, England, United Kingdom'
+  status: 'Seed'
+- name: Level Zero Health
+  website: null
+  page_label: 'HAX Seed 2024; Deep Tech 100, Female Founders, Human Health, Women''s Health, Healthcare'
+  hq: 'Newark, NJ; United Kingdom'
+  status: 'Pre-Seed'
+- {name: 'Weatherxm', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Weatherxm 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Robotic Actuators Company 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Halltech Bv 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Play140', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fancycellar', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Robotic Actuators Company', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Optimize Health 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Weflex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Topologiq', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kenyi Technologies 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aylien', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Piktochart', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Appfuel', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rumarocket', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ushopal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Snapask', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bitmex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cancan', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Atmosoar', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Property Passbook', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'China Admissions', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Carevoice', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bonzun', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Luxsens', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vrex Lab', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '247', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fashory', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Trainersvault', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ocheng', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Clever Robot Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Allsome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Efanswer', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Heartland Brothers', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mobio Interactive', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Beam', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Glocoach', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nusic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sophie Society', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ipor Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Jianghu', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Coffee Exchange', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Capsl Capsl Entertainment Limited', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Markit', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Esports Charts', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Atiom', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Allrites', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Motionscloud', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Planhouse', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Freed Group', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tourplus', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kno Global', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neufast', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Viactai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Homecrowd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Voila', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Journey Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Thefuturesio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Instoried', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Braingaze', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xixilab', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rosettaai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Seaquake', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Buildpan', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rocketship', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Codejudge', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Klaud9', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amma Pregnancy Tracker', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Superworld', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zebra Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lattis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Insightgenie', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ensuro', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Asset Direct', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dxwand', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zeemoai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Iweb Techno', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Midoconline', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Instaworld', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Smartbite', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Trikl', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Major Map', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lorryz', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Crayonic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fleetoperate', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Verifoxx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dcspark', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Contango', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Getaround', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Supplybetter', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Crowd Supply', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Looking Glass Factory', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pandabus', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Angelvest Group', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gmobi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cauldron', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Servy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Foodie For All', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Re Nuble', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tasting Collective', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'True Made Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amp Your Good', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Booster Agtech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bizzy Coffee', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Givn Goods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tru Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bite', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Plasma Nutrition', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Wasteless', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tinychef', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Abbys Better', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Purchs Fka Freshspoke', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Abbots Butcher', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Global Belly', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ingest Ai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Planetarians', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Halla', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Paragon Pure', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sweetie Pie Organics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vaartani', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mushroom Cups', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rxdiet', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Entr', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Farma Genetics Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bramble', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fieldcraft', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nature Preserve', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aeromutable', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tandem', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lula Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'M5stack', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xtool', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pix Moving', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Yeelight', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Babybe Gmbh', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Petcube', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vue Smart Glasses', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Avidbots', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Darma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Opentrons', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Clarity', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Minut', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Petronics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flair', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kokoon Technology', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bartesian', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Motion Metrics Limited', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Preemadonna', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lief Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dispatch', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Intelligent Implants Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Livin Farms', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Revol Technologies Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Simbe Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kniterate', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cleanrobotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Wazer', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Foodmarble', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Habitaware', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nura', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sana', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bitome Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amber Agriculture', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amper', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Japet Medical', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Criam', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ray Iot', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Circadia', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lilu', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flow Neuroscience', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zio Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Digi Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nuada', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Grounded Ai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Viabot', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unspun', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mesh', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pushme', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kinexcs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nordetect', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Wakecap', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vertiq', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kegg', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Forward Robotics Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neurocess', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Strados Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fluidai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aciist Smart Networks Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aisight', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tensorfield Agriculture', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Smartex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Presso', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Somatic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pulse Industrial', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mechasys', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Skygauge Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sidework', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Labrador Systems', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lura Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rxall Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xrobotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Vit Initiative Llc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Robomart', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hearth Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neupeak Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pulsenics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tumi Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hausbots', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Butlr', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'R Zero', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Reach Industries', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Inbolt', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Last Gameboard', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Perimeter', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Leadoptik', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lexxpluss', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Q5d', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Harae Dx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hydrostasis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vici Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chirp', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mowito', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Striemo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xn Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Samphire Neuroscience', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Swap Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dia', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xfuel', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mazlite', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Portable Diagnostic Systems', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gaia Ai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amatec', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pons', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cargo Kite', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Caldo Restaurant Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Terran Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Material', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Navion Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mitico', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Windfall Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Solano Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Openshelf', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mimic Systems', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Algoma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Arculus Solutions', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biometallica', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Trellisense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Silana', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aurasense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oli', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cool Amps', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kenyi Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Princeton Critical Minerals', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Yplasma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Helixworks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Atome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '3dk Tech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Catalog Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Weatherxm 3', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flux Climate Tech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Project K Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sodex Innovations', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hidrogenics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unl', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gemma Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cephia', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Danu Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Blaze Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sharper Sense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Voltstorage', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Benerg', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xera Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Namu Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Serene Sleep', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Renewell Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nascent Materials', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Metal Light', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Navlive', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Innsight Technology', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Altiro Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gynius', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Qnetic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nocenergy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Terabora', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Verustruct', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Juno Propulsion', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Logos Research', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ayrton Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sungreenh2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Smartaccom', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Optimize Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Elephant Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Youibot', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tinkamo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pinpoint', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'General Sense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Surface', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neptune Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Seppure', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unboxrobotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Allozymes', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Divigas', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Deepspin', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Green Li Ion', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flowbio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rightbot', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fairmart', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Canyon Magnet', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unicorn Biotechnologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kolibri', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Untap', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Drip Ai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zetta Joule', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chronos Dx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lighthearted Ai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hyasynth', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Perfect Day', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Novoloop Fka Biocellection', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Glowdx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pili', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cell Reserves Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chinova Bioworks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Terra Fusion Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Microsynbiotix', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Moirai Biodesign', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Valanx Biotech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Alternative Plants', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oacp Ie Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cygenica Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Keel Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hurdle', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sava', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Magellan Life Sciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neurocreate', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Visusnano Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biomathematica Sas', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biocraft', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dropgenie', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Machine Medicine Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cellari', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Microendo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Spindle Biotech Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bioptamers', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Birdshades', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pear Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biosapien Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vemico Ltd', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aksense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Qv Bioelectronics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Moonlight Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Deep Root Biolabs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Iorgan Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Anomer Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Circadian Os', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Janus Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Primary Bioscience', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sable', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Klona Biotech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Scindo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dipteraai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Multus Media', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Phappi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Avantguard', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Allied Microbiota', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rheom', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sequential Skin', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Harmony Baby Nutrition', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Microterra', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Free To Feed', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lux Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ceragen', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tomtex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kutanios', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rizlab Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Inso Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Helex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bosque Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pannex Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kyomei', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Upright', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Argentag', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nat4bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Innatrix', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kalia Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Conan Medtech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tesarakt', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bioeutectics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aima', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vitarka Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Atlantic Fish Co', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biofluff', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pneuma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fluosphera', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Crobio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Palate Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cell Bioengines', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nukoko', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Care Constitution', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xias Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Earnest Agriculture', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Frezent Biological Solutions', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Carbon Bridge', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aequor Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Terra Bioindustries', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unibaio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Starstone', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sci Lume', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Athos', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bugbiome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tastee Tape', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Capro X', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Semion', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hexembio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tinkeso Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Asta Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mothership Materials', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Giraffe Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bactery', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nanoplume', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Quorum Earth', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Materia Bioworks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Forage Evolution', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '5h45', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Post Translational Medicines', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Metabolize', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gilly', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Reefstarter', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Augment Biologics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flouv', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mesa Quantum', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Every Company', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Endless West', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Voyage Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ranomics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zymochem', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Amino Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Circularis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Geltor', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Girihlet', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Indee Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Upside Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ardra Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Jungla', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aluna Medical Diagnostics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mycoworks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oneskin', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Qidni Labs Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Synthex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Perennial', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neuroqore Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mendel', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'A2a', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Protera Biosciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tidal Vision', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vision Iv', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Animalbiome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ria Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Finless Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pheronym', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Particella', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Quantumcyte', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Prellis Biologics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bioaesthetics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neurocarrus Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dahlia Biosciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Jointechlabs Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nuro Corp', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flore Fka Sun Genomics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Beeflow', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Prime Roots', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Filtricine', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biorosa Technologies Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Convalesce Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Novonutrients', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Stamm', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'New Culture', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Huue', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biomesense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Blue Planet Ecosystems', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ten63 Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Electro Active Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Caspr Biotech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Membio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Diadem Biotherapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dalton Bioanalytics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Alora', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Michroma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Intrinsic Medicine Fka Lupa Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biolumen', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chi Botanic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Krakensense', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Carbix', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ivy Natal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Khepra', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Liberum Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Reazent', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Spintex', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cybele Microbiome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Microgenesis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Asimica', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Prolific Machines', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lypid', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mimio Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tessellate2d', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aja Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oncoprecision', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Proteinea', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Avaloai', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vertical Oceans', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ozone Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Wayfinder Biosciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sea Believe', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pyrone', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cellcrine', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Climate Crop', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Veloz Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Unlocked Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cellens Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Soliome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ingrediome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Asterix Foods', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Minus Materials', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Westbourne', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mira Biotech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Infinite Elements', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Melio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gozen Bioworks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nitrofix', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Laguna Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kresko Rnatech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Via Fuels', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Carbonade', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vian Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tippingpoint Biosciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Everbloom', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cereswaves', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Spiralwave', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Stream Genomics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hypercell Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rybodyn', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Reactosome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Able Sciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aqualith', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nutrition From Water', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fermeate', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Phytogenesis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Antarka', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Minutia', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Metabolic Psychiatry Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lambda Agri', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lios', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Metabolomic Diagnostics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Taxworld', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Whatsalon', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ostoform', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Croivalve', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vivid Vision', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tappytoon', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Down', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bubbleye', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Citydata', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Elsa', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biggo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Screea', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Styleseller', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Whycall', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fleksy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Goama', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Billo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Achiko', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mirakee', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Diamond Quanta', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chekk', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Matchnow', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kravve', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mobigarage', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Boost Capital', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Betagged', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Handlpay', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '24sevenpk', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bistrochat', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bounty Media', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Confirmu', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Swag Kicks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '1trolley', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Imotorbike', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Agrifi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Badili', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Infiniteup', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Styched', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Esports Xo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Highstreet Pakistan', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Getfundedafrica', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Moveit Solutions', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Linkstar', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nearpeer', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ostad', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Carma', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Powerhouse Dynamics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Collaboratecom', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Silicon Republic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Storyful', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Adore Me', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dashlabs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gamer Guides', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mavenhut', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hackster', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Angellist', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Monitor Backlinks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vyv Fka Vital Vio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bison', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Crowdly', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Harmonix', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kountermove', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neo Network Development', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Scantrust', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Jump Bikes', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Tap Lab', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Trendy Butler', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kolibree', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Formlabs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Shaper', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Karma Biotechnologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Renegade Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ana Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Qwasar Silicon Valley', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Begreat', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Impedans', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oxyle', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'California Organic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flovision', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rawga', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Arris Networks', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Netgenesis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Genetic Anomalies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Barcoding Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Global Protein Solutions', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mapflow Acqd By Lexis Nexis', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kreate', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sketchnote', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kalpay Financials', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Priyoshop', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Jagofon', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nandi Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kredibank', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flashaid Easy Aspataal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fullfily', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fando', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Easyfresh Tech', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flokq', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zoth', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tappi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mysyara', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tradetogether', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Metamorph', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Muta', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Refill Assistant', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Numina', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ambrosia', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Sencity', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Envairo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Contextere', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Haptic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ao Air Fka O2 O2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Neurode', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Radianx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Milk Moovement', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lingrove', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'California Cultured', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Versa Materials Technology Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Renovate Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Synplexity', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Reach Neuro', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Notco', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bosonic', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Particle', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Demystdata', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Livekuna', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mycashbackco', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Newcampus', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Foodcloud', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oomph', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Blink', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Flickstree', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Coutloot', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Primo', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Trybuy Fashion', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vidyakul', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Playtoome', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Woovly', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hidden Gems Beverage Company', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Yuna Co', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Arkademi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Supplynote', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Moodah', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Giladiskon', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pencil', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Verismart', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Myrobinid', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kalagato', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vani', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Deyor Camps', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Priceoye', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Stack Finance', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mikelegal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kiko Tv', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dastgyr Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Smartbenefits', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pickmywork', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'The Money Club', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Digikhata', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lipa Later', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Pricepally', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Wijungle', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Okayker', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Treepz', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Topologiq 1', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Topologiq 1 2', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Mfluidx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kaio Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Millennia Tea', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Transition', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Farm Minerals', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Re Fresh Global', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Alkali Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Dispersebio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Hyivy Health', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Supercool Earth', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lillianah Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Ceal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Solid Ox Motors', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Maava', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Avisa Myko', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bryosphere Biotechnologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Yindii', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Artyc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Oobli', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Videoverse', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Simply Good Jars', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Capra Biosciences', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Surf Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Nabu Optical Systems', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Opal Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Xtelligence', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: '5qxt', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Air Corp', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Aspect Aerospace', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Chemshift Technologies', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cortisys', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'General Neuro Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tenor Energy', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Polarity Surgical', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Inixi Bio', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Biolattice', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cradlewise', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Calyx', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Zenithon', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Paladin Space', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Feel Therapeutics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cargo Robotics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Gatehouse Bio Fka Srnalytics', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Rb Ware', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Cartesi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Vegax', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Covario', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Tabtrader', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Lucidefi', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Asobu', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Catallact Inc', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Api3', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Quidli', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Composable Finance', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Milkomeda', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Light Protocol Labs', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Fig Finance', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Kotal', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Etherscore', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Bitholla', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Morfyus', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}
+- {name: 'Goka', website: null, page_label: null, hq: null, status: null, name_from: sitemap slug}

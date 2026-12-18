@@ -1,0 +1,107 @@
+# Portfolio of Piva Capital, read once for the national portfolio pass (PLAN.md decision 30). Written by A2's helper.
+fund: piva
+name: Piva Capital
+source_urls:
+- https://piva.vc/robots.txt
+- https://piva.vc/portfolio
+- https://piva.vc/company/<slug>/ (19 company pages, one per company)
+robots: 'robots.txt (Yoast block): User-agent * Disallow empty, so everything allowed; no Crawl-delay; checked 2026-12-16'
+seen: '2026-12-16'
+complete: true
+note: 'Portfolio page piva.vc/portfolio lists 19 companies on one page, no pagination; filters shown: Industry & Work, Materials & Production, Energy & Mobility. The page itself shows no websites, so each of the 19 piva.vc/company/<slug>/ pages was read once (one request at a time) for its "Visit Site" link and Technology Vertical label (used as page_label). Locations are not shown anywhere. Status is only set where the portfolio page labelled it (Alloy, Oobli, Sense Photonics, Urbint acquired; VELO3D public); Urbint status: the company page links an Itron definitive-agreement headline, the portfolio page labels it acquired. Sense Photonics: its Visit Site link points to an Ouster press release, not a company site, so website is null. Lunar Energy link points to /about page as given. No block, refusal or error beyond one transient socket error on planted-solar, retried once.'
+companies:
+- name: Alloy Enterprises
+  website: https://alloyenterprises.co/
+  page_label: 'Materials & Production'
+  hq: null
+  status: 'acquired'
+- name: Boston Metal
+  website: https://www.bostonmetal.com/
+  page_label: 'Materials & Production'
+  hq: null
+  status: null
+- name: Branch Energy
+  website: https://branchenergy.com
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: INERATEC
+  website: https://ineratec.de
+  page_label: 'Materials & Production'
+  hq: null
+  status: null
+- name: Koloma
+  website: https://koloma.com
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Lunar Energy
+  website: https://www.lunarenergy.com/about
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Malta, Inc.
+  website: https://www.maltainc.com/
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Menlo Micro
+  website: https://menlomicro.com/
+  page_label: 'Industry & Work'
+  hq: null
+  status: null
+- name: OneRail
+  website: https://www.onerail.com
+  page_label: 'Industry & Work'
+  hq: null
+  status: null
+- name: Oobli
+  website: https://www.oobli.com
+  page_label: 'Materials & Production'
+  hq: null
+  status: 'acquired'
+- name: Planted Solar
+  website: https://www.plantedsolar.com
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Plantible
+  website: https://www.plantiblefoods.com/
+  page_label: 'Materials & Production'
+  hq: null
+  status: null
+- name: Pyka
+  website: https://flypyka.com/
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Sense Photonics
+  website: null
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: 'acquired'
+- name: Urbint
+  website: https://www.urbint.com/
+  page_label: 'Industry & Work'
+  hq: null
+  status: 'acquired'
+- name: VELO3D
+  website: https://www.velo3d.com/
+  page_label: 'Industry & Work'
+  hq: null
+  status: 'public'
+- name: VEIR
+  website: https://veir.com
+  page_label: 'Energy & Mobility'
+  hq: null
+  status: null
+- name: Worlds.io
+  website: https://worlds.io/
+  page_label: 'Industry & Work'
+  hq: null
+  status: null
+- name: Xage Security
+  website: https://xage.com
+  page_label: 'Industry & Work'
+  hq: null
+  status: null
