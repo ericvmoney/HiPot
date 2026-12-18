@@ -18989,9 +18989,9 @@ companies:
   careers_url: null
   hq: Houston, TX
   ats:
-    type: unknown
-    board: null
-  read: none
+    type: ashby
+    board: branchenergy
+  read: auto
   sectors:
   - energy-storage
   stage: series-b
@@ -19009,15 +19009,22 @@ companies:
   startup:
     status: in
     reason: 'Independent; 25 people (Dealroom (https://dealroom.co/companies/branch-energy), 2026-11-24); growth
-      sign: founded 2020.'
-  notes: 'Board rippling:branch seen 2026-11-24, token matched by name; board page checked: 26 open roles, 8 US-remote.
-    Headcount note: Dealroom 25, band <100; undated, as viewed 2026-11-24. Founded: https://dealroom.co/companies/branch-energy.
+      sign: founded 2020, Series B ($33M) in 2026.'
+  notes: 'Headcount note: Dealroom 25, band <100; undated, as viewed 2026-11-24. Founded: https://dealroom.co/companies/branch-energy.
     Stage: Seed $4.5M Aug 2021; Series A $11M Aug 2024 (Zero Infinity Partners, Prelude); Series B $33M Sep 2026
     co-led by Piva Capital and Clean Energy Ventures (Dealroom description; not in its funding table). https://dealroom.co/companies/branch-energy
     Flags: energy-as-a-service / retail electricity provider model; unclear whether Arc hardware is its own design.
     Evidence: https://dealroom.co/companies/branch-energy Region sources: prelude, cev. Confidence: medium. Unresolved:
     Company site returned empty content twice (likely a JavaScript-only page); whether Branch designs or makes the
-    Arc hardware.'
+    Arc hardware. Missing facts filled from data/screening/registry-fixes. Facts taken out under supervisor correction
+    of a stale note (registry fixes 41 and 56) (registry-fixes, kind clear-facts, which gives the reason).'
+  last_raise:
+    date: '2026-09-15'
+    type: Series B ($33M)
+    source: 'https://cleanenergyventures.com/news/branch-energy-raises-33m-to-deliver-ai-power-in-weeks-not-years
+      (Houston, 2026-09-15: $33M Series B co-led by Piva Capital and Clean Energy Ventures, with Active Impact Investments,
+      Whitecap Venture Partners, Prelude Ventures, Zero Infinity Partners and Inovia Capital); https://energycapitalhtx.com/branch-energy-series-b
+      (2026-09-22)'
 - id: branch-technology
   name: Branch Technology
   website: https://www.branchtechnology.com
@@ -78460,7 +78467,7 @@ companies:
 - id: noon-energy
   name: Noon Energy
   website: https://www.noon.energy
-  careers_url: null
+  careers_url: https://job-boards.greenhouse.io/noonenergy
   hq: Palo Alto, CA
   ats:
     type: greenhouse
@@ -78484,6 +78491,11 @@ companies:
     reason: 'Independent; 73 people (Revelio Labs estimate (third-party) (undated; read 2026-11-24) https://www.reveliolabs.com/companies/noon-energy/employees,
       2026-11-24); growth sign: founded 2018.'
   notes: Checked by the company scout on 2026-11-24; facts and sources in data/screening/seed-review.yml.
+  offices:
+  - place: Mountain View, CA
+    kind: lab
+    source: https://job-boards.greenhouse.io/noonenergy/jobs/5249947007 (Senior Mechanical Engineer, Mountain View,
+      California, first published 2026-09-26)
 - id: norcon-technologies
   name: Norcon Technologies
   website: https://norcontech.com
