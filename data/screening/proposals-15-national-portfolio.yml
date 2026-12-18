@@ -4,9 +4,11 @@
 # Draft: many facts rest on search summaries and press rather than the company's own pages (each entry's notes
 # say which); check before setting status final. Region from HQ is in each entry's notes.
 # read is 'auto' only for Greenhouse, Lever, Ashby and Rippling boards whose ownership was checked.
+# Final (Eric, 2026-12-18: "Yes, apply both"), with 62 of A2's 63: Wave Lumina was taken out pending his ruling on its
+# tier (triage said core as PFAS water screening; the identity pass said out). Its entry is in A2's commit 2a1b242.
 
 registry_version: 0
-status: draft
+status: final
 companies:
 - id: aqua-membranes
   name: Aqua Membranes
@@ -1979,32 +1981,3 @@ companies:
     reason: to be set by the startup test
   notes: 'Own site gives New York City as HQ. Careers page has an open-positions section but no external board link was visible.
     Portfolio pass 2026-12: in a16z-american-dynamism portfolio; region new-york-new-jersey.'
-- id: wave-lumina
-  name: Wave Lumina
-  website: https://wavelumina.com/
-  careers_url: null
-  hq: Michigan
-  ats:
-    type: unknown
-    board: null
-  read: none
-  sectors: []
-  categories:
-  - semis-electronics
-  stage: null
-  founded: null
-  headcount: null
-  last_raise: null
-  offices: []
-  climate:
-    tier: out
-    reason: Field-ready sensor platform that screens water for long-chain PFAS in about 20 minutes, launching 2027; measurement
-      hardware, not an emissions cut. Triage called it core; the page does not support that.
-    basis: agent
-    approved: false
-  startup:
-    status: in
-    reason: to be set by the startup test
-  notes: 'Own site gives no HQ city, founding year, funding or careers page ("Work with us" goes to /contact). HQ is only
-    "Michigan" from the triage input; city unresolved. Portfolio pass 2026-12: in activate portfolio; region midwest. Review
-    tier: triage called it core (PFAS water screening, sector water); identity pass marked it out.'
