@@ -517,6 +517,18 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
     return normalize.ReadResult(status="unreadable", note=note)
 
 
+def no_postings_result(page: str, what: str) -> normalize.ReadResult:
+    """The result for a vendor list page that holds no postings: 'none-open' when
+    the page says so, else 'unreadable', so a changed page is not an honest zero."""
+    text = visible_text(page)
+    if match := _NONE_OPEN.search(text):
+        return normalize.ReadResult(status="none-open", note=match.group(0)[:80])
+    if note := empty_listing(page):
+        return normalize.ReadResult(status="none-open", note=note)
+    return normalize.ReadResult(status="unreadable",
+                                note=f"neither postings nor a no-openings notice found on the {what} page")
+
+
 # Where a page's openings begin: a heading, a labelled section or a label span
 # ("Current Open Positions", <section aria-label="Open roles">, <span>Open roles</span>).
 _OPENINGS_HEADING = re.compile(

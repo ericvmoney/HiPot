@@ -32,7 +32,7 @@ import re
 from urllib.parse import urlsplit
 
 from pipeline.collect import normalize
-from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks
+from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks, no_postings_result
 from pipeline.collect.fetch import Blocked, FetchError, Fetcher
 from pipeline.collect.locations import parse_location
 from pipeline.collect.probe_careers import refusal
@@ -120,7 +120,7 @@ def _draft(card: dict, page: str, today) -> dict:
     )
 
 
-def read(board: str, fetcher: Fetcher) -> list[dict]:
+def read(board: str, fetcher: Fetcher) -> "list[dict] | normalize.ReadResult":
     from datetime import datetime, timezone
     host = host_for(board)
     stay = lambda url: urlsplit(url).netloc.lower() == host
@@ -137,6 +137,8 @@ def read(board: str, fetcher: Fetcher) -> list[dict]:
         last = int(pages.group(1)) if pages else last
         if not found or (last is not None and number + 1 >= last):
             break
+    if not listed:
+        return no_postings_result(page, "iCIMS search")
     today = datetime.now(timezone.utc)
     drafts = []
     details = normalize.Details(reuse=getattr(fetcher, "reuse", None))

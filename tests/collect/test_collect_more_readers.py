@@ -725,3 +725,18 @@ def test_an_icims_portal_whose_posting_pages_time_out_is_partial():
     assert result.status == "partial" and len(result.drafts) == 20     # all 20 cards kept
     assert result.note.startswith("stopped after 3 timeouts in a row; 17 postings kept")
     assert sum(1 for url in site.asked if "/job?" in url) == 3
+
+
+def test_icims_a_page_without_postings_or_notice_is_unreadable():
+    page = "<html><body><div id='app'>Loading</div><script>x=1</script></body></html>"
+    site = FakeSite({f"{JOBY}/jobs/search?ss=1&in_iframe=1&pr=0": page})
+    result = icims.read("jobyaviation", site)
+    assert result.status == "unreadable" and result.drafts == []
+    assert "neither postings nor a no-openings notice" in result.note
+
+
+def test_icims_a_page_saying_no_openings_is_an_honest_zero():
+    page = "<html><body><h2>Search Results</h2><p>There are no current openings.</p></body></html>"
+    site = FakeSite({f"{JOBY}/jobs/search?ss=1&in_iframe=1&pr=0": page})
+    result = icims.read("jobyaviation", site)
+    assert result.status == "none-open" and result.drafts == []

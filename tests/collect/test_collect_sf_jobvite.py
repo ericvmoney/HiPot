@@ -247,3 +247,16 @@ def test_jobvite_board_shape_and_ids():
     raw = collect([company("nuscale-power", "jobvite", "nuscale-power")], nuscale_site(), SeenState(),
                   now=lambda: "2026-11-27T16:00:00Z")
     assert "jobvite:nuscale-power:o9tMAfwI" in {job["id"] for job in raw["jobs"]}
+
+
+def test_jobvite_a_page_without_postings_or_notice_is_unreadable():
+    site = Site({f"{NUSCALE}/jobs": "<html><body><div id='app'>Loading</div></body></html>"})
+    result = jobvite.read("nuscale-power", site)
+    assert result.status == "unreadable" and result.drafts == []
+    assert "neither postings nor a no-openings notice" in result.note
+
+
+def test_jobvite_a_page_saying_no_openings_is_an_honest_zero():
+    site = Site({f"{NUSCALE}/jobs": "<html><body><p>We have no current openings. Check back soon.</p></body></html>"})
+    result = jobvite.read("nuscale-power", site)
+    assert result.status == "none-open" and result.drafts == []
