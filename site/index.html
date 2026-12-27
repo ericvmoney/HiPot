@@ -406,6 +406,7 @@ body::before {
 .mine-main h3 a { text-decoration: none; }
 .mine-meta { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
 .mine-gone { font-size: 13px; color: var(--rust); }
+.stale-note { font-size: 13px; color: var(--rust); margin: 4px 0; }
 .mine-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; }
 .mine-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
 .mine-fields .select, .mine-fields .input { min-height: 38px; padding-block: 5px; font-size: 14px; width: auto; }
@@ -2973,6 +2974,7 @@ var HiPotBoard = (function () {
           (division || company).reason ? el('span', { class: 'reason', text: (division || company).reason }) : null
         ]),
         el('p', { class: 'where', text: whereText(role) }),
+        role.stale ? el('p', { class: 'stale-note', text: 'Not confirmed since ' + formatDate(role.stale) + ': ' + company.name + '’s job system has not answered since then, so this role may be gone.' }) : null,
         role.match ? el('p', { class: 'why' }, [el('span', { class: 'why-label', text: 'Why it matches: ' }), role.match.why]) : null,
         tags,
         typeof role.sm === 'number' ? summaryNode(role) : null

@@ -188,7 +188,7 @@ def test_every_role_has_a_company_record_and_every_company_has_a_role(include_un
     assert board["counts"] == {
         "roles": len(board["roles"]), "companies": len(board["companies"]),
         "roles_left_out": len(JOBS["jobs"]) - len(board["roles"]),
-        "left_out_company": left_company, "left_out_function": left_function,
+        "left_out_company": left_company, "left_out_function": left_function, "left_out_abroad": 0,
         "companies_provisional": sum(1 for record in board["companies"].values() if record.get("provisional")),
         "new": sum(1 for role in board["roles"] if role.get("new")),
         "new_since": board["counts"]["new_since"],

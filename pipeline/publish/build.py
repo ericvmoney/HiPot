@@ -162,6 +162,8 @@ def _role_record(job: dict, metro_codes: dict[str, list[str]] | None = None) -> 
     outside = elsewhere_states(job, metro_codes or {})
     if outside:
         record["es"] = outside
+    if job.get("stale_since"):
+        record["stale"] = job["stale_since"]   # decision 43: kept from the last good read while its vendor is down
     if job["workplace"] != "unknown":
         record["wp"] = job["workplace"]
     if job["disciplines"]:
@@ -207,6 +209,13 @@ def shorten(text: str, limit: int) -> str:
     return cut.rstrip(" ,;:-–—") + "…"
 
 
+def is_abroad(job: dict) -> bool:
+    """Decision 44: the role names at least one place and every place's country is known and not US.
+    A role with any US place, a place of unknown country, or no place at all stays."""
+    places = job.get("locations") or []
+    return bool(places) and all(place.get("country") not in (None, "", "US") for place in places)
+
+
 def _select(jobs_file: dict, registry_file: dict, taxonomy: dict, include_unlisted: bool) -> dict[str, Any]:
     """The roles that reach the board, newest first, with the counts the board reports."""
     _check_inputs(jobs_file, registry_file, taxonomy)
@@ -214,17 +223,21 @@ def _select(jobs_file: dict, registry_file: dict, taxonomy: dict, include_unlist
     companies = {company["id"]: company for company in registry_file["companies"]}
     functions = listed_functions(taxonomy)
     company_ok = {cid: is_listed(company) for cid, company in companies.items()}
-    left_out_company = sum(1 for job in jobs_file["jobs"] if not company_ok[job["company_id"]])
-    left_out_function = sum(1 for job in jobs_file["jobs"]
+    # Roles abroad leave first, even in a development build (decision 44); the other two counts are of what is left.
+    left_out_abroad = sum(1 for job in jobs_file["jobs"] if is_abroad(job))
+    open_jobs = [job for job in jobs_file["jobs"] if not is_abroad(job)]
+    left_out_company = sum(1 for job in open_jobs if not company_ok[job["company_id"]])
+    left_out_function = sum(1 for job in open_jobs
                             if company_ok[job["company_id"]] and job["function"] not in functions)
-    kept = [job for job in jobs_file["jobs"]
+    kept = [job for job in open_jobs
             if include_unlisted or (company_ok[job["company_id"]] and job["function"] in functions)]
 
     # Newest first; ties broken by company name, title and id so the order never depends on the input order.
     kept.sort(key=lambda job: (companies[job["company_id"]]["name"].casefold(), job["title"].casefold(), job["id"]))
     kept.sort(key=_role_date, reverse=True)
     return {"companies": companies, "kept": kept,
-            "left_out_company": left_out_company, "left_out_function": left_out_function}
+            "left_out_company": left_out_company, "left_out_function": left_out_function,
+            "left_out_abroad": left_out_abroad}
 
 
 def build_board(jobs_file: dict, registry_file: dict, taxonomy: dict, include_unlisted: bool = False,
@@ -260,6 +273,7 @@ def build_all(jobs_file: dict, registry_file: dict, taxonomy: dict, include_unli
     selected = _select(jobs_file, registry_file, taxonomy, include_unlisted)
     companies, kept = selected["companies"], selected["kept"]
     left_out_company, left_out_function = selected["left_out_company"], selected["left_out_function"]
+    left_out_abroad = selected["left_out_abroad"]
 
     used = {job["company_id"] for job in kept}
     company_records = {
@@ -307,6 +321,7 @@ def build_all(jobs_file: dict, registry_file: dict, taxonomy: dict, include_unli
             "roles": len(kept),
             "companies": len(company_records),
             "roles_left_out": len(jobs_file["jobs"]) - len(kept),
+            "left_out_abroad": left_out_abroad,
             "left_out_company": 0 if include_unlisted else left_out_company,
             "left_out_function": 0 if include_unlisted else left_out_function,
             "companies_provisional": sum(1 for record in company_records.values() if record.get("provisional")),
