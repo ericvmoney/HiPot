@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  scope: {board['scope']}" + ("  (DEVELOPMENT BUILD: includes unlisted companies and functions; do not publish)"
                                            if board["scope"] == "all" else ""))
     print(f"  roles: {counts['roles']} at {counts['companies']} companies; {counts['roles_left_out']} left out "
-          f"({counts['left_out_company']} at unlisted companies, {counts['left_out_function']} in unlisted functions)")
+          f"({counts['left_out_abroad']} abroad, {counts['left_out_company']} at unlisted companies, {counts['left_out_function']} in unlisted functions)")
     history = f"run history: {len(runs['runs'])} runs" if runs else "no run history, first reads inferred"
     print(f"  new: {counts['new']} roles first seen since {counts['new_since']} (3 business days, Mountain time; {history})")
     types = counts["companies_by_type"]

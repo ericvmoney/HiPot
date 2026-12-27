@@ -63,7 +63,7 @@ def test_only_metros_used_by_roles_ship_with_their_taxonomy_labels():
 def test_a_role_outside_every_metro_is_still_found_by_state():
     reg = registry([company("alpha", "core", "in")])
     rural = job("a1", "alpha", locations=[{"text": "Weirton, WV", "city": "Weirton", "state": "WV", "country": "US"}])
-    abroad = job("a2", "alpha", locations=[{"text": "Bengaluru", "country": "IN"}])
+    abroad = job("a2", "alpha", locations=[{"text": "Bengaluru"}])   # country unknown: stays (roles known to be abroad leave, decision 44)
     board = build_board(jobs_file([rural, abroad]), reg, TAXONOMY)
     by_id = {role["id"]: role for role in board["roles"]}
     assert by_id["a1"]["st"] == ["wv"] and "metros" not in by_id["a1"]
@@ -112,17 +112,15 @@ def test_elsewhere_in_a_state_is_a_state_none_of_the_roles_metro_areas_covers():
 def test_the_board_and_companies_carry_the_classes():
     reg = registry([company("alpha", "core", "in"), company("beta", "core", "in")])
     jobs = [job("plant", "alpha", locations=[{"text": "Montrose, CO", "state": "CO", "country": "US"}]),
-            job("munich", "alpha", locations=[{"text": "Munich", "country": "DE"}], workplace="remote"),
+            job("munich", "alpha", locations=[{"text": "Munich", "country": "DE"}, {"text": "Greenville", "country": "US"}], workplace="remote"),
             job("den", "beta", metros=["denver"], locations=[{"text": "Denver, CO"}, {"text": "Moses Lake, WA"}])]
     from pipeline.publish.build import build_all
     built = build_all(jobs_file(jobs), reg, TAXONOMY)
     roles = {role["id"]: role for role in built["board"]["roles"]}
     assert roles["plant"]["nm"] == "us" and roles["plant"]["es"] == ["co"]
-    assert roles["munich"]["nm"] == "abroad" and "es" not in roles["munich"]
+    assert "nm" in roles["munich"] and roles["munich"]["nm"] == "us"   # a known-abroad-only role would not be on the board (decision 44)
     assert "nm" not in roles["den"] and roles["den"]["es"] == ["wa"]
     companies = {c["id"]: c for c in built["companies"]["companies"]}
-    # A remote role abroad is not "remote" (remote means in the US) but it is outside the US.
-    assert companies["alpha"]["out"] == ["abroad", "us"] and "remote" not in companies["alpha"]
     assert companies["alpha"]["es"] == ["co"] and companies["beta"]["es"] == ["wa"] and "out" not in companies["beta"]
 
 

@@ -94,6 +94,8 @@ def new_role_ids(jobs: list[dict], generated_at: str, read_ends: dict[str, datet
     for job in jobs:
         if job["id"] in seed_ids or job["company_id"] not in read_ends:
             continue
+        if job.get("stale_since"):
+            continue   # a role kept from an old read is never new (decision 43)
         if _parse(job["first_seen"]) <= read_ends[job["company_id"]]:
             continue
         if mountain_date(job["first_seen"]) >= start:
