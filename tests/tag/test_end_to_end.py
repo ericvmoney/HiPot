@@ -105,3 +105,14 @@ def test_command_line(tmp_path):
     assert "Postings tagged: 1" in result.stdout
     valid(load_json(out_path))
     assert load_json(report_path)["summary"]["postings"] == 1
+
+
+def test_stale_since_passes_through_and_validates():
+    raw_file = copy.deepcopy(EXAMPLE)
+    raw_file["jobs"][0]["stale_since"] = "2026-11-20"
+    assert schema_errors(raw_file, SCHEMAS["raw-jobs-file.schema.json"], REGISTRY) == []
+    jobs_file, _ = tag_file(raw_file, now=NOW)
+    valid(jobs_file)
+    assert jobs_file["jobs"][0]["stale_since"] == "2026-11-20"
+    plain, _ = tag_file(EXAMPLE, now=NOW)
+    assert "stale_since" not in plain["jobs"][0]

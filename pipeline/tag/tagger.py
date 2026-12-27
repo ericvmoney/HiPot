@@ -64,6 +64,8 @@ def tag_job(raw: dict, divisions: Divisions | None = None) -> tuple[dict, dict]:
         "first_seen": raw["first_seen"],
         "last_seen": raw["last_seen"],
     })
+    if raw.get("stale_since"):
+        job["stale_since"] = raw["stale_since"]
     summary = summarise(text, raw["title"])
     if summary:
         job["summary"] = summary

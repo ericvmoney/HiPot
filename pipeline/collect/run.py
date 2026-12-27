@@ -37,7 +37,7 @@ from pipeline.collect import normalize
 from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, oracle,
                               paylocity, recruitee, rippling, smartrecruiters, successfactors, teamtailor, ukg, weekly, workable, workday)
 from pipeline.collect.fetch import Blocked, Fetcher, RecordingFetcher, ReplayFetcher, site_of
-from pipeline.collect import reuse
+from pipeline.collect import outage, reuse
 from pipeline.collect.reuse import DetailCache
 from pipeline.collect.locations import decide_workplace, metros_for
 from pipeline.collect.probe_careers import AGGREGATORS
@@ -499,7 +499,12 @@ def merge_runs(previous: dict, fresh: dict, companies: list[dict], readers: dict
     for company in companies:
         cid, ats = company["id"], company["ats"]["type"]
         if cid in fresh_entries:
-            outcomes.append((fresh_entries[cid], fresh_jobs.get(cid, [])))
+            kept = fresh_jobs.get(cid, [])
+            if not kept and outage.is_outage_error(fresh_entries[cid]):
+                # Read again alone and failed the same way: postings already marked
+                # stale stay marked (a partial run cannot say a vendor is up or down).
+                kept = [job for job in earlier_jobs.get(cid, []) if job.get("stale_since")]
+            outcomes.append((fresh_entries[cid], kept))
             continue
         reason = skip_reason(company, readers, disabled)
         if reason:
@@ -651,6 +656,14 @@ def main(argv: list[str] | None = None) -> int:
     state.forget_old(raw["generated_at"])
     if not args.replay:
         record_run(raw, args.runs)                    # the run history names only the companies read
+    if wanted is None:
+        # Only a full run can say a vendor is down (decision 43); a partial run
+        # leaves the earlier postings, stale_since marks included, as they were.
+        try:
+            earlier = load_json(args.out)
+        except (OSError, ValueError):
+            earlier = None
+        outage.keep_stale(raw, earlier, log=print)
     if previous is not None:
         read = len(raw["run"]["companies"])
         raw = merge_runs(previous, raw, registry, readers, set(args.disable_reader), log=print)
