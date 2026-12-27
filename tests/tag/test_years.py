@@ -83,8 +83,8 @@ def test_advanced_degree_alternatives_are_set_aside():
 
 
 @pytest.mark.parametrize("value,level", [
-    (0, "entry"), (1, "entry"), (2, "mid"), (3, "senior"), (6, "senior"), (8, "senior"),
-    (9, "staff"), (12, "staff"), (13, "principal"), (20, "principal"),
+    (0, "entry"), (1, "entry"), (2, "mid"), (3, "mid"), (4, "senior"), (7, "senior"),
+    (8, "staff"), (12, "staff"), (13, "principal"), (20, "principal"),
 ])
 def test_mapping(value, level):
     assert level_from_years(value) == level

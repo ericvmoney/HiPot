@@ -30,17 +30,19 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-# Upper bounds, inclusive, of years for each level: 0-1 entry, 2 mid,
-# 3-8 senior, 9-12 staff, 13+ principal. Chosen by exact agreement with the
-# level the title states (2026-12-27: 9,896 roles with both; fitted on one
-# half of the roles, 60.1% on the other half against 52.6% for the earlier
-# 0-1/2-3/4-6/7-10/11+, which had been 53% on 1,660 roles on 2026-11-25).
-# The first proposal, 0-1/2-4/5-7/8-11/12+ with the lowest figure, gave 45%.
-# `uv run python -m pipeline.tag.years --raw data/jobs.raw.json` prints the check.
+# Upper bounds, inclusive, of years for each level: 0-1 entry, 2-3 mid,
+# 4-7 senior, 8-12 staff, 13+ principal. Checked against the level the title
+# states (2026-12-27: 9,907 roles with both): 57% and 56% exact on two halves,
+# against 53% for the earlier 0-1/2-3/4-6/7-10/11+, and 94% within one level
+# for both. 0-1/2/3-8/9-12/13+ agrees most (60%), but only by guessing senior:
+# 54% of those titles say senior and 7% are mid, and a title without a level
+# that asks 3 years is mid. The first proposal, 0-1/2-4/5-7/8-11/12+ with the
+# lowest figure, gave 45%. `uv run python -m pipeline.tag.years --raw
+# data/jobs.raw.json` prints the check.
 YEARS_TO_LEVEL = [
     (1, "entry"),
-    (2, "mid"),
-    (8, "senior"),
+    (3, "mid"),
+    (7, "senior"),
     (12, "staff"),
 ]
 TOP_LEVEL = "principal"
@@ -251,7 +253,7 @@ def main() -> int:
     args = parser.parse_args()
     jobs = load_json(args.raw)["jobs"]
     proposal = [(1, "entry"), (4, "mid"), (7, "senior"), (11, "staff")]
-    for name, cuts, choose in (("in use: largest minimum, 0-1/2-3/4-6/7-10/11+", None, max),
+    for name, cuts, choose in (("in use: largest minimum, 0-1/2-3/4-7/8-12/13+", None, max),
                                ("first proposal: lowest minimum, 0-1/2-4/5-7/8-11/12+", proposal, min)):
         result = calibrate(jobs, cuts, choose)
         n = result["roles"] or 1
