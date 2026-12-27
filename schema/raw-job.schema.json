@@ -30,6 +30,7 @@
     "posted_date": {"$ref": "job.schema.json#/properties/posted_date"},
     "first_seen": {"$ref": "job.schema.json#/properties/first_seen"},
     "last_seen": {"$ref": "job.schema.json#/properties/last_seen"},
+    "stale_since": {"$ref": "job.schema.json#/properties/stale_since"},
     "department": {
       "description": "Department or team as the feed names it, parts joined with ' / '. Null when the feed has none.",
       "type": ["string", "null"],

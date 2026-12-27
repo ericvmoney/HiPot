@@ -75,6 +75,7 @@
     "posted_date": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}], "description": "The date the feed reports as posted or last updated."},
     "first_seen": {"type": "string", "format": "date-time"},
     "last_seen": {"type": "string", "format": "date-time"},
+    "stale_since": {"type": "string", "format": "date", "description": "Only while the posting's whole vendor is down (decision 43): the date of the first failed run. The posting is kept from the last good read and is not confirmed today."},
     "summary": {"type": "string", "maxLength": 500, "description": "Optional short plain-text excerpt of the posting."},
     "division": {"$ref": "#/$defs/slug", "description": "Id of one of its company's divisions in companies.yml (decision 38). Only for a company that lists divisions."},
     "tagging": {
