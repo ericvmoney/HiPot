@@ -133,6 +133,8 @@ def main() -> int:
     print(f"{'fund':28} {'size':>5} {'in reg':>6} {'listed':>6} {'read':>5} {'prop':>5} {'judged':>6} {'new':>5}")
     for path in sorted((SCREENING / "portfolios").glob("*.yml")):
         data = load(path)
+        if not isinstance(data, dict) or "fund" not in data:
+            continue   # a triage or identity result kept beside the fund files
         if wanted and data["fund"] not in wanted:
             continue
         counts = dict(reg=0, listed=0, read=0, proposed=0, judged=0, new=0)

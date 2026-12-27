@@ -361,6 +361,16 @@ Decided by Eric on 2026-11-24:
     - A persona that lists metro areas or remote sees only roles in them; every other role is left out, even when the persona would relocate.
     - Why: with Eric's persona only 4 roles passed the background test and 1 reached 85, because ranked-list steps, a one-step level gap and unpublished pay each took points. The simulation on the 2026-12-08 board gave 13 Great with the four changes; the supervisor's hand review of his resume expected about 8 to 12.
     - With it, a remote role is abroad when its only other place is foreign ("Sydney; Remote") or when it says only "Remote" and its title carries the European "(m/f/d)" or "(all genders)": two such GE Vernova roles had come out as Great. After that, his persona gives 12 Great, all clean tech and all US.
+43. **A vendor outage does not empty the board** (Eric, 2026-12-27; asked whether to keep the last known roles, marked stale, while a whole vendor is down: "Yes"):
+    - Why: every iCIMS company was off the board from 2026-12-18 and every Gem company from 2026-12-25, which reads as if they had stopped hiring.
+    - A vendor is down when it has at least three boards and every one of them failed in the run with a connection error or an HTTP 5xx. A 404, a redirect or a refusal (401, 403, 429) never counts: a wrong board or a block is not an outage.
+    - Its companies' postings from the last good read are kept, each with `stale_since`, the date of the first failed run. The page says so on every such role.
+    - They are kept for at most 14 days (the supervisor's limit, Eric may change it), then leave. A good read replaces them at once.
+    - This is the only exception to "a role that leaves the feed leaves the site on the next run".
+44. **Roles abroad leave the board** (Eric, 2026-12-27; asked whether roles with no US location should come off: "Yes"):
+    - Applies decision 7 to roles: a role leaves when it names at least one place and every place it names is known to be outside the United States, remote ones included ("Toronto, remote").
+    - A role with any US place stays, and so does one whose country is unknown or that names no place.
+    - The filter is in the publish step; the collected data keeps every posting. On 2026-12-27 it covered 4,483 of 33,290 roles.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.
