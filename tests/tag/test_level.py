@@ -106,3 +106,15 @@ def test_agrees_with_the_seed_levels_except_where_extended():
         # working on an architecture is staff. And it missed a misspelling.
         moved_architecture = "architecture" in title.lower() and old == "principal"
         assert moved_architecture or title == "Senior/Principial Mechanical Engineer", (title, old, new)
+
+
+@pytest.mark.parametrize("title,level", [
+    ("Formation Operator l", "entry"),
+    ("Material Handling Specialist l", "entry"),
+    ("Command Builder I", "entry"),
+    ("Technician ll", None),            # only a single lower-case l is read as the numeral
+    ("Welder Level", None),
+    ("Operator Intern l", "intern"),    # an internship stays an internship
+])
+def test_lower_case_l_at_the_end_is_the_numeral_one(title, level):
+    assert level_from_title(title) == level

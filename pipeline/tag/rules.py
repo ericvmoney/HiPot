@@ -97,8 +97,11 @@ RULES = [
           r"|\bbsp\b|autosar|microcontrollers?|\bmcu\b", "firmware"),
 
     # Data and machine learning, then software of every kind.
-    _rule(r"data (engineer\w*|scien\w+|analy\w+|platform|architect\w*|ops)|\bdataops\b|machine learning|\bml\b|\bai\b"
+    _rule(r"data (engineer\w*|scien\w+|analy\w+|platform|architect\w*|ops)|\bdataops\b|machine learning|\bml\b"
           r"|artificial intelligence|deep learning|computer vision|perception|applied scientist|analytics", "data"),
+    # "AI" is a buzzword beside a field ("Electrical Engineer, AI Satellites"):
+    # _read drops it unless it is the only discipline word in the title.
+    _rule(r"\bai\b", "data", note="ai-word"),
     _rule(r"software automation|automation software|site reliability|forward deployed|software|\bdevelopers?\b"
           r"|programmer|back[- ]?end|front[- ]?end|full[- ]?stack|dev ?ops|\bsre\b|\bcloud\b|platform engineer\w*"
           r"|infrastructure engineer\w*|\bweb\b|mobile (engineer|developer|app\w*)|\bios\b|android|\bqa\b"
@@ -194,7 +197,7 @@ RULES = [
           r"|\binstall\w+|\bsite (engineer|manager|supervisor|technician|lead|superintendent|operations"
           r"|integration)|superintendent|start-?up (engineer|technician|manager)|lineman", "field"),
     _rule(r"deployments?", "field", note="deployment-word"),
-    _rule(r"\bcivil\b|geotechnical|foundations?|steel structures?|(epc|site|construction)\b.{0,25}structur\w*"
+    _rule(r"\bcivil\b|geotechnical|foundations?|steel structures?|\b(epc|site|construction)\b.{0,25}structur\w*"
           r"|structur\w*.{0,25}\b(epc|civil)\b", "civil-structural"),
     _rule(r"construction"),
     _rule(r"\bepc\b", "field", weak=True, note="epc"),
@@ -414,6 +417,10 @@ def _read(text: str) -> tuple[list[str], list[str], bool]:
     if any(hit.discipline in ("software", "data") for hit in strong):
         software_words = ("automation-word", "deployment-word", "research-word")
         strong = [hit for hit in strong if hit.note not in software_words]
+    # "AI" gives data only when no other field is named. After the step
+    # above, so "AI Research Engineer" is data and not materials.
+    if any(hit.note != "ai-word" for hit in strong):
+        strong = [hit for hit in strong if hit.note != "ai-word"]
     # "Laser Physicist" is optics; generic physics adds materials only when
     # nothing more specific is named.
     if any(hit.discipline in ("optics", "nuclear-plasma") for hit in strong):
@@ -424,7 +431,7 @@ def _read(text: str) -> tuple[list[str], list[str], bool]:
         # a generic one ("simulation", "integration").
         generic = ("modelling-generic", "integration-generic")
         used = [hit for hit in hits if hit.note not in generic] or hits
-    quiet = ("automation-word", "deployment-word", "research-word", "physics-generic")
+    quiet = ("automation-word", "deployment-word", "research-word", "physics-generic", "ai-word")
     notes = list(dict.fromkeys(hit.note for hit in used if hit.note and hit.note not in quiet))
     return _cap(_ordered(used, text)), notes, bool(hits) and not strong
 

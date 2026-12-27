@@ -30,17 +30,18 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-# Upper bounds, inclusive, of years for each level: 0-1 entry, 2-3 mid,
-# 4-6 senior, 7-10 staff, 11+ principal. Chosen against the roles whose
-# titles state a level (2026-11-25: 1,660 roles, 53% exact, 95% within one
-# level; the first proposal, 0-1/2-4/5-7/8-11/12+ with the lowest figure,
-# gave 45% and 90%). `uv run python -m pipeline.tag.years --raw
-# data/jobs.raw.json` prints the check.
+# Upper bounds, inclusive, of years for each level: 0-1 entry, 2 mid,
+# 3-8 senior, 9-12 staff, 13+ principal. Chosen by exact agreement with the
+# level the title states (2026-12-27: 9,896 roles with both; fitted on one
+# half of the roles, 60.1% on the other half against 52.6% for the earlier
+# 0-1/2-3/4-6/7-10/11+, which had been 53% on 1,660 roles on 2026-11-25).
+# The first proposal, 0-1/2-4/5-7/8-11/12+ with the lowest figure, gave 45%.
+# `uv run python -m pipeline.tag.years --raw data/jobs.raw.json` prints the check.
 YEARS_TO_LEVEL = [
     (1, "entry"),
-    (3, "mid"),
-    (6, "senior"),
-    (10, "staff"),
+    (2, "mid"),
+    (8, "senior"),
+    (12, "staff"),
 ]
 TOP_LEVEL = "principal"
 INFERRED_LEVELS = ("entry", "mid", "senior", "staff", "principal")

@@ -150,3 +150,30 @@ def test_every_rule_names_a_taxonomy_function():
 def test_every_listed_function_is_reachable_from_a_title_rule():
     listed = {entry["id"] for entry in load_yaml(ROOT / "taxonomy.yml")["functions"] if entry.get("listed")}
     assert listed <= {rule.function for rule in TITLE_RULES}
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("General Labor", "production"),
+    ("OPERATIONS LABOR", "production"),
+    ("Non Ferrous Weighmaster", "production"),
+    ("Tool & Die Maker", "trades"),
+    ("Toolmaker & Template Maker", "trades"),
+    ("Account Payable - Analyst", "finance-legal"),
+    ("Mission Operations Specialist", "field-operations"),
+    ("Flight Director", "field-operations"),
+    ("Manager, Fiber Operations", "field-operations"),
+    # commissioning managers get one function, whatever the field word
+    ("HVDC Commissioning Manager (all genders)", "field-operations"),
+    ("Senior Manager, Commissioning", "field-operations"),
+    ("Assistant Commissioning Project Manager, PV", "field-operations"),
+    ("Project Manager Construction & Commissioning", "field-operations"),
+    # untouched neighbours
+    ("Senior Labor & Employment Counsel", "finance-legal"),
+    ("Mission Operations Engineer", "engineering"),
+    ("Commissioning Engineer", "engineering"),
+    ("Quality Manager - Infrastructure Delivery & Commissioning", "quality-compliance"),
+])
+def test_titles_that_used_to_fall_through_to_engineering(title, expected):
+    decision = classify(title)
+    assert decision.function == expected
+    assert decision.function_evidence == "title" or decision.function == "engineering"

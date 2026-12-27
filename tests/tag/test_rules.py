@@ -188,3 +188,25 @@ def test_every_text_cue_names_a_taxonomy_discipline():
     # A cue for a retired id ("program", "product") once produced roles that
     # failed validation and stopped the publish step.
     assert set(TEXT_CUES) <= TAXONOMY_IDS
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Composite Structures Engineer", ["mechanical"]),
+    ("Senior Supplier Industrialization Engineer, Composite Structures", ["manufacturing", "quality", "mechanical"]),
+    ("Site Structures Engineer", ["civil-structural"]),
+    ("Electrical Engineer, AI Satellites", ["electrical"]),
+    ("Senior AI Software Engineer, Perception", ["software", "data"]),
+    ("Machine Learning Engineer, AI", ["data"]),
+    ("Senior AI Engineer", ["data"]),
+])
+def test_composite_is_not_a_site_and_ai_is_a_field_only_alone(title, expected):
+    assert tags(title) == expected
+
+
+def test_ai_engineer_with_a_corporate_word_stays_engineering():
+    assert classify("Senior AI Engineer, Supply Chain").function == "engineering"
+
+
+def test_ai_with_a_software_word_still_reads_as_data():
+    assert tags("AI Research Engineer III") == ["data"]
+    assert tags("AI Deployment Manager") == ["data"]

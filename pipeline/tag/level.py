@@ -68,6 +68,9 @@ def level_from_title(title: str) -> str | None:
     if re.search(r"\bjunior\b|\bjr\b|\bassociate\b|entry[- ]level|new grad|early career|\bgraduate\b|apprentice", lowered):
         found.add("entry")
     found.update(_ROMAN_LEVEL[numeral] for numeral in _ROMAN.findall(text))
+    # A lower-case "l" typed for the numeral I at the end: "Formation Operator l".
+    if re.search(r"[A-Za-z)] l\s*$", text):
+        found.add("entry")
     found.update(_NUMBER_LEVEL[digit] for digit in _NUMBER.findall(lowered))
 
     if not found:

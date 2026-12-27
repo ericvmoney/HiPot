@@ -63,6 +63,14 @@ TITLE_RULES = [
     _f("engineering", r"sales engineer\w*|solutions (engineer\w*|architect)|applications? engineer\w*"
                       r"|forward deployed engineer"),
 
+    # A commissioning manager is field operations, whatever field word is in
+    # the title ("HVDC Commissioning Manager", "Manager, Commissioning",
+    # "Project Manager Construction & Commissioning").
+    _f("field-operations",
+       r"commissioning\b[^,;(]{0,25}\b(manager|director|supervisor)\b"
+       r"|\b(manager|director|supervisor)\b,?[^;(]{0,40}\bcommissioning\b",
+       unless=r"software|engineering manager|engineer\b|quality|safety", note="commissioning-manager"),
+
     # Environment, health and safety.
     _f("ehs",
        r"\behs\b|\bhse\b|\behs&s\b|\besh\b|environment(al)?,? health|health (and|&) safety|occupational"
@@ -91,7 +99,7 @@ TITLE_RULES = [
     # Finance, legal and strategy. Legal before policy, so a regulatory counsel is legal.
     _f("finance-legal",
        r"financ\w+|accountant|accounting|accounts (payable|receivable)|\bfp&a\b|treasury|\btax\b|bookkeep\w+"
-       r"|billing|revenue|investor relations|\bcfo\b|(internal|financial|it) audit\w*|credit (analyst|manager)"
+       r"|accounts? (payable|receivable)|billing|revenue|investor relations|\bcfo\b|(internal|financial|it) audit\w*|credit (analyst|manager)"
        r"|collections|capital markets|underwrit\w+|insurance|actuar\w+|equity (admin\w*|analyst|manager)"
        r"|controlling\b|cost (analyst|accountant)",
        corporate=True),
@@ -190,7 +198,8 @@ TITLE_RULES = [
     _f("science", r"research scientist|scientist/engineer", role_noun=True),
     _f("trades",
        r"electrician|wireman|journeyman|lineman|line ?worker|\binstallers?\b|welder|machinist|pipefitter|plumber"
-       r"|carpenter|millwright|ironworker|\bmechanic\b|hvac technician|\ba&p\b|fabricator|rigger\b", role_noun=True),
+       r"|carpenter|millwright|ironworker|\bmechanic\b|hvac technician|\ba&p\b|fabricator|rigger\b"
+       r"|tool (&|and) die mak\w+|\btool ?maker\b|\bmold ?maker\b|\bdie ?maker\b", role_noun=True),
     _f("technician", r"technicians?\b|techician|\btech\b|technologist", role_noun=True),
     _f("science",
        r"scientist|researcher|physicist|chemist\b|postdoc\w*|post-?doctoral|research (associate|fellow|assistant)"
@@ -210,13 +219,15 @@ TITLE_RULES = [
     _f("field-operations",
        r"field (service|operations|installation|performance|quality)|\bfield\b|\bo&m\b|operations (and|&) maintenance"
        r"|site operations|fleet operations|deployment|service (manager|operations|delivery)|commissioning"
-       r"|asset operations|operations support|upgrades|returns (and|&) repair|incident|network operat\w+"),
+       r"|asset operations|operations support|upgrades|returns (and|&) repair|incident|network operat\w+"
+       r"|mission operations|flight director|fiber operations"),
 
     # Production and plant operations.
     _f("production",
        r"production|manufacturing|\boperators?\b|assembler|\bassembly\b|\bshift\b|plant (manager|operations|operator"
        r"|lead)|facilit(y|ies)|maintenance|machine shop|fabrication|press shop|paint shop|\bline (lead|supervisor)"
-       r"|team member|laborer|\bhelper\b|\bcleaner\b|janitor\w*|custodi\w+|groundskeep\w+|pre[- ]series"
+       r"|team member|laborer|\b(general|operations|production|plant|warehouse|yard) labou?r\b|^labou?r$|weighmasters?"
+       r"|\bhelper\b|\bcleaner\b|janitor\w*|custodi\w+|groundskeep\w+|pre[- ]series"
        r"|prototype|\bbuild\b|container management|launch (management|cost)"),
 ]
 
