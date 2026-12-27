@@ -1,6 +1,6 @@
 # Instructions for AI assistants working on HiPot
 
-Read this file first, then [HANDOVER.md](HANDOVER.md) (current state and how to restart), then [PLAN.md](PLAN.md) section 9 (the owner's decisions, numbered). These rules were learned the hard way. Before 2026-11-27 they lived only in one machine's assistant memory; they are kept here now so a new machine or account has them.
+Workstream sessions and helpers: this file and your brief are enough; search the others only for what the brief names (see "Token budget"). A supervisor on a new machine or account: read this file first, then [HANDOVER.md](HANDOVER.md) (current state and how to restart), then [PLAN.md](PLAN.md) section 9 (the owner's decisions, numbered). These rules were learned the hard way. Before 2026-11-27 they lived only in one machine's assistant memory; they are kept here now so a new machine or account has them.
 
 ## Who decides
 
