@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from pipeline.collect import normalize
-from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks
+from pipeline.collect.careers import draft_from_ld, job_posting_items, ld_blocks, no_postings_result
 from pipeline.collect.fetch import Blocked, Fetcher
 from pipeline.collect.locations import parse_location
 from pipeline.collect.probe_careers import refusal
@@ -109,6 +109,8 @@ def read(board: str, fetcher: Fetcher) -> "list[dict] | normalize.ReadResult":
     if why:
         raise Blocked(f"{why} on {HOST}")
     listed = cards(page, board)
+    if not listed:
+        return no_postings_result(page, "Jobvite list")
     today = datetime.now(timezone.utc)
     drafts = []
     details = normalize.Details(reuse=getattr(fetcher, "reuse", None))
