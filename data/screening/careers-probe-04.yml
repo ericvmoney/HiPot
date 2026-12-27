@@ -1,0 +1,641 @@
+probe: careers-probe-04
+made_by: A1 collector, python -m pipeline.collect.probe_careers
+started_at: '2026-12-27T15:50:44Z'
+rules: robots.txt obeyed for '*'; at most 4 page requests and 6 requests with redirects per company; 3 s between requests
+  to a host; GET only; no JavaScript, no forms; stop on 403, 429, sign-in or bot check
+passes: Live pass 2026-12-27 over 53 companies the scout list left (A1 probe, 6 files joined by A2), robots.txt obeyed.
+outcomes:
+  ok: postings found on the careers page (JobPosting blocks, or links to posting pages on the site)
+  ats-found: the site links to a job-board system; see ats
+  none-open: a careers page was read and says there are no openings
+  unclear: a careers page was read but shows neither postings nor a no-openings notice
+  unreadable: the careers page builds its list with JavaScript, or gives postings only as PDFs
+  no-careers-page: no careers page was found on the site
+  robots-disallowed: robots.txt disallows the page the probe needed
+  blocked: the site refused the probe (403 or 429, a sign-in page or a bot check)
+  error: the site could not be reached
+summary:
+  companies: 53
+  requests: 191
+  outcomes:
+    ats-found: 18
+    no-careers-page: 14
+    unclear: 8
+    error: 6
+    ok: 2
+    unreadable: 2
+    blocked: 2
+    none-open: 1
+  ok_by_method: {}
+  postings_seen: {}
+  ats_found:
+    greenhouse: 5
+    ashby: 4
+    jobvite: 3
+    icims: 3
+    rippling: 1
+    successfactors: 1
+    workable: 1
+    lever: 1
+    bamboohr: 1
+    ukg: 1
+companies:
+- company_id: adiabatic-machines
+  name: Adiabatic Machines
+  website: https://adiabaticmachines.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 6
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: amca
+  name: Amca
+  website: https://amca.com
+  careers_url: https://www.amca.com/careers
+  outcome: ok
+  method: plain-listing
+  postings: 33
+  ats: null
+  requests: 5
+  note: null
+  examples:
+  - https://www.amca.com/careers/senior-supply-chain-engineer-mechanical-81799a4e
+  - https://www.amca.com/careers/intern-mechanical-engineering-226aaadd
+  - https://www.amca.com/careers/solutions-engineer-mechanical-f58d4c38
+- company_id: amd
+  name: AMD
+  website: https://www.amd.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 2
+  note: stopped after a timeout on /robots.txt
+- company_id: aquafortus
+  name: Aquafortus Technologies
+  website: https://aquafortus.net
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: astral-materials
+  name: Astral Materials
+  website: https://www.astralmaterials.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: astranis
+  name: Astranis
+  website: https://www.astranis.com
+  careers_url: https://www.astranis.com/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: greenhouse
+    board: astranis
+    readable: true
+  requests: 3
+  note: null
+- company_id: beacon-photonics
+  name: Beacon Photonics
+  website: https://www.beaconphotonics.com
+  careers_url: https://www.beaconphotonics.com/careers
+  outcome: unclear
+  method: linkedin
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page points to LinkedIn for its jobs (8 links); the careers reader follows them
+- company_id: blue-canyon-technologies
+  name: Blue Canyon Technologies
+  website: https://www.bluecanyontech.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 2
+  note: 'HTTP 301: redirected to https://mdaspaceusa.com/ (left the site or too many redirects)'
+- company_id: bonsai-robotics
+  name: Bonsai Robotics
+  website: https://www.bonsairobotics.ai/
+  careers_url: https://bonsairobotics.ai/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: rippling
+    board: bonsairoboticsmain
+    readable: true
+  requests: 5
+  note: null
+- company_id: chaos-industries
+  name: Chaos Industries
+  website: https://chaosinc.com/
+  careers_url: https://www.chaosinc.com/careers
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 5
+  note: careers page read (4236 characters of text); no postings, links or notice found
+- company_id: cx2
+  name: CX2
+  website: https://www.cx2.com/
+  careers_url: https://www.cx2.com/careers
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page read (846 characters of text); no postings, links or notice found
+- company_id: dreambig-semiconductor
+  name: DreamBig Semiconductor
+  website: https://dreambigsemi.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 2
+  note: 'HTTP 302: redirected to http://arm.com (left the site or too many redirects)'
+- company_id: echodyne
+  name: Echodyne
+  website: https://www.echodyne.com/
+  careers_url: https://www.echodyne.com/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: greenhouse
+    board: echodynecorp
+    readable: true
+  requests: 3
+  note: null
+- company_id: epirus
+  name: Epirus
+  website: https://www.epirusinc.com/
+  careers_url: https://www.epirusinc.com/careers
+  outcome: none-open
+  method: notice
+  postings: 0
+  ats: null
+  requests: 3
+  note: No items found
+- company_id: euler-materials
+  name: Euler Materials
+  website: https://www.euler-materials.com/
+  careers_url: null
+  outcome: unreadable
+  method: javascript
+  postings: 0
+  ats: null
+  requests: 4
+  note: home page has almost no text or links (299 characters); built by JavaScript or empty
+- company_id: fab2-atomic-semi
+  name: Atomic Semi (Fab2)
+  website: https://atomicsemi.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 2
+  note: 'HTTP 301: redirected to https://fab2.com/ (left the site or too many redirects)'
+- company_id: fourier
+  name: Fourier
+  website: https://www.fouriercmc.com/
+  careers_url: https://www.fouriercmc.com/work-with-us
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page read (7925 characters of text); no postings, links or notice found
+- company_id: fox-robotics
+  name: Fox Robotics
+  website: https://www.foxrobotics.com/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 5
+  note: '/careers: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: frost-methane-labs
+  name: Frost Methane Labs
+  website: https://www.frostmethane.com/
+  careers_url: https://www.frostmethane.com/careers/
+  outcome: ok
+  method: plain-listing
+  postings: 1
+  ats: null
+  requests: 3
+  note: null
+  examples:
+  - https://www.frostmethane.com/careers/mechanical-engineer/
+- company_id: general-flash
+  name: General Flash
+  website: https://generalflash.com/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: gillig
+  name: Gillig
+  website: https://www.gillig.com/
+  careers_url: https://www.gillig.com/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: greenhouse
+    board: gillig
+    readable: true
+  - type: successfactors
+    board: null
+    readable: false
+  requests: 4
+  note: null
+- company_id: hyperion-transport-systems
+  name: Hyperion Transport Systems
+  website: https://hts.space/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: icon
+  name: ICON
+  website: https://www.iconbuild.com/
+  careers_url: null
+  outcome: blocked
+  method: null
+  postings: 0
+  ats: null
+  requests: 1
+  note: HTTP 403 from www.iconbuild.com
+- company_id: infleqtion-formerly-coldquanta
+  name: Infleqtion (formerly ColdQuanta)
+  website: https://www.infleqtion.com
+  careers_url: https://infleqtion.com/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: workable
+    board: infleqtion
+    readable: true
+  requests: 5
+  note: null
+- company_id: intensivate
+  name: Intensivate
+  website: https://www.intensivate.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: international-motors
+  name: International Motors
+  website: https://www.international.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: stopped after a timeout on /
+- company_id: intrepid-potash
+  name: Intrepid Potash
+  website: https://www.intrepidpotash.com
+  careers_url: https://www.intrepidpotash.com/careers/search-jobs/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: jobvite
+    board: __assets__
+    readable: true
+  requests: 4
+  note: null
+- company_id: isee
+  name: ISEE
+  website: https://www.isee.ai/
+  careers_url: https://www.isee.ai/careers
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page read (4896 characters of text); no postings, links or notice found
+- company_id: lightfinder
+  name: Lightfinder
+  website: https://www.lightfindertech.com/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: magic-leap
+  name: Magic Leap
+  website: https://magicleap.com/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 6
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: maxlinear
+  name: MaxLinear
+  website: https://www.maxlinear.com
+  careers_url: https://www.maxlinear.com/company/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: icims
+    board: careersus-maxlinear
+    readable: false
+  - type: icims
+    board: careersintl-maxlinear
+    readable: false
+  requests: 3
+  note: null
+- company_id: orbital-sidekick
+  name: Orbital Sidekick
+  website: https://www.orbitalsidekick.com
+  careers_url: https://www.orbitalsidekick.com/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: lever
+    board: orbitalsidekick
+    readable: true
+  requests: 3
+  note: null
+- company_id: panasonic-energy-of-north-america
+  name: Panasonic Energy of North America
+  website: https://na.panasonic.com/us/panasonic-energy
+  careers_url: null
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 6
+  note: '/energy: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: plant-pv
+  name: PLANT PV
+  website: https://plantpv.com
+  careers_url: null
+  outcome: unreadable
+  method: javascript
+  postings: 0
+  ats: null
+  requests: 4
+  note: home page has almost no text or links (71 characters); built by JavaScript or empty
+- company_id: power-integrations
+  name: Power Integrations
+  website: https://www.power.com
+  careers_url: null
+  outcome: error
+  method: null
+  postings: 0
+  ats: null
+  requests: 2
+  note: HTTP 406
+- company_id: rapid-radicals-technology
+  name: Rapid Radicals Technology
+  website: https://www.rapidradicals.com
+  careers_url: null
+  outcome: blocked
+  method: null
+  postings: 0
+  ats: null
+  requests: 1
+  note: HTTP 403 from www.rapidradicals.com
+- company_id: rhoda-ai
+  name: Rhoda AI
+  website: https://www.rhoda.ai
+  careers_url: https://www.rhoda.ai/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: ashby
+    board: rhoda-ai
+    readable: true
+  requests: 3
+  note: null
+- company_id: rodatherm-energy
+  name: Rodatherm Energy
+  website: https://rodatherm.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: sagence-ai
+  name: Sagence AI
+  website: https://www.sagence-ai.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: schatz-bearing
+  name: Schatz Bearing
+  website: https://www.schatzbearing.com
+  careers_url: null
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: icims
+    board: jobs-schatz
+    readable: false
+  requests: 3
+  note: linked from the home page
+- company_id: sima-ai
+  name: SiMa.ai
+  website: https://sima.ai
+  careers_url: https://sima.ai/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: jobvite
+    board: simaai
+    readable: true
+  - type: jobvite
+    board: __assets__
+    readable: true
+  requests: 3
+  note: null
+- company_id: susteon
+  name: Susteon
+  website: https://susteon.com
+  careers_url: https://www.susteon.com/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: ashby
+    board: susteon
+    readable: true
+  requests: 5
+  note: null
+- company_id: swan
+  name: Swan
+  website: https://swan.tech
+  careers_url: https://swan.tech/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: ashby
+    board: swan
+    readable: true
+  requests: 4
+  note: null
+- company_id: swiftnav
+  name: Swift Navigation
+  website: https://www.swiftnav.com
+  careers_url: https://www.swiftnav.com/join-us/jobs-listing
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: bamboohr
+    board: swiftnav
+    readable: true
+  requests: 3
+  note: null
+- company_id: telo-trucks
+  name: Telo Trucks
+  website: https://www.telotrucks.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: tesser-atomics
+  name: Tesser Atomics
+  website: https://tesseratomics.com
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 6
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: third-wave-automation
+  name: Third Wave Automation
+  website: https://thirdwave.ai
+  careers_url: https://thirdwave.ai/join-our-team
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: greenhouse
+    board: thirdwaveautomation
+    readable: true
+  requests: 3
+  note: null
+- company_id: topolight
+  name: TopoLight
+  website: https://www.topolight.ai/
+  careers_url: null
+  outcome: no-careers-page
+  method: null
+  postings: 0
+  ats: null
+  requests: 4
+  note: '/jobs: HTTP 404: no board at this address (wrong or retired board token)'
+- company_id: trackonomy
+  name: Trackonomy
+  website: https://trackonomy.ai/
+  careers_url: https://trackonomy.ai/careers/
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: greenhouse
+    board: trackonomysystems
+    readable: true
+  requests: 3
+  note: null
+- company_id: verkada
+  name: Verkada
+  website: https://www.verkada.com/
+  careers_url: https://www.verkada.com/careers/
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page read (8846 characters of text); no postings, links or notice found
+- company_id: visteon
+  name: Visteon
+  website: https://www.visteon.com
+  careers_url: https://www.visteon.com/careers/join-us/default.aspx
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: ukg
+    board: null
+    readable: false
+  requests: 4
+  note: null
+- company_id: windborne-systems
+  name: WindBorne Systems
+  website: https://windbornesystems.com/
+  careers_url: https://windbornesystems.com/careers
+  outcome: unclear
+  method: null
+  postings: 0
+  ats: null
+  requests: 3
+  note: careers page read (4674 characters of text); no postings, links or notice found
+- company_id: zeromark
+  name: ZeroMark
+  website: https://www.zeromark.com/
+  careers_url: https://www.zeromark.com/careers
+  outcome: ats-found
+  method: ats-link
+  postings: 0
+  ats:
+  - type: ashby
+    board: Zeromark
+    readable: true
+  requests: 3
+  note: null

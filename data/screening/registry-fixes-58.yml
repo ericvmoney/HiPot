@@ -1,0 +1,351 @@
+# Registry fixes 58 (A2, 2026-12-27): boards and websites for the 66 companies the A1 probe (careers-probe-04) left. Every
+# board is one the company's own site links (or that a board page of its own shows to be the company's). Checked with
+# the web-fetch tool only. Not verified: the iCIMS boards (every iCIMS host failed to resolve on 2026-12-27) and
+# whether the "other" reader can parse the Gillig and Intrepid pages.
+
+fixes:
+- id: infleqtion-formerly-coldquanta
+  name: Infleqtion
+  ats: {type: workable, board: infleqtion}
+  read: auto
+  source: >-
+    https://www.infleqtion.com links the Workable board `infleqtion` (careers-probe-04, 2026-12-27); the widget API
+    https://apply.workable.com/api/v1/widget/accounts/infleqtion answered 200 with company "Infleqtion" and open roles
+    (e.g. Accountant, AMO Physicist - Clocks). The registry's `coldquanta` was the old name.
+  checked: '2026-12-27'
+- id: amca
+  name: AMCA
+  ats: {type: other, board: https://amca.com/careers}
+  read: auto
+  careers_url: https://amca.com/careers
+  source: >-
+    https://amca.com/careers (200 on 2026-12-27) lists about 40 open roles itself, each at https://amca.com/careers/<slug>;
+    it links no outside board. The Greenhouse API https://boards-api.greenhouse.io/v1/boards/amca/jobs answered 404, so
+    the registry's Greenhouse board is gone.
+  checked: '2026-12-27'
+- id: gillig
+  name: Gillig
+  ats: {type: other, board: https://www.gillig.com/careers/}
+  read: auto
+  careers_url: https://www.gillig.com/careers/
+  source: >-
+    https://www.gillig.com/careers/ (200 on 2026-12-27) shows "29 Jobs", each linking SAP SuccessFactors
+    (career8.successfactors.com/sfcareer/jobreqcareer?jobId=...&company=gilligllc). Greenhouse `gillig` is dead: the
+    API https://boards-api.greenhouse.io/v1/boards/gillig/jobs and https://job-boards.greenhouse.io/gillig both answer
+    404, though the page still carries stale greenhouse links. So SuccessFactors is the live system.
+  note: >-
+    Not verified: whether the careers reader parses the SuccessFactors links on this page. If it reads none, the
+    SuccessFactors company id `gilligllc` is the next thing to try (the reader needs a career-site address, which no
+    source gave).
+  checked: '2026-12-27'
+- id: visteon
+  name: Visteon
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://www.visteon.com/careers/
+  source: >-
+    https://www.visteon.com/careers/ (200 on 2026-12-27) links only Darwinbox,
+    https://visteon-panorama.darwinbox.com/ms/candidatev2/main/careers/home. The registry's UKG tenant answers 404
+    (A1 nightly), and the site no longer links UKG.
+  note: >-
+    Darwinbox has no reader here, so the board is recorded as unknown, not guessed. The page lists no jobs itself.
+  checked: '2026-12-27'
+- id: maxlinear
+  name: MaxLinear
+  ats: {type: icims, board: careersus-maxlinear.icims.com}
+  read: auto
+  source: >-
+    https://www.maxlinear.com/company/careers (200 on 2026-12-27) links https://careersus-maxlinear.icims.com/jobs/search?ss=1
+    and https://careersintl-maxlinear.icims.com/jobs/search?ss=1, with featured jobs on the former. The reader takes a full
+    host, so the registry's `careersus-maxlinear` was missing `.icims.com`.
+  note: >-
+    UNVERIFIED: every iCIMS host failed to resolve on 2026-12-27, so the board was not opened. The international board
+    careersintl-maxlinear.icims.com also exists.
+  checked: '2026-12-27'
+- id: schatz-bearing
+  name: Schatz Bearing
+  ats: {type: icims, board: jobs-schatz.icims.com}
+  read: auto
+  source: >-
+    The own site https://www.schatzbearing.com links iCIMS `jobs-schatz` (careers-probe-04, 2026-12-27); its /careers page
+    answered 404 when fetched, so the link came from the probe's read of the site. The registry's `jobs-schatz` was
+    missing `.icims.com`.
+  note: 'UNVERIFIED: every iCIMS host failed to resolve on 2026-12-27, so the board was not opened.'
+  checked: '2026-12-27'
+- id: orbital-sidekick
+  name: Orbital Sidekick
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://orbitalsidekick.com/careers/
+  source: >-
+    https://orbitalsidekick.com/careers/ (200 on 2026-12-27) still links https://jobs.lever.co/orbitalsidekick, but that
+    page and the API https://api.lever.co/v0/postings/orbitalsidekick both answer 404: the Lever account is gone.
+  note: The own site shows no job list of its own. Check again later; do not read Lever.
+  checked: '2026-12-27'
+- id: susteon
+  name: Susteon
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://susteon.com/careers/
+  source: >-
+    https://susteon.com/careers/ (200 on 2026-12-27) links https://jobs.ashbyhq.com/susteon, but that page and the API
+    https://api.ashbyhq.com/posting-api/job-board/susteon both answer 404: the Ashby board is gone.
+  note: The own site shows no job list of its own.
+  checked: '2026-12-27'
+- id: power-integrations
+  name: Power Integrations
+  ats: {type: unknown, board: null}
+  read: none
+  source: >-
+    https://www.power.com/company/careers/ (200 on 2026-12-27) links no job board or applicant system and lists no jobs.
+    The registry's board `__assets__` is a file path from a link, not a board.
+  checked: '2026-12-27'
+- id: intrepid-potash
+  name: Intrepid Potash
+  ats: {type: unknown, board: null}
+  read: none
+  careers_url: https://www.intrepidpotash.com/careers/search-jobs/
+  source: >-
+    https://www.intrepidpotash.com/careers/ (200 on 2026-12-27) links no outside board, only its own
+    /careers/search-jobs/, whose HTML holds no postings (likely built by script). The registry's `__assets__` is a file
+    path, not a board.
+  checked: '2026-12-27'
+- id: sima-ai
+  name: SiMa.ai
+  ats: {type: jobvite, board: simaai}
+  read: manual
+  source: >-
+    https://sima.ai/careers/ (200 on 2026-12-27) shows no job list; its only links are https://jobs.jobvite.com/simaai/apply
+    and /simaai/jobAlerts, so the Jobvite company `simaai` is its own. Kept as is; the second probe entry `__assets__` is a
+    file path, not a board.
+  note: The Jobvite list opens only inside the company's own page, so the registry's read stays manual.
+  checked: '2026-12-27'
+- id: monumental-labs
+  name: Monumental Labs
+  ats: {type: unknown, board: null}
+  read: none
+  source: >-
+    https://www.monumentallabs.co/careers answers 308 to https://monumentaljobs.notion.site/061caee796a04898b5f979020113751f
+    (a Notion page that returns only the word "Notion" without script). The Ashby board `monumental`
+    (https://api.ashbyhq.com/posting-api/job-board/monumental, 200) is NOT theirs: its company is Monumental, the
+    Amsterdam robotics and construction firm, a different company.
+  note: >-
+    Do not read Ashby `monumental` for Monumental Labs. The own careers page is Notion, which the reader cannot read.
+  checked: '2026-12-27'
+- id: blue-water-autonomy
+  name: Blue Water Autonomy
+  ats: {type: rippling, board: blue-water-autonomy}
+  read: auto
+  source: >-
+    https://blw.ai/ (200 on 2026-12-27, "Blue Water Autonomy") links https://ats.rippling.com/blue-water-autonomy/jobs
+    ("View Job Openings"). Rippling itself answered 403 to the fetch tool, so the board page was not opened.
+  checked: '2026-12-27'
+- id: performance-drone-works
+  name: Performance Drone Works
+  ats: {type: rippling, board: pdwcareers}
+  read: auto
+  source: >-
+    https://pdw.ai/careers (200 on 2026-12-27, "Performance Drone Works") links https://ats.rippling.com/pdwcareers and
+    /pdwcareers/jobs. The board page itself was not opened (Rippling answered 403 to the fetch tool).
+  checked: '2026-12-27'
+- id: eka-robotics
+  name: Eka Robotics
+  ats: {type: ashby, board: ekarobotics}
+  read: auto
+  source: >-
+    https://ekarobotics.com/ (200 on 2026-12-27, "EKA Robotics") links https://jobs.ashbyhq.com/ekarobotics via its JOIN US
+    button; the API https://api.ashbyhq.com/posting-api/job-board/ekarobotics answered 200, company "Eka Robotics", about 11
+    roles.
+  checked: '2026-12-27'
+- id: sabanto
+  name: Sabanto
+  ats: {type: breezy, board: sabanto}
+  read: auto
+  source: >-
+    https://sabantoag.com/careers/ (200 on 2026-12-27, "Sabanto") links its careers board https://sabanto.breezy.hr/; its
+    JSON feed https://sabanto.breezy.hr/json answered 200, company "Sabanto", 5 postings.
+  checked: '2026-12-27'
+- id: aim-intelligent-machines
+  name: AIM Intelligent Machines
+  ats: {type: other, board: https://aim.vision/careers}
+  read: auto
+  careers_url: https://aim.vision/careers
+  source: >-
+    https://aim.vision/careers (200 on 2026-12-27, "AIM Intelligent Machines") lists 24 open roles itself, each at
+    https://aim.vision/careers/<uuid>; no outside board.
+  checked: '2026-12-27'
+- id: fab2-atomic-semi
+  name: fab2 (Atomic Semi)
+  ats: {type: ashby, board: fab2}
+  read: auto
+  source: >-
+    https://fab2.com/ (200 on 2026-12-27, "fab2") links https://jobs.ashbyhq.com/fab2 ("view all openings"), six openings
+    shown; the API https://api.ashbyhq.com/posting-api/job-board/fab2 answered 200 with at least 9 roles.
+  checked: '2026-12-27'
+# Websites, as kind: website fixes.
+- id: fab2-atomic-semi
+  name: fab2 (Atomic Semi)
+  kind: website
+  website: {now: https://fab2.com/}
+  source: https://atomicsemi.com now goes to fab2.com; https://fab2.com/ answered 200 on 2026-12-27 as "fab2".
+  checked: '2026-12-27'
+- id: aheadcomputing
+  name: AheadComputing
+  kind: website
+  website: {now: https://aheadcomputing.com/}
+  source: >-
+    https://aheadcomputing.com/careers (200 on 2026-12-27, "AheadComputing"), a Portland, Oregon RISC-V chip company
+    (GeekWire, 2026). The page links no job board; its "View open roles" is an on-page anchor.
+  checked: '2026-12-27'
+- id: blue-water-autonomy
+  name: Blue Water Autonomy
+  kind: website
+  website: {now: https://blw.ai/}
+  source: https://blw.ai/ answered 200 on 2026-12-27 as "Blue Water Autonomy".
+  checked: '2026-12-27'
+- id: aim-intelligent-machines
+  name: AIM Intelligent Machines
+  kind: website
+  website: {now: https://aim.vision/}
+  source: https://aim.vision/careers answered 200 on 2026-12-27 as "AIM Intelligent Machines".
+  checked: '2026-12-27'
+- id: eka-robotics
+  name: Eka Robotics
+  kind: website
+  website: {now: https://ekarobotics.com/}
+  source: https://ekarobotics.com/ answered 200 on 2026-12-27 as "EKA Robotics".
+  checked: '2026-12-27'
+- id: elysium-robotics
+  name: Elysium Robotics
+  kind: website
+  website: {now: https://elysium-robotics.com/}
+  source: >-
+    https://elysium-robotics.com/ answered 200 on 2026-12-27 as "Elysium Robotics"; its Join Us page is /join-us/ on the
+    site and names no outside board (/careers is 404). Not read further.
+  checked: '2026-12-27'
+- id: macro-oceans
+  name: Macro Oceans
+  kind: website
+  website: {now: https://macro-oceans.com/}
+  source: https://macro-oceans.com/ answered 200 on 2026-12-27 as "Macro Oceans"; no careers link or job board on it.
+  checked: '2026-12-27'
+- id: orbital-arc
+  name: Orbital Arc
+  kind: website
+  website: {now: https://orbitalarc.com/}
+  source: https://orbitalarc.com/ answered 200 on 2026-12-27 as "Orbital Arc"; no careers section or job board, only a contact form and a pre-order link.
+  checked: '2026-12-27'
+- id: performance-drone-works
+  name: Performance Drone Works
+  kind: website
+  website: {now: https://pdw.ai/}
+  source: https://pdw.ai/careers answered 200 on 2026-12-27 as "Performance Drone Works (PDW)".
+  checked: '2026-12-27'
+- id: sabanto
+  name: Sabanto
+  kind: website
+  website: {now: https://sabantoag.com/}
+  source: https://sabantoag.com/careers/ answered 200 on 2026-12-27 as "Sabanto".
+  checked: '2026-12-27'
+- id: blue-canyon-technologies
+  name: Blue Canyon Technologies
+  kind: website
+  website: {now: https://mdaspaceusa.com/}
+  source: >-
+    https://bluecanyontech.com now goes to https://mdaspaceusa.com/ (MDA Space USA), whose page says MDA Space completed its
+    acquisition of Blue Canyon Technologies; footer "© 2026 Blue Canyon Technologies LLC". Its /careers/ page shows no
+    postings and no job board.
+  note: >-
+    Acquisition, for the supervisor to rule on (not merged here): MDA Space acquired Blue Canyon Technologies. The
+    registry's BambooHR board `bluecanyontech` was not re-checked.
+  checked: '2026-12-27'
+questions:
+- id: dreambig-semiconductor
+  name: DreamBig Semiconductor
+  question: >-
+    https://dreambigsemi.com answered 302 to http://arm.com/ on 2026-12-27 (not followed). That suggests Arm took the company
+    over, but no source was read that says so. Keep it listed, or treat it as acquired once a source confirms it?
+  evidence:
+  - https://dreambigsemi.com
+- id: nanotronics
+  name: Nanotronics
+  question: >-
+    https://nanotronics.ai/careers answered 301 to https://cubefabs.com/careers on 2026-12-27 (not followed). Search results
+    also show the company's older postings on Paylocity (recruiting.paylocity.com) and a nanotronics.co/careers page. Is
+    Cubefabs the same company renamed? No site or board recorded until a source says so.
+  evidence:
+  - https://nanotronics.ai/careers
+- id: panasonic-energy-of-north-america
+  name: Panasonic Energy of North America
+  question: >-
+    https://na.panasonic.com/us/panasonic-energy now goes to https://energy.na.panasonic.com/ (200), whose footer careers
+    link https://careers.na.panasonic.com/energy answers 404. The registry's iCIMS board `napanasonic` may cover all of
+    Panasonic North America, not the energy unit; not checked (iCIMS hosts do not resolve now).
+  evidence:
+  - https://energy.na.panasonic.com/
+- id: international-motors
+  name: International Motors
+  question: >-
+    https://www.international.com/ (200) links https://careers.international.com (timed out twice on 2026-12-27) and a dealer
+    board, https://internationaldealercareers.hireology.careers (dealership jobs, not the company's). The registry's iCIMS
+    `navistar` was not checked.
+  evidence:
+  - https://www.international.com/
+- id: carbide-radio
+  name: Carbide Radio
+  question: One search found no company site or board for it; no website recorded.
+  evidence: []
+- id: evolv-technology
+  name: Evolv Technology
+  question: >-
+    https://evolvtechnology.com/careers answered 403 on 2026-12-27, so the host is in blocked-sites.yml; its Workable
+    postings were seen only through search results, which are not enough to record a board.
+  evidence:
+  - https://evolvtechnology.com/careers
+- id: terranova
+  name: Terranova
+  question: >-
+    Search found a Berkeley robotics company "Terranova", but https://www.terranova.com/ failed with a certificate error and
+    no own site was read, so no website recorded.
+  evidence: []
+- id: amd
+  name: AMD
+  question: >-
+    https://www.amd.com/en/corporate/careers.html timed out twice (the probe also timed out on robots.txt); the registry's
+    iCIMS `internal-amd` board was not checked.
+  evidence: []
+- id: chaos-industries
+  name: CHAOS Industries
+  question: >-
+    https://chaosinc.com/careers (200) shows "0 roles / Roles could not be loaded" (a script-built list) and no board link.
+  evidence:
+  - https://chaosinc.com/careers
+- id: cx2
+  name: CX2
+  question: https://www.cx2.com/careers (200) links only a Typeform contact form; no board.
+  evidence:
+  - https://www.cx2.com/careers
+- id: fourier
+  name: Fourier
+  question: >-
+    https://www.fouriercmc.com/work-with-us (200) lists two openings as plain text and takes applications by email; no board.
+  evidence:
+  - https://www.fouriercmc.com/work-with-us
+- id: isee
+  name: ISEE
+  question: https://www.isee.ai/careers (200) has an empty Open Positions section and no board link.
+  evidence:
+  - https://www.isee.ai/careers
+- id: verkada
+  name: Verkada
+  question: >-
+    https://www.verkada.com/careers/ (200) shows "0 Openings / Loading..." (a script-built list) and no board link.
+  evidence:
+  - https://www.verkada.com/careers/
+- id: windborne-systems
+  name: WindBorne Systems
+  question: >-
+    https://windbornesystems.com/careers (200) sends "View open roles" to its own https://windbornesystems.com/open-roles,
+    which was not fetched; no outside board named.
+  evidence:
+  - https://windbornesystems.com/careers
