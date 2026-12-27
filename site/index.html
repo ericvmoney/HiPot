@@ -668,7 +668,7 @@ body::before {
         <p><strong>The board opens on clean tech.</strong> Companies one step outside it, such as robotics, aerospace, semiconductors, defense, mining or oil and gas, are listed too, each under its category; tick them in the Category filter to see their roles. Their cards name the category instead of a climate tier. Clean tech itself is decided by the climate screen below.</p>
         <p><strong>Startups and established companies are both listed, and labelled.</strong> A startup here is independent, has fewer than 4,000 people, and still shows a sign of growth: founded in the last 15 years, a funding round in the last 5, or listed on a stock exchange for less than 5. Established climate companies are listed too; use the Company type filter to see only one kind.</p>
         <p id="grade-note" hidden><strong>Pay vs market</strong> tags compare a role's published pay range with the published ranges of comparable roles on this board: the same role group, level and pay period, in the role's metro area, or across the US when its metro area has fewer than five. "Above" and "below" mean the midpoint is more than 10 percent from their median midpoint. It compares employers' published ranges; it is not a salary estimate and says nothing about any candidate. The <a href="pay.html">pay ranges page</a> shows the same groups.</p>
-        <p><strong>Ranking for your persona uses plain rules, not an AI model.</strong> It ranks roles for you, never people. A role scores up to 100 points: kind of work 15, discipline 25 (your first discipline counts most), level 15, place 20, a sector you prefer 15, a sector you have worked in 6, a company stage you prefer 4. Within each ranked list of yours (disciplines, places, sectors, stages) every later choice earns 8% less. A role in a discipline next to one of yours, such as test next to controls, earns part of the discipline points; a technical role in a discipline far from all of yours, such as cloud software for a controls engineer, earns none and only half the points for kind of work. If your persona lists places or remote, a role anywhere else is left out, even if you would relocate; a persona that lists no places is not limited, and if it also says you will not relocate, an on-site role costs 10 points of place. Remote means remote in the US: a role whose only places are in other countries gains nothing for place. A persona for non-technical work, such as supply chain, needs no discipline; then discipline counts the same for every role. Pay counts only when the employer published it: a role with no published pay loses 3 points, no more. Companies you left out are hidden, and so are companies whose only sectors are ones you left out; a company that also works in other sectors stays, 6 points down. A role whose published pay tops out a little under your minimum (within 10%) stays, 5 points down; further under, it is hidden. Each role says in one line why it matches. Your persona stays in the tab and is never sent anywhere.</p>
+        <p><strong>Ranking for your persona uses plain rules, not an AI model.</strong> It ranks roles for you, never people. A role scores up to 100 points: kind of work 15, discipline 25 (your first discipline counts most), level 15, place 20, a sector you prefer 15, a sector you have worked in 6, a company stage you prefer 4. Within each ranked list of yours (disciplines, places, sectors, stages) every later choice earns 8% less. A role in a discipline next to one of yours, such as test next to controls, earns part of the discipline points; a technical role in a discipline far from all of yours, such as cloud software for a controls engineer, earns none and only half the points for kind of work. Software and firmware are never counted as next to anything else: a role whose first discipline is one of them earns discipline points only from a persona that lists that same discipline, whatever else the role is tagged with. If your persona lists places or remote, a role anywhere else is left out, even if you would relocate; a persona that lists no places is not limited, and if it also says you will not relocate, an on-site role costs 10 points of place. Remote means remote in the US: a role whose only places are in other countries gains nothing for place. A persona for non-technical work, such as supply chain, needs no discipline; then discipline counts the same for every role. Pay counts only when the employer published it: a role with no published pay loses 3 points, no more. Companies you left out are hidden, and so are companies whose only sectors are ones you left out; a company that also works in other sectors stays, 6 points down. A role whose published pay tops out a little under your minimum (within 10%) stays, 5 points down; further under, it is hidden. Each role says in one line why it matches. Your persona stays in the tab and is never sent anywhere.</p>
         <p><strong>My Roles keeps the roles you mark, on this device only.</strong> Right-click a role, long-press it, or use its ⋯ button to mark it applied or save it, then set its status by hand in My Roles, in your own order, with private notes. It is kept in this browser and nowhere else: never sent anywhere, never put in the page address. Export it to keep a copy or to move it to another browser. While your persona is in use, each role shows how well it fits, out of 100: <strong>Great match</strong> (70 or more, and squarely in your background: your main discipline, in a sector you know or one next to it, at or near your level), Good (70 or more otherwise) or Fair (50 to 69). Best match lists every Great match first. Roles outside the places your persona lists are left out.</p>
         <p id="provisional-note"><strong>The company screen is provisional.</strong> The climate tier and reason shown for each company are a first pass. They have not yet been checked against the company's own site or approved.</p>
         <p class="mono" id="run-note"></p>
@@ -740,7 +740,8 @@ var HiPotRank = (function () {
   var PAY_SHORT = 5;           // ...this many; further below the minimum, the role is hidden
   var SECTOR_PARTLY = 6;       // a company that works in a left-out sector and in others: shown, this many points off
   var RELATED_SHARE = 0.4;     // a role in a discipline next to one of yours earns this share of that discipline's points
-  var MISMATCH_FN = 0.5;       // a technical role in none of your disciplines nor next to one: its kind of work counts half
+  var SOLO = ['software', 'firmware'];   // disciplines that count only for a persona that lists them (decision 45)
+  var MISMATCH_FN = 0.5;      // a technical role in none of your disciplines nor next to one: its kind of work counts half
   var INFERRED_EXACT = 13;     // level points for an exact fit when the level is inferred from the years asked (12 until decision 42)
   // Exact, one step off, two steps off; further is 0. One step was 9 until 2026-12-08 (decision 42): titles
   // differ between companies, and a senior opening often suits a staff engineer.
@@ -756,12 +757,12 @@ var HiPotRank = (function () {
     return map;
   })([
     ['systems', 'controls'], ['systems', 'electrical'], ['systems', 'test'], ['systems', 'quality'], ['systems', 'field'],
-    ['electrical', 'power-electronics'], ['electrical', 'battery'], ['electrical', 'firmware'], ['electrical', 'test'],
+    ['electrical', 'power-electronics'], ['electrical', 'battery'], ['electrical', 'test'],
     ['electrical', 'power-systems'], ['power-electronics', 'battery'], ['power-electronics', 'power-systems'],
     ['power-electronics', 'controls'], ['power-electronics', 'test'], ['battery', 'materials'], ['battery', 'test'],
     ['battery', 'thermal'], ['power-systems', 'field'], ['mechanical', 'thermal'], ['mechanical', 'manufacturing'],
     ['mechanical', 'civil-structural'], ['mechanical', 'aerospace'], ['mechanical', 'test'], ['thermal', 'chemical-process'],
-    ['controls', 'firmware'], ['controls', 'test'], ['firmware', 'test'], ['software', 'data'],
+    ['controls', 'test'], ['software', 'data'],
     ['test', 'quality'], ['test', 'manufacturing'], ['test', 'field'], ['manufacturing', 'quality'],
     ['manufacturing', 'chemical-process'], ['chemical-process', 'materials']
   ]);
@@ -929,10 +930,13 @@ var HiPotRank = (function () {
     // Discipline: the persona's order is its weight (first 1.0, then 0.92, 0.84, ... no lower than 0.4).
     // A role in a discipline next to one of the persona's earns a share of that one's weight.
     var disc = role.disc || [], best = 0, hits = [], near = 0, nearBy = null;
+    // Decision 45: software and firmware are not transferable. A role whose main discipline is one of them earns
+    // discipline points only from a persona that lists that same discipline; its other disciplines count for nothing.
+    var counted = SOLO.indexOf(disc[0]) !== -1 && p.disciplines.indexOf(disc[0]) === -1 ? [] : disc;
     p.disciplines.forEach(function (id, i) {
       var weight = rankWeight(i, 0.4);
-      if (disc.indexOf(id) !== -1) { hits.push(id); best = Math.max(best, weight); return; }
-      var next = disc.filter(function (d) { return (NEXT_TO[id] || []).indexOf(d) !== -1; })[0];
+      if (counted.indexOf(id) !== -1) { hits.push(id); best = Math.max(best, weight); return; }
+      var next = counted.filter(function (d) { return (NEXT_TO[id] || []).indexOf(d) !== -1; })[0];
       if (next && weight * RELATED_SHARE > near) { near = weight * RELATED_SHARE; nearBy = next; }
     });
     var mismatch = false;

@@ -11,7 +11,7 @@ from tests.publish.test_page import PAGE, SCRIPT
 
 LABELS = {
     "functions": {"engineering": "Engineering", "technician": "Technicians", "supply-chain": "Supply chain"},
-    "disciplines": {"controls": "Controls", "systems": "Systems", "mechanical": "Mechanical", "firmware": "Firmware and embedded"},
+    "disciplines": {"controls": "Controls", "systems": "Systems", "mechanical": "Mechanical", "firmware": "Firmware and embedded", "software": "Software", "data": "Data", "electrical": "Electrical"},
     "levels": {"mid": "Mid", "senior": "Senior", "staff": "Staff", "principal": "Principal", "manager": "Manager", "director": "Director"},
     "metros": {"denver": "Denver-Aurora-Greeley, CO", "austin-tx": "Austin-Round Rock-San Marcos, TX"},
     "sectors": {"energy-storage": "Energy storage", "solar": "Solar", "fission": "Nuclear fission"},
@@ -357,3 +357,30 @@ def test_the_pages_stated_weights_are_the_ranking_weights(js):
         pattern = pattern.replace("a company stage you prefer", "preferred stage").replace("a sector you prefer", "preferred sector") \
             .replace("a sector you have worked in", "a sector the candidate has worked in").replace("kind of work", "Kind of work")
         assert int(re.search(pattern, score_line).group(1)) == weights[key], ("README", key)
+
+
+def _persona(*disciplines):
+    return dict(PERSONA, disciplines=list(disciplines), locations={"metros": [], "remote": False}, preferences={"sectors": ["energy-storage"]})
+
+
+@pytest.mark.parametrize("mine", [("controls",), ("electrical",), ("test",)])
+@pytest.mark.parametrize("theirs", [["firmware"], ["software"], ["software", "controls"], ["firmware", "electrical"]])
+def test_software_and_firmware_roles_are_not_transferable_to_a_hardware_persona(js, mine, theirs):
+    """Decision 45: a role whose first discipline is software or firmware earns nothing from a persona without it."""
+    found = match(js, role(disc=theirs, metros=[], loc=[]), _persona(*mine))
+    assert found["parts"]["disc"] == 0 and found["great"] is False and found["fit"]["great"] is False
+    assert found["why"].startswith(("Software, not one of your disciplines", "Firmware and embedded, not one of your disciplines"))
+    assert "Controls" not in found["why"].split(",")[0]
+
+
+def test_a_persona_that_lists_firmware_or_software_still_matches_them(js):
+    assert match(js, role(disc=["firmware"]), _persona("firmware"))["parts"]["disc"] == 25
+    assert match(js, role(disc=["software", "controls"]), _persona("software"))["parts"]["disc"] == 25
+    assert match(js, role(disc=["data"]), _persona("software"))["parts"]["disc"] > 0   # software and data stay next to each other
+
+
+def test_a_role_led_by_a_hardware_discipline_still_counts_it_beside_firmware(js):
+    electrical = match(js, role(disc=["electrical", "firmware"]), _persona("electrical"))
+    assert electrical["parts"]["disc"] == 25 and electrical["why"].startswith("Electrical")
+    # Firmware second, electrical first: firmware is not next to electrical any more, so a firmware persona gets no part of it.
+    assert match(js, role(disc=["electrical", "firmware"]), _persona("controls"))["parts"]["disc"] == 0
