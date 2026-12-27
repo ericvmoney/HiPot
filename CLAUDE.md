@@ -55,6 +55,22 @@ These come from PLAN.md tenets and section 5, and from README.
 - **Edit code with the Edit and Write tools.** Bash heredocs, `sed -i` and generated scripts mangle backslash escapes on this setup (`\n`, `\s`, `\b` in regexes): this broke code four times. After any bulk edit, scan for control characters.
 - **The page's ranking and persona rules** are pure script blocks (`<script id="hipot-rank">`, `id="my-roles"` and `id="persona-rules"`), tested from Python in V8 (`pipeline/publish/pagejs.py`). Keep them pure: no `fetch`, storage or `document`.
 
+## Token budget for workstreams and helpers
+
+From Eric's request of 2026-12-27, measured on the transcripts of the 12-16 round. That scout pass made 47 helpers; 71% of everything they read was `blocked-sites.yml` (88 reads of a 47 KB file), each helper cost about 55,000 tokens before doing any work, and A2's own conversation re-read about 220,000 tokens on every step.
+
+1. **Scripts before models.** Whatever a script can answer never goes to an agent: the careers probe (`pipeline.collect.probe_careers`), the portfolio matcher, `tools.blocked check`, counts and dry runs. An agent gets only what the script left open, as a short worklist.
+2. **Blocked hosts:** put the one line from `uv run python -m tools.blocked` in a helper's brief, and run `tools.blocked check` on the worklist first. Never read or paste `data/screening/blocked-sites.yml` itself. New blocks still go into that file.
+3. **No helper agents by default.** A session works through its list itself. Helpers only for more than about 60 lookups, then at most 3, with at least 40 items each, and all awaited in one step: never end a turn to wait for one helper.
+4. **A fresh session per iteration.** Notes and branches carry the state, not the conversation. Do not reopen an old session with a large context for new work.
+5. **Model:** Sonnet for workstream sessions and helpers, Haiku for sorting by label. The supervisor's model only for judgement that a check has shown Sonnet gets wrong.
+6. **Read narrowly.** This file is loaded for you. Search HANDOVER.md, PLAN.md and `companies.yml` for the lines the brief names; never read them whole. Filter command output before it reaches the conversation.
+7. **Browser:** read text and run small checks in the page; at most two screenshots, at reduced scale, and only for a layout question.
+8. **Write less.** Triage files list only companies that are in or unknown, with a count and a names-only line for the rest. Reports are 150 words at most, once, at the end.
+9. **Check helpers from their files,** never from their reports: on 12-16 every triage helper overstated its count.
+
+These save tokens, not checks: the privacy, honesty, fetching and refusal rules above and the tests all stand. Measure a round with the usage records in `~/.claude/projects/`.
+
 ## Machine notes (Windows)
 
 - Use `uv` for everything (`uv run ...`); it installs Python 3.13 itself. In a fresh Bash tool shell, `uv` may not be on PATH:
