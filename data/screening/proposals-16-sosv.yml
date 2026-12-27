@@ -1,0 +1,116 @@
+# Proposals 16 (national portfolio pass, decision 30): the last part, companies found only in SOSV's portfolio,
+# from workstream A2, 2026-12-27. Same shape as companies.yml. Every entry is a proposal: climate.basis 'agent',
+# approved false. Draft: facts rest on press and search summaries, not on pages of the companies' own sites (no
+# page was fetched this pass; each entry's notes say what). No job board is set: none was seen linked from a
+# company's own site. Triage and the 45 names left unknown: data/screening/portfolios/triage-sosv-2026-12.yml.
+
+registry_version: 0
+status: draft
+companies:
+- id: zettajoule
+  name: ZettaJoule
+  website: https://zetta-joule.com
+  careers_url: null
+  hq: Houston, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - fission
+  categories: []
+  stage: null
+  founded: 2023
+  headcount: null
+  last_raise: null
+  offices:
+  - place: Houston, TX
+    kind: office
+    source: https://www.businesswire.com/news/home/20251219700625/en
+  climate:
+    tier: core
+    reason: Develops high-temperature gas-cooled reactors that supply carbon-free process heat to industry.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'Press (Power Magazine; Business Wire 2025-12-19; NEI supplier directory) shows an active company founded 2023,
+    offices in Houston and the Washington DC area (NEI lists Rockville, MD) plus Tokyo and Mito, Japan, and a 2026
+    agreement with Texas A&M to explore a research reactor in College Station. A job board on Gusto
+    (jobs.gusto.com) turned up in search but was not seen linked from zetta-joule.com, so no board is set. Website
+    from the search results, page not opened. Portfolio pass 2026-12: SOSV only.'
+- id: green-li-ion
+  name: Green Li-ion
+  website: https://greenli-ion.com
+  careers_url: null
+  hq: Atoka, OK
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - recycling
+  - battery-materials
+  categories: []
+  stage: null
+  founded: 2020
+  headcount: null
+  last_raise:
+    date: '2023-03-01'
+    type: Pre-Series B, $20.5M (led by Banpu NEXT and TRIREC; SOSV took part)
+    source: https://www.energy-storage.news/startup-green-li-ion-launches-north-americas-first-black-mass-to-pcam-battery-recycling-plant/
+  offices:
+  - place: Atoka, OK
+    kind: plant
+    source: https://www.okcommerce.gov/green-li-ions-plant-in-atoka-oklahoma-is-a-groundbreaking-achievement-in-the-battery-recycling-industry/
+  climate:
+    tier: core
+    reason: Recycles lithium-ion black mass into cathode precursor, graphite and lithium carbonate, closing the loop on
+      battery materials.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'The company is headquartered in Singapore, founded 2020; its first commercial plant in Atoka, OK opened in
+    2024 (Oklahoma Department of Commerce, Business Wire 2024-04-11 and 2024-06-18, Electrek). Job listings for an Atoka
+    plant engineer, chemist and engineering manager were still posted January 2026 on third-party boards. Raise
+    month is from the search summary (March 2023), day set to 01. hq is the US plant; check whether the registry wants
+    the Singapore head office. Website taken from press releases, page not opened. Portfolio pass 2026-12: SOSV only.'
+- id: nascent-materials
+  name: Nascent Materials
+  website: https://nascentmaterials.com
+  careers_url: null
+  hq: Austin, TX
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - battery-materials
+  categories: []
+  stage: seed
+  founded: null
+  headcount: null
+  last_raise:
+    date: '2025-06-25'
+    type: Seed, $2.3M (led by SOSV; New Jersey Innovation Evergreen Fund and UM6P Ventures took part)
+    source: https://techcrunch.com/2025/06/25/nascent-materials-emerges-from-stealth-to-make-lfp-batteries-better-and-cheaper
+  offices:
+  - place: Austin, TX
+    kind: office
+    source: https://news.utexas.edu/2025/09/24/uts-discovery-to-impact-invests-250000-in-nascent-materials-next-gen-battery-components/
+  climate:
+    tier: core
+    reason: Makes LFP and LMFP battery cathode material by a process that skips the precursor step, cutting cost and
+      building US supply for EV and storage batteries.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: to be set by the startup test
+  notes: 'TechCrunch (2025-06-25) and a University of Texas release (2025-09-24, $250,000 from the UT seed fund) show an
+    active seed-stage company; a PitchBook profile gives Newark, NJ instead of Austin (HAX is in Newark), so hq is
+    the one fact to check. Bench-scale line only so far, five employees per PitchBook, so hiring may be thin. Website
+    from the UT release, page not opened. Portfolio pass 2026-12: SOSV only.'
