@@ -371,6 +371,11 @@ Decided by Eric on 2026-11-24:
     - Applies decision 7 to roles: a role leaves when it names at least one place and every place it names is known to be outside the United States, remote ones included ("Toronto, remote").
     - A role with any US place stays, and so does one whose country is unknown or that names no place.
     - The filter is in the publish step; the collected data keeps every posting. On 2026-12-27 it covered 4,483 of 33,290 roles.
+45. **Software and firmware are not transferable skills** (Eric, 2026-12-27: "the board is still reading Software & Embedded Software/Firmware roles as being somewhat transferable skills which they are not"):
+    - Why: the ranking gave firmware partial credit next to electrical, controls and test, and a software role with a hardware side tag ("Software Engineer, Industrial Controls") earned that discipline in full.
+    - Firmware and software are next to no hardware discipline, in either direction. Software and data stay next to each other.
+    - A role whose main (first) discipline is software or firmware earns discipline points only from a persona that lists that same discipline. Its other disciplines earn nothing.
+    - A persona that lists software or firmware itself matches them as before.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.
