@@ -336,3 +336,24 @@ def test_persona_controls_are_on_the_board():
         assert needle in PAGE, needle
     assert "return HiPotRank.rank(rolesInOrder);" in SCRIPT
     assert "if (role.match && role.match.excluded) continue;" in SCRIPT
+
+
+def test_the_pages_stated_weights_are_the_ranking_weights(js):
+    """"How this board is built" gives each weight in words; they must be the numbers HiPotRank.WEIGHTS scores with."""
+    weights = js.eval("HiPotRank.WEIGHTS")
+    paragraph = re.search(r"Ranking for your persona.*?</p>", PAGE, re.S).group(0)
+    stated = re.search(r"up to 100 points: (.*?)\. (?:Within|A role)", paragraph, re.S).group(1)
+    wanted = {
+        "fn": r"kind of work (\d+)", "disc": r"discipline (\d+)", "level": r"level (\d+)", "place": r"place (\d+)",
+        "sector": r"a sector you prefer (\d+)", "known": r"a sector you have worked in (\d+)",
+        "stage": r"a company stage you prefer (\d+)",
+    }
+    assert set(wanted) == set(weights)
+    for key, pattern in wanted.items():
+        assert int(re.search(pattern, stated).group(1)) == weights[key], key
+    readme = (PAGE_README := __import__("pathlib").Path(__file__).parents[2] / "pipeline" / "publish" / "README.md").read_text(encoding="utf-8")
+    score_line = re.search(r"\*\*Score out of 100\.\*\* (.*?)\(`HiPotRank", readme, re.S).group(1)
+    for key, pattern in wanted.items():
+        pattern = pattern.replace("a company stage you prefer", "preferred stage").replace("a sector you prefer", "preferred sector") \
+            .replace("a sector you have worked in", "a sector the candidate has worked in").replace("kind of work", "Kind of work")
+        assert int(re.search(pattern, score_line).group(1)) == weights[key], ("README", key)

@@ -667,7 +667,7 @@ body::before {
         <p><strong>The board opens on clean tech.</strong> Companies one step outside it, such as robotics, aerospace, semiconductors, defense, mining or oil and gas, are listed too, each under its category; tick them in the Category filter to see their roles. Their cards name the category instead of a climate tier. Clean tech itself is decided by the climate screen below.</p>
         <p><strong>Startups and established companies are both listed, and labelled.</strong> A startup here is independent, has fewer than 4,000 people, and still shows a sign of growth: founded in the last 15 years, a funding round in the last 5, or listed on a stock exchange for less than 5. Established climate companies are listed too; use the Company type filter to see only one kind.</p>
         <p id="grade-note" hidden><strong>Pay vs market</strong> tags compare a role's published pay range with the published ranges of comparable roles on this board: the same role group, level and pay period, in the role's metro area, or across the US when its metro area has fewer than five. "Above" and "below" mean the midpoint is more than 10 percent from their median midpoint. It compares employers' published ranges; it is not a salary estimate and says nothing about any candidate. The <a href="pay.html">pay ranges page</a> shows the same groups.</p>
-        <p><strong>Ranking for your persona uses plain rules, not an AI model.</strong> It ranks roles for you, never people. A role scores up to 100 points: kind of work 25, discipline 25 (your first discipline counts most), level 20, place 15, a sector you prefer 8, a company stage you prefer 7. A role in a discipline next to one of yours, such as test next to controls, earns part of the discipline points; a technical role in a discipline far from all of yours, such as cloud software for a controls engineer, earns none and only half the points for kind of work. If you said you will not relocate, an on-site role elsewhere loses 10 points instead of gaining any for place. Remote means remote in the US: a role whose only places are in other countries gains nothing for place. A persona for non-technical work, such as supply chain, needs no discipline; then discipline counts the same for every role. Pay counts only when the employer published it: a role with no published pay loses 3 points, no more. Companies you left out are hidden, and so are companies whose only sectors are ones you left out; a company that also works in other sectors stays, 6 points down. A role whose published pay tops out a little under your minimum (within 10%) stays, 5 points down; further under, it is hidden. Each role says in one line why it matches. Your persona stays in the tab and is never sent anywhere.</p>
+        <p><strong>Ranking for your persona uses plain rules, not an AI model.</strong> It ranks roles for you, never people. A role scores up to 100 points: kind of work 15, discipline 25 (your first discipline counts most), level 15, place 20, a sector you prefer 15, a sector you have worked in 6, a company stage you prefer 4. Within each ranked list of yours (disciplines, places, sectors, stages) every later choice earns 8% less. A role in a discipline next to one of yours, such as test next to controls, earns part of the discipline points; a technical role in a discipline far from all of yours, such as cloud software for a controls engineer, earns none and only half the points for kind of work. If your persona lists places or remote, a role anywhere else is left out, even if you would relocate; a persona that lists no places is not limited, and if it also says you will not relocate, an on-site role costs 10 points of place. Remote means remote in the US: a role whose only places are in other countries gains nothing for place. A persona for non-technical work, such as supply chain, needs no discipline; then discipline counts the same for every role. Pay counts only when the employer published it: a role with no published pay loses 3 points, no more. Companies you left out are hidden, and so are companies whose only sectors are ones you left out; a company that also works in other sectors stays, 6 points down. A role whose published pay tops out a little under your minimum (within 10%) stays, 5 points down; further under, it is hidden. Each role says in one line why it matches. Your persona stays in the tab and is never sent anywhere.</p>
         <p><strong>My Roles keeps the roles you mark, on this device only.</strong> Right-click a role, long-press it, or use its ⋯ button to mark it applied or save it, then set its status by hand in My Roles, in your own order, with private notes. It is kept in this browser and nowhere else: never sent anywhere, never put in the page address. Export it to keep a copy or to move it to another browser. While your persona is in use, each role shows how well it fits, out of 100: <strong>Great match</strong> (70 or more, and squarely in your background: your main discipline, in a sector you know or one next to it, at or near your level), Good (70 or more otherwise) or Fair (50 to 69). Best match lists every Great match first. Roles outside the places your persona lists are left out.</p>
         <p id="provisional-note"><strong>The company screen is provisional.</strong> The climate tier and reason shown for each company are a first pass. They have not yet been checked against the company's own site or approved.</p>
         <p class="mono" id="run-note"></p>
@@ -1658,11 +1658,19 @@ var HiPotBoard = (function () {
 
   // Score every role against the persona (about 5,000 roles: a few milliseconds).
   function scoreRoles() {
-    personaLeftOut = 0;
     roles.forEach(function (role) {
       role.match = persona ? HiPotRank.match(role, role.company, persona, labels) : null;
-      if (role.match && role.match.excluded) personaLeftOut += 1;
     });
+    countLeftOut();
+  }
+
+  // Roles the persona leaves out, within the categories the list shows (not every category).
+  function countLeftOut() {
+    var n = 0;
+    roles.forEach(function (role) {
+      if (role.match && role.match.excluded && BoardFilters.passes(role.facets.cat, state.cat)) n += 1;
+    });
+    if (n !== personaLeftOut) { personaLeftOut = n; if (persona) renderPersona(); }
   }
 
   function storePersona(data) {
@@ -2696,6 +2704,7 @@ var HiPotBoard = (function () {
   function runFilters() {
     var words = fold(state.q).split(/\s+/).filter(Boolean);
     var needPay = state.paid || state.pay > 0;
+    var greatOnly = !!(persona && state.great);
     var counts = FACETS.map(function () { return {}; });
     var matched = [];
 
@@ -2705,6 +2714,7 @@ var HiPotBoard = (function () {
       if (state.hideMine && mineById[role.id]) continue;
       if (state.favOnly && !favIds[role.co]) continue;
       if (role.match && role.match.excluded) continue;   // the persona's own exclusions
+      if (greatOnly && !(role.match && role.match.great)) continue;   // counted with the other filters
       if (needPay && !role.pay) continue;
       if (state.pay > 0 && !(role.payCompare !== null && role.payCompare >= state.pay)) continue;
       var textOk = true;
@@ -2751,7 +2761,7 @@ var HiPotBoard = (function () {
     var n = FACETS.reduce(function (sum, facet) {
       return sum + (facet.key === 'cat' && isDefaultCats(state.cat) ? 0 : state[facet.key].size);
     }, 0);
-    return n + (state.pay > 0 ? 1 : 0) + (state.paid ? 1 : 0) + (state.hideMine ? 1 : 0) + (state.favOnly ? 1 : 0);
+    return n + (state.pay > 0 ? 1 : 0) + (state.paid ? 1 : 0) + (state.hideMine ? 1 : 0) + (state.favOnly ? 1 : 0) + (persona && state.great ? 1 : 0);
   }
 
   // ---- Building the filter controls (once) ------------------------------------------------------
@@ -3254,7 +3264,8 @@ var HiPotBoard = (function () {
     // Great matches: among the roles these filters show, whatever the sort; only while a persona is in use.
     greatIds = persona ? new Set(HiPotRank.great(shownRoles)) : null;
     if (!persona) state.great = false;
-    if (persona && state.great) shownRoles = shownRoles.filter(function (role) { return greatIds.has(role.id); });
+    // (the Great-only cut itself is made inside runFilters, so the filter counts include it)
+    countLeftOut();
     $('great-only').setAttribute('aria-pressed', String(!!state.great));
     $('great-only').textContent = 'Great matches only (' + (greatIds ? greatIds.size : 0) + ')';
     results = rankRolesForPersona(sortRoles(shownRoles), persona);
