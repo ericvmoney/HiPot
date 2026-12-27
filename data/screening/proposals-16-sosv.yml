@@ -1,8 +1,7 @@
 # Proposals 16 (national portfolio pass, decision 30): the last part, companies found only in SOSV's portfolio,
 # from workstream A2, 2026-12-27. Same shape as companies.yml. Every entry is a proposal: climate.basis 'agent',
-# approved false. Draft: facts rest on press and search summaries, not on pages of the companies' own sites (no
-# page was fetched this pass; each entry's notes say what). No job board is set: none was seen linked from a
-# company's own site. Triage and the 45 names left unknown: data/screening/portfolios/triage-sosv-2026-12.yml.
+# approved false. Draft, for Eric to rule on. The supervisor read the three companies' own sites on 2026-12-27 and
+# corrected headquarters and careers pages from them; the other facts rest on press. Triage and the 45 names left unknown: data/screening/portfolios/triage-sosv-2026-12.yml.
 
 registry_version: 0
 status: draft
@@ -10,12 +9,12 @@ companies:
 - id: zettajoule
   name: ZettaJoule
   website: https://zetta-joule.com
-  careers_url: null
+  careers_url: https://zetta-joule.com/careers
   hq: Houston, TX
   ats:
-    type: unknown
-    board: null
-  read: none
+    type: other
+    board: https://zetta-joule.com/careers
+  read: auto
   sectors:
   - fission
   categories: []
@@ -37,14 +36,13 @@ companies:
     reason: to be set by the startup test
   notes: 'Press (Power Magazine; Business Wire 2025-12-19; NEI supplier directory) shows an active company founded 2023,
     offices in Houston and the Washington DC area (NEI lists Rockville, MD) plus Tokyo and Mito, Japan, and a 2026
-    agreement with Texas A&M to explore a research reactor in College Station. A job board on Gusto
-    (jobs.gusto.com) turned up in search but was not seen linked from zetta-joule.com, so no board is set. Website
-    from the search results, page not opened. Portfolio pass 2026-12: SOSV only.'
+    agreement with Texas A&M to explore a research reactor in College Station. Its own careers page (read 2026-12-27) lists
+    about seven roles in Houston or remote, each on Gusto; no headquarters is named on the site. Portfolio pass 2026-12: SOSV only.'
 - id: green-li-ion
   name: Green Li-ion
   website: https://greenli-ion.com
-  careers_url: null
-  hq: Atoka, OK
+  careers_url: https://greenli-ion.com/careers
+  hq: Singapore
   ats:
     type: unknown
     board: null
@@ -76,13 +74,13 @@ companies:
   notes: 'The company is headquartered in Singapore, founded 2020; its first commercial plant in Atoka, OK opened in
     2024 (Oklahoma Department of Commerce, Business Wire 2024-04-11 and 2024-06-18, Electrek). Job listings for an Atoka
     plant engineer, chemist and engineering manager were still posted January 2026 on third-party boards. Raise
-    month is from the search summary (March 2023), day set to 01. hq is the US plant; check whether the registry wants
-    the Singapore head office. Website taken from press releases, page not opened. Portfolio pass 2026-12: SOSV only.'
+    month is from the search summary (March 2023), day set to 01. Own site (read 2026-12-27) names
+    Singapore as headquarters and Atoka, OK as its only US address; its careers page lists no openings. Portfolio pass 2026-12: SOSV only.'
 - id: nascent-materials
   name: Nascent Materials
   website: https://nascentmaterials.com
-  careers_url: null
-  hq: Austin, TX
+  careers_url: https://nascentmaterials.com/
+  hq: Newark, NJ
   ats:
     type: unknown
     board: null
@@ -98,9 +96,9 @@ companies:
     type: Seed, $2.3M (led by SOSV; New Jersey Innovation Evergreen Fund and UM6P Ventures took part)
     source: https://techcrunch.com/2025/06/25/nascent-materials-emerges-from-stealth-to-make-lfp-batteries-better-and-cheaper
   offices:
-  - place: Austin, TX
-    kind: office
-    source: https://news.utexas.edu/2025/09/24/uts-discovery-to-impact-invests-250000-in-nascent-materials-next-gen-battery-components/
+  - place: Newark, NJ
+    kind: lab
+    source: https://nascentmaterials.com/
   climate:
     tier: core
     reason: Makes LFP and LMFP battery cathode material by a process that skips the precursor step, cutting cost and
@@ -111,6 +109,5 @@ companies:
     status: in
     reason: to be set by the startup test
   notes: 'TechCrunch (2025-06-25) and a University of Texas release (2025-09-24, $250,000 from the UT seed fund) show an
-    active seed-stage company; a PitchBook profile gives Newark, NJ instead of Austin (HAX is in Newark), so hq is
-    the one fact to check. Bench-scale line only so far, five employees per PitchBook, so hiring may be thin. Website
-    from the UT release, page not opened. Portfolio pass 2026-12: SOSV only.'
+    active seed-stage company; its own site (read
+    2026-12-27) says it is based in Newark, NJ, and lists three openings there without a job board. Portfolio pass 2026-12: SOSV only.'
