@@ -135,6 +135,21 @@ def test_linkedin_jobs_the_careers_page_points_to_are_read():
     assert shared.linkedin_requests == 1
 
 
+def test_leftover_single_postings_do_not_hide_the_linkedin_ones():
+    # Electric Era's page: removed Gusto postings in the markup, the live ones on LinkedIn.
+    old = '<a href="https://jobs.gusto.com/postings/acme-engineer-410cd0b1-e2d5-499e-8fb2-8d5549729024">Old</a>'
+    page = old + f'<a href="{LINKEDIN_JOB}">See Job Posting</a>'
+    job_page = ld(title="Senior Engineer", description="<p>" + "Design flywheels. " * 20 + "</p>",
+                  datePosted="2026-11-18", jobLocation={"address": {"addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"}})
+    shared = context()
+    result = careers.read(CAREERS, FakeSite({CAREERS: page, LINKEDIN_JOB: job_page}), context())
+    assert [d["posting_id"] for d in result.drafts] == ["linkedin-4012345678"]
+    # With no LinkedIn postings, or with a board named, the page still points at the system.
+    assert careers.read(CAREERS, FakeSite({CAREERS: old}), context()).status == "ats-found"
+    board = '<a href="https://jobs.gusto.com/boards/acme-inc-8973ec13-a465-433a-9a6e-9989f1f9682d">Jobs</a>'
+    assert careers.read(CAREERS, FakeSite({CAREERS: board + page}), context()).status == "ats-found"
+
+
 def test_a_linkedin_footer_icon_is_not_followed():
     page = "<p>" + "We build heat pumps. " * 50 + '</p><a href="https://www.linkedin.com/company/acme">LinkedIn</a>'
     site = FakeSite({CAREERS: page})

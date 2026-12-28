@@ -453,7 +453,9 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
     systems = ats_links(page)
     systems = live_systems(systems)          # a retired board's link is not a board
     readable = [s for s in systems if s["readable"]]
-    if readable:
+    # Links to single postings name no board. Electric Era's page still held three, all removed (HTTP 410), behind
+    # the LinkedIn postings it sends candidates to (2026-12-28): those are read then, not the leftovers.
+    if readable and not (all(s["board"] is None for s in readable) and linkedin_targets(page, final)[0]):
         named = ", ".join(f"{s['type']}:{s['board'] or '?'}" for s in readable)
         return normalize.ReadResult(status="ats-found", note=f"careers page links to {named}")
     # A system the collector has no reader for (SuccessFactors, GoHire...): the
