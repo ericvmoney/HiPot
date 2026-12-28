@@ -351,6 +351,12 @@ def test_equipment_makers_come_first_on_a_tie(js, reason, maker):
     assert [c["id"] for c in js.call("CompanyRules.sort", twins, "fit", fits, open_roles)] == ["b", "a"]
 
 
+def test_the_owner_can_count_a_company_as_a_maker(js):
+    software = {"name": "X", "reason": "Mainly a software company."}
+    assert js.call("CompanyRules.makesEquipment", dict(software, id="flipturn")) is True
+    assert js.call("CompanyRules.makesEquipment", dict(software, id="other")) is False
+
+
 def test_open_roles_are_a_note_on_the_card(js):
     role = {"co": "charger", "title": "Power Electronics Engineer", "url": "https://example.com/1", "fn": "engineering",
             "disc": ["power-electronics"], "level": "senior", "metros": ["denver"]}

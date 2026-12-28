@@ -984,7 +984,10 @@ var CompanyRules = (function () {
   var EQUIPMENT = /\b(?:hardware|equipment|chargers?|charging (?:systems?|outlets?|robots?|hardware)|(?:micro)?inverters?|power electronics|power modules?|conver(?:ters?|sion systems?)|motors?|controllers?|axles?|powertrains?|drivetrains?|chassis|vehicles?|trucks?|bus(?:es)?|vans?|suvs?|pickups?|tractors?|locomotives?|streetcars?|boats?|outboards?|bikes?|motorcycles?|excavators?|loaders?|robots?|aircraft|batter(?:y|ies)|cells?|packs?|(?:energy|thermal|home|grid|flywheel) storage|storage (?:systems?|units?|modules?)|super-?capacitors?|switchgear|transformers?|generators?|fuel cells?|electroly[sz]ers?|heat pumps?)\b/i;
   var NOT_A_MAKER = /\b(?:mainly (?:a )?software|software (?:company|firm)|developers? (?:and|of)|project developer|develops,? (?:builds,? )?owns|owns and operates|installs(?:,? owns)? and operates|contractor|construction\.|consult(?:ing|ants?)|distributes|distributor|engineering services|contract research)\b/i;
   var MATERIALS = /\b(?:materials?(?!-handling| handling)|electrolytes?|anodes?|cathodes?|electrodes?|separators?|additives?|chemicals?|catalysts?|alloys?|membranes?|adhesives?|graphite|lithium extraction|recovers?|refin(?:es?|ing)|recycl(?:es?|ing))\b/i;
+  // Counted as makers on the owner's word, whatever the description says (decision 48).
+  var OWNER_MAKERS = { flipturn: true };   // its own hardware, the Onsite Controller (Eric, 2026-12-28)
   function makesEquipment(company) {
+    if (OWNER_MAKERS[company.id] === true) return true;
     var text = String(company.reason || '');
     if (NOT_A_MAKER.test(text)) return false;
     // What it makes comes first: "Silicon anode material for lithium-ion batteries" makes the material.

@@ -390,7 +390,7 @@ Decided by Eric on 2026-11-24:
 48. **Companies Eric would want to work for** (Eric, 2026-12-28, from his own list; "Do Both" on the list fixes and the tie-break):
     - Added: Electric Era and Genesis Marine Technologies. Volvo Construction Equipment's entry now names its electric machines.
     - Anode Technology Company is defunct on the owner's word and leaves the board; its site was still up, so nothing public confirms it. SEA Electric and Moxion are defunct and stay out.
-    - Among companies with equal fit scores, makers of equipment come before project developers, contractors, software firms and materials suppliers. The score itself does not change.
+    - Among companies with equal fit scores, makers of equipment come before project developers, contractors, software firms and materials suppliers. The score itself does not change. FlipTurn counts as a maker for its own controller (Eric, same day), though it is mainly a software company.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.
