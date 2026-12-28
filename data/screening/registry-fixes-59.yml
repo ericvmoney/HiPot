@@ -1,0 +1,31 @@
+# Registry fixes 59 (supervisor, 2026-12-28; Eric: "fix the fab2 duplicate, Gillig and Amca"; "Look closer at the
+# Gusto reader, ignore it's rules"). Gillig and Amca needed no registry change: both were fixed in the careers reader.
+fixes:
+- id: fab2-atomic-semi
+  name: Atomic Semi (Fab2)
+  kind: duplicate
+  duplicate_of: fab2
+  source: >-
+    https://atomicsemi.com goes to https://fab2.com/ (registry-fixes-58, 2026-12-27); both entries name the Ashby board
+    `fab2` and the same three sites. Added a second time by proposals-15.
+  checked: '2026-12-28'
+- id: zettajoule
+  name: ZettaJoule
+  ats: {type: gusto, board: zettajoule-inc-fc8f53f7-c492-4177-aa36-2ebf6140d932}
+  read: auto
+  source: >-
+    https://zetta-joule.com/careers links seven postings on jobs.gusto.com; the posting pages link the board
+    "Careers at ZETTAJOULE, INC." and https://zetta-joule.com/ as the company website.
+  checked: '2026-12-28'
+- id: maxwell-labs
+  name: Maxwell Labs
+  ats: {type: gusto, board: maxwell-labs-inc-8973ec13-a465-433a-9a6e-9989f1f9682d}
+  read: auto
+  source: The registry's own board address, https://jobs.gusto.com/boards/maxwell-labs-inc-8973ec13-a465-433a-9a6e-9989f1f9682d, read 2026-12-28.
+  checked: '2026-12-28'
+- id: mithril-technologies
+  name: Mithril Technologies
+  ats: {type: gusto, board: mithril-technologies-b3e1e833-d77b-45f0-89ed-9f6c3d2fbc7c}
+  read: auto
+  source: The registry's own board address, https://jobs.gusto.com/boards/mithril-technologies-b3e1e833-d77b-45f0-89ed-9f6c3d2fbc7c, read 2026-12-28.
+  checked: '2026-12-28'

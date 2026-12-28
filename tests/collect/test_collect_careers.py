@@ -421,11 +421,11 @@ def test_the_first_timeout_ends_a_companys_reading_and_keeps_what_it_has():
 
 
 def test_a_company_has_a_time_budget():
-    ticks = iter([0, 1, 2, 3, 400, 400, 400])
+    ticks = iter([0, 1, 2, 3, 700, 700, 700])
     site = listing_site()
     result = careers.read(CAREERS, site, context(clock=lambda: next(ticks)))
     assert result.status == "partial" and len(result.drafts) == 1
-    assert result.note.startswith("stopped after the 300 s time budget")
+    assert result.note.startswith("stopped after the 600 s time budget")
 
 
 def test_a_timeout_on_the_careers_page_itself_is_an_error_not_a_partial_read():

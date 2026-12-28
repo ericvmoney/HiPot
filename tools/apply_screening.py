@@ -535,6 +535,20 @@ def summary(company: dict) -> str:
     return f"{company['climate']['tier']}/{company['startup']['status']}"
 
 
+def merge_duplicates(companies: dict[str, dict], fixes: list[dict]) -> list[str]:
+    """Drop a registry entry that a fix (kind: duplicate, with its source) says is another entry's company:
+    `id` leaves, `duplicate_of` stays as it is. Returns the ids dropped."""
+    dropped = []
+    for fix in fixes:
+        if fix.get("kind") != "duplicate" or not fix.get("source"):
+            continue
+        if fix.get("duplicate_of") == fix["id"] or fix.get("duplicate_of") not in companies:
+            sys.exit(f"duplicate fix for {fix['id']}: {fix.get('duplicate_of')!r} is not another company in the registry")
+        if companies.pop(fix["id"], None):
+            dropped.append(fix["id"])
+    return dropped
+
+
 def main() -> int:
     registry = load_yaml(REGISTRY)
     original = copy.deepcopy(registry)
@@ -557,6 +571,10 @@ def main() -> int:
         if proposal["id"] not in companies:
             companies[proposal["id"]] = proposal
             added.append(proposal["id"])
+    merged = [cid for cid in merge_duplicates(companies, fixes) if cid in before]
+    added = [cid for cid in added if cid in companies]
+    if merged:
+        print(f"duplicates dropped: {', '.join(merged)}")
     # Listing years the scout wrote only in prose: read them from its own
     # proposal text (the registry's reason is rewritten by startup_test).
     scout_reason = {p["id"]: (p.get("startup") or {}).get("reason") for p in proposals}

@@ -89,8 +89,10 @@ ATS_PATTERNS = [
     ("dover", r"(?:app|jobs)\.dover\.com/(?:jobs/)?([A-Za-z0-9_\-]+)"),
     ("jobvite", r"jobs\.jobvite\.com/([A-Za-z0-9_\-]+)"),
     ("successfactors", r"\.sapsf\.com|\.jobs2web\.com|successfactors\.com"),
+    ("gusto", r"jobs\.gusto\.com/boards/([A-Za-z0-9_\-]+)"),
+    ("gusto", r"jobs\.gusto\.com/postings/"),          # a posting; its page names the board
     ("gohire", r"widget\.gohire\.io|jobs\.gohire\.io"),
-    ("other", r"recruitingbypaycor\.com|\.isolvedhire\.com|jobs\.gusto\.com|trinethire\.com|zohorecruit\.com|"
+    ("other", r"recruitingbypaycor\.com|\.isolvedhire\.com|trinethire\.com|zohorecruit\.com|"
               r"\.careerplug\.com|\.applicantpro\.com|\.hirehive\.com|jobs\.polymer\.co|\.jobs\.personio\."),
 ]
 # Readers the collector has (pipeline.collect.run.READERS).
@@ -104,6 +106,7 @@ RETIRED_BOARDS = {
     ("jazzhr", "calysta"), ("breezy", "mito-material-solutions"),     # registry-fixes-15
     ("lever", "sustaera"),
     ("greenhouse", "magrathea"),                                      # registry-fixes-34
+    ("greenhouse", "gillig"),                                         # registry-fixes-58
 }
 
 
@@ -112,7 +115,7 @@ def live_systems(systems: list[dict]) -> list[dict]:
 
 
 READABLE = {"greenhouse", "lever", "ashby", "rippling", "workable", "bamboohr", "smartrecruiters", "recruitee",
-            "jazzhr", "breezy", "teamtailor", "gem", "paylocity", "jobvite"}
+            "jazzhr", "breezy", "teamtailor", "gem", "paylocity", "jobvite", "gusto"}
 NOT_TOKENS = {"embed", "v1", "boards", "api", "jobs", "job_board", "js", "www", "careers", "apply", "en-us", "app"}
 
 AGGREGATORS = re.compile(r"indeed\.|linkedin\.com|ziprecruiter\.|glassdoor\.|builtin|wellfound\.|angel\.co|"

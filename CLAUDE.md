@@ -44,7 +44,7 @@ These come from PLAN.md tenets and section 5, and from README.
 
 - **Changes to the company registry** never go straight into `companies.yml`. They arrive as files in `data/screening/`, and `uv run python -m tools.apply_screening` applies them. It is idempotent and logs to `data/screening/applied-latest.md`. The file kinds:
   - `proposals-*.yml`: new companies, skipped while `status: draft`;
-  - `registry-fixes-NN.yml`: sourced corrections;
+  - `registry-fixes-NN.yml`: sourced corrections (`kind: duplicate` with `duplicate_of` drops an entry listed twice);
   - `careers-probe-NN.yml`: boards and careers pages found by the probe.
   - Owner rulings on single companies are `OWNER_RULINGS` in `tools/apply_screening.py`, applied last.
 - **Number files from main.** Before naming `registry-fixes-NN` or `careers-probe-NN`, list `git ls-tree main data/screening/` and use main's highest number plus one. Several workstreams add these files.

@@ -34,7 +34,7 @@ from typing import Callable
 import yaml
 
 from pipeline.collect import normalize
-from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, icims, jazzhr, jobvite, lever, oracle,
+from pipeline.collect import (adp, ashby, bamboohr, breezy, careers, gem, greenhouse, gusto, icims, jazzhr, jobvite, lever, oracle,
                               paylocity, recruitee, rippling, smartrecruiters, successfactors, teamtailor, ukg, weekly, workable, workday)
 from pipeline.collect.fetch import Blocked, Fetcher, RecordingFetcher, ReplayFetcher, site_of
 from pipeline.collect import outage, reuse
@@ -127,6 +127,7 @@ READERS: dict[str, Callable] = {
     "smartrecruiters": smartrecruiters.read,   # SAP API Policy 2.2.2(b); robots.txt
     "breezy": breezy.read,                     # Terms of Service section 5(ix)
     "jobvite": jobvite.read,                   # Terms of Use, Intellectual Property and Restrictions
+    "gusto": gusto.read,                       # Acceptable Use Policy, Technical Prohibitions (decision 46)
     # Listings robots.txt disallows, read at most weekly (decision 24): main()
     # wraps these two in weekly.reader. ADP's robots.txt redirects to a sign-in
     # page, which is never asked; only the public career-center list is read.
@@ -150,6 +151,7 @@ HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co", "ash
          "paylocity": "recruiting.paylocity.com",
          # Each Workday tenant has its own host; a 429 from one stops them all.
          "workday": "myworkdayjobs.com", "icims": "icims.com", "jobvite": "jobs.jobvite.com",
+         "gusto": "jobs.gusto.com",
          "ukg": "ultipro.com", "adp": "workforcenow.adp.com"}
 WEEKLY = ("ukg", "adp")          # decision 24
 # Readers whose board is a site's own address: a 429 there says nothing about other sites.
@@ -172,6 +174,8 @@ BOARD_SHAPES = {
     "other": (re.compile(r"^https://[^/\s]+\.[^/\s]+"), "the careers page's https address"),
     "successfactors": (re.compile(r"^https://[^/\s]+\.[^/\s]+/?$"), "the career site's https address, e.g. 'https://careers.vestas.com'"),
     "jobvite": (re.compile(r"^[A-Za-z0-9_-]+$"), "the career site's company name from jobs.jobvite.com/{company}/jobs"),
+    "gusto": (re.compile(r"^[A-Za-z0-9_-]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"),
+              "the last part of the board's address, jobs.gusto.com/boards/{name}-{id}"),
     "ukg": (re.compile(r"^recruiting\d*\.ultipro\.com/[A-Za-z0-9]+/JobBoard/[0-9a-fA-F-]{36}$"),
             "'{host}/{tenant}/JobBoard/{board id}', e.g. 'recruiting.ultipro.com/POW1009POWS/JobBoard/42398959-...'"),
     "adp": (re.compile(r"^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"

@@ -7,9 +7,12 @@ offers, in this order:
   1. a link to a job-board system: nothing is read here; the run entry says
      'ats-found' and names the system and token, for the registry;
   2. schema.org JobPosting blocks on the page;
-  3. links to posting pages on the company's own site (a plain listing): each
+  3. the company's own listing of SuccessFactors requisitions: title and place as
+     listed. The requisition pages themselves are never asked: that host's
+     robots.txt disallows everything;
+  4. links to posting pages on the company's own site (a plain listing): each
      posting page is read, for its JobPosting block or else its title and text;
-  4. links to the company's jobs on LinkedIn, when the page sends candidates
+  5. links to the company's jobs on LinkedIn, when the page sends candidates
      there to apply (PLAN.md decision 12). Only public job pages
      (linkedin.com/jobs/view/<id>) are read, at least 10 s apart, at most
      LINKEDIN_CAP a run. Any sign-in wall, CAPTCHA or bot check stops LinkedIn
@@ -17,7 +20,8 @@ offers, in this order:
 
 Other aggregators (Indeed, ZipRecruiter, Glassdoor and the like) are never
 followed, and a posting is kept only when its address is on the company's own
-domain or, for case 4, on linkedin.com.
+domain or, for case 5, on linkedin.com. Case 3 links to the requisition the
+company's own page names.
 
 robots.txt is read but not taken at face value (decision 12): when it
 disallows the careers page, the page is still read, but at most once every
@@ -58,8 +62,10 @@ from pipeline.collect.text import html_to_text
 from pipeline.io import ROOT
 
 STATE_PATH = ROOT / "data" / "state" / "careers.json"
-MAX_REQUESTS = 25                 # per company per run, robots.txt included
-COMPANY_BUDGET = 300.0            # seconds of reading per company per run; then it stops, keeping what it has
+# Per company per run, robots.txt included. 25 until 2026-12-28, which cut Amca at 21 of 33 postings and
+# Radiant at 23 of 129; the pages are still asked one at a time, PAGE_INTERVAL apart.
+MAX_REQUESTS = 150
+COMPANY_BUDGET = 600.0            # seconds of reading per company per run; then it stops, keeping what it has
 LINKEDIN_CAP = 30                 # LinkedIn requests per run, all companies together
 ROBOTS_DISALLOWED_EVERY = 7       # days between reads of a site whose robots.txt disallows the page
 MIN_DESCRIPTION = 200
@@ -463,6 +469,11 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
     if drafts:
         return normalize.ReadResult(drafts=_unique(drafts), note="read from JobPosting blocks")
 
+    listed = successfactors_listing(page)
+    if listed:
+        return normalize.ReadResult(drafts=_unique(listed), note=f"read {len(listed)} postings from the page's SuccessFactors list, "
+                                                                 "without descriptions")
+
     postings = posting_links(page, final, domain)
     if postings:
         failed, capped = 0, None
@@ -515,6 +526,29 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
     if unread:
         note += f"; the page uses {unread}, which the collector has no reader for"
     return normalize.ReadResult(status="unreadable", note=note)
+
+
+_SF_REQUISITION = re.compile(r"""<a\b[^>]*\bhref=["'](https://[a-z0-9-]+\.successfactors\.com/[^"']*\bjobId=(\d+)[^"']*)["'][^>]*>(.*?)</a>""", re.I | re.S)
+_BLOCK = re.compile(r"<(p|h[1-6]|div|span)\b[^>]*>(.*?)</\1>", re.I | re.S)
+_STATE_FIRST = re.compile(r"^([A-Z]{2})\s*-\s*(.+)$")
+
+
+def successfactors_listing(page: str) -> list[dict]:
+    """Postings a company lists on its own page, each linking its SuccessFactors requisition with the title
+    and the place in two blocks (Gillig). A link without both, such as "Join the Talent Community", is not one."""
+    drafts = []
+    for url, code, body in _SF_REQUISITION.findall(page):
+        parts = [_text_of(text) for _tag, text in _BLOCK.findall(body)]
+        if len(parts) != 2 or not all(parts):
+            continue
+        title, place = parts
+        state_first = _STATE_FIRST.match(place)                      # "CA - Livermore"
+        drafts.append(normalize.draft(
+            posting_id=code, title=title, url=html_lib.unescape(url),
+            locations=[parse_location(f"{state_first.group(2)}, {state_first.group(1)}" if state_first else place)],
+            workplace=None, employment=normalize.employment_from_title(title), pay=None, posted_date=None,
+            department=None, description_text=""))
+    return drafts
 
 
 def no_postings_result(page: str, what: str) -> normalize.ReadResult:

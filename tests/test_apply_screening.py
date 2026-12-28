@@ -378,3 +378,15 @@ def test_yielded_categories_are_dropped_after_every_categories_fix():
     from tools import apply_screening
     source = inspect.getsource(apply_screening.main)
     assert source.index("categorize(") < source.index("apply_probe(") < source.index("drop_yielded_categories(")
+
+
+def test_a_duplicate_fix_drops_the_second_entry_and_can_run_again():
+    from tools.apply_screening import merge_duplicates
+    companies = {"fab2": {"id": "fab2"}, "fab2-atomic-semi": {"id": "fab2-atomic-semi"}}
+    fix = {"id": "fab2-atomic-semi", "kind": "duplicate", "duplicate_of": "fab2", "source": "s"}
+    assert merge_duplicates(companies, [{**fix, "source": None}]) == []          # not without a source
+    assert merge_duplicates(companies, [fix]) == ["fab2-atomic-semi"] and list(companies) == ["fab2"]
+    assert merge_duplicates(companies, [fix]) == [] and list(companies) == ["fab2"]
+    for wrong in ("gone", "fab2-atomic-semi"):
+        with pytest.raises(SystemExit):
+            merge_duplicates(companies, [{**fix, "duplicate_of": wrong}])
