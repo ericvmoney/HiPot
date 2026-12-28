@@ -256,7 +256,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">How this page is built</h2>
     <p><strong>Every listed company is here</strong>, clean tech and the categories next to it, including companies with no open roles. Open roles and new roles come from the board. A company's locations are where its open roles are, its headquarters and its other offices, plants and labs from our list of companies; a town outside every metro area counts as "Elsewhere in" its state.</p>
-    <p><strong>Best fit for my persona</strong> ranks companies for you, with the same plain rules the board uses to rank roles. Companies with an open role that fits come first, by their best role: Great matches, then by score. Next come companies with no fitting role now, by the sectors, places and stage they share with your persona. Companies and sectors you left out come last. Your persona stays in this tab and is never sent anywhere.</p>
+    <p><strong>Best fit for my persona</strong> scores each company itself out of 100, whether or not it has open roles: what it makes against the fields you know and want (50), your skills in it (27), your places (18) and its stage (5). What it makes comes from its sectors and its description here. A part that you or our list say nothing about is left out of the 100. A company outside your places loses points but stays in its order; the ones you left out come last. Open roles never change the score; matching ones are noted on the card. The sort shows every category unless you pick some. Your persona stays in this tab and is never sent anywhere.</p>
     <p><strong>The pay note</strong> sums up the pay its open roles publish, using the board's market comparison: each role's midpoint against comparable published ranges (same role group and level, in its metro area, or across the US). Above or below market means the median of its graded roles is more than 10 percent from the market; at market, within it. <strong>Too few to say</strong> means fewer than 3 roles could be compared; <strong>unlisted salaries</strong> means none of its open roles publishes pay. Nothing is estimated.</p>
     <p><strong>How we read its jobs:</strong> read daily from its job board; read weekly where the job board's robots.txt asks for less; or not read automatically, when we have no job board for it that we can read. Those companies may well be hiring: follow their careers link.</p>
     <p class="mono" id="run-note"></p>
@@ -820,7 +820,8 @@ var HiPotRank = (function () {
   }
 
   return { WEIGHTS: WEIGHTS, PAY_UNPUBLISHED: PAY_UNPUBLISHED, normalize: normalize, forTab: forTab, match: match, rank: rank, describe: describe,
-           great: great, band: band, BAND_GREAT: BAND_GREAT, BAND_GOOD: BAND_GOOD, BAND_FAIR: BAND_FAIR, unitOf: unitOf, abroad: abroad };
+           great: great, band: band, BAND_GREAT: BAND_GREAT, BAND_GOOD: BAND_GOOD, BAND_FAIR: BAND_FAIR, unitOf: unitOf, abroad: abroad,
+           rankWeight: rankWeight, NEAR_SECTORS: NEAR_SECTORS };
 })();
 </script>
 
@@ -919,81 +920,175 @@ var CompanyRules = (function () {
   function byName(a, b) { return fold(a.name) < fold(b.name) ? -1 : fold(a.name) > fold(b.name) ? 1 : 0; }
 
   // ---- Fit to a persona ----
-  // The board's own role ranking (HiPotRank, the same block on both pages) decides it; companies are ranked for
-  // the candidate, never the candidate. Three groups, in order:
-  //   0  a company with an open role that fits (Fair or better): by its best role, a Great match first, then
-  //      the score, then how many Great and Good matches it has;
-  //   1  no such role now: by what the company itself shares with the persona (sector, a sector worked in,
-  //      place, stage), with the points those have in a role's score;
-  //   2  a company, or its only sectors, that the persona leaves out.
-  // `roles` and `boardCompanies` are the unpacked board's; `p` is HiPotRank.normalize(persona).
-  // Returns { company id: { group, score, great, good, best, why } }.
-  function fits(companies, roles, boardCompanies, p, labels) {
-    var known = {}, found = {};
-    Object.keys(boardCompanies).forEach(function (id) { known[id] = Object.assign({ id: id }, boardCompanies[id]); });
-    roles.forEach(function (role) {
-      var company = known[role.co];
-      if (!company) return;
-      var m = HiPotRank.match(role, company, p, labels);
-      if (m.excluded || !m.band) return;
-      var fit = found[role.co] || (found[role.co] = { group: 0, score: -1, great: 0, good: 0, best: null, why: '' });
-      if (m.great) fit.great += 1; else if (m.band === 'good') fit.good += 1;
-      if (!fit.best || Number(m.great) > Number(fit.best.band === 'great') || (m.great === (fit.best.band === 'great') && m.score > fit.score)) {
-        fit.score = m.score;
-        fit.why = m.why;
-        fit.best = { title: role.title, url: role.url, band: m.band, stale: role.stale || null };
-      }
-    });
-    var out = {};
-    companies.forEach(function (company) { out[company.id] = found[company.id] || companyFit(company, p, labels); });
-    return out;
+  // How well the company itself fits, whether or not it has roles posted (Eric, 2026-12-28: this page is for
+  // finding companies that have none today). Open roles never move the score; they only settle ties.
+
+  // Sectors are recorded for clean-tech companies only, so what the others make is read from their one-line
+  // description ("battery-electric and hydrogen buses"). Only the persona's own fields are looked for.
+  var FIELD_WORDS = {
+    ev: /\b(?:battery[- ]electric|electric(?:[- ]drive)? (?:vehicles?|fleets?|bus(?:es)?|trucks?|cars?|vans?|school bus(?:es)?|powertrains?|drivetrains?|axles?|drive units?)|electrified (?:vehicles?|powertrains?|trucks?)|e-?axles?|evs?|hybrid(?:-electric)? (?:vehicles?|powertrains?|bus(?:es)?))\b/i,
+    charging: /\b(?:ev|vehicle|fast|fleet|wireless|dc fast|battery)[- ]charg(?:ers?|ing)\b|\bchargers?\b|\bcharging (?:stations?|systems?|equipment|infrastructure)\b/i,
+    'energy-storage': /\b(?:energy storage|battery[- ](?:integrated|packs?|systems?|modules?|cells?|storage|management)|batteries|ultracapacitors?|supercapacitors?)\b/i,
+    grid: /\b(?:(?:power|electric(?:al)?|utility) grid|grid[- ](?:scale|connected|interactive|equipment)|switchgear|substations?|power transformers?|distribution transformers?|transmission lines?|electric utilit(?:y|ies)|power distribution)\b/i,
+    'distributed-generation': /\b(?:microgrids?|gensets?|generator sets?|distributed (?:generation|energy))\b/i,
+    hydrogen: /\b(?:hydrogen|fuel[- ]cells?|electroly[sz]ers?)\b/i,
+    components: /\b(?:power electronics|power (?:semiconductors?|conver(?:sion|ters?)|suppl(?:y|ies))|inverters?|converters?|electric motors?|motor (?:drives?|controllers?)|silicon carbide|sic|gan|busbars?)\b/i,
+    'electric-aviation': /\b(?:evtols?|electric (?:aircraft|airplanes?|aviation))\b/i,
+    'electric-mobility': /\b(?:electric (?:boats?|bikes?|bicycles?|motorcycles?|scooters?|locomotives?|ferr(?:y|ies)|forklifts?|tractors?|off-road|marine|excavators?|loaders?|(?:construction|mining|off-highway) (?:equipment|machines?|vehicles?)|(?:compact )?machines?)|e-?bikes?)\b/i,
+    solar: /\b(?:solar (?:cells?|panels?|modules?|power|trackers?)|photovoltaics?)\b/i,
+    wind: /\bwind (?:turbines?|power|energy)\b/i,
+    geothermal: /\bgeothermal\b/i, fusion: /\bfusion (?:energy|power|reactors?|devices?)\b/i,
+    fission: /\b(?:nuclear (?:reactors?|power|fuel)|microreactors?|small modular reactors?)\b/i,
+    'battery-materials': /\b(?:cathodes?|anodes?|battery (?:materials?|recycling)|lithium)\b/i,
+    buildings: /\b(?:heat pumps?|hvac|water heaters?)\b/i,
+    'industrial-heat': /\b(?:industrial (?:heat|furnaces?|boilers?)|electric furnaces?)\b/i,
+    water: /\b(?:water (?:treatment|purification|quality)|desalination)\b/i
+  };
+  // The disciplines each field leans on. Those every hardware company uses are in COMMON, and count only for a
+  // persona that names nothing more specific.
+  var FIELD_DISCIPLINES = {
+    ev: ['battery', 'power-electronics'], charging: ['power-electronics', 'battery'], 'energy-storage': ['battery', 'power-electronics'],
+    grid: ['power-systems', 'power-electronics'], 'distributed-generation': ['power-systems', 'power-electronics'],
+    components: ['power-electronics'], 'electric-aviation': ['battery', 'power-electronics', 'aerospace'],
+    'electric-mobility': ['battery', 'power-electronics'], solar: ['materials'], wind: ['power-systems', 'civil-structural'],
+    hydrogen: ['chemical-process', 'thermal'], 'battery-materials': ['chemical-process', 'materials'], buildings: ['thermal'],
+    'industrial-heat': ['thermal', 'chemical-process'], 'carbon-removal': ['chemical-process'], fission: ['nuclear-plasma', 'thermal'],
+    fusion: ['nuclear-plasma', 'power-electronics'], geothermal: ['thermal', 'civil-structural'], recycling: ['chemical-process'],
+    water: ['chemical-process'], biofuels: ['chemical-process'], methane: ['optics']
+  };
+  var DISCIPLINE_WORDS = {
+    battery: /\b(?:batter(?:y|ies)|ultracapacitors?)\b/i,
+    'power-electronics': /\b(?:power electronics|inverters?|converters?|power (?:conversion|supplies|modules?)|chargers?|motor drives?)\b/i,
+    thermal: /\b(?:thermal|heat (?:exchangers?|pumps?)|cooling|hvac|cryogenic)\b/i,
+    optics: /\b(?:lasers?|photonics?|optic(?:s|al))\b/i,
+    aerospace: /\b(?:aircraft|spacecraft|satellites?|rockets?|drones?)\b/i,
+    'power-systems': /\b(?:switchgear|substations?|power distribution|grid)\b/i
+  };
+  var COMMON = ['systems', 'electrical', 'mechanical', 'controls', 'test', 'manufacturing', 'software', 'firmware', 'data'];
+  var NOT_ITS_WORK = /\b(?:not|no|without|rather than|instead of|formerly|previously)\b[^;.,]*/gi;
+  var FIT_WEIGHTS = { field: 50, skills: 27, place: 18, stage: 5 };
+  var FIT_NEAR = 0.75, FIT_WANTED = 0.9, FIT_KNOWN = 0.95, FIT_TOLD = 0.96, FIT_COMMON = 0.9;
+  var FIT_STRONG = 85, FIT_GOOD = 70, FIT_SOME = 50;
+
+  // What the company makes: { field id: 1 } for a recorded sector, a little less for one its description names.
+  function fieldsOf(company) {
+    var text = String(company.reason || '').replace(NOT_ITS_WORK, ' '), found = {};
+    (company.sectors || []).forEach(function (id) { found[id] = 1; });
+    Object.keys(FIELD_WORDS).forEach(function (id) { if (!found[id] && FIELD_WORDS[id].test(text)) found[id] = FIT_TOLD; });
+    return found;
   }
 
-  // A company with no fitting role: a role of the persona's own kind at its places, scored by the same rules,
-  // of which only the parts that are about the company count.
+  // One company for one persona. Returns { out, score, band, why, away }: `out` when the persona
+  // leaves it out, `away` when it is in none of the persona's places, which costs points and nothing more. A part the persona or the company says nothing
+  // about is left out of the 100, so a missing fact neither helps nor hurts.
   function companyFit(company, p, labels) {
-    var m = HiPotRank.match({ fn: p.functions[0], disc: p.disciplines.slice(0, 1), level: p.level, metros: company.metros || [],
-                              st: company.st || [], loc: [], wp: company.remote ? 'remote' : undefined }, company, p, labels);
-    var fit = { group: 1, score: 0, great: 0, good: 0, best: null, why: '' };
-    if (m.excluded && m.excluded.indexOf('left out') !== -1) { fit.group = 2; fit.why = m.excluded; return fit; }
-    fit.score = Math.round((m.parts.place + m.parts.sector + m.parts.known + m.parts.stage) * 10) / 10;
-    var name = function (list, id) { return (labels[list] && labels[list][id]) || id; }, bits = [];
-    var sector = p.sectors.filter(function (s) { return (company.sectors || []).indexOf(s) !== -1; })[0];
-    var metro = p.metros.filter(function (id) { return (company.metros || []).indexOf(id) !== -1; })[0];
-    if (sector) bits.push(name('sectors', sector));
-    else if (p.domains.length && m.fit.knownDomain) bits.push('a sector you know, or one next to it');
-    if (metro) bits.push(name('metros', metro));
-    if (company.stage && p.stages.indexOf(company.stage) !== -1) bits.push(name('stages', company.stage));
-    fit.why = bits.join(' · ');
+    function name(list, id) { return (labels[list] && labels[list][id]) || id.replace(/-/g, ' '); }
+    var told = fieldsOf(company), fields = Object.keys(told), why = [], got = 0, of = 0;
+    function part(weight, share) { got += weight * share; of += weight; }
+    var fit = { out: false, score: 0, band: null, why: '', away: false };
+    var names = [fold(company.name), fold(company.id)];
+    var bad = (company.sectors || []).filter(function (s) { return p.excludeSectors.indexOf(s) !== -1; });
+    if (p.excludeCompanies.some(function (x) { return names.indexOf(x) !== -1; })) { fit.out = true; fit.why = 'a company you left out'; return fit; }
+    if (bad.length && bad.length === company.sectors.length) { fit.out = true; fit.why = 'a sector you left out: ' + name('sectors', bad[0]); return fit; }
+
+    // Its field: one you have worked in and want counts most, then worked in, wanted, and next to one of those.
+    var mine = p.domains.concat(p.sectors), best = 0, bestField = null, near = false;
+    fields.forEach(function (id) {
+      var known = p.domains.indexOf(id) !== -1, at = p.sectors.indexOf(id), share = 0, isNear = false;
+      if (known) share = !p.sectors.length || at !== -1 ? 1 : FIT_KNOWN;
+      else if (at !== -1) share = HiPotRank.rankWeight(at, 0.4) * (p.domains.length ? FIT_WANTED : 1);
+      else if (mine.some(function (m) { return (HiPotRank.NEAR_SECTORS[m] || []).indexOf(id) !== -1; })) { share = FIT_NEAR; isNear = true; }
+      share *= told[id];
+      if (share > best) { best = share; bestField = id; near = isNear; }
+    });
+    if (mine.length) part(FIT_WEIGHTS.field, best);
+    if (bestField) why.push(name('sectors', bestField) + (near ? ', next to your field' : p.domains.indexOf(bestField) !== -1 ? ', a field you know' : ', a field you want'));
+    else if (mine.length) why.push('not in your fields');
+
+    // Your skills in what it makes.
+    var special = p.disciplines.filter(function (d) { return COMMON.indexOf(d) === -1; });
+    if (p.disciplines.length) {
+      var uses = [];
+      fields.forEach(function (id) { uses = uses.concat(FIELD_DISCIPLINES[id] || []); });
+      Object.keys(DISCIPLINE_WORDS).forEach(function (d) { if (DISCIPLINE_WORDS[d].test(company.reason || '')) uses.push(d); });
+      var hits = special.filter(function (d) { return uses.indexOf(d) !== -1; });
+      part(FIT_WEIGHTS.skills, !special.length ? FIT_COMMON : !hits.length ? 0
+        : Math.min(1, HiPotRank.rankWeight(special.indexOf(hits[0]), 0.4) + (hits.length > 1 ? 0.12 : 0)));
+      if (hits.length) why.push(hits.slice(0, 2).map(function (d) { return name('disciplines', d); }).join(' and '));
+    }
+
+    // Its places: headquarters, offices, plants and open roles. Remote counts when it posts remote roles.
+    if (p.metros.length || p.remote) {
+      var here = p.metros.filter(function (id) { return (company.metros || []).indexOf(id) !== -1; });
+      if (here.length) {
+        part(FIT_WEIGHTS.place, HiPotRank.rankWeight(p.order.indexOf(here[0]), 0.5));
+        why.push(here.slice(0, 2).map(function (id) { return name('metros', id); }).join(' and '));
+      } else if (p.remote && company.remote) {
+        part(FIT_WEIGHTS.place, HiPotRank.rankWeight(p.remoteRank, 0.5));
+        why.push('posts remote roles');
+      } else if (p.metros.length) {
+        part(FIT_WEIGHTS.place, 0);
+        fit.away = true;
+        why.push('outside your places');
+      }
+    }
+
+    if (p.stages.length && company.stage) {
+      var stage = p.stages.indexOf(company.stage);
+      part(FIT_WEIGHTS.stage, stage === -1 ? 0 : HiPotRank.rankWeight(stage, 0.4));
+      if (stage !== -1) why.push(name('stages', company.stage));
+    }
+    var score = of ? 100 * got / of : 0;
+    if (bad.length) { score -= 5; why.push('partly ' + name('sectors', bad[0]) + ', a sector you left out'); }
+    fit.score = Math.max(0, Math.round(score * 10) / 10);
+    fit.band = fit.score >= FIT_STRONG ? 'strong' : fit.score >= FIT_GOOD ? 'good' : fit.score >= FIT_SOME ? 'some' : null;
+    fit.why = why.join(' · ');
     return fit;
   }
 
-  function byFit(fitOf) {
-    var nothing = { group: 3, score: 0, great: 0, good: 0 };
+  // { company id: fit } for every company; `p` is HiPotRank.normalize(persona).
+  function fits(companies, p, labels) {
+    var out = {};
+    companies.forEach(function (company) { out[company.id] = companyFit(company, p, labels); });
+    return out;
+  }
+
+  // What its open roles add to the card, by the board's own ranking: { company id: { great, good, best } }.
+  // `roles` and `boardCompanies` are the unpacked board's.
+  function openings(roles, boardCompanies, p, labels) {
+    var known = {}, out = {};
+    Object.keys(boardCompanies).forEach(function (id) { known[id] = Object.assign({ id: id }, boardCompanies[id]); });
+    roles.forEach(function (role) {
+      if (!known[role.co]) return;
+      var m = HiPotRank.match(role, known[role.co], p, labels);
+      if (m.excluded || !(m.great || m.band === 'good')) return;
+      var found = out[role.co] || (out[role.co] = { great: 0, good: 0, best: null });
+      if (m.great) found.great += 1; else found.good += 1;
+      if (!found.best || (m.great && !found.best.great) || (m.great === found.best.great && m.score > found.best.score)) {
+        found.best = { title: role.title, url: role.url, great: m.great, score: m.score, stale: role.stale || null };
+      }
+    });
+    return out;
+  }
+
+  function byFit(fitOf, openOf) {
+    var none = { out: true, score: -1 }, quiet = { great: 0, good: 0 };
     return function (a, b) {
-      var x = fitOf[a.id] || nothing, y = fitOf[b.id] || nothing;
-      return (x.group - y.group) || (Number(y.great > 0) - Number(x.great > 0)) || (y.score - x.score) ||
-             (y.great - x.great) || (y.good - x.good) || byName(a, b);
+      var x = fitOf[a.id] || none, y = fitOf[b.id] || none, m = (openOf || {})[a.id] || quiet, n = (openOf || {})[b.id] || quiet;
+      return (Number(x.out) - Number(y.out)) || (y.score - x.score) || (n.great - m.great) || (n.good - m.good) || byName(a, b);
     };
   }
 
-  // The fit in words for a card: { lead, rest }.
-  function fitText(fit, company) {
-    if (fit.group === 2) return { lead: 'You left this out', rest: fit.why };
-    if (fit.group === 1) {
-      return { lead: company.roles ? 'None of its open roles fits your persona now' : 'No open roles to compare',
-               rest: fit.why ? 'the company matches on ' + fit.why : '' };
-    }
-    var counts = [];
-    if (fit.great) counts.push(plural(fit.great, 'great match', 'great matches'));
-    if (fit.good) counts.push(plural(fit.good, 'good match', 'good matches'));
-    return { lead: { great: 'Great match', good: 'Good match', fair: 'Fair match' }[fit.best.band] + ', ' + Math.round(fit.score) + ' of 100',
-             rest: counts.join(', ') };
+  // The fit in words for a card.
+  function fitText(fit) {
+    if (fit.out) return 'You left this out';
+    return { strong: 'Strong fit', good: 'Good fit', some: 'Some fit' }[fit.band || ''] || 'Weak fit';
   }
 
-  // A new array in the chosen order; ties by name. `fitOf` is fits()' answer, for by = 'fit'.
-  function sort(list, by, fitOf) {
-    if (by === 'fit' && fitOf) return list.slice().sort(byFit(fitOf));
+  // A new array in the chosen order; ties by name. `fitOf` and `openOf` are fits()' and
+  // openings()' answers, for by = 'fit'.
+  function sort(list, by, fitOf, openOf) {
+    if (by === 'fit' && fitOf) return list.slice().sort(byFit(fitOf, openOf));
     var key = {
       roles: function (c) { return -c.roles; },
       'new': function (c) { return -(c.new || 0); },
@@ -1017,7 +1112,8 @@ var CompanyRules = (function () {
   }
 
   return { PAY_ORDER: PAY_ORDER, PAY_LABELS: PAY_LABELS, payText: payText, readText: readText, matches: matches,
-           sort: sort, rolesByType: rolesByType, fits: fits, fitText: fitText };
+           sort: sort, rolesByType: rolesByType, fieldsOf: fieldsOf, companyFit: companyFit,
+           fits: fits, openings: openings, fitText: fitText };
 })();
 </script>
 
@@ -1040,7 +1136,8 @@ var CompanyRules = (function () {
   var favs = [], favIds = {}, favStorage = 'ok';
   var filters = null, sortBy = 'roles', results = [], shown = 0;
   var localOn = false, localTimer = 0, yamlLoading = null, searchTimer = 0;
-  var persona = null, fits = null, boardLoading = null;
+  var persona = null, fits = null, openings = null, boardLoading = null;
+  var widened = false;   // the fit sort showed every category, in place of the clean-tech default
   var localReady = Promise.resolve(null);   // which files local-data/ holds, or null when this computer does not serve the page
 
   function $(id) { return document.getElementById(id); }
@@ -1298,32 +1395,43 @@ var CompanyRules = (function () {
     $('fit-status').textContent = status || '';
   }
 
-  // Works out the fits, then draws the list again. Called when the sort is chosen and when a persona is opened.
+  // Ranks the companies at once, from their own facts; the open roles load after, as a note on the cards.
   function startFit() {
     persona = persona || storedPersona();
-    renderFitPanel(persona ? 'Comparing open roles with your persona…' : '');
+    renderFitPanel('');
     (persona ? Promise.resolve(persona) : localPersona()).then(function (found) {
       persona = persona || found;
-      if (!persona) { renderFitPanel(''); return null; }
+      renderFitPanel('');
+      if (!persona) return null;
       var used = persona;
-      renderFitPanel('Comparing open roles with your persona…');
+      fits = CompanyRules.fits(data.companies, persona, labels);
+      openings = null;
+      if (sortBy === 'fit') update();
       return loadBoard().then(function (board) {
         if (persona !== used) return;           // another persona was opened meanwhile
-        fits = CompanyRules.fits(data.companies, board.roles, board.companies, persona, labels);
+        fits = CompanyRules.fits(data.companies, persona, labels);   // again, now with the disciplines' names
+        openings = CompanyRules.openings(board.roles, board.companies, persona, labels);
         renderFitPanel('');
         if (sortBy === 'fit') update();
       });
     }).catch(function (error) {
-      renderFitPanel('The open roles did not load (' + (error && error.message || 'unknown error') + '). Choose the sort again to retry.');
+      renderFitPanel('The open roles did not load (' + (error && error.message || 'unknown error') + '), so matching roles are not shown.');
     });
+  }
+
+  // The page opens on clean tech, which would hide a good company in another category: the fit sort shows every
+  // category unless the visitor chose some, and puts the default back when another sort is chosen.
+  function widenForFit() {
+    var same = function (a, b) { return a.slice().sort().join() === b.slice().sort().join(); };
+    if (sortBy === 'fit' && same(filters.cats, defaultCats)) { filters.cats = []; widened = true; }
+    else if (sortBy !== 'fit' && widened) { if (!filters.cats.length) filters.cats = defaultCats.slice(); widened = false; }
+    syncControls();
   }
 
   function openPersonaFile(file) {
     if (file.size > PERSONA_MAX_BYTES) { renderFitPanel('That file is too large to be a persona.'); return; }
     Promise.all([file.text(), loadYaml()]).then(function (results) {
       persona = parsePersona(results[0]);
-      fits = null;
-      update();
       startFit();
     }).catch(function (error) {
       // js-yaml's `reason` is one line; its `message` quotes lines of the file.
@@ -1334,12 +1442,14 @@ var CompanyRules = (function () {
   function fitNode(company) {
     var fit = sortBy === 'fit' && fits && fits[company.id];
     if (!fit) return null;
-    var words = CompanyRules.fitText(fit, company), best = fit.best;
-    return el('div', { class: 'fit' + (fit.group === 0 ? ' fit-on' : '') }, [
-      el('p', null, [el('strong', { text: words.lead }), words.rest ? ' · ' + words.rest : '']),
-      best ? el('p', null, ['Best role: ', outLink(best.url, best.title, ' at ' + company.name + ' (opens in a new tab)'),
-                            best.stale ? ' (not confirmed since ' + formatDate(best.stale) + ')' : '']) : null,
-      best ? el('p', { class: 'fit-why', text: fit.why }) : null
+    var open = openings && openings[company.id], best = open && open.best, counts = [];
+    if (open && open.great) counts.push(plural(open.great, 'great match', 'great matches'));
+    if (open && open.good) counts.push(plural(open.good, 'good match', 'good matches'));
+    return el('div', { class: 'fit' + (fit.band === 'strong' || fit.band === 'good' ? ' fit-on' : '') }, [
+      el('p', null, [el('strong', { text: CompanyRules.fitText(fit) + (fit.out ? '' : ', ' + Math.round(fit.score) + ' of 100') }), fit.why ? ' · ' + fit.why : '']),
+      best ? el('p', { class: 'fit-why' }, ['Open now: ' + counts.join(', ') + '. Best: ',
+        outLink(best.url, best.title, ' at ' + company.name + ' (opens in a new tab)'),
+        best.stale ? ' (not confirmed since ' + formatDate(best.stale) + ')' : '']) : null
     ]);
   }
 
@@ -1443,7 +1553,7 @@ var CompanyRules = (function () {
   }
 
   function update() {
-    results = CompanyRules.sort(data.companies.filter(function (c) { return CompanyRules.matches(c, filters, favIds); }), sortBy, fits);
+    results = CompanyRules.sort(data.companies.filter(function (c) { return CompanyRules.matches(c, filters, favIds); }), sortBy, fits, openings);
     var hiring = results.filter(function (c) { return c.roles; }).length;
     var count = $('count');
     count.replaceChildren(el('strong', { text: results.length.toLocaleString('en-US') }), ' of ' + data.companies.length.toLocaleString('en-US') +
@@ -1477,6 +1587,7 @@ var CompanyRules = (function () {
     $('f-fav').addEventListener('change', function () { filters.fav = $('f-fav').checked; update(); });
     $('sort').addEventListener('change', function () {
       sortBy = $('sort').value;
+      widenForFit();
       update();
       renderFitPanel('');
       if (sortBy === 'fit' && !fits) startFit();

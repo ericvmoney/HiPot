@@ -262,53 +262,81 @@ def test_sort(js, by, order):
 
 
 # --- Fit to a persona (synthetic) ---------------------------------------------------------------------
+# The company itself is scored, hiring or not (Eric, 2026-12-28); open roles only add a note.
 
-PERSONA = {"persona_version": 0, "disciplines": ["controls", "electrical"], "functions": ["engineering"], "level": "senior",
-           "domains": ["energy-storage"], "locations": {"metros": ["denver"], "remote": False},
-           "preferences": {"sectors": ["energy-storage"], "stage": ["seed"]},
-           "exclude": {"companies": ["Nope Inc"], "sectors": ["oil-gas"]}}
-
-
-def fit_company(cid, **facts):
-    return {"id": cid, "name": facts.pop("name", cid.title()), "cats": ["clean-tech"], "roles": 1, "sectors": ["energy-storage"], **facts}
-
-
-def fit_role(co, title="Controls Engineer", disc=("controls",), metros=("denver",), **facts):
-    return {"id": f"{co}:{title}", "co": co, "title": title, "url": "https://example.com/" + co, "fn": "engineering",
-            "disc": list(disc), "level": "senior", "metros": list(metros), **facts}
-
-
-def ranked(js, companies, roles, persona=PERSONA):
-    board = {c["id"]: {k: c[k] for k in ("name", "sectors", "stage") if k in c} for c in companies}
-    fits = js.call("CompanyRules.fits", companies, roles, board, js.call("HiPotRank.normalize", persona), {})
-    return [c["id"] for c in js.call("CompanyRules.sort", companies, "fit", fits)], fits
+PERSONA = {"persona_version": 0, "disciplines": ["power-electronics", "battery", "electrical"], "functions": ["engineering"],
+           "level": "senior", "domains": ["energy-storage", "ev", "charging"], "locations": {"metros": ["denver", "remote"]},
+           "exclude": {"companies": ["Nope Inc"], "sectors": ["biofuels"]}}
+CHARGER = {"id": "charger", "name": "Charger", "cats": ["clean-tech"], "sectors": ["charging"], "metros": ["denver"], "roles": 0,
+           "reason": "Battery-integrated DC fast chargers for electric fleets."}
+BUSES = {"id": "buses", "name": "Buses", "cats": ["automotive"], "metros": ["fort-collins-co"], "remote": True, "roles": 28,
+         "reason": "Transit buses, still mostly diesel and CNG; battery-electric and hydrogen buses are a growing share."}
+TRUCKS = {"id": "trucks", "name": "Trucks", "cats": ["clean-tech"], "sectors": ["ev"], "metros": ["los-angeles-ca"], "roles": 0,
+          "reason": "Medium-duty electric truck chassis."}
+SPACE = {"id": "space", "name": "Space", "cats": ["aerospace-space"], "metros": ["denver"], "remote": True, "roles": 478,
+         "reason": "Satellites, phased-array payloads, radios and power modules. Space is out by decision."}
+SOLAR = {"id": "solar", "name": "Solar", "cats": ["clean-tech"], "sectors": ["solar"], "metros": ["sf-bay-area"], "remote": True,
+         "roles": 5, "reason": "Perovskite tandem solar cells and panels."}
+NOPE = dict(CHARGER, id="nope", name="Nope Inc")
+FUEL = {"id": "fuel", "name": "Fuel", "cats": ["clean-tech"], "sectors": ["biofuels"], "metros": ["denver"], "roles": 1, "reason": "Biofuel."}
 
 
-def test_companies_are_ranked_by_their_best_fitting_role(js):
-    companies = [fit_company(cid) for cid in ("away", "code", "good", "many", "one")]
-    roles = [fit_role("one"), fit_role("many"), fit_role("many", "Senior Controls Engineer"), fit_role("good", disc=["test"]),
-             fit_role("away", metros=["boston"]), fit_role("code", "Software Engineer, Controls", disc=["software", "controls"])]
-    order, fits = ranked(js, companies, roles)
-    # Two Great matches beat one with the same best score; a nearby discipline comes after every Great.
-    assert order[:3] == ["many", "one", "good"]
-    assert fits["many"]["great"] == 2 and fits["many"]["best"]["band"] == "great" and fits["good"]["great"] == 0
-    # A role outside the persona's places is no fit, whatever else it matches; software is not a controls job (decision 45).
-    assert fits["away"]["group"] == 1 and fits["away"]["best"] is None
-    assert fits["code"]["great"] == 0 and fits["code"]["score"] < fits["good"]["score"]
+def fit(js, company, persona=PERSONA):
+    return js.call("CompanyRules.companyFit", company, js.call("HiPotRank.normalize", persona), {})
 
 
-def test_companies_with_no_fitting_role_follow_by_what_they_share_and_left_out_ones_come_last(js):
-    companies = [fit_company("nope", name="Nope Inc"), fit_company("oil", sectors=["oil-gas"]),
-                 fit_company("bare", roles=0, sectors=["wind"]), fit_company("near", roles=0, metros=["denver"], stage="seed"),
-                 fit_company("fits")]
-    order, fits = ranked(js, companies, [fit_role("nope"), fit_role("oil"), fit_role("fits")])
-    assert order == ["fits", "near", "bare", "nope", "oil"]
-    assert [fits[c]["group"] for c in order] == [0, 1, 1, 2, 2]
-    assert js.call("CompanyRules.fitText", fits["near"], companies[3]) == {
-        "lead": "No open roles to compare", "rest": "the company matches on energy-storage · denver · seed"}
-    assert js.call("CompanyRules.fitText", fits["nope"], companies[0]) == {"lead": "You left this out", "rest": "a company you left out"}
-    lead = js.call("CompanyRules.fitText", fits["fits"], companies[4])
-    assert lead["lead"].startswith("Great match, ") and lead["rest"] == "1 great match"
+def test_a_company_is_scored_on_what_it_makes_hiring_or_not(js):
+    assert fit(js, CHARGER)["score"] == 100
+    assert fit(js, dict(CHARGER, roles=50, new=9)) == fit(js, CHARGER)              # open roles never move the score
+    assert fit(js, BUSES)["score"] >= 90                                            # no sector recorded: read from its description
+    for company in (SPACE, SOLAR):                                                  # many roles, or remote ones, are no fit
+        assert fit(js, company)["band"] is None, company["id"]
+    # Wanting solar does not make a cell maker a strong fit for power-electronics skills.
+    wants = dict(PERSONA, preferences={"sectors": ["energy-storage", "solar"]})
+    assert fit(js, SOLAR, wants)["score"] < 70
+
+
+def test_place_costs_points_but_does_not_decide_the_order(js):
+    away, anywhere = fit(js, TRUCKS), fit(js, TRUCKS, dict(PERSONA, locations={}))
+    assert away["away"] and away["band"] == "good" and "outside your places" in away["why"]
+    assert anywhere["score"] == 100 and not anywhere["away"]
+    assert away["score"] > fit(js, SPACE)["score"]
+
+
+def test_companies_sorted_by_fit(js):
+    companies = [NOPE, FUEL, SPACE, SOLAR, TRUCKS, BUSES, CHARGER]
+    fits = js.call("CompanyRules.fits", companies, js.call("HiPotRank.normalize", PERSONA), {})
+    order = [c["id"] for c in js.call("CompanyRules.sort", companies, "fit", fits)]
+    assert order == ["charger", "buses", "trucks", "space", "solar", "fuel", "nope"]
+    assert fits["nope"]["out"] and fits["fuel"]["out"]
+    assert js.call("CompanyRules.fitText", fits["nope"]) == "You left this out"
+    assert js.call("CompanyRules.fitText", fits["charger"]) == "Strong fit"
+    # On a tie, the one with matching roles open comes first.
+    twins = [dict(CHARGER, id="a", name="A"), dict(CHARGER, id="b", name="B")]
+    fits = js.call("CompanyRules.fits", twins, js.call("HiPotRank.normalize", PERSONA), {})
+    open_roles = {"b": {"great": 1, "good": 0, "best": None}}
+    assert [c["id"] for c in js.call("CompanyRules.sort", twins, "fit", fits, open_roles)] == ["b", "a"]
+
+
+@pytest.mark.parametrize("reason,fields", [
+    ("Battery-electric trucks and fast chargers.", {"ev", "charging"}),
+    ("Diesel gensets, not electric trucks.", {"distributed-generation"}),
+    ("Satellite electric propulsion systems.", set()),
+    ("Wire-grid polarizers and cleanroom ceilings.", set()),
+    ("Electric excavators and wheel loaders.", {"electric-mobility"}),
+])
+def test_fields_read_from_a_description(js, reason, fields):
+    assert set(js.call("CompanyRules.fieldsOf", {"id": "x", "name": "X", "reason": reason})) == fields
+
+
+def test_open_roles_are_a_note_on_the_card(js):
+    role = {"co": "charger", "title": "Power Electronics Engineer", "url": "https://example.com/1", "fn": "engineering",
+            "disc": ["power-electronics"], "level": "senior", "metros": ["denver"]}
+    code = dict(role, title="Software Engineer", disc=["software", "power-electronics"])
+    away = dict(role, metros=["boston"])
+    board = {"charger": {"name": "Charger", "sectors": ["charging"]}}
+    found = js.call("CompanyRules.openings", [code, away, role], board, js.call("HiPotRank.normalize", PERSONA), {})
+    assert found["charger"]["great"] == 1 and found["charger"]["best"]["title"] == "Power Electronics Engineer"
 
 
 def test_fit_sort_without_a_persona_keeps_the_names_order(js):

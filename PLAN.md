@@ -381,8 +381,11 @@ Decided by Eric on 2026-11-24:
     - The 403 of the same morning was to the assistant's web-fetch tool. The collector, under its usual name, is served, and the host's robots.txt allows boards and postings to everyone.
     - What the ruling does not change: one request at a time, an honest client name, and a stop on a 403, 429 or bot check.
 47. **Companies sorted by fit to a persona** (Eric, 2026-12-28: "Add an option to sort companies by fit to persona"):
-    - A "Best fit for my persona" sort on the Companies page, by the board's own role ranking: a company stands where its best open role puts it, Great matches first.
-    - Companies with no fitting role follow, by sector, place and stage; companies and sectors the persona leaves out come last, labelled, not hidden.
+    - A "Best fit for my persona" sort on the Companies page. It scores the company, not its open roles (Eric, same day: a role-only assessment "will not work as the company tab is the primary for me looking for companies that DON'T currently have roles posted"; the first version did that).
+    - Out of 100: what it makes against the persona's fields 50, the persona's skills in it 27, place 18, stage 5. Fields are read from the description too, because only clean-tech companies have sectors (Gillig has none).
+    - Outside the persona's places costs points but hides nothing, unlike roles (decision 42): Eric's own list of good companies includes ones outside Denver.
+    - The sort shows every category unless the visitor picks some. Companies and sectors the persona leaves out come last, labelled.
+    - Eric's test cases: Gillig 90 or more, OptiGrid about 100; Muon Space, Swift Solar and CesiumAstro not a fit.
     - It ranks companies for a person, never a person. The persona stays in the tab, as on the board.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
