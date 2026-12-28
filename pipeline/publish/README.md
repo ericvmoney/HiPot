@@ -133,6 +133,7 @@ The board ranks roles for a candidate's persona with plain rules, no model; it r
 - The board's header and the pay page link to the Companies page.
 
 **Favorite companies:**
+- "Best fit for my persona" in the page's sort (Eric, 2026-12-28): `CompanyRules.fits()` ranks companies with `HiPotRank.match()`, the board's own block, copied into the page and tested to be identical. First companies with a role that is Fair or better, by the best one; then those without, by the sector, known-sector, place and stage points; then what the persona leaves out. The persona comes from the tab, from local-data/ (read only) or from a file; `board.json` loads only when this sort is chosen.
 - A star on the Companies page and on the board's cards, plus a "Favorite companies only" filter on the board.
 - Kept in `localStorage` under `hipot-favorite-companies`, and in `local-data/favorite-companies.yml` when served locally.
 - My Roles' export carries them, and its import merges them. They never go in the address.

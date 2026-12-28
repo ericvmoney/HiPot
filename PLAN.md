@@ -380,6 +380,10 @@ Decided by Eric on 2026-11-24:
     - Extends decision 6 to Gusto, whose Acceptable Use Policy bars crawling without written consent. It joins the legal read before public launch, and `--disable-reader gusto` turns it off.
     - The 403 of the same morning was to the assistant's web-fetch tool. The collector, under its usual name, is served, and the host's robots.txt allows boards and postings to everyone.
     - What the ruling does not change: one request at a time, an honest client name, and a stop on a 403, 429 or bot check.
+47. **Companies sorted by fit to a persona** (Eric, 2026-12-28: "Add an option to sort companies by fit to persona"):
+    - A "Best fit for my persona" sort on the Companies page, by the board's own role ranking: a company stands where its best open role puts it, Great matches first.
+    - Companies with no fitting role follow, by sector, place and stage; companies and sectors the persona leaves out come last, labelled, not hidden.
+    - It ranks companies for a person, never a person. The persona stays in the tab, as on the board.
 29. **Third-party copies of government records** (Eric, 2026-11-30):
     - A company that rests only on a third-party copy of a government record is held unchecked, not listed. Examples of such copies are minesnearme.com and stonequarries.net, which repeat MSHA mine records.
     - It can be listed once its own site or the official record confirms it.

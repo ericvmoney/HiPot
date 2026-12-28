@@ -143,6 +143,15 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 .paynote { font-size: 13.5px; color: var(--soft); overflow-wrap: anywhere; }
 .pay-above { color: var(--olive); }
 .pay-below { color: var(--rust); }
+.fit-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--soft); }
+.fit-panel[hidden] { display: none; }
+.fit-panel #fit-text { flex: 1 1 280px; min-width: 0; overflow-wrap: anywhere; }
+.fit-panel #fit-status { flex-basis: 100%; }
+.fit-panel #fit-status:empty { display: none; }
+.fit { font-size: 13.5px; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 10px; overflow-wrap: anywhere; }
+.fit-on { border-left-color: var(--olive); color: var(--soft); }
+.fit strong { color: var(--ink); font-weight: 600; }
+.fit-why { color: var(--muted); }
 .more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .more p, .note { color: var(--muted); font-size: 13.5px; }
 .state { padding: 26px; border: 1px dashed var(--rule); border-radius: 10px; color: var(--muted); text-align: center; }
@@ -220,12 +229,20 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
           <label class="mono" for="sort">Sort</label>
           <select class="select" id="sort">
             <option value="roles">Open roles</option>
+            <option value="fit">Best fit for my persona</option>
             <option value="new">New roles</option>
             <option value="name">Name</option>
             <option value="pay">Pay note</option>
             <option value="headcount">Headcount</option>
           </select>
         </div>
+      </div>
+      <div class="fit-panel" id="fit-panel" hidden>
+        <p id="fit-text"></p>
+        <button type="button" class="btn" id="fit-open">Use my persona</button>
+        <input type="file" id="fit-file" class="sr-only" tabindex="-1" aria-hidden="true" accept=".yml,.yaml,.txt,.json,text/yaml,text/plain,application/json">
+        <a href="persona.html">Make or edit a persona</a>
+        <p class="note" id="fit-status" role="status" aria-live="polite"></p>
       </div>
       <p class="note" id="fav-note">Favorites are kept in this browser only and never sent anywhere; My Roles' export on the board carries them.</p>
       <p class="note" id="local-note" hidden>Also saved on this computer in local-data/ (not in the repository).</p>
@@ -239,6 +256,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">How this page is built</h2>
     <p><strong>Every listed company is here</strong>, clean tech and the categories next to it, including companies with no open roles. Open roles and new roles come from the board. A company's locations are where its open roles are, its headquarters and its other offices, plants and labs from our list of companies; a town outside every metro area counts as "Elsewhere in" its state.</p>
+    <p><strong>Best fit for my persona</strong> ranks companies for you, with the same plain rules the board uses to rank roles. Companies with an open role that fits come first, by their best role: Great matches, then by score. Next come companies with no fitting role now, by the sectors, places and stage they share with your persona. Companies and sectors you left out come last. Your persona stays in this tab and is never sent anywhere.</p>
     <p><strong>The pay note</strong> sums up the pay its open roles publish, using the board's market comparison: each role's midpoint against comparable published ranges (same role group and level, in its metro area, or across the US). Above or below market means the median of its graded roles is more than 10 percent from the market; at market, within it. <strong>Too few to say</strong> means fewer than 3 roles could be compared; <strong>unlisted salaries</strong> means none of its open roles publishes pay. Nothing is estimated.</p>
     <p><strong>How we read its jobs:</strong> read daily from its job board; read weekly where the job board's robots.txt asks for less; or not read automatically, when we have no job board for it that we can read. Those companies may well be hiring: follow their careers link.</p>
     <p class="mono" id="run-note"></p>
@@ -392,6 +410,460 @@ var Favorites = (function () {
 })();
 </script>
 
+<script id="hipot-rank">
+/* Ranking roles for a candidate's persona (Milestone 2). Plain rules, no model: it ranks roles for a
+   person, never people. Pure functions over a role, its company and the persona, so the same code
+   runs in the page and in the repository's tests. Nothing here reads or writes anything outside
+   its arguments: the persona never leaves the page. */
+var HiPotRank = (function () {
+  'use strict';
+
+  // Points out of 100 (decision 39). Each part weighs what it matters: the work itself first, then place
+  // above sector, and sector far above stage. `known` is for a sector the candidate has worked in.
+  // Pay never adds points: it only takes off a little (see PAY_*).
+  var WEIGHTS = { fn: 15, disc: 25, level: 15, place: 20, sector: 15, known: 6, stage: 4 };
+  // Ranked lists (disciplines, metro areas, preferred sectors, stages): the first earns full points,
+  // each later one RANK_STEP less, never under its floor. 0.15 until 2026-12-08 (decision 42): a
+  // persona's fourth discipline or sector then earned barely half its points.
+  var RANK_STEP = 0.08;
+  function rankWeight(i, floor) { return Math.max(floor, 1 - RANK_STEP * i); }
+  // Bands. Great is a role squarely in the candidate's background (fit.great) scoring at least the Good
+  // line (decision 42; the line was 85 until 2026-12-08, which a strong fit seldom reached). Any other
+  // role is eased under 85, and rank() lists every Great first.
+  var BAND_GREAT = 85, BAND_GOOD = 70, BAND_FAIR = 50;
+  var EASE_FROM = 80, EASE_SHARE = 0.2;   // a role that is not in your background: points above 80 count a fifth
+  var PAY_UNPUBLISHED = 3;     // the most a role loses for having no published pay
+  var PAY_STRADDLES = 1;       // range starts below the candidate's minimum but reaches it
+  var NOT_MOVING = -10;        // place points for an on-site role elsewhere when the candidate will not relocate
+  var PLACE = { remoteUnwanted: 8, moving: 10, open: 10, wouldMove: 5 };   // place points short of a place you named
+  var PAY_NEAR = 0.9;          // published pay topping out at or above 90% of the minimum is shown, a few points off...
+  var PAY_SHORT = 5;           // ...this many; further below the minimum, the role is hidden
+  var SECTOR_PARTLY = 6;       // a company that works in a left-out sector and in others: shown, this many points off
+  var RELATED_SHARE = 0.4;     // a role in a discipline next to one of yours earns this share of that discipline's points
+  var SOLO = ['software', 'firmware'];   // disciplines that count only for a persona that lists them (decision 45)
+  var MISMATCH_FN = 0.5;      // a technical role in none of your disciplines nor next to one: its kind of work counts half
+  var INFERRED_EXACT = 13;     // level points for an exact fit when the level is inferred from the years asked (12 until decision 42)
+  // Exact, one step off, two steps off; further is 0. One step was 9 until 2026-12-08 (decision 42): titles
+  // differ between companies, and a senior opening often suits a staff engineer.
+  var LEVEL_STEPS = [WEIGHTS.level, 12, 4];
+  var LEVEL_UNSTATED = 6;      // the role states no level
+  // Disciplines next to each other, that people commonly move between. Symmetric: built from pairs.
+  var NEXT_TO = (function (pairs) {
+    var map = {};
+    pairs.forEach(function (pair) {
+      (map[pair[0]] = map[pair[0]] || []).push(pair[1]);
+      (map[pair[1]] = map[pair[1]] || []).push(pair[0]);
+    });
+    return map;
+  })([
+    ['systems', 'controls'], ['systems', 'electrical'], ['systems', 'test'], ['systems', 'quality'], ['systems', 'field'],
+    ['electrical', 'power-electronics'], ['electrical', 'battery'], ['electrical', 'test'],
+    ['electrical', 'power-systems'], ['power-electronics', 'battery'], ['power-electronics', 'power-systems'],
+    ['power-electronics', 'controls'], ['power-electronics', 'test'], ['battery', 'materials'], ['battery', 'test'],
+    ['battery', 'thermal'], ['power-systems', 'field'], ['mechanical', 'thermal'], ['mechanical', 'manufacturing'],
+    ['mechanical', 'civil-structural'], ['mechanical', 'aerospace'], ['mechanical', 'test'], ['thermal', 'chemical-process'],
+    ['controls', 'test'], ['software', 'data'],
+    ['test', 'quality'], ['test', 'manufacturing'], ['test', 'field'], ['manufacturing', 'quality'],
+    ['manufacturing', 'chemical-process'], ['chemical-process', 'materials']
+  ]);
+  // Sectors next to each other, that share products, customers and know-how (decision 42): someone who
+  // has worked in one knows the other. Symmetric, like NEXT_TO.
+  var NEAR_SECTORS = pairsMap([
+    ['energy-storage', 'grid'], ['energy-storage', 'distributed-generation'], ['energy-storage', 'components'],
+    ['grid', 'distributed-generation'], ['distributed-generation', 'solar'], ['ev', 'charging'], ['ev', 'electric-mobility'],
+    ['ev', 'components'], ['charging', 'electric-mobility'], ['charging', 'grid'], ['hydrogen', 'industrial-heat']
+  ]);
+  function pairsMap(pairs) {
+    var map = {};
+    pairs.forEach(function (pair) {
+      (map[pair[0]] = map[pair[0]] || []).push(pair[1]);
+      (map[pair[1]] = map[pair[1]] || []).push(pair[0]);
+    });
+    return map;
+  }
+  var HOURS_PER_YEAR = 2080;
+  var DEFAULT_FUNCTIONS = ['engineering'];
+  var TECHNICAL = ['engineering', 'science', 'technician'];
+  // Remote means remote in the US: the board is for US candidates. A remote role counts as US when it
+  // names a US metro area or state, or a place that says US; it counts as abroad when every place it
+  // names is another country or region. A bare "Remote" counts as US.
+  var US_WORDS = /\b(?:united states|usa|us)\b|\bu\.s\b/i;
+  var BARE_REMOTE = /^\s*(?:fully\s+)?remote\s*$/i;
+  var EUROPEAN_TITLE = /\(\s*[mwfd]\s*[,/|]\s*[mwfd]\s*[,/|]\s*[dxi]\s*\)|\(\s*all genders\s*\)/i;
+  var ABROAD = /\b(?:united kingdom|uk|great britain|britain|england|scotland|wales|ireland|germany|deutschland|france|paris|netherlands|amsterdam|spain|portugal|italy|switzerland|austria|belgium|denmark|sweden|norway|finland|poland|czech|europe|emea|apac|latam|latin america|india|bangalore|bengaluru|china|japan|korea|singapore|taiwan|australia|sydney|melbourne|brisbane|perth|new zealand|london|munich|berlin|stockholm|copenhagen|madrid|canada|ontario|toronto|vancouver|quebec|montreal|british columbia|alberta|mexico|brazil|chile|colombia|argentina|israel|united arab emirates|uae|dubai|saudi|south africa|philippines|vietnam|indonesia)\b/i;
+  // Level steps. Managers sit beside staff engineers; moving between the IC and management tracks is one more step.
+  var LADDER = { intern: 0, entry: 1, mid: 2, senior: 3, staff: 4, principal: 5, manager: 4, director: 5, executive: 6 };
+  var MANAGEMENT = { manager: true, director: true, executive: true };
+  var SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  var REMOTE = 'remote';   // remote in the US, as an entry in the persona's ranked places
+
+  function fold(text) { return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+  function slugs(list) { return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && SLUG.test(x); }) : []; }
+  function strings(list) { return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && x.trim(); }) : []; }
+
+  // A persona file (already parsed from YAML or JSON) in the shape the ranking uses. Throws if it is not one.
+  function normalize(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('this is not a persona file');
+    if (data.persona_version !== 0) throw new Error('this is not a HiPot persona file (persona_version 0)');
+    var disciplines = slugs(data.disciplines);
+    var functions = slugs(data.functions);
+    // As tools/validate.check_persona: engineering, science and technician work need a discipline.
+    if (!disciplines.length && (!functions.length || functions.some(function (f) { return TECHNICAL.indexOf(f) !== -1; }))) {
+      throw new Error('the persona names no discipline, which engineering, science and technician work need');
+    }
+    var loc = data.locations && typeof data.locations === 'object' ? data.locations : {};
+    var prefs = data.preferences && typeof data.preferences === 'object' ? data.preferences : {};
+    var exclude = data.exclude && typeof data.exclude === 'object' ? data.exclude : {};
+    var minBase = prefs.min_base_usd;
+    // Places in the candidate's order. "remote" may stand among the metro areas, ranked like one (the
+    // owner, 2026-12-08); a persona that only ticks remote ranks it first, as before.
+    var order = slugs(loc.metros).filter(function (id, i, all) { return all.indexOf(id) === i; });
+    var remoteAt = order.indexOf(REMOTE);
+    return {
+      functions: functions.length ? functions : DEFAULT_FUNCTIONS.slice(),
+      disciplines: disciplines.slice(0, 6),
+      level: typeof data.level === 'string' && LADDER.hasOwnProperty(data.level) ? data.level : null,
+      domains: slugs(data.domains),
+      order: order,
+      metros: order.filter(function (id) { return id !== REMOTE; }),
+      remote: loc.remote === true || remoteAt !== -1,
+      remoteRank: remoteAt === -1 ? 0 : remoteAt,
+      relocate: typeof loc.relocate === 'boolean' ? loc.relocate : null,
+      sectors: slugs(prefs.sectors),
+      stages: slugs(prefs.stage),
+      minBase: typeof minBase === 'number' && isFinite(minBase) && minBase > 0 ? minBase : null,
+      excludeSectors: slugs(exclude.sectors),
+      excludeCompanies: strings(exclude.companies).map(fold)
+    };
+  }
+
+  // The persona as stored for the tab: only the fields the ranking reads, never the skills' evidence or notes.
+  function forTab(data) {
+    var p = normalize(data);
+    return {
+      persona_version: 0,
+      functions: p.functions, disciplines: p.disciplines, level: p.level, domains: p.domains,
+      locations: { metros: p.order, remote: p.remote, relocate: p.relocate === null ? undefined : p.relocate },
+      preferences: { sectors: p.sectors, stage: p.stages, min_base_usd: p.minBase },
+      exclude: { sectors: p.excludeSectors, companies: strings((data.exclude || {}).companies) }
+    };
+  }
+
+  // The role's first place when every place it names is outside the US, else null.
+  function abroad(role) {
+    if ((role.metros || []).length || (role.st || []).length) return null;
+    var places = (role.loc || []).filter(function (text) { return typeof text === 'string' && text.trim(); });
+    // A bare "Remote" beside a named place says nothing about the country ("Sydney; Remote").
+    var named = places.filter(function (text) { return !BARE_REMOTE.test(text); });
+    if (named.length) places = named;
+    // A posting that only says "Remote" but is written for Europe: German-speaking boards add "(m/f/d)" or
+    // "(all genders)" to the title by law (2026-12-08: a GE Vernova "(m,f,d)" role ranked as a US remote role).
+    else if (EUROPEAN_TITLE.test(role.title || '')) return 'Europe';
+    if (!places.length) return null;
+    var foreign = places.every(function (text) {
+      var words = text.replace(/[-_]+/g, ' ');   // "United-Kingdom---Remote"
+      return ABROAD.test(words) && !US_WORDS.test(words);
+    });
+    return foreign ? places[0].trim() : null;
+  }
+
+  function levelSteps(a, b) {
+    var steps = Math.abs(LADDER[a] - LADDER[b]);
+    if (!!MANAGEMENT[a] !== !!MANAGEMENT[b]) steps += 1;
+    return steps;
+  }
+
+  function shortMetro(label) { return String(label || '').split(/[-,]/)[0].trim(); }
+
+  function compactMoney(amount) {
+    if (amount >= 1000) {
+      var k = amount / 1000;
+      return '$' + (k >= 100 || k === Math.round(k) ? Math.round(k) : Math.round(k * 10) / 10) + 'K';
+    }
+    return '$' + (Math.round(amount * 100) / 100);
+  }
+
+  function payWords(pay) {
+    var range = pay.min === pay.max ? compactMoney(pay.max) : pay.min === 0 ? 'up to ' + compactMoney(pay.max) : compactMoney(pay.min) + '–' + compactMoney(pay.max);
+    return 'pays ' + range + (pay.per === 'hour' ? ' an hour' : '');
+  }
+
+  function perYear(amount, per) { return per === 'hour' ? amount * HOURS_PER_YEAR : amount; }
+
+  function lower(label) { return label && label.charAt(1) !== label.charAt(1).toUpperCase() ? label.charAt(0).toLowerCase() + label.slice(1) : label; }
+
+  /**
+   * How well one role fits the persona.
+   *   role:    a board role (fn, level, disc, metros, wp, pay, and dv, its division, if any)
+   *   company: its company (id, name, sectors, stage, and divs, its divisions by id, if any)
+   *   p:       normalize(persona)
+   *   labels:  taxonomy labels by list, { disciplines: { id: label }, ... }
+   * Returns { score, band, great, fit, excluded, why, parts } where `score` is out of 100, `band` is
+   * 'great', 'good', 'fair' or null, and `excluded` is a plain reason or null.
+   */
+  function match(role, company, p, labels) {
+    labels = labels || {};
+    function label(list, id) { return (labels[list] && labels[list][id]) || id; }
+    // A role in a division takes that division's sectors, not the whole company's (decision 38).
+    var unit = unitOf(role, company);
+    var sectors = (unit || company).sectors || [];
+    var out = { score: 0, excluded: null, why: '', parts: {} };
+
+    // Hard exclusions: the candidate said no.
+    var name = fold(company.name);
+    if (p.excludeCompanies.some(function (x) { return x === name || x === fold(company.id); })) out.excluded = 'a company you left out';
+    // A sector left out hides the company only when it is all the company does; a company that also
+    // works in other sectors is a gray area, shown a few points down (see the sector part below).
+    var badSectors = sectors.filter(function (s) { return p.excludeSectors.indexOf(s) !== -1; });
+    var partlyBad = badSectors.length && badSectors.length < sectors.length ? badSectors[0] : null;
+    if (!out.excluded && badSectors.length && !partlyBad) out.excluded = 'a sector you left out (' + lower(label('sectors', badSectors[0])) + ')';
+    var pay = role.pay && role.pay.cur === 'USD' ? role.pay : null;
+    var payShort = pay && p.minBase && perYear(pay.max, pay.per) < p.minBase;
+    if (!out.excluded && payShort && perYear(pay.max, pay.per) < p.minBase * PAY_NEAR) out.excluded = 'published pay below your minimum';
+
+    var why = [], parts = out.parts;
+
+    // Kind of work.
+    var fnOk = p.functions.indexOf(role.fn) !== -1;
+    parts.fn = fnOk ? WEIGHTS.fn : 0;
+
+    // Discipline: the persona's order is its weight (first 1.0, then 0.92, 0.84, ... no lower than 0.4).
+    // A role in a discipline next to one of the persona's earns a share of that one's weight.
+    var disc = role.disc || [], best = 0, hits = [], near = 0, nearBy = null;
+    // Decision 45: software and firmware are not transferable. A role whose main discipline is one of them earns
+    // discipline points only from a persona that lists that same discipline; its other disciplines count for nothing.
+    var counted = SOLO.indexOf(disc[0]) !== -1 && p.disciplines.indexOf(disc[0]) === -1 ? [] : disc;
+    p.disciplines.forEach(function (id, i) {
+      var weight = rankWeight(i, 0.4);
+      if (counted.indexOf(id) !== -1) { hits.push(id); best = Math.max(best, weight); return; }
+      var next = counted.filter(function (d) { return (NEXT_TO[id] || []).indexOf(d) !== -1; })[0];
+      if (next && weight * RELATED_SHARE > near) { near = weight * RELATED_SHARE; nearBy = next; }
+    });
+    var mismatch = false;
+    if (!p.disciplines.length) parts.disc = WEIGHTS.disc / 2;   // non-technical work: disciplines neither help nor hurt
+    else if (hits.length) parts.disc = Math.round(WEIGHTS.disc * Math.min(1, best + (hits.length > 1 ? 0.12 : 0)) * 10) / 10;
+    else if (nearBy) parts.disc = Math.round(WEIGHTS.disc * near * 10) / 10;
+    else if (disc.length) { parts.disc = 0; mismatch = TECHNICAL.indexOf(role.fn) !== -1; }
+    else parts.disc = Math.round(WEIGHTS.disc * 0.25 * 10) / 10;   // no discipline on the role: unknown, not a mismatch
+    // A technical role in none of the persona's disciplines, nor next to one, is a different job: its kind of work counts half.
+    if (fnOk && mismatch) parts.fn = WEIGHTS.fn * MISMATCH_FN;
+    if (!fnOk) why.push(label('functions', role.fn) + ' role');
+    else if (!p.disciplines.length) why.push(label('functions', role.fn));
+    else if (hits.length) why.push(hits.slice(0, 2).map(function (id) { return label('disciplines', id); }).join(' and '));
+    else if (nearBy) why.push(label('disciplines', nearBy) + ', next to your disciplines');
+    else if (disc.length) why.push(label('disciplines', disc[0]) + ', not one of your disciplines');
+    else why.push(label('functions', role.fn));
+
+    // Level.
+    var levelOff = 0;   // steps between the role's level and yours, when both are known
+    if (!p.level) parts.level = WEIGHTS.level / 2;
+    else if (!role.level) { parts.level = LEVEL_UNSTATED; why.push('level not stated'); }
+    else {
+      // A level inferred from the years asked (lvb 'years') matches the title's level about half the
+      // time and is within one step 95% of the time: an exact fit counts a little less than a stated one.
+      var inferred = role.lvb === 'years';
+      var steps = levelOff = levelSteps(role.level, p.level);
+      parts.level = (steps === 0 && inferred ? INFERRED_EXACT : LEVEL_STEPS[steps]) || 0;
+      var levelLabel = inferred ? 'about ' + label('levels', role.level) + (role.yrs ? ' (asks ' + role.yrs + '+ years)' : '')
+                                : label('levels', role.level);
+      var gap = LADDER[role.level] - LADDER[p.level];
+      if (steps === 0) why.push(levelLabel);
+      else if (gap === 0) why.push(levelLabel + (MANAGEMENT[role.level] ? ' (a management role)' : ' (not management)'));
+      else why.push(levelLabel + ' (' + (Math.abs(gap) === 1 ? 'one level ' : Math.abs(gap) + ' levels ') + (gap > 0 ? 'up' : 'down') + ')');
+    }
+
+    // Place.
+    var metros = role.metros || [];
+    // Your places in your order: the first earns full place points, later ones less (decision 39). Remote
+    // is one of them when the persona ranks it; a remote role takes whichever of its places you rank higher.
+    var here = metros.filter(function (id) { return p.metros.indexOf(id) !== -1; })
+      .sort(function (a, b) { return p.order.indexOf(a) - p.order.indexOf(b); });
+    var away = abroad(role);
+    var remote = role.wp === 'remote' && !away;   // remote counts only within the US
+    var placeNames = here.slice(0, 2).map(function (id) { return shortMetro(label('metros', id)); });
+    var remoteFirst = remote && p.remote && (!here.length || p.remoteRank < p.order.indexOf(here[0]));
+    // A persona that lists places sees only roles in them (the owner, 2026-12-08: "if a metro isn't included at
+    // all in a persona it should be explicitly EXCLUDED"; decision 42): a metro area it does not list, a remote
+    // role when remote is not listed, a place outside every metro area, and anywhere abroad. This holds even
+    // when the persona would relocate. A persona that lists no places and does not ask for remote is not limited.
+    if (!out.excluded && (p.metros.length || p.remote) && !here.length && !(remote && p.remote)) out.excluded = 'outside the places you listed';
+    if (away) {
+      // Outside the US, remote or not: a US candidate would have to move abroad.
+      parts.place = p.relocate === false ? NOT_MOVING : 0;
+      why.push((role.wp === 'remote' ? 'remote from ' : '') + away.replace(/\s*[-–(]\s*remote\)?\s*$/i, '') + ', outside the US');
+    } else if (here.length || (remote && p.remote)) {
+      var placeWeight = rankWeight(remoteFirst ? p.remoteRank : p.order.indexOf(here[0]), 0.5);
+      parts.place = Math.round(WEIGHTS.place * placeWeight * 10) / 10;
+      why.push((remoteFirst ? ['remote'].concat(placeNames) : placeNames.concat(remote ? ['remote'] : [])).join(' or '));
+    } else if (remote) {
+      parts.place = PLACE.remoteUnwanted; why.push('remote');
+    } else {
+      // The posting's own place name ("Berkeley"), not the metro area's first city ("San Jose").
+      var first = String((role.loc || [])[0] || '').split(',')[0].trim();
+      var there = first && !/remote|multiple|various/i.test(first) ? first : metros.length ? shortMetro(label('metros', metros[0])) : 'outside your areas';
+      if (!p.metros.length && !p.remote && p.relocate === null) { parts.place = PLACE.open; why.push(there); }
+      else if (p.relocate === true) { parts.place = PLACE.moving; why.push(there + ', a move'); }
+      else if (p.relocate === false) { parts.place = NOT_MOVING; why.push(there + ', not where you want to work'); }
+      else { parts.place = PLACE.wouldMove; why.push(there + ', would mean moving'); }
+    }
+
+    // Sector and stage.
+    // Sectors you want, in your order (decision 39); sectors you have worked in count apart (`known`).
+    // With no sectors worked in named, the ones you want stand in, as in the background test below.
+    var liked = sectors.filter(function (s) { return p.sectors.indexOf(s) !== -1; })
+      .sort(function (a, b) { return p.sectors.indexOf(a) - p.sectors.indexOf(b); });
+    var knownList = p.domains.length ? p.domains : p.sectors;
+    var knownExactly = sectors.filter(function (s) { return knownList.indexOf(s) !== -1; });
+    // A sector next to one you know counts as known too (decision 42): grid work for an energy-storage engineer.
+    var known = sectors.filter(function (s) {
+      return knownList.indexOf(s) !== -1 || knownList.some(function (k) { return (NEAR_SECTORS[k] || []).indexOf(s) !== -1; });
+    });
+    if (!p.sectors.length) parts.sector = WEIGHTS.sector / 2;
+    else if (liked.length) parts.sector = Math.round(WEIGHTS.sector * rankWeight(p.sectors.indexOf(liked[0]), 0.4) * 10) / 10;
+    else parts.sector = 0;
+    parts.known = !knownList.length ? WEIGHTS.known / 2 : known.length ? WEIGHTS.known : 0;
+    if (liked.length) why.push(lower(label('sectors', liked[0])));
+    else if (knownExactly.length) why.push(lower(label('sectors', knownExactly[0])) + ', a sector you know');
+    else if (known.length) why.push(lower(label('sectors', known[0])) + ', next to a sector you know');
+    if (partlyBad) { parts.sector -= SECTOR_PARTLY; why.push('partly ' + lower(label('sectors', partlyBad)) + ', a sector you left out'); }
+    if (!p.stages.length) parts.stage = WEIGHTS.stage / 2;
+    else if (company.stage && p.stages.indexOf(company.stage) !== -1) {
+      parts.stage = Math.round(WEIGHTS.stage * rankWeight(p.stages.indexOf(company.stage), 0.4) * 10) / 10;
+      why.push(label('stages', company.stage));
+    } else parts.stage = company.stage ? 0 : 1.5;
+
+    // Pay, only when published, and only ever a small deduction.
+    if (pay) {
+      why.push(payWords(pay) + (payShort ? ', under your ' + compactMoney(p.minBase) + ' minimum' : ''));
+      parts.pay = payShort ? -PAY_SHORT : p.minBase && perYear(pay.min, pay.per) < p.minBase ? -PAY_STRADDLES : 0;
+    } else {
+      why.push(role.pay ? 'pay in ' + role.pay.cur : 'pay not published');
+      parts.pay = p.minBase ? -PAY_UNPUBLISHED : 0;
+    }
+
+    // Whether the role is squarely in the candidate's background (decision 19; see great() below).
+    var mainDisc = !p.disciplines.length || (disc.length && p.disciplines.indexOf(disc[0]) !== -1);
+    var strongDisc = !p.disciplines.length || parts.disc >= WEIGHTS.disc * GREAT_MIN_DISC;
+    var knownDomain = !knownList.length || known.length > 0;
+    out.fit = { mainDiscipline: !!mainDisc, strongDiscipline: !!strongDisc, knownDomain: knownDomain, nearLevel: levelOff <= 1 };
+    out.fit.great = fnOk && !mismatch && out.fit.mainDiscipline && out.fit.strongDiscipline && knownDomain && out.fit.nearLevel;
+
+    var total = 0;
+    Object.keys(parts).forEach(function (key) { total += parts[key]; });
+    // A role outside your background is eased under the Great line, keeping its order among its peers.
+    if (!out.fit.great && total > EASE_FROM) total = EASE_FROM + (total - EASE_FROM) * EASE_SHARE;
+    out.score = Math.max(0, Math.round(total * 10) / 10);
+    out.band = band(out.score, out.fit.great);
+    out.great = out.band === 'great';
+    out.why = why.join(' · ');
+    return out;
+  }
+
+  // The band a score falls in: 'great', 'good', 'fair' or null (below Fair). Great needs the background test too.
+  function band(score, inBackground) {
+    if (score >= BAND_GOOD && inBackground) return 'great';
+    if (score >= BAND_GOOD) return 'good';
+    if (score >= BAND_FAIR) return 'fair';
+    return null;
+  }
+
+  // Roles with a `match` (from match()), every Great first, then best score first; ties keep the order they
+  // came in. Excluded roles are dropped.
+  function rank(roles) {
+    return roles.filter(function (role) { return role.match && !role.match.excluded; })
+      .map(function (role, i) { return [role, i]; })
+      .sort(function (a, b) {
+        return (Number(!!b[0].match.great) - Number(!!a[0].match.great)) || (b[0].match.score - a[0].match.score) || (a[1] - b[1]);
+      })
+      .map(function (pair) { return pair[0]; });
+  }
+
+  // One line saying what the persona asks for, for the "Persona in use" bar.
+  function describe(p, labels) {
+    function label(list, id) { return (labels[list] && labels[list][id]) || id; }
+    var bits = [p.disciplines.length ? p.disciplines.slice(0, 3).map(function (id) { return label('disciplines', id); }).join(', ')
+                                     : p.functions.map(function (id) { return label('functions', id); }).join(', ')];
+    if (p.level) bits.push(label('levels', p.level));
+    // The first two metro areas and remote, in the persona's order.
+    var shown = p.order.filter(function (id) { return id === REMOTE || p.metros.indexOf(id) < 2; });
+    if (p.remote && shown.indexOf(REMOTE) === -1) shown.push(REMOTE);
+    var places = shown.map(function (id) { return id === REMOTE ? 'remote' : shortMetro(label('metros', id)); });
+    if (places.length) bits.push(places.join(' or '));
+    if (p.minBase) bits.push(compactMoney(p.minBase) + ' minimum');
+    return bits.join(' · ');
+  }
+
+  // Great matches among the roles shown (decisions 18, 39 and 42): every role in the Great band, that is
+  // squarely in the candidate's background and scoring BAND_GOOD or more (BAND_GREAT until later on
+  // 2026-12-08). Before decision 39 it was the persona's top 2%, at most 30, each scoring 70 or more.
+  // The order of `roles` does not matter; ties keep it. Returns their ids, best first.
+  //
+  // "In the background" (owner feedback, 2026-11-27: a sales engineer, a balance-of-plant role and
+  // gas-turbine plant controls were flagged for a controls and firmware engineer) means all four:
+  //   - the role's main discipline (its first) is one of the persona's, not a nearby one or a side tag;
+  //   - it earns at least 70% of the discipline points (one of the persona's first four disciplines,
+  //     or two shared);
+  //   - its company, or its division (decision 38), works in a sector the persona knows (`domains`;
+  //     the preferred sectors only when the persona names no domains). A sector someone would like
+  //     to work in is not experience;
+  //   - its level is within one step of the persona's, when both are known (2026-12-08).
+  // `fit` comes from match(). A persona with no disciplines (non-technical work) skips the first two.
+  var GREAT_MIN_DISC = 0.7;
+  function great(roles) {
+    return rank(roles).filter(function (role) { return role.match.great; }).map(function (role) { return role.id; });
+  }
+
+  // The facts that place a role's company: its division's when the role has one (decision 38), else the company's.
+  function unitOf(role, company) {
+    var divs = company && company.divs;
+    return (role.dv && divs && divs[role.dv]) || null;
+  }
+
+  return { WEIGHTS: WEIGHTS, PAY_UNPUBLISHED: PAY_UNPUBLISHED, normalize: normalize, forTab: forTab, match: match, rank: rank, describe: describe,
+           great: great, band: band, BAND_GREAT: BAND_GREAT, BAND_GOOD: BAND_GOOD, BAND_FAIR: BAND_FAIR, unitOf: unitOf, abroad: abroad };
+})();
+</script>
+
+<script id="board-pack">
+/* board.json is packed to stay well under the 15 MB file limit (board_version 1, 2026-12-04; the
+   repository's pipeline/publish/build.py pack_board writes it). Repeated text is written once in a table:
+   a role's `i` and `u` are [index into prefixes, rest] for its id and address, `gr` is [index into
+   grade_groups, pct, v] for its pay grade, and `l` lists indexes into places for its locations.
+   unpack() gives back the board as the rest of the page reads it. Pure: it reads nothing but its argument. */
+var HiPotBoard = (function () {
+  'use strict';
+
+  function unpack(data) {
+    var prefixes = data.prefixes, groups = data.grade_groups, places = data.places;
+    if (!Array.isArray(prefixes) || !Array.isArray(groups) || !Array.isArray(places) || !Array.isArray(data.roles)) {
+      throw new Error('unexpected data format');
+    }
+    var roles = data.roles.map(function (packed) {
+      var role = {};
+      Object.keys(packed).forEach(function (key) {
+        var value = packed[key];
+        if (key === 'i') role.id = prefixes[value[0]] + value[1];
+        else if (key === 'u') role.url = prefixes[value[0]] + value[1];
+        else if (key === 'gr') {
+          var group = groups[value[0]];
+          role.grade = { v: value[2], g: group[0], m: group[1], n: group[2], med: group[3], pct: value[1] };
+        } else if (key === 'l') role.loc = value.map(function (index) { return places[index]; });
+        else role[key] = value;
+      });
+      return role;
+    });
+    var board = {};
+    Object.keys(data).forEach(function (key) {
+      if (key !== 'prefixes' && key !== 'grade_groups' && key !== 'places' && key !== 'roles') board[key] = data[key];
+    });
+    board.roles = roles;
+    return board;
+  }
+
+  return { unpack: unpack };
+})();
+</script>
+
 <script id="company-rules">
 /* The Companies page's rules, as pure functions the tests run as they are: the pay note in words, the
    filters and the sort. The pay note itself is decided by the publish step (pipeline/publish/companies.py). */
@@ -446,8 +918,82 @@ var CompanyRules = (function () {
 
   function byName(a, b) { return fold(a.name) < fold(b.name) ? -1 : fold(a.name) > fold(b.name) ? 1 : 0; }
 
-  // A new array in the chosen order; ties by name.
-  function sort(list, by) {
+  // ---- Fit to a persona ----
+  // The board's own role ranking (HiPotRank, the same block on both pages) decides it; companies are ranked for
+  // the candidate, never the candidate. Three groups, in order:
+  //   0  a company with an open role that fits (Fair or better): by its best role, a Great match first, then
+  //      the score, then how many Great and Good matches it has;
+  //   1  no such role now: by what the company itself shares with the persona (sector, a sector worked in,
+  //      place, stage), with the points those have in a role's score;
+  //   2  a company, or its only sectors, that the persona leaves out.
+  // `roles` and `boardCompanies` are the unpacked board's; `p` is HiPotRank.normalize(persona).
+  // Returns { company id: { group, score, great, good, best, why } }.
+  function fits(companies, roles, boardCompanies, p, labels) {
+    var known = {}, found = {};
+    Object.keys(boardCompanies).forEach(function (id) { known[id] = Object.assign({ id: id }, boardCompanies[id]); });
+    roles.forEach(function (role) {
+      var company = known[role.co];
+      if (!company) return;
+      var m = HiPotRank.match(role, company, p, labels);
+      if (m.excluded || !m.band) return;
+      var fit = found[role.co] || (found[role.co] = { group: 0, score: -1, great: 0, good: 0, best: null, why: '' });
+      if (m.great) fit.great += 1; else if (m.band === 'good') fit.good += 1;
+      if (!fit.best || Number(m.great) > Number(fit.best.band === 'great') || (m.great === (fit.best.band === 'great') && m.score > fit.score)) {
+        fit.score = m.score;
+        fit.why = m.why;
+        fit.best = { title: role.title, url: role.url, band: m.band, stale: role.stale || null };
+      }
+    });
+    var out = {};
+    companies.forEach(function (company) { out[company.id] = found[company.id] || companyFit(company, p, labels); });
+    return out;
+  }
+
+  // A company with no fitting role: a role of the persona's own kind at its places, scored by the same rules,
+  // of which only the parts that are about the company count.
+  function companyFit(company, p, labels) {
+    var m = HiPotRank.match({ fn: p.functions[0], disc: p.disciplines.slice(0, 1), level: p.level, metros: company.metros || [],
+                              st: company.st || [], loc: [], wp: company.remote ? 'remote' : undefined }, company, p, labels);
+    var fit = { group: 1, score: 0, great: 0, good: 0, best: null, why: '' };
+    if (m.excluded && m.excluded.indexOf('left out') !== -1) { fit.group = 2; fit.why = m.excluded; return fit; }
+    fit.score = Math.round((m.parts.place + m.parts.sector + m.parts.known + m.parts.stage) * 10) / 10;
+    var name = function (list, id) { return (labels[list] && labels[list][id]) || id; }, bits = [];
+    var sector = p.sectors.filter(function (s) { return (company.sectors || []).indexOf(s) !== -1; })[0];
+    var metro = p.metros.filter(function (id) { return (company.metros || []).indexOf(id) !== -1; })[0];
+    if (sector) bits.push(name('sectors', sector));
+    else if (p.domains.length && m.fit.knownDomain) bits.push('a sector you know, or one next to it');
+    if (metro) bits.push(name('metros', metro));
+    if (company.stage && p.stages.indexOf(company.stage) !== -1) bits.push(name('stages', company.stage));
+    fit.why = bits.join(' · ');
+    return fit;
+  }
+
+  function byFit(fitOf) {
+    var nothing = { group: 3, score: 0, great: 0, good: 0 };
+    return function (a, b) {
+      var x = fitOf[a.id] || nothing, y = fitOf[b.id] || nothing;
+      return (x.group - y.group) || (Number(y.great > 0) - Number(x.great > 0)) || (y.score - x.score) ||
+             (y.great - x.great) || (y.good - x.good) || byName(a, b);
+    };
+  }
+
+  // The fit in words for a card: { lead, rest }.
+  function fitText(fit, company) {
+    if (fit.group === 2) return { lead: 'You left this out', rest: fit.why };
+    if (fit.group === 1) {
+      return { lead: company.roles ? 'None of its open roles fits your persona now' : 'No open roles to compare',
+               rest: fit.why ? 'the company matches on ' + fit.why : '' };
+    }
+    var counts = [];
+    if (fit.great) counts.push(plural(fit.great, 'great match', 'great matches'));
+    if (fit.good) counts.push(plural(fit.good, 'good match', 'good matches'));
+    return { lead: { great: 'Great match', good: 'Good match', fair: 'Fair match' }[fit.best.band] + ', ' + Math.round(fit.score) + ' of 100',
+             rest: counts.join(', ') };
+  }
+
+  // A new array in the chosen order; ties by name. `fitOf` is fits()' answer, for by = 'fit'.
+  function sort(list, by, fitOf) {
+    if (by === 'fit' && fitOf) return list.slice().sort(byFit(fitOf));
     var key = {
       roles: function (c) { return -c.roles; },
       'new': function (c) { return -(c.new || 0); },
@@ -471,7 +1017,7 @@ var CompanyRules = (function () {
   }
 
   return { PAY_ORDER: PAY_ORDER, PAY_LABELS: PAY_LABELS, payText: payText, readText: readText, matches: matches,
-           sort: sort, rolesByType: rolesByType };
+           sort: sort, rolesByType: rolesByType, fits: fits, fitText: fitText };
 })();
 </script>
 
@@ -480,6 +1026,9 @@ var CompanyRules = (function () {
   'use strict';
 
   var DATA_URL = 'data/companies.json';
+  var BOARD_URL = 'data/board.json';   // the open roles, loaded only when companies are ranked for a persona
+  var PERSONA_KEY = 'hipot-persona';   // sessionStorage, shared with the board: this tab only, gone when it closes
+  var PERSONA_MAX_BYTES = 200000;
   var YAML_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js';
   var PAGE_SIZE = 50;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -491,6 +1040,8 @@ var CompanyRules = (function () {
   var favs = [], favIds = {}, favStorage = 'ok';
   var filters = null, sortBy = 'roles', results = [], shown = 0;
   var localOn = false, localTimer = 0, yamlLoading = null, searchTimer = 0;
+  var persona = null, fits = null, boardLoading = null;
+  var localReady = Promise.resolve(null);   // which files local-data/ holds, or null when this computer does not serve the page
 
   function $(id) { return document.getElementById(id); }
 
@@ -588,14 +1139,15 @@ var CompanyRules = (function () {
 
   function startLocal() {
     if (!servedLocally()) return;
-    localApi('status', 'GET', undefined, 1500).then(function (response) {
+    localReady = localApi('status', 'GET', undefined, 1500).then(function (response) {
       if (!response || !response.ok) return null;
       return response.json().then(function (status) { return status && status.ok === true ? status : null; }, function () { return null; });
-    }).then(function (status) {
-      if (!status) return null;
+    }).then(function (status) { return status && (status.files || {}); });
+    localReady.then(function (files) {
+      if (!files) return null;
       localOn = true;
       $('local-note').hidden = false;
-      if (!(status.files && status.files['favorite-companies'] === true)) { if (favs.length) saveLocal(); return null; }
+      if (files['favorite-companies'] !== true) { if (favs.length) saveLocal(); return null; }
       return localApi('favorite-companies').then(function (response) {
         if (!response || !response.ok) return null;
         return Promise.all([response.text(), loadYaml()]).then(function (results) {
@@ -691,6 +1243,106 @@ var CompanyRules = (function () {
     $('sort').value = sortBy;
   }
 
+  // ---- Fit to your persona --------------------------------------------------------------------------
+  // The persona comes from this tab (the board or the Persona page put it there), else from local-data/ when this
+  // computer serves the page, else from a file opened here. It is only read here: never sent, never in the address.
+
+  function storedPersona() {
+    try {
+      var text = sessionStorage.getItem(PERSONA_KEY);
+      return text ? HiPotRank.normalize(JSON.parse(text)) : null;
+    } catch (error) { return null; }
+  }
+
+  function keepPersona(raw) {
+    var next = HiPotRank.normalize(raw);
+    try { sessionStorage.setItem(PERSONA_KEY, JSON.stringify(HiPotRank.forTab(raw))); } catch (error) { /* it works until the page closes */ }
+    return next;
+  }
+
+  function parsePersona(text) { return keepPersona(window.jsyaml.load(text, { schema: window.jsyaml.JSON_SCHEMA })); }
+
+  function localPersona() {
+    return localReady.then(function (files) {
+      if (!files || files.persona !== true) return null;
+      return localApi('persona').then(function (response) {
+        if (!response || !response.ok) return null;
+        return Promise.all([response.text(), loadYaml()]).then(function (results) { return parsePersona(results[0]); });
+      });
+    }).catch(function () { return null; });
+  }
+
+  function loadBoard() {
+    if (!boardLoading) {
+      boardLoading = fetch(BOARD_URL).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (json) {
+        if (!json || json.board_version !== 1) throw new Error('unexpected data format');
+        var board = HiPotBoard.unpack(json);
+        ['disciplines', 'levels'].forEach(function (key) {
+          labels[key] = {};
+          (board.taxonomy[key] || []).forEach(function (entry) { labels[key][entry.id] = entry.label; });
+        });
+        return board;
+      }).catch(function (error) { boardLoading = null; throw error; });
+    }
+    return boardLoading;
+  }
+
+  function renderFitPanel(status) {
+    $('fit-panel').hidden = sortBy !== 'fit';
+    $('fit-text').textContent = persona ? 'Ranked for: ' + HiPotRank.describe(persona, labels)
+      : 'To rank companies for you, open your persona.yml. It stays in this tab and is never sent anywhere.';
+    $('fit-open').textContent = persona ? 'Use another persona' : 'Use my persona';
+    $('fit-status').textContent = status || '';
+  }
+
+  // Works out the fits, then draws the list again. Called when the sort is chosen and when a persona is opened.
+  function startFit() {
+    persona = persona || storedPersona();
+    renderFitPanel(persona ? 'Comparing open roles with your persona…' : '');
+    (persona ? Promise.resolve(persona) : localPersona()).then(function (found) {
+      persona = persona || found;
+      if (!persona) { renderFitPanel(''); return null; }
+      var used = persona;
+      renderFitPanel('Comparing open roles with your persona…');
+      return loadBoard().then(function (board) {
+        if (persona !== used) return;           // another persona was opened meanwhile
+        fits = CompanyRules.fits(data.companies, board.roles, board.companies, persona, labels);
+        renderFitPanel('');
+        if (sortBy === 'fit') update();
+      });
+    }).catch(function (error) {
+      renderFitPanel('The open roles did not load (' + (error && error.message || 'unknown error') + '). Choose the sort again to retry.');
+    });
+  }
+
+  function openPersonaFile(file) {
+    if (file.size > PERSONA_MAX_BYTES) { renderFitPanel('That file is too large to be a persona.'); return; }
+    Promise.all([file.text(), loadYaml()]).then(function (results) {
+      persona = parsePersona(results[0]);
+      fits = null;
+      update();
+      startFit();
+    }).catch(function (error) {
+      // js-yaml's `reason` is one line; its `message` quotes lines of the file.
+      renderFitPanel('Could not use that file: ' + (error && (error.reason || error.message) || 'unknown error') + '.');
+    });
+  }
+
+  function fitNode(company) {
+    var fit = sortBy === 'fit' && fits && fits[company.id];
+    if (!fit) return null;
+    var words = CompanyRules.fitText(fit, company), best = fit.best;
+    return el('div', { class: 'fit' + (fit.group === 0 ? ' fit-on' : '') }, [
+      el('p', null, [el('strong', { text: words.lead }), words.rest ? ' · ' + words.rest : '']),
+      best ? el('p', null, ['Best role: ', outLink(best.url, best.title, ' at ' + company.name + ' (opens in a new tab)'),
+                            best.stale ? ' (not confirmed since ' + formatDate(best.stale) + ')' : '']) : null,
+      best ? el('p', { class: 'fit-why', text: fit.why }) : null
+    ]);
+  }
+
   // ---- Rendering ------------------------------------------------------------------------------------
 
   function favButton(company) {
@@ -768,6 +1420,7 @@ var CompanyRules = (function () {
     return el('li', { class: 'co' }, [
       el('div', { class: 'co-top' }, [el('h3', null, [outLink(company.website, company.name, ' (website, opens in a new tab)')]), favButton(company)]),
       tags,
+      fitNode(company),
       company.reason ? el('p', { class: 'reason', text: company.reason }) : null,
       metaLine.textContent ? metaLine : null,
       sites ? el('p', { class: 'where sites', text: sites }) : null,
@@ -790,7 +1443,7 @@ var CompanyRules = (function () {
   }
 
   function update() {
-    results = CompanyRules.sort(data.companies.filter(function (c) { return CompanyRules.matches(c, filters, favIds); }), sortBy);
+    results = CompanyRules.sort(data.companies.filter(function (c) { return CompanyRules.matches(c, filters, favIds); }), sortBy, fits);
     var hiring = results.filter(function (c) { return c.roles; }).length;
     var count = $('count');
     count.replaceChildren(el('strong', { text: results.length.toLocaleString('en-US') }), ' of ' + data.companies.length.toLocaleString('en-US') +
@@ -822,7 +1475,18 @@ var CompanyRules = (function () {
     });
     $('f-hiring').addEventListener('change', function () { filters.hiring = $('f-hiring').checked; update(); });
     $('f-fav').addEventListener('change', function () { filters.fav = $('f-fav').checked; update(); });
-    $('sort').addEventListener('change', function () { sortBy = $('sort').value; update(); });
+    $('sort').addEventListener('change', function () {
+      sortBy = $('sort').value;
+      update();
+      renderFitPanel('');
+      if (sortBy === 'fit' && !fits) startFit();
+    });
+    $('fit-open').addEventListener('click', function () { $('fit-file').click(); });
+    $('fit-file').addEventListener('change', function () {
+      var file = $('fit-file').files[0];
+      $('fit-file').value = '';
+      if (file) openPersonaFile(file);
+    });
     $('clear').addEventListener('click', clearAll);
     $('more-btn').addEventListener('click', appendPage);
     // The board or another tab starred a company. A removal of the key is not a change to follow.

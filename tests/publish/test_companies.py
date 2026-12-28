@@ -141,7 +141,7 @@ def test_the_command_writes_companies_json_beside_the_board(tmp_path, capsys):
 def js():
     from py_mini_racer import MiniRacer
     ctx = MiniRacer()
-    for block in ("board-filters", "favorites", "company-rules"):
+    for block in ("board-filters", "favorites", "hipot-rank", "board-pack", "company-rules"):
         opening = f'<script id="{block}">'
         start = PAGE.index(opening) + len(opening)
         ctx.eval(PAGE[start:PAGE.index("</script>", start)])
@@ -155,7 +155,7 @@ def js():
 
 
 def test_the_shared_blocks_are_the_same_on_both_pages():
-    for block in ("board-filters", "favorites"):
+    for block in ("board-filters", "favorites", "hipot-rank", "board-pack"):
         opening = f'<script id="{block}">'
         start = PAGE.index(opening) + len(opening)
         assert PAGE[start:PAGE.index("</script>", start)] == script_block(block), block
@@ -261,17 +261,76 @@ def test_sort(js, by, order):
     assert [c["id"] for c in js.call("CompanyRules.sort", COMPANIES, by)] == order
 
 
+# --- Fit to a persona (synthetic) ---------------------------------------------------------------------
+
+PERSONA = {"persona_version": 0, "disciplines": ["controls", "electrical"], "functions": ["engineering"], "level": "senior",
+           "domains": ["energy-storage"], "locations": {"metros": ["denver"], "remote": False},
+           "preferences": {"sectors": ["energy-storage"], "stage": ["seed"]},
+           "exclude": {"companies": ["Nope Inc"], "sectors": ["oil-gas"]}}
+
+
+def fit_company(cid, **facts):
+    return {"id": cid, "name": facts.pop("name", cid.title()), "cats": ["clean-tech"], "roles": 1, "sectors": ["energy-storage"], **facts}
+
+
+def fit_role(co, title="Controls Engineer", disc=("controls",), metros=("denver",), **facts):
+    return {"id": f"{co}:{title}", "co": co, "title": title, "url": "https://example.com/" + co, "fn": "engineering",
+            "disc": list(disc), "level": "senior", "metros": list(metros), **facts}
+
+
+def ranked(js, companies, roles, persona=PERSONA):
+    board = {c["id"]: {k: c[k] for k in ("name", "sectors", "stage") if k in c} for c in companies}
+    fits = js.call("CompanyRules.fits", companies, roles, board, js.call("HiPotRank.normalize", persona), {})
+    return [c["id"] for c in js.call("CompanyRules.sort", companies, "fit", fits)], fits
+
+
+def test_companies_are_ranked_by_their_best_fitting_role(js):
+    companies = [fit_company(cid) for cid in ("away", "code", "good", "many", "one")]
+    roles = [fit_role("one"), fit_role("many"), fit_role("many", "Senior Controls Engineer"), fit_role("good", disc=["test"]),
+             fit_role("away", metros=["boston"]), fit_role("code", "Software Engineer, Controls", disc=["software", "controls"])]
+    order, fits = ranked(js, companies, roles)
+    # Two Great matches beat one with the same best score; a nearby discipline comes after every Great.
+    assert order[:3] == ["many", "one", "good"]
+    assert fits["many"]["great"] == 2 and fits["many"]["best"]["band"] == "great" and fits["good"]["great"] == 0
+    # A role outside the persona's places is no fit, whatever else it matches; software is not a controls job (decision 45).
+    assert fits["away"]["group"] == 1 and fits["away"]["best"] is None
+    assert fits["code"]["great"] == 0 and fits["code"]["score"] < fits["good"]["score"]
+
+
+def test_companies_with_no_fitting_role_follow_by_what_they_share_and_left_out_ones_come_last(js):
+    companies = [fit_company("nope", name="Nope Inc"), fit_company("oil", sectors=["oil-gas"]),
+                 fit_company("bare", roles=0, sectors=["wind"]), fit_company("near", roles=0, metros=["denver"], stage="seed"),
+                 fit_company("fits")]
+    order, fits = ranked(js, companies, [fit_role("nope"), fit_role("oil"), fit_role("fits")])
+    assert order == ["fits", "near", "bare", "nope", "oil"]
+    assert [fits[c]["group"] for c in order] == [0, 1, 1, 2, 2]
+    assert js.call("CompanyRules.fitText", fits["near"], companies[3]) == {
+        "lead": "No open roles to compare", "rest": "the company matches on energy-storage · denver · seed"}
+    assert js.call("CompanyRules.fitText", fits["nope"], companies[0]) == {"lead": "You left this out", "rest": "a company you left out"}
+    lead = js.call("CompanyRules.fitText", fits["fits"], companies[4])
+    assert lead["lead"].startswith("Great match, ") and lead["rest"] == "1 great match"
+
+
+def test_fit_sort_without_a_persona_keeps_the_names_order(js):
+    assert [c["id"] for c in js.call("CompanyRules.sort", COMPANIES, "fit")] == ["bot", "idle", "sun"]
+
+
 # --- The pages -----------------------------------------------------------------------------------
 
 def test_the_companies_page_keeps_one_key_and_talks_only_to_its_own_origin():
     code = re.sub(r"//[^\n]*", "", PAGE_SCRIPT)
     assert set(re.findall(r"localStorage\.(\w+)\((\w+)", code)) == {("getItem", "FAV_KEY"), ("setItem", "FAV_KEY")}
     assert "var KEY = 'hipot-favorite-companies';" in script_block("favorites")
-    assert code.count("fetch(") == 2 and "fetch(DATA_URL)" in code and "fetch(LOCAL_API + name, options)" in code
+    # The persona: read from the tab or this computer, kept in the tab without its evidence, never sent.
+    assert set(re.findall(r"sessionStorage\.(\w+)\((\w+)", code)) == {("getItem", "PERSONA_KEY"), ("setItem", "PERSONA_KEY")}
+    assert "JSON.stringify(HiPotRank.forTab(raw))" in code and "var PERSONA_KEY = 'hipot-persona';" in code
+    assert re.findall(r"localApi\('persona'[^)]*\)", code) == ["localApi('persona')"]                  # a GET only
+    assert "var BOARD_URL = 'data/board.json';" in code
+    assert code.count("fetch(") == 3 and "fetch(DATA_URL)" in code and "fetch(BOARD_URL)" in code and "fetch(LOCAL_API + name, options)" in code
     assert "var DATA_URL = 'data/companies.json';" in code
     api = code[code.index("function localApi("):code.index("function loadYaml()")]
     assert api.index("if (!servedLocally()) return Promise.resolve(null);") < api.index("fetch(")
-    for needle in ("sessionStorage", "innerHTML", "document.cookie", "XMLHttpRequest", "sendBeacon"):
+    for needle in ("innerHTML", "document.cookie", "XMLHttpRequest", "sendBeacon"):
         assert needle not in PAGE, needle
 
 
