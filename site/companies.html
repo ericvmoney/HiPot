@@ -256,7 +256,7 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
   <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">How this page is built</h2>
     <p><strong>Every listed company is here</strong>, clean tech and the categories next to it, including companies with no open roles. Open roles and new roles come from the board. A company's locations are where its open roles are, its headquarters and its other offices, plants and labs from our list of companies; a town outside every metro area counts as "Elsewhere in" its state.</p>
-    <p><strong>Best fit for my persona</strong> scores each company itself out of 100, whether or not it has open roles: what it makes against the fields you know and want (50), your skills in it (27), your places (18) and its stage (5). What it makes comes from its sectors and its description here. A part that you or our list say nothing about is left out of the 100. A company outside your places loses points but stays in its order; the ones you left out come last. Open roles never change the score; matching ones are noted on the card. The sort shows every category unless you pick some. Your persona stays in this tab and is never sent anywhere.</p>
+    <p><strong>Best fit for my persona</strong> scores each company itself out of 100, whether or not it has open roles: what it makes against the fields you know and want (50), your skills in it (27), your places (18) and its stage (5). What it makes comes from its sectors and its description here. A part that you or our list say nothing about is left out of the 100. A company outside your places loses points but stays in its order; the ones you left out come last. Among equal scores, companies that make equipment come before project developers, contractors, software firms and materials suppliers, going by their descriptions. Open roles never change the score; matching ones are noted on the card. The sort shows every category unless you pick some. Your persona stays in this tab and is never sent anywhere.</p>
     <p><strong>The pay note</strong> sums up the pay its open roles publish, using the board's market comparison: each role's midpoint against comparable published ranges (same role group and level, in its metro area, or across the US). Above or below market means the median of its graded roles is more than 10 percent from the market; at market, within it. <strong>Too few to say</strong> means fewer than 3 roles could be compared; <strong>unlisted salaries</strong> means none of its open roles publishes pay. Nothing is estimated.</p>
     <p><strong>How we read its jobs:</strong> read daily from its job board; read weekly where the job board's robots.txt asks for less; or not read automatically, when we have no job board for it that we can read. Those companies may well be hiring: follow their careers link.</p>
     <p class="mono" id="run-note"></p>
@@ -921,7 +921,8 @@ var CompanyRules = (function () {
 
   // ---- Fit to a persona ----
   // How well the company itself fits, whether or not it has roles posted (Eric, 2026-12-28: this page is for
-  // finding companies that have none today). Open roles never move the score; they only settle ties.
+  // finding companies that have none today). Open roles never move the score; on a tie, makers of
+  // equipment come first, then companies with matching roles.
 
   // Sectors are recorded for clean-tech companies only, so what the others make is read from their one-line
   // description ("battery-electric and hydrogen buses"). Only the persona's own fields are looked for.
@@ -978,6 +979,19 @@ var CompanyRules = (function () {
     return found;
   }
 
+  // Whether the company makes equipment, for ties only (Eric, 2026-12-28): makers of vehicles, chargers, batteries
+  // and power hardware stand above project developers, contractors, software firms and materials suppliers.
+  var EQUIPMENT = /\b(?:hardware|equipment|chargers?|charging (?:systems?|outlets?|robots?|hardware)|(?:micro)?inverters?|power electronics|power modules?|conver(?:ters?|sion systems?)|motors?|controllers?|axles?|powertrains?|drivetrains?|chassis|vehicles?|trucks?|bus(?:es)?|vans?|suvs?|pickups?|tractors?|locomotives?|streetcars?|boats?|outboards?|bikes?|motorcycles?|excavators?|loaders?|robots?|aircraft|batter(?:y|ies)|cells?|packs?|(?:energy|thermal|home|grid|flywheel) storage|storage (?:systems?|units?|modules?)|super-?capacitors?|switchgear|transformers?|generators?|fuel cells?|electroly[sz]ers?|heat pumps?)\b/i;
+  var NOT_A_MAKER = /\b(?:mainly (?:a )?software|software (?:company|firm)|developers? (?:and|of)|project developer|develops,? (?:builds,? )?owns|owns and operates|installs(?:,? owns)? and operates|contractor|construction\.|consult(?:ing|ants?)|distributes|distributor|engineering services|contract research)\b/i;
+  var MATERIALS = /\b(?:materials?(?!-handling| handling)|electrolytes?|anodes?|cathodes?|electrodes?|separators?|additives?|chemicals?|catalysts?|alloys?|membranes?|adhesives?|graphite|lithium extraction|recovers?|refin(?:es?|ing)|recycl(?:es?|ing))\b/i;
+  function makesEquipment(company) {
+    var text = String(company.reason || '');
+    if (NOT_A_MAKER.test(text)) return false;
+    // What it makes comes first: "Silicon anode material for lithium-ion batteries" makes the material.
+    var first = text.replace(NOT_ITS_WORK, ' ').replace(/\banode-(?:free|less)\b/gi, ' ').split(/ for | from | used in |[.;]/)[0];
+    return EQUIPMENT.test(first) && !MATERIALS.test(first);
+  }
+
   // One company for one persona. Returns { out, score, band, why, away }: `out` when the persona
   // leaves it out, `away` when it is in none of the persona's places, which costs points and nothing more. A part the persona or the company says nothing
   // about is left out of the 100, so a missing fact neither helps nor hurts.
@@ -985,11 +999,11 @@ var CompanyRules = (function () {
     function name(list, id) { return (labels[list] && labels[list][id]) || id.replace(/-/g, ' '); }
     var told = fieldsOf(company), fields = Object.keys(told), why = [], got = 0, of = 0;
     function part(weight, share) { got += weight * share; of += weight; }
-    var fit = { out: false, score: 0, band: null, why: '', away: false };
+    var fit = { out: false, score: 0, band: null, why: '', away: false, maker: makesEquipment(company) };
     var names = [fold(company.name), fold(company.id)];
     var bad = (company.sectors || []).filter(function (s) { return p.excludeSectors.indexOf(s) !== -1; });
-    if (p.excludeCompanies.some(function (x) { return names.indexOf(x) !== -1; })) { fit.out = true; fit.why = 'a company you left out'; return fit; }
-    if (bad.length && bad.length === company.sectors.length) { fit.out = true; fit.why = 'a sector you left out: ' + name('sectors', bad[0]); return fit; }
+    if (p.excludeCompanies.some(function (x) { return names.indexOf(x) !== -1; })) { fit.out = true; fit.maker = false; fit.why = 'a company you left out'; return fit; }
+    if (bad.length && bad.length === company.sectors.length) { fit.out = true; fit.maker = false; fit.why = 'a sector you left out: ' + name('sectors', bad[0]); return fit; }
 
     // Its field: one you have worked in and want counts most, then worked in, wanted, and next to one of those.
     var mine = p.domains.concat(p.sectors), best = 0, bestField = null, near = false;
@@ -1075,7 +1089,7 @@ var CompanyRules = (function () {
     var none = { out: true, score: -1 }, quiet = { great: 0, good: 0 };
     return function (a, b) {
       var x = fitOf[a.id] || none, y = fitOf[b.id] || none, m = (openOf || {})[a.id] || quiet, n = (openOf || {})[b.id] || quiet;
-      return (Number(x.out) - Number(y.out)) || (y.score - x.score) || (n.great - m.great) || (n.good - m.good) || byName(a, b);
+      return (Number(x.out) - Number(y.out)) || (y.score - x.score) || (Number(!!y.maker) - Number(!!x.maker)) || (n.great - m.great) || (n.good - m.good) || byName(a, b);
     };
   }
 
@@ -1112,7 +1126,7 @@ var CompanyRules = (function () {
   }
 
   return { PAY_ORDER: PAY_ORDER, PAY_LABELS: PAY_LABELS, payText: payText, readText: readText, matches: matches,
-           sort: sort, rolesByType: rolesByType, fieldsOf: fieldsOf, companyFit: companyFit,
+           sort: sort, rolesByType: rolesByType, fieldsOf: fieldsOf, makesEquipment: makesEquipment, companyFit: companyFit,
            fits: fits, openings: openings, fitText: fitText };
 })();
 </script>

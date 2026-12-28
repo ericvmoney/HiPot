@@ -329,6 +329,28 @@ def test_fields_read_from_a_description(js, reason, fields):
     assert set(js.call("CompanyRules.fieldsOf", {"id": "x", "name": "X", "reason": reason})) == fields
 
 
+@pytest.mark.parametrize("reason,maker", [
+    ("Battery-integrated DC fast chargers for electric fleets.", True),
+    ("Medium-duty electric (and range-extended) stripped truck chassis, built in-house.", True),
+    ("Transit buses, still mostly diesel; battery-electric buses are a growing share.", True),
+    ("Fleet EV-charging management with its own controller. Mainly a software company; it makes no chargers.", False),
+    ("Class 4 to 6 battery-electric trucks and buses.", True),
+    ("Anode-free lithium-metal batteries for aviation.", True),
+    ("Renewable developer and contractor.", False),
+    ("Solar and storage construction.", False),
+    ("Silicon-based anode material for lithium-ion batteries.", False),
+    ("", False),
+])
+def test_equipment_makers_come_first_on_a_tie(js, reason, maker):
+    assert js.call("CompanyRules.makesEquipment", {"id": "x", "name": "X", "reason": reason}) is maker
+    twins = [dict(CHARGER, id="a", name="A", sectors=["ev"], reason="Electric vehicle software company with batteries and chargers."), dict(CHARGER, id="b", name="B")]
+    fits = js.call("CompanyRules.fits", twins, js.call("HiPotRank.normalize", PERSONA), {})
+    assert fits["a"]["score"] == fits["b"]["score"]
+    # Even when the other one has matching roles open.
+    open_roles = {"a": {"great": 3, "good": 0, "best": None}}
+    assert [c["id"] for c in js.call("CompanyRules.sort", twins, "fit", fits, open_roles)] == ["b", "a"]
+
+
 def test_open_roles_are_a_note_on_the_card(js):
     role = {"co": "charger", "title": "Power Electronics Engineer", "url": "https://example.com/1", "fn": "engineering",
             "disc": ["power-electronics"], "level": "senior", "metros": ["denver"]}

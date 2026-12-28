@@ -8730,16 +8730,13 @@ companies:
     type: unknown
     board: null
   read: none
-  sectors:
-  - battery-materials
-  - energy-storage
+  sectors: []
   stage: null
   founded: null
   headcount: null
   climate:
-    tier: core
-    reason: Battery-based mobile microgrid systems for temporary power and charging-as-a-service, with Anode Agent
-      decision software.
+    tier: out
+    reason: Defunct (owner, 2026-12-28). Made battery-based mobile microgrid systems for temporary power and charging.
     basis: agent
     approved: false
   startup:
@@ -8748,7 +8745,8 @@ companies:
   notes: 'No job board found on the company''s site. Headcount note: Own site team section lists 15 people; not
     a stated headcount. Evidence: https://anode.tech Region sources: eclipse. Confidence: medium. Unresolved: HQ
     (directory says San Francisco, CA; not on site), founded year, funding stage; no Dealroom or Built In SF profile
-    found. Site names EVs, data centers and businesses as markets, not main customers.'
+    found. Site names EVs, data centers and businesses as markets, not main customers. Tier set under owner decision
+    48.'
 - id: anovion-technologies
   name: Anovion Technologies
   website: https://www.m2graphite.com/
@@ -35675,6 +35673,37 @@ companies:
     long-established, no venture rounds found Flags: data centers one of several listed sectors (telecom, utility,
     healthcare, industrial). Evidence: https://www.eeeusa.com Region sources: inven-co-powerelec. Confidence: medium.
     Unresolved: Ownership and headcount.'
+- id: electric-era
+  name: Electric Era
+  website: https://electricera.tech
+  careers_url: https://electricera.tech/careers
+  hq: Seattle, WA
+  ats:
+    type: other
+    board: https://electricera.tech/careers
+  read: auto
+  sectors:
+  - charging
+  - energy-storage
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  climate:
+    tier: core
+    reason: Battery-backed DC fast chargers for retail sites (RetailEdge RE400, Base Station) with their own software,
+      plus battery systems for data centers.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: Independent; no headcount figure found; founding year not found, so included.
+  notes: 'Owner pick (Eric, 2026-12-28). Products and careers from its own site (https://electricera.tech, read
+    2026-12-28); electriceratechnologies.com redirects there. Its careers page listed eight roles dated 2026-10
+    to 2026-12, whose postings are on LinkedIn only (decision 12). Headquarters: Seattle (Puget Sound Energy press
+    release, https://www.pse.com/press-release/details/PSE-partners-with-Electric-Era-to-demonstrate-battery-backed-EV-fast-charging-technology).
+    Unresolved: founding year, headcount, stage.'
 - id: electric-hydrogen
   name: Electric Hydrogen
   website: https://eh2.com/
@@ -46921,6 +46950,34 @@ companies:
     sources: massrobotics-residents. Confidence: medium. Unresolved: true HQ, founded, headcount, funding'
   categories:
   - autonomy-robotics
+- id: genesis-marine-technologies
+  name: Genesis Marine Technologies
+  website: https://genesismarinetechnologies.com
+  careers_url: null
+  hq: St. James City, FL
+  ats:
+    type: unknown
+    board: null
+  read: none
+  sectors:
+  - electric-mobility
+  categories: []
+  stage: null
+  founded: null
+  headcount: null
+  last_raise: null
+  climate:
+    tier: enabling
+    reason: Hybrid-electric powertrains for boats (Trident), licensed to and integrated for boat builders, and the
+      Genesis 24 hybrid wakesurf boat that demonstrates it.
+    basis: agent
+    approved: false
+  startup:
+    status: in
+    reason: Independent; no headcount figure found; founding year not found, so included.
+  notes: 'Owner pick (Eric, 2026-12-28, as "Genesis Marine Technology"). Facts from its own site (https://genesismarinetechnologies.com/company/,
+    read 2026-12-28), which calls it a marine powertrain company and the boat a technology demonstrator; markets
+    are recreation, commercial and defense. No careers page on the site. Unresolved: founding year, headcount, stage.'
 - id: genh
   name: GenH
   website: https://genh.co
@@ -122795,9 +122852,10 @@ companies:
     source: Volvo CE news release (https://www.volvoce.com/united-states/en-us/about-us/news/2026/volvo-construction-equipment-rolls-out-first-us-built-excavators-and-large-loaders/)
   climate:
     tier: out
-    reason: Construction equipment; Shippensburg builds excavators, wheel loaders and compactors (over 50% of Volvo
-      CE's North American machine supply). Adjacent (Advanced manufacturing), not clean tech under the rubric (decision
-      23).
+    reason: Construction equipment, including electric excavators, electric wheel loaders and electric compactors;
+      Shippensburg builds excavators, wheel loaders and compactors (over 50% of Volvo CE's North American machine
+      supply), and the sources do not say whether electric ones are among them. Adjacent (Advanced manufacturing),
+      not clean tech under the rubric (decision 23).
     basis: agent
     approved: false
   startup:
