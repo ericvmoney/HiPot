@@ -150,6 +150,23 @@ def test_leftover_single_postings_do_not_hide_the_linkedin_ones():
     assert careers.read(CAREERS, FakeSite({CAREERS: board + page}), context()).status == "ats-found"
 
 
+def test_teasers_give_way_to_the_linkedin_postings_they_link():
+    other = "https://www.linkedin.com/jobs/view/4012345679"
+    text = "We are looking for an engineer who will design our charging stations. " * 5
+    page = (f'<h2>Open positions</h2><h3>Test Engineer</h3><p>{text}</p><a href="{LINKEDIN_JOB}">See Job Posting</a>'
+            f'<h3>Electrical Engineer</h3><p>Own our sites.</p><a href="{other}">See Job Posting</a>')
+    posting = lambda title: ld(title=title, description="<p>" + "Design chargers. " * 20 + "</p>", datePosted="2026-12-09",
+                               jobLocation={"address": {"addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US"}})
+    result = careers.read(CAREERS, FakeSite({CAREERS: page, LINKEDIN_JOB: posting("Test Engineer"), other: posting("Electrical Engineer")}), context())
+    assert [d["title"] for d in result.drafts] == ["Test Engineer", "Electrical Engineer"]
+    # A sign-in wall stops LinkedIn for the run; the page's own text still stands, marked partial.
+    shared = context()
+    walled = FakeSite({CAREERS: page}, {LINKEDIN_JOB: "https://www.linkedin.com/authwall?trk=bf"})
+    result = careers.read(CAREERS, walled, shared)
+    assert result.status == "partial" and [d["title"] for d in result.drafts] == ["Test Engineer"]
+    assert shared.linkedin_blocked and other not in walled.asked
+
+
 def test_a_linkedin_footer_icon_is_not_followed():
     page = "<p>" + "We build heat pumps. " * 50 + '</p><a href="https://www.linkedin.com/company/acme">LinkedIn</a>'
     site = FakeSite({CAREERS: page})

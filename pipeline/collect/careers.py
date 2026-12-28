@@ -506,10 +506,21 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
         return normalize.ReadResult(drafts=drafts, note=f"read {len(drafts)} posting pages from the listing")
 
     inline = inline_postings(page, final, today)
+    jobs, company_pages = linkedin_targets(page, final)
+    if inline and len(jobs) > len(inline):
+        # Teasers, each linking its posting on LinkedIn (Electric Era: 8 links, 6 teasers long enough to read as
+        # postings). The linked postings are read; the teasers stand in only when LinkedIn gives none.
+        try:
+            linked = _read_linkedin(jobs, [], get, context)
+        except FetchError:
+            linked = None
+        if linked and linked.drafts:
+            return linked
+        return normalize.ReadResult(drafts=_unique(inline), status="partial",
+                                    note=f"LinkedIn gave none of the {len(jobs)} postings; {len(inline)} read from the careers page's short texts")
     if inline:
         return normalize.ReadResult(drafts=_unique(inline), note=f"read {len(inline)} postings written on the careers page")
 
-    jobs, company_pages = linkedin_targets(page, final)
     if jobs or company_pages:
         return _read_linkedin(jobs, company_pages, get, context)
 
