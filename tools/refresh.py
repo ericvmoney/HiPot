@@ -13,7 +13,9 @@ Steps, each a separate process, stopping at the first that fails:
 Every step's output goes to data/state/logs/refresh-<date>.log, unbuffered, so the
 log shows progress as it happens. The result, with the board's counts, is written to
 data/state/refresh-latest.json, which the 11:00 publishing task reads (HANDOVER.md
-section 4). A lock file stops two refreshes (or a refresh and a hand-run collection
+section 4). A finished run then prints the roles and companies it added since the
+last finished one (tools/added.py), on screen and at the end of the log.
+A lock file stops two refreshes (or a refresh and a hand-run collection
 started through this script) from writing the same files at once; a lock older than
 LOCK_STALE_HOURS is taken to be left over from a run that died. While the steps run,
 the PC is kept from idle sleep (tools/keep_awake.py); closing the lid still sleeps it.
@@ -45,6 +47,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.io import ROOT
+from tools import added
 from tools.keep_awake import awake
 
 STATE = ROOT / "data" / "state"
@@ -106,6 +109,23 @@ def run(steps, log: Path, runner=subprocess.run) -> dict:
     return result
 
 
+def show_added(before: dict | None, after: dict | None, result: dict, log: Path) -> None:
+    """Print what the run added, append it to the log and put the counts in the result."""
+    if before is None or after is None:
+        text = "Added roles and companies: not known, because there is no earlier refresh to compare with."
+    else:
+        found = added.added(before, after)
+        result["added"] = {"since": found["since"], "roles": len(found["roles"]),
+                           "companies_new": len(found["listed"]), "companies_newly_hiring": len(found["hiring"])}
+        text = added.report(found)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as out:
+        out.write(f"\n===== added ({now()}) =====\n{text}\n")
+    # A redirected Windows console cannot print every title's characters; show "?" rather than fail.
+    encoding = sys.stdout.encoding or "utf-8"
+    print("\n" + text.encode(encoding, "replace").decode(encoding))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--skip-collect", action="store_true", help="reuse data/jobs.raw.json from an earlier collection")
@@ -118,14 +138,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         steps = [s for s in STEPS if not (args.skip_collect and s[0] == "collect")]
         log = LOGS / f"refresh-{datetime.now().strftime('%Y-%m-%d')}.log"
+        before = added.snapshot(SHARED)
         # The owner's PC sleeps after two hours idle; a sleep stalls the run (tools/keep_awake.py).
         with awake():
             result = run(steps, log)
         if result["status"] == "ok":
             result["board"] = board_counts(SHARED / "board.json")
             result["shared_build"] = str(SHARED.relative_to(ROOT))
+            show_added(before, added.snapshot(SHARED), result, log)
         STATUS.write_text(json.dumps(result, indent=1), encoding="utf-8")
-        print(json.dumps(result, indent=1))
+        print("\n" + json.dumps(result, indent=1))
         return 0 if result["status"] == "ok" else 1
     finally:
         release_lock(mine)

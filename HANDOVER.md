@@ -72,7 +72,7 @@ Written 2026-11-27 so the owner and any AI assistant can restart without the old
   - Merged: A1 (iCIMS and Jobvite pages with neither postings nor a notice read as `unreadable`), A3 (title rules; 115 functions and 199 disciplines changed), A4 (Great-only filter counts, ranking text tied to `HiPotRank.WEIGHTS`, left-out count). The supervisor replaced A3's years-to-level cut-offs with 0-1/2-3/4-7/8-12/13+ (reason in `pipeline/tag/years.py`); 300 levels changed.
   - A2 ran the same day, in two sessions. Its token use: 8.3M re-read for about 815 names, against 67.8M for 1,416 companies on 12-16.
     - Boards (fixes 58, careers-probe-04): applied; 17 more companies have roles on the board, among them Astranis, Echodyne, Infleqtion and Rhoda AI.
-    - SOSV: 749 names sorted, 23 looked up, 45 left unknown. `proposals-16-sosv.yml` holds ZettaJoule, Green Li-ion and Nascent Materials checked on their own sites; applied 2026-12-28 (Eric: "Add all three"), registry 3,833 companies, 3,779 listed. None shows roles yet: ZettaJoule's openings are on Gusto, which has no reader; Nascent lists its three as plain text; Green Li-ion lists none.
+    - SOSV: 749 names sorted, 23 looked up, 45 left unknown. `proposals-16-sosv.yml` holds ZettaJoule, Green Li-ion and Nascent Materials checked on their own sites; applied 2026-12-28 (Eric: "Add all three"), registry 3,833 companies, 3,779 listed. None shows roles yet: ZettaJoule's openings are on Gusto, which cannot be read (Eric said yes to a reader on 2026-12-28, but jobs.gusto.com answered 403 and Gusto's Acceptable Use Policy bars crawling without written consent, so none was built); Nascent lists its three as plain text; Green Li-ion lists none.
   - Decisions 43 to 45 are built (stale roles in a vendor outage, roles abroad, software and firmware). The board has 29,238 roles at 682 companies; 4,507 abroad left out.
   - **Outages:** every iCIMS company has failed since 12-18 (504, then no DNS address from this PC since 12-21), and all seven Gem companies since 12-25 (503: an outage or a block, not known). Their postings had left the raw file before decision 43, and the only local copy is from 12-07, so nothing was restored: they come back when the vendor answers. Decision 43 protects against the next outage.
   - **Left:** `fab2` and `fab2-atomic-semi` are one company listed twice (`tools.apply_screening` cannot merge entries; the roles show under `fab2`). Gillig's page is read as linking its dead Greenhouse board; the live system is SuccessFactors `gilligllc`. Amca hit the request cap at 21 of 33 roles. Fixes 58 has questions on DreamBig, Nanotronics, Panasonic Energy, International Motors and Blue Canyon (bought by MDA Space).
@@ -247,7 +247,7 @@ There are two parts, both on the owner's PC:
 - Register the Windows task again, with the PowerShell steps in `tools/refresh.py`'s docstring.
 - Recreate the Claude task with the same steps: read `refresh-latest.json`, check it, then publish as in section 4.
 
-To run a refresh by hand, use `uv run python -m tools.refresh`. Add `--skip-collect` to reuse the last collection.
+To run a refresh by hand, use `uv run python -m tools.refresh`. Add `--skip-collect` to reuse the last collection. When it finishes it prints the roles and companies added since the last finished refresh; the same list ends the log, which is where the 02:00 run's list is.
 
 ## 5. Restart the workstreams
 
