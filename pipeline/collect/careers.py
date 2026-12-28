@@ -323,6 +323,29 @@ def _microdata(page: str) -> dict:
     return {key: value for key, value in found.items() if value}
 
 
+def linkedin_teasers(page: str) -> list[dict]:
+    """What the company's own page says of each posting it links on LinkedIn: a heading (the title), one link and a
+    short text. Nothing here comes from LinkedIn but the address. A heading with no link of its own, or a link with
+    no heading, is left out."""
+    end = _PAGE_END.search(page)
+    region = page[:end.start()] if end else page
+    headings = list(_ANY_HEADING.finditer(region))
+    drafts = []
+    for index, heading in enumerate(headings):
+        stop = headings[index + 1].start() if index + 1 < len(headings) else len(region)
+        block = region[heading.end():stop]
+        found = {m.group(1) for m in _LINKEDIN_JOB.finditer(block)}
+        title, place = clean_title(_text_of(heading.group(2)))
+        if len(found) != 1 or not 3 <= len(title) <= 100:
+            continue
+        code = found.pop()
+        drafts.append(normalize.draft(
+            posting_id=f"linkedin-{code}", title=title, url=f"https://www.linkedin.com/jobs/view/{code}",
+            locations=[parse_location(place)] if place else [], workplace=None, employment=normalize.employment_from_title(title),
+            pay=None, posted_date=None, department=None, description_text=html_to_text(block)))
+    return drafts
+
+
 def linkedin_targets(page: str, base: str) -> tuple[list[str], list[str]]:
     """LinkedIn job pages, and LinkedIn company-jobs pages, that a careers page
     sends candidates to. A plain LinkedIn profile link (a footer icon) is not one."""
@@ -516,8 +539,10 @@ def _read_page(careers_url: str, get, stay, domain: str, context: Context) -> no
             linked = None
         if linked and linked.drafts:
             return linked
-        return normalize.ReadResult(drafts=_unique(inline), status="partial",
-                                    note=f"LinkedIn gave none of the {len(jobs)} postings; {len(inline)} read from the careers page's short texts")
+        stand_in = linkedin_teasers(page)
+        stand_in = stand_in if len(stand_in) > len(inline) else inline
+        return normalize.ReadResult(drafts=_unique(stand_in), status="partial",
+                                    note=f"LinkedIn gave none of the {len(jobs)} postings; {len(stand_in)} read from the careers page's short texts")
     if inline:
         return normalize.ReadResult(drafts=_unique(inline), note=f"read {len(inline)} postings written on the careers page")
 

@@ -163,7 +163,9 @@ def test_teasers_give_way_to_the_linkedin_postings_they_link():
     shared = context()
     walled = FakeSite({CAREERS: page}, {LINKEDIN_JOB: "https://www.linkedin.com/authwall?trk=bf"})
     result = careers.read(CAREERS, walled, shared)
-    assert result.status == "partial" and [d["title"] for d in result.drafts] == ["Test Engineer"]
+    assert result.status == "partial"
+    assert [(d["title"], d["url"]) for d in result.drafts] == [("Test Engineer", LINKEDIN_JOB), ("Electrical Engineer", other)]
+    assert "Own our sites." in result.drafts[1]["description_text"] and result.drafts[1]["pay"] is None
     assert shared.linkedin_blocked and other not in walled.asked
 
 
